@@ -6,6 +6,7 @@ import pytest
 
 from hazelnut.forecast.dataset import SHOCK_PERIODS
 from hazelnut.site import charts
+from hazelnut.site.i18n import t
 
 
 @pytest.fixture
@@ -133,8 +134,9 @@ def test_layout_overrides_merge_nested_keys():
     assert lay["height"] == 300
 
 
-def test_price_range_fig_has_band_and_today_marker():
-    rng = pd.DataFrame(
+@pytest.fixture
+def range_df():
+    return pd.DataFrame(
         {
             "horizon": [1, 3, 6],
             "target_month": ["2026-10", "2026-12", "2027-03"],
@@ -143,11 +145,32 @@ def test_price_range_fig_has_band_and_today_marker():
             "from_month": ["2026-09"] * 3, "from_usd": [4.28] * 3,
         }
     )
-    fig = charts.price_range_fig(rng)
+
+
+def test_price_range_fig_has_band_and_today_marker(range_df):
+    fig = charts.price_range_fig(range_df)
     xs = [list(t.x) for t in fig.data if t.x is not None]
     # every trace starts at today's month
     assert all(x[0] == "2026-09" for x in xs)
     assert any(t.marker.color == charts.ACCENT for t in fig.data if t.mode and "markers" in t.mode)
+
+
+def test_range_tooltip_is_on_the_middle_line_only(range_df):
+    fig = charts.price_range_fig(range_df)
+    for band in fig.data[:4]:
+        assert band.hovertemplate is None and band.hoverinfo == "skip"
+    middle = next(tr for tr in fig.data if tr.name == t("chart.range.middle"))
+    assert list(middle.hovertemplate) == (
+        [t("chart.range.today_hover")] + [t("chart.range.middle_hover")] * 3)
+    assert [list(r) for r in middle.customdata] == [
+        [4.28] * 4, [3.9, 4.8, 3.7, 5.1], [3.4, 5.4, 3.2, 5.8], [3.1, 6.0, 2.8, 6.7]]
+    dot = next(tr for tr in fig.data if tr.name == t("chart.range.today"))
+    assert dot.hoverinfo == "skip" and dot.hovertemplate is None
+
+
+def test_no_chart_hover_shows_the_colour_role(prices):
+    for name, fig in _all_figures(prices).items():
+        assert "%{meta}" not in fig.to_json(), name
 
 
 def test_bar_top_is_sorted_horizontal_bars():

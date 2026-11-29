@@ -317,30 +317,30 @@ def price_range_fig(rng: pd.DataFrame) -> go.Figure:
     def col(name: str) -> list[float]:
         return [today, *rng[name].astype(float)]
 
-    hover = t("chart.range.band_hover")
+    # One tooltip, on the middle line: the middle and both ranges. At "Today" every
+    # quantile is the same price, so only that price shows.
+    quantiles = [list(q) for q in zip(*(col(c) for c in ("q10", "q90", "q05", "q95")))]
     band = dict(mode="lines", line=dict(width=0), hoverinfo="skip", showlegend=False)
     fig = go.Figure(
         [
             go.Scatter(x=x, y=col("q05"), **band, meta="accent-fill"),
             go.Scatter(x=x, y=col("q95"), **band, fill="tonexty", fillcolor=ACCENT_SOFTER,
-                       meta="accent-fill", name=t("chart.range.nine_in_ten")),
+                       meta="accent-fill", name=t("chart.range.range90")),
             go.Scatter(x=x, y=col("q10"), **band, meta="accent-fill"),
             go.Scatter(x=x, y=col("q90"), **band, fill="tonexty", fillcolor=ACCENT_SOFT,
-                       meta="accent-fill", name=t("chart.range.eight_in_ten")),
+                       meta="accent-fill", name=t("chart.range.range80")),
             go.Scatter(x=x, y=col("q50"), mode="lines", name=t("chart.range.middle"),
-                       line=dict(color=FG, width=2), meta="fg",
-                       hovertemplate=t("chart.range.middle_hover")),
+                       line=dict(color=FG, width=2), meta="fg", customdata=quantiles,
+                       hovertemplate=[t("chart.range.today_hover"),
+                                      *[t("chart.range.middle_hover")] * len(rng)]),
             go.Scatter(x=x, y=[today] * len(x), mode="lines", name=t("chart.range.todays_price"),
                        line=dict(color=ACCENT, width=1, dash="dash"), meta="accent",
                        hoverinfo="skip"),
             go.Scatter(x=[start], y=[today], mode="markers", name=t("chart.range.today"),
                        marker=dict(color=ACCENT, size=10, line=dict(width=2, color=PANEL)),
-                       meta="accent",
-                       hovertemplate=t("chart.range.today_hover")),
+                       meta="accent", hoverinfo="skip"),
         ]
     )
-    for trace in fig.data[:4]:
-        trace.hovertemplate = hover
     fig.update_layout(
         layout(
             height=300,
