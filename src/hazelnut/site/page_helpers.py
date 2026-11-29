@@ -312,6 +312,17 @@ def range_subtitle(rng: pd.DataFrame) -> str:
              low=fmt_usd(float(row["q10"])), high=fmt_usd(float(row["q90"])))
 
 
+def range_legend_html() -> str:
+    """The range chart's legend. HTML rather than Plotly's, so the swatches follow the theme
+    and clicking an entry can't hide part of the chart."""
+    items = [("middle", "middle_legend"), ("today", "todays_price"),
+             ("80", "range80"), ("90", "range90")]
+    return '<ul class="range-legend">' + "".join(
+        f'<li><i class="key-{key}" aria-hidden="true"></i>'
+        f'{escape(t(f"chart.range.{label}"), quote=False)}</li>'
+        for key, label in items) + "</ul>"
+
+
 def range_coverage_note(ranges: pd.DataFrame | None, method: str, horizon: int) -> str | None:
     """How often the 8-in-10 band held in the backtest (``results/ranges.csv``), or None."""
     if ranges is None or not {"method", "horizon", "cov80"} <= set(ranges.columns):

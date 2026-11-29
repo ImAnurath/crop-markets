@@ -93,6 +93,7 @@ if not show_range:
 ```{python}
 if show_range:
     charts.show(charts.price_range_fig(price_range))
+    ph.raw_html(ph.range_legend_html())
     # Shown instead of the chart while the price chart is on a currency the range was
     # not tested in (the script at the end of the page listens to its USD/TL buttons).
     ph.raw_html(f'<div class="range-note" role="status" data-currencies="{range_label}">'

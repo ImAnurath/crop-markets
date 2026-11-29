@@ -1,9 +1,14 @@
 """Dashboard helpers in page_helpers: load-or-None, panel heads and computed takeaways."""
+import re
+from pathlib import Path
+
 import pandas as pd
 import pytest
 
 from hazelnut.site import page_helpers as ph
 from hazelnut.site.labels import METHODS, method_name
+
+REPO = Path(__file__).resolve().parents[2]
 
 
 # --- loading ----------------------------------------------------------------------------
@@ -262,6 +267,18 @@ def test_read_json_or_none(tmp_path):
     assert ph.read_json_or_none(tmp_path / "nope.json") is None
     f.write_text("{not json", encoding="utf-8")
     assert ph.read_json_or_none(f) is None
+
+
+def test_range_legend_names_both_lines_and_both_ranges():
+    out = ph.range_legend_html()
+    assert re.findall(r'class="(key-[^"]+)"', out) == ["key-middle", "key-today", "key-80", "key-90"]
+    assert re.findall(r"</i>([^<]+)</li>", out) == [
+        "Middle estimate", "Today's price", "80% range", "90% range"]
+
+
+def test_range_legend_hides_with_the_chart():
+    scss = (REPO / "site/theme/tokens.scss").read_text(encoding="utf-8")
+    assert ".range-body.is-untested .range-legend" in scss
 
 
 def test_shock_years_label():

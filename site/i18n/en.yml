@@ -407,6 +407,7 @@ chart:
     range90: "90% range"
     range80: "80% range"
     middle: "Middle"
+    middle_legend: "Middle estimate"
     middle_hover: "%{x}<br>middle $%{y:.2f}<br>80% range $%{customdata[0]:.2f} to $%{customdata[1]:.2f}<br>90% range $%{customdata[2]:.2f} to $%{customdata[3]:.2f}<extra></extra>"
     todays_price: "Today's price"
     today: "Today"

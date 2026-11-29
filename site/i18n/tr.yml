@@ -364,6 +364,7 @@ chart:
     range90: "%90 aralığı"
     range80: "%80 aralığı"
     middle: "Orta"
+    middle_legend: "Orta tahmin"
     middle_hover: "%{x}<br>orta %{y:.2f} $<br>%80 aralığı %{customdata[0]:.2f}–%{customdata[1]:.2f} $<br>%90 aralığı %{customdata[2]:.2f}–%{customdata[3]:.2f} $<extra></extra>"
     todays_price: "Bugünkü fiyat"
     today: "Bugün"
