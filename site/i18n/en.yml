@@ -164,7 +164,7 @@ price:
   fallback: "Monthly exchange price; shaded periods are supply shocks."
 
 range:
-  subtitle: "If past {horizon}-month moves repeat, the {month} price lands between {low} and {high} 80% of the time."
+  subtitle: "If past {horizon}-month moves repeat, 80% of the time the {month} price lands between {low} and {high}."
   coverage_note: "In testing, the 80% range held {pct} of the time at {span}."
 
 exports:

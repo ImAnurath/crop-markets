@@ -17,7 +17,7 @@ Crops / Hazelnut / Analyses / Forecasting
 Can anything beat "the price stays where it is"?
 Data as of October 2026 · refreshed weekly (some sources from December 2025)
 What we found
-Nothing we tried beat naive, the forecast that next month's price is this month's, at 1, 3 or 6 months ahead in the development period. On the holdout (scored once, never tuned on) no method beat it at every horizon. In supply shocks the errors grew 2.0 to 2.7 times, naive's included. What can honestly be offered is a range: the spread of past moves gave an 8-in-10 range that held 84% of the time 3 months ahead.
+Nothing we tried beat naive, the forecast that next month's price is this month's, at 1, 3 or 6 months ahead in the development period. On the holdout (scored once, never tuned on) no method beat it at every horizon. In supply shocks the errors grew 2.0 to 2.7 times, naive's included. What can honestly be offered is a range: the spread of past moves gave an 80% range that held 84% of the time 3 months ahead.
 Point forecasts, USD
 The scoreboard
 Development period: error against naive
@@ -195,16 +195,16 @@ SARIMAX, National, a month late
 Development period. "On time" is the standard rule: a year's crop estimate is used from August of that year. "A month late" uses every estimate one month later (the 2018 Giresun estimate from November), to test that rule for a leak; the national rows use that late timing too, so they are not the report's main comparison. At the standard timing, the crop-estimate report found the national estimate worse than Giresun's at every method and horizon.
 Ranges, USD
 How wide the honest range is
-The 8-in-10 range, 3 months ahead
-3 months ahead, the 8-in-10 range held 84% of the time (197 of 234 months); 7 of the 37 misses fell in a shock period.
+The 80% range, 3 months ahead
+3 months ahead, the 80% range held 84% of the time (197 of 234 months); 7 of the 37 misses fell in a shock period.
 Naive range (past moves): the price 3 months earlier times the 10th and 90th percentiles of all earlier 3-month moves. Development period, USD per kg; marked months fell outside the range.
 Range methods compared
-An honest 8-in-10 range holds about 80% of the time. Naive range (past moves) held 82% to 84%, and no other method scored better at any horizon.
+A well-calibrated 80% range should contain the actual price about 80% of the time. Naive range (past moves) held 82% to 84%, and no other method scored better at any horizon.
 [data-scroll-hint] Scroll for more →
 Range forecasts: coverage, width and skill by months ahead
-8 in 10 held
-9 in 10 held
-8-in-10 width
+80% range held
+90% range held
+80% range width
 Skill
 Method
 1 mo
@@ -284,7 +284,7 @@ $1.13
 −0.10
 −0.22
 −0.24
-Held: share of months the actual price fell inside the range. Width: the average 8-in-10 range, USD per kg. Skill: 1 minus the method's pinball loss (averaged over five quantiles) divided by the first row's; above 0 would beat it. Development period.
+Held: share of months the actual price fell inside the range. Width: the average 80% range, USD per kg. Skill: 1 minus the method's pinball loss (averaged over five quantiles) divided by the first row's; above 0 would beat it. Development period.
 TL prices
 Forecasting in TL
 Last USD price × the lira's depreciation trend

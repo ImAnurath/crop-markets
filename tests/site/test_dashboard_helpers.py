@@ -110,8 +110,8 @@ RANGE = pd.DataFrame({
 
 def test_range_subtitle_uses_the_longest_horizon():
     assert ph.range_subtitle(RANGE) == (
-        "If past 6-month moves repeat, the March 2027 price "
-        "lands between $3.07 and $6.05 80% of the time."
+        "If past 6-month moves repeat, 80% of the time the March 2027 price "
+        "lands between $3.07 and $6.05."
     )
 
 

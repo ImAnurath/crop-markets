@@ -36,7 +36,7 @@ Holdout, scored once
 For hazelnut the holdout is October 2024 to September 2026 (24 months). It was set aside before any method was built. Methods were developed and compared on the earlier months only. The holdout was then scored once, at the end, and nothing was changed afterwards: hence the label "scored once, never tuned on".
 With so few months it is a sanity check, not a new ranking.
 80% range and coverage
-Instead of one number, a range the price should land in eight times out of ten (the site writes it 8-in-10). Coverage is how often it really did in the backtest.
+Instead of one number, a range the price should land in 80% of the time (the site calls it the 80% range). Coverage is how often it really did in the backtest.
 An honest 80% range covers about 80% of months. Much less means the range is too narrow and overconfident; much more means it is wider than it needs to be. The range on this site is today's price stretched by the moves prices have made over the same number of months in the past.
 Season (September to August)
 Prices and crops are grouped by marketing season, the September-to-August year that exporters work on, not by calendar year.
@@ -62,7 +62,7 @@ Forecasts the average price of the coming season, not single months. It fits a s
 MAPE (mean absolute percentage error)
 How far off the forecasts were on average, as a percentage of the actual price. It is used where prices sit at very different levels, as with TL prices across decades of inflation, because a percentage stays comparable.
 Pinball loss
-The score for a range forecast. A quantile is a cut-off the price should stay below a set share of the time (the 90th percentile: nine times in ten). Each quantile is penalised for how far the price lands from it, unevenly on purpose: for the 90th, a price above the forecast costs nine times a price below it. The site averages it over five quantiles; lower is better.
+The score for a range forecast. A quantile is a cut-off the price should stay below a set share of the time (the 90th percentile: 90% of the time). Each quantile is penalised for how far the price lands from it, unevenly on purpose: for the 90th, a price above the forecast costs nine times a price below it. The site averages it over five quantiles; lower is better.
 Skill
 How much better a forecast did than a baseline: 1 minus its error divided by the baseline's. Above 0 beats the baseline, 0 ties it, and below 0 is worse. For point forecasts the error is MAE and the baseline is naive; for ranges it is pinball loss and the baseline is the naive range.
 Statistical tests (p-value)
@@ -76,7 +76,7 @@ What the forecast tests found
 Development period, walk-forward in USD, 231 to 236 forecasts per horizon: None beat naive at any horizon; the closest lost by 2% to 3%.
 Holdout, October 2024 to September 2026: 24 forecasts per horizon, scored once, never tuned on. No method beat naive at every horizon; 5 of 18 scores came in under 1, each from a method that lost at another horizon.
 A harvest's crop estimate is used only from August of that year, when it is normally out; moving every estimate a month later changed the error ratios by at most 0.03, so the rule shows no sign of a leak.
-The 8-in-10 range from past price moves held 82% to 84% of the time in the backtest, at 1, 3 and 6 months ahead.
+The 80% range from past price moves held 82% to 84% of the time in the backtest, at 1, 3 and 6 months ahead.
 Hazelnut forecasting analysis: every table behind these lines.
 Weekly refresh
 How the data stays current

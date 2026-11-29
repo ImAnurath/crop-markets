@@ -22,7 +22,7 @@ Destinations over time
 Italy's share of shelled export volume went from 13% in 2000 to 29% in 2025; Germany's from 40% to 22%.
 Share of shelled export volume (net weight) by calendar year, for the 3 largest destinations of 2025; complete years only, the rest went elsewhere. Source: UN Comtrade.
 What a kilo of kernels earns
-A kilo of shelled exports sold for a median 2.05 times the exchange's in-shell price (8 in 10 months between 1.85 and 2.36 times).
+A kilo of shelled exports sold for a median 2.05 times the exchange's in-shell price (80% of months between 1.85 and 2.36 times).
 Shelled exports: FOB value divided by net weight, all destinations (UN Comtrade). Giresun in-shell: the exchange's monthly average. Shelling roughly halves the weight, which accounts for most of the gap; in-shell exports are too small to compare.
 All analyses
 Crop Markets · data refreshed weekly from public sources · Sources and credits
