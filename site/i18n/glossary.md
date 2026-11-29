@@ -22,7 +22,7 @@ Fixed term pairs that every translator must use. Confirmed by the owner (a nativ
 | walk-forward | ileriye yürüyen |
 | holdout | ayrılmış test dönemi ("bir kez puanlandı, hiç ayarlanmadı") |
 | development period | geliştirme dönemi |
-| 8-in-10 range | 10'da 8 aralığı |
+| 80% range | %80 aralığı |
 | coverage | kapsama ("kapsama oranı" in notes; "tuttu" in sentences and the column) |
 | horizon (months ahead) | ufuk (glossed once on the forecasting page: "bu sürelere ufuk diyoruz") |
 | quantile, percentile | yüzdelik ("90. yüzdelik"; "yüzdelik dilim" where a noun needs it). Not "kantil" |
@@ -67,7 +67,7 @@ Terms earlier tasks drafted in `tr.yml` and `_quarto-tr.yml` that the table lack
 | Chart window buttons: 5Y / 10Y / All | 5Y / 10Y / Tümü |
 | Today's price | Bugünkü fiyat |
 | Today | Bugün |
-| 9-in-10 range | 10'da 9 |
+| 90% range | %90 aralığı |
 | Middle (of the range) | Orta |
 | Actual (value) | Gerçekleşen |
 | Season average | Sezon ortalaması |

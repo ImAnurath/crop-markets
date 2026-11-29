@@ -77,7 +77,7 @@ ph.raw_html(f"""
   </section>
   <section class="panel" id="range">
     <h3>80% range and coverage</h3>
-    <p>Instead of one number, a range the price should land in eight times out of ten (the site writes it 8-in-10). Coverage is how often it really did in the backtest.</p>
+    <p>Instead of one number, a range the price should land in 80% of the time (the site calls it the 80% range). Coverage is how often it really did in the backtest.</p>
     <p>An honest 80% range covers about 80% of months. Much less means the range is too narrow and overconfident; much more means it is wider than it needs to be. The range on this site is today's price stretched by the moves prices have made over the same number of months in the past.</p>
   </section>
   <section class="panel" id="season">
@@ -132,7 +132,7 @@ ph.raw_html(f"""
   </section>
   <section class="panel" id="range">
     <h3>%80 aralık ve kapsama</h3>
-    <p>Tek bir sayı yerine, fiyatın on seferde sekizinde içine düşmesi beklenen bir aralık (sitede 10'da 8 aralığı diye geçer). Kapsama, geriye dönük testte fiyatın gerçekte ne sıklıkla bu aralığa düştüğüdür.</p>
+    <p>Tek bir sayı yerine, fiyatın zamanın %80'inde içine düşmesi beklenen bir aralık (sitede %80 aralığı diye geçer). Kapsama, geriye dönük testte fiyatın gerçekte ne sıklıkla bu aralığa düştüğüdür.</p>
     <p>Dürüst bir %80 aralık, ayların yaklaşık %80'ini kapsar. Bundan çok daha azı aralığın fazla dar ve fazla iddialı olduğunu, çok daha fazlası ise gerekenden geniş olduğunu gösterir. Bu sitedeki aralık şöyle kurulur: bugünkü fiyat, fiyatların geçmişte aynı sayıda ayda yaptığı hareketler kadar genişletilir.</p>
   </section>
   <section class="panel" id="season">
@@ -186,7 +186,7 @@ ph.raw_html("""
   </section>
   <section class="panel" id="pinball-loss">
     <h3>Pinball loss</h3>
-    <p>The score for a range forecast. A quantile is a cut-off the price should stay below a set share of the time (the 90th percentile: nine times in ten). Each quantile is penalised for how far the price lands from it, unevenly on purpose: for the 90th, a price above the forecast costs nine times a price below it. The site averages it over five quantiles; lower is better.</p>
+    <p>The score for a range forecast. A quantile is a cut-off the price should stay below a set share of the time (the 90th percentile: 90% of the time). Each quantile is penalised for how far the price lands from it, unevenly on purpose: for the 90th, a price above the forecast costs nine times a price below it. The site averages it over five quantiles; lower is better.</p>
   </section>
   <section class="panel" id="skill">
     <h3>Skill</h3>
@@ -240,7 +240,7 @@ ph.raw_html("""
   </section>
   <section class="panel" id="pinball-loss">
     <h3>Pinball kaybı</h3>
-    <p>Bir aralık tahmininin puanı. Yüzdelik, fiyatın zamanın belirli bir bölümünde altında kalması beklenen bir eşiktir (90. yüzdelik: on seferde dokuz). Her yüzdelik, fiyatın bu eşikten ne kadar uzağa düştüğüne göre cezalandırılır. Ceza bilerek eşit tutulmaz: 90. yüzdelikte, tahminin üzerinde kalan bir fiyat, altında kalan bir fiyatın dokuz katı ceza getirir. Site bu puanın beş yüzdelik üzerinden ortalamasını alır; düşük olması daha iyidir.</p>
+    <p>Bir aralık tahmininin puanı. Yüzdelik, fiyatın zamanın belirli bir bölümünde altında kalması beklenen bir eşiktir (90. yüzdelik: zamanın %90'ı). Her yüzdelik, fiyatın bu eşikten ne kadar uzağa düştüğüne göre cezalandırılır. Ceza bilerek eşit tutulmaz: 90. yüzdelikte, tahminin üzerinde kalan bir fiyat, altında kalan bir fiyatın dokuz katı ceza getirir. Site bu puanın beş yüzdelik üzerinden ortalamasını alır; düşük olması daha iyidir.</p>
   </section>
   <section class="panel" id="skill">
     <h3>Beceri</h3>

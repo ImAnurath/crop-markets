@@ -1,9 +1,14 @@
 """The active site language, its strings and its number and date formats
 (hazelnut.site.i18n)."""
 
+import re
+from pathlib import Path
+
 import pytest
 
 from hazelnut.site import i18n
+
+REPO = Path(__file__).resolve().parents[2]
 
 
 def test_english_by_default():
@@ -108,6 +113,22 @@ def test_no_untranslated_turkish_when_deploying_turkish():
 
 
 # --- formatters -------------------------------------------------------------------------
+
+OLD_ODDS = re.compile(
+    r"\b(8|9|eight|nine)[ -](times )?(in|out of)[ -](10|ten)\b"
+    r"|10'da [89]|10 ayın 8'inde|on seferde (sekiz|dokuz)", re.I)
+
+
+@pytest.mark.parametrize("name", ["site/i18n/en.yml", "site/i18n/tr.yml",
+                                  "site/i18n/glossary.md", "site/methods.qmd"])
+def test_ranges_are_written_as_percents(name):
+    text = (REPO / name).read_text(encoding="utf-8")
+    assert [m.group(0) for m in OLD_ODDS.finditer(text)] == []
+
+
+def test_turkish_puts_the_percent_sign_first():
+    assert not re.search(r"\b[89]0%", (REPO / "site/i18n/tr.yml").read_text(encoding="utf-8"))
+
 
 def test_english_formats():
     assert i18n.fmt_usd(4.128) == "$4.13"

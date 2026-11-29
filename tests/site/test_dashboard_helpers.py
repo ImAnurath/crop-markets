@@ -110,8 +110,8 @@ RANGE = pd.DataFrame({
 
 def test_range_subtitle_uses_the_longest_horizon():
     assert ph.range_subtitle(RANGE) == (
-        "If past 6-month moves repeat, eight times in ten the March 2027 price "
-        "lands between $3.07 and $6.05."
+        "If past 6-month moves repeat, the March 2027 price "
+        "lands between $3.07 and $6.05 80% of the time."
     )
 
 
@@ -119,7 +119,7 @@ def test_range_coverage_note():
     ranges = pd.DataFrame({"method": ["naive_emp", "naive_emp", "sarima"], "horizon": [1, 6, 6],
                            "cov80": [0.81, 0.8312, 0.5]})
     assert ph.range_coverage_note(ranges, "naive_emp", 6) == (
-        "In testing, the 8-in-10 band held 83% of the time at 6 months."
+        "In testing, the 80% range held 83% of the time at 6 months."
     )
     assert ph.range_coverage_note(ranges, "naive_emp", 3) is None
     assert ph.range_coverage_note(None, "naive_emp", 6) is None

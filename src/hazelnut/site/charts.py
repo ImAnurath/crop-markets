@@ -629,7 +629,7 @@ def forecast_vs_actual(f: pd.DataFrame, other_name: str,
 
 
 def range_band(band: pd.DataFrame) -> go.Figure:
-    """A backtest's 8-in-10 range (q10..q90, amber band) against the actual price, with the
+    """A backtest's 80% range (q10..q90, amber band) against the actual price, with the
     months that fell outside it marked. ``band`` is ``range_band_3m.csv``."""
     xs = _dates(band["target_month"])
     actual = band["actual"].astype(float).reset_index(drop=True)

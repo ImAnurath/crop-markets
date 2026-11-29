@@ -320,7 +320,7 @@ def shock_reasons_html(title: str, shocks: Sequence[tuple[str, str]],
 
 
 def range_subtitle(rng: pd.DataFrame) -> str:
-    """The 8-in-10 band at the longest horizon, in words."""
+    """The 80% range at the longest horizon, in words."""
     row = rng.sort_values("horizon").iloc[-1]
     return t("range.subtitle", horizon=int(row["horizon"]),
              month=month_label(str(row["target_month"])),
@@ -339,7 +339,7 @@ def range_legend_html() -> str:
 
 
 def range_coverage_note(ranges: pd.DataFrame | None, method: str, horizon: int) -> str | None:
-    """How often the 8-in-10 band held in the backtest (``results/ranges.csv``), or None."""
+    """How often the 80% range held in the backtest (``results/ranges.csv``), or None."""
     if ranges is None or not {"method", "horizon", "cov80"} <= set(ranges.columns):
         return None
     hit = ranges[(ranges["method"] == method) & (ranges["horizon"] == horizon)]
@@ -674,7 +674,7 @@ def _gap_pct(x: float) -> str:
 
 
 def gap_subtitle(gap: pd.DataFrame, name: str, ref_name: str) -> str:
-    """"Ordu's monthly price ran a median 9.7% below Giresun's over 308 months; 8 in 10 ..."."""
+    """"Ordu's monthly price ran a median 9.7% below Giresun's over 308 months; 80% of ..."."""
     g = gap["gap"].dropna()
     med, lo, hi = float(g.median()), float(g.quantile(0.1)), float(g.quantile(0.9))
     median = t("gap.median_below" if med < 0 else "gap.median_above", name=name,
@@ -951,14 +951,14 @@ def _band_rows(band: pd.DataFrame) -> tuple[pd.DataFrame, pd.Series]:
 
 
 def band_held(band: pd.DataFrame) -> tuple[float, int, int]:
-    """(share held, months held, months) for an 8-in-10 band; the edges count as held, as
+    """(share held, months held, months) for an 80% range; the edges count as held, as
     in the backtest's coverage score."""
     b, held = _band_rows(band)
     return float(held.mean()), int(held.sum()), len(b)
 
 
 def band_subtitle(band: pd.DataFrame, shocks: Sequence[tuple[str, str]], horizon: int) -> str:
-    """How often the 8-in-10 range (q10..q90, edges count as held) held, and how many of its
+    """How often the 80% range (q10..q90, edges count as held) held, and how many of its
     misses fell in a shock period."""
     b, held = _band_rows(band)
     share, n_held, n = band_held(band)
@@ -1082,7 +1082,7 @@ def ranges_order(ranges: pd.DataFrame, base: str) -> list[str]:
 
 
 def ranges_subtitle(ranges: pd.DataFrame, base: str) -> str:
-    """How often ``base``'s 8-in-10 range held, and whether any method's skill beat it."""
+    """How often ``base``'s 80% range held, and whether any method's skill beat it."""
     b = ranges[ranges["method"] == base]
     covs = sorted(round(float(c) * 100) for c in b["cov80"])
     held = _span(_pct_points(covs[0]), _pct_points(covs[-1]))

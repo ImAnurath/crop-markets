@@ -301,7 +301,7 @@ def test_methods_facts_agree_with_the_forecasting_page():
     assert facts[1].startswith("Holdout, October 2024 to September 2026: 24 forecasts per "
                                "horizon, scored once, never tuned on.")
     assert "No method beat naive at every horizon" in facts[1]
-    assert facts[2] == ("The 8-in-10 range from past price moves held 82% to 84% of the time "
+    assert facts[2] == ("The 80% range from past price moves held 82% to 84% of the time "
                         "in the backtest, at 1, 3 and 6 months ahead.")
 
 
