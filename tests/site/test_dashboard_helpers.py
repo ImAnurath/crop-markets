@@ -281,6 +281,19 @@ def test_range_legend_hides_with_the_chart():
     assert ".range-body.is-untested .range-legend" in scss
 
 
+def test_shock_reasons_skip_a_shock_without_an_explanation():
+    shocks = [("2014-01", "2015-12"), ("2030-01", "2030-12")]
+    out = ph.shock_reasons_html(
+        "Why?", shocks, {"2014": ("Frost & <loss>.", "PBS", "https://x.test/?a=1&b=2")})
+    assert out.count("<li>") == 1 and "<strong>2014-15</strong>" in out and "2030" not in out
+    assert "Frost &amp; &lt;loss&gt;." in out
+    assert '<a href="https://x.test/?a=1&amp;b=2">PBS</a>' in out
+
+
+def test_shock_reasons_with_nothing_to_explain():
+    assert ph.shock_reasons_html("Why?", [("2030-01", "2030-12")], {}) == ""
+
+
 def test_shock_years_label():
     shocks = [("2005-01", "2005-12"), ("2014-01", "2015-12"), ("2025-01", "2025-12")]
     assert ph.shock_years_label(shocks) == "2005, 2014-15 and 2025"

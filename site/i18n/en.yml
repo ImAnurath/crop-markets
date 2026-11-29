@@ -102,6 +102,7 @@ dashboard:
   eyebrow: "Crops / {crop} / Dashboard"
   h1: "The price, and what we can honestly say about it"
   price_foot: "Shaded: the {years} supply shocks. The {local} view uses a log scale."
+  why_title: "Why did prices jump?"
   range_title: "Where the price could be in 6 months"
   range_fallback: "The range past price moves of this size have covered."
   # Shown instead of the range chart while the price chart is on another currency.
@@ -570,6 +571,17 @@ hazelnut:
     shock:
       y2014: "the 2014 frost"
       y2025: "the 2025 short crop"
+    # Why each shaded period's price jumped; the source links are in dashboard.qmd.
+    why:
+      y2005:
+        text: "Most of the rise came before the shaded year. Two poor harvests in a row pushed prices up, and speculators added to it."
+        source: "Confectionery News, August 2005"
+      y2014:
+        text: "A spring frost destroyed flower buds. An executive at the trading company Olam said the expected crop had fallen from 800,000 to 520,000 tonnes."
+        source: "PBS News, August 2014"
+      y2025:
+        text: "An April frost cut the expected harvest, and prices began rising before it started."
+        source: "Daily Sabah, August 2025"
   timing_note: "A harvest's crop estimate is used only from August of that year, when it is normally out; moving every estimate a month later changed the error ratios by at most 0.03, so the rule shows no sign of a leak."
   # The hazelnut analysis pages' own prose (site/hazelnut/analyses/*.qmd). Each page's
   # key is its slug with "_" for "-"; title and summary are its card on the analyses list.

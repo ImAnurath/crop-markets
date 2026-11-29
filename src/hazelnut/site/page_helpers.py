@@ -299,6 +299,26 @@ def shock_years_label(shocks: Sequence[tuple[str, str]]) -> str:
     return _join_names([shock_span(a, b) for a, b in shocks])
 
 
+def shock_reasons_html(title: str, shocks: Sequence[tuple[str, str]],
+                       reasons: Mapping[str, tuple[str, str, str]]) -> str:
+    """Why the price jumped in each shaded period, with a source link each.
+
+    ``reasons`` maps a shock's first year to (text, source name, URL). A shock without an
+    entry is skipped; with none left the result is empty."""
+    items = []
+    for first, last in shocks:
+        if first[:4] not in reasons:
+            continue
+        text, source, url = reasons[first[:4]]
+        items.append(f"<li><strong>{escape(shock_span(first, last))}</strong> "
+                     f"{escape(text, quote=False)} "
+                     f'<a href="{escape(url)}">{escape(source, quote=False)}</a></li>')
+    if not items:
+        return ""
+    return (f'<section class="why"><h3>{escape(title, quote=False)}</h3>'
+            f'<ul>{"".join(items)}</ul></section>')
+
+
 def range_subtitle(rng: pd.DataFrame) -> str:
     """The 8-in-10 band at the longest horizon, in words."""
     row = rng.sort_values("horizon").iloc[-1]

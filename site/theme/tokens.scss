@@ -228,6 +228,13 @@ a:hover { color: var(--accent); }
 /* Dashboard page head: eyebrow and title left, as-of stamp right */
 .dash-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--s3) var(--s5); margin: var(--s7) 0 var(--s6); }
 .dash-head h1 { font-size: clamp(28px, 3vw, 40px); max-width: none; margin: var(--s3) 0 0; }
+// Why prices jumped, under the price chart
+.why { margin-top: var(--s4); }
+.why h3 { font-size: 14px; font-weight: 500; letter-spacing: 0; margin: 0 0 var(--s2); }
+.why ul { list-style: none; margin: 0; padding: 0; }
+.why li { color: var(--muted); font-size: 13px; margin: 0 0 var(--s2); }
+.why li:last-child { margin-bottom: 0; }
+.why strong { color: var(--fg); font-weight: 500; }
 // The range panel swaps its chart for a note when the price chart is on an untested currency
 .range-body { position: relative; }
 .range-note { display: none; }

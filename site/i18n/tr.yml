@@ -91,6 +91,7 @@ dashboard:
   eyebrow: "Ürünler / {crop} / Gösterge paneli"
   h1: "Fiyat ve hakkında dürüstçe söyleyebileceklerimiz"
   price_foot: "Gölgeli alanlar: {years} arz şokları. {local} görünümünde logaritmik ölçek kullanılır."
+  why_title: "Fiyatlar neden sıçradı?"
   range_title: "Fiyat 6 ay sonra nerede olabilir"
   range_fallback: "Bu büyüklükteki geçmiş fiyat hareketlerinin kapsadığı aralık."
   range_note: "Aralık yalnızca {currencies} için test edildi"
@@ -518,6 +519,17 @@ hazelnut:
     shock:
       y2014: "2014 donu"
       y2025: "2025 hasat düşüşü"
+    # Why each shaded period's price jumped; the source links are in dashboard.qmd.
+    why:
+      y2005:
+        text: "Artışın büyük bölümü gölgeli yıldan önce yaşandı. Üst üste iki düşük hasat fiyatları yükseltti, spekülatörler de artışa katkıda bulundu."
+        source: "Confectionery News, Ağustos 2005"
+      y2014:
+        text: "İlkbahar donu çiçek tomurcuklarını yok etti. Ticaret şirketi Olam'ın bir yöneticisi, beklenen hasadın 800.000 tondan 520.000 tona düştüğünü söyledi."
+        source: "PBS News, Ağustos 2014"
+      y2025:
+        text: "Nisan donu beklenen hasadı düşürdü; fiyatlar daha hasat başlamadan yükselmeye başladı."
+        source: "Daily Sabah, Ağustos 2025"
   timing_note: "Bir yılın hasat tahmini, ancak normalde açıklandığı Ağustos ayından itibaren kullanılır; her tahmini bir ay sonraya kaydırmak hata oranlarını en fazla 0,03 değiştirdi, yani bu kural bir veri sızıntısı belirtisi göstermiyor."
   analyses:
     seasonality:
