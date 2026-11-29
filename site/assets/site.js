@@ -110,8 +110,8 @@
 
   /* Returns themed copies of a figure's data and layout. Colours are found by role:
      trace.meta "fg" (neutral marks), "accent" (emphasis), "accent-fill" (amber bands),
-     and shape.name "shock" (amber band) or "ref" (dim line). Trace arrays are shared,
-     not copied. */
+     shape.name "shock" (amber band) or "ref" (dim line), and annotation.name "shock"
+     (a band's years). Trace arrays are shared, not copied. */
   function themed(data, layout, t) {
     var lay = Object.assign({}, layout);
     set(lay, "font", { color: t.fg });
@@ -135,6 +135,10 @@
       if (s.name === "shock") return Object.assign({}, s, { fillcolor: t.accent });
       if (s.name === "ref") return Object.assign({}, s, { line: Object.assign({}, s.line, { color: t.dim }) });
       return s;
+    });
+    if (lay.annotations) lay.annotations = lay.annotations.map(function (a) {
+      if (a.name === "shock") return Object.assign({}, a, { font: Object.assign({}, a.font, { color: t.muted }) });
+      return a;
     });
 
     var out = (data || []).map(function (d) {

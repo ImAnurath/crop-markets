@@ -120,6 +120,18 @@ def test_price_history_shades_each_shock(prices):
     assert all(s.fillcolor == charts.ACCENT for s in rects)
 
 
+def test_price_history_labels_each_shock_on_the_date_axis(prices):
+    fig = charts.price_history(prices, SHOCK_PERIODS, "try_kg", "TL")
+    notes = [a for a in fig.layout.annotations if a.name == "shock"]
+    assert [a.text for a in notes] == ["2005", "2014-15", "2025"]
+    for a, s in zip(notes, fig.layout.shapes):
+        assert pd.Timestamp(s.x0) < pd.Timestamp(a.x) < pd.Timestamp(s.x1)
+        assert (a.xref, a.yref, a.y, a.yanchor, a.showarrow) == ("x", "paper", 0, "bottom", False)
+        assert s.opacity == 0.24
+    plain = charts.compare_lines(["2014-01"], [1.0], [2.0], "a", "b", shocks=SHOCK_PERIODS)
+    assert not plain.layout.annotations and plain.layout.shapes[0].opacity == 0.24
+
+
 def test_layout_is_transparent():
     lay = charts.layout()
     assert lay["paper_bgcolor"] == "rgba(0,0,0,0)"

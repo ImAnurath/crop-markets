@@ -32,7 +32,7 @@ import plotly.io as pio
 
 from hazelnut.site import i18n
 from hazelnut.site.i18n import t
-from hazelnut.site.labels import OTHER_PARTNER, method_name, partner_label
+from hazelnut.site.labels import OTHER_PARTNER, method_name, partner_label, shock_span
 from hazelnut.site.plotly_locales import LOCALES
 
 # Dark-theme tokens (global constraints). site.js swaps in the light ones.
@@ -52,7 +52,7 @@ MONO = "'Geist Mono', ui-monospace, monospace"
 # Plotly config for every chart: no toolbar, resize with the panel.
 CONFIG = {"displayModeBar": False, "responsive": True, "scrollZoom": False}
 
-_SHOCK_OPACITY = 0.12
+_SHOCK_OPACITY = 0.24
 
 
 def _merge(base: dict, extra: dict) -> dict:
@@ -112,6 +112,18 @@ def _shock_shapes(shocks: Sequence[tuple[str, str]]) -> list[dict]:
              y0=0, y1=1, fillcolor=ACCENT, opacity=_SHOCK_OPACITY,
              line=dict(width=0), layer="below")
         for a, b in shocks
+    ]
+
+
+def _shock_labels(shocks: Sequence[tuple[str, str]]) -> list[dict]:
+    """Each shock's years, centred in its band at the bottom of the plot. They sit on the
+    date axis, so Plotly hides a label whose band is outside the window."""
+    return [
+        dict(name="shock", text=shock_span(a, b), showarrow=False,
+             x=s["x0"] + (s["x1"] - s["x0"]) / 2, xref="x", xanchor="center",
+             y=0, yref="paper", yanchor="bottom",
+             font=dict(family=FONT, size=11, color=MUTED))
+        for (a, b), s in zip(shocks, _shock_shapes(shocks))
     ]
 
 
@@ -225,7 +237,7 @@ def price_history(
     local_label: str,
 ) -> go.Figure:
     """Monthly price line, USD shown and the local currency one click away, shock
-    periods shaded amber.
+    periods shaded amber and labelled with their years.
 
     ``prices`` needs ``month`` (YYYY-MM), ``usd_kg`` and ``local_col``; ``shocks`` is a
     list of (first month, last month) pairs. ``local_col``/``local_label`` come from the
@@ -299,6 +311,7 @@ def price_history(
                 ),
             ],
             shapes=shapes,
+            annotations=_shock_labels(shocks),
         )
     )
     return fig

@@ -22,7 +22,7 @@ from hazelnut.site import i18n
 from hazelnut.site.config import CropConfig, LocalCurrency
 from hazelnut.site.i18n import MINUS, join_names, month_label, month_name, plural, t
 from hazelnut.site.labels import (OTHER_PARTNER, METHOD_ANCHORS, crop_estimate_label,
-                                  method_name, scroll_hint)
+                                  method_name, scroll_hint, shock_span)
 
 ARROW = '<svg class="ico" aria-hidden="true"><use href="#arrow-right"/></svg>'
 
@@ -296,12 +296,7 @@ def price_subtitle(prices: pd.DataFrame, named_shocks: Sequence[tuple[str, tuple
 
 def shock_years_label(shocks: Sequence[tuple[str, str]]) -> str:
     """[("2005-01", "2005-12"), ("2014-01", "2015-12")] -> "2005 and 2014-15"."""
-    def years(a: str, b: str) -> str:
-        ya, yb = a[:4], b[:4]
-        if ya == yb:
-            return ya
-        return f"{ya}-{yb[2:]}" if ya[:2] == yb[:2] else f"{ya}-{yb}"
-    return _join_names([years(a, b) for a, b in shocks])
+    return _join_names([shock_span(a, b) for a, b in shocks])
 
 
 def range_subtitle(rng: pd.DataFrame) -> str:
