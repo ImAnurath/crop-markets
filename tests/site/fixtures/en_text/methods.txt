@@ -37,7 +37,7 @@ For hazelnut the holdout is October 2024 to September 2026 (24 months). It was s
 With so few months it is a sanity check, not a new ranking.
 80% range and coverage
 Instead of one number, a range the price should land in 80% of the time (the site calls it the 80% range). Coverage is how often it really did in the backtest.
-An honest 80% range covers about 80% of months. Much less means the range is too narrow and overconfident; much more means it is wider than it needs to be. The range on this site is today's price stretched by the moves prices have made over the same number of months in the past.
+A well-calibrated 80% range should contain the actual price in about 80% of months. Much less means the range is too narrow and overconfident; much more means it is wider than it needs to be. The range on this site is today's price stretched by the moves prices have made over the same number of months in the past.
 Season (September to August)
 Prices and crops are grouped by marketing season, the September-to-August year that exporters work on, not by calendar year.
 A season is labelled by its two years: 2025/26 runs from September 2025 to August 2026.

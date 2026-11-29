@@ -78,7 +78,7 @@ ph.raw_html(f"""
   <section class="panel" id="range">
     <h3>80% range and coverage</h3>
     <p>Instead of one number, a range the price should land in 80% of the time (the site calls it the 80% range). Coverage is how often it really did in the backtest.</p>
-    <p>An honest 80% range covers about 80% of months. Much less means the range is too narrow and overconfident; much more means it is wider than it needs to be. The range on this site is today's price stretched by the moves prices have made over the same number of months in the past.</p>
+    <p>A well-calibrated 80% range should contain the actual price in about 80% of months. Much less means the range is too narrow and overconfident; much more means it is wider than it needs to be. The range on this site is today's price stretched by the moves prices have made over the same number of months in the past.</p>
   </section>
   <section class="panel" id="season">
     <h3>Season (September to August)</h3>
@@ -131,9 +131,9 @@ ph.raw_html(f"""
     <p>Ay sayısı bu kadar az olduğu için bu bir sağlamadır, yeni bir sıralama değil.</p>
   </section>
   <section class="panel" id="range">
-    <h3>%80 aralık ve kapsama</h3>
+    <h3>%80 aralığı ve kapsama</h3>
     <p>Tek bir sayı yerine, fiyatın zamanın %80'inde içine düşmesi beklenen bir aralık (sitede %80 aralığı diye geçer). Kapsama, geriye dönük testte fiyatın gerçekte ne sıklıkla bu aralığa düştüğüdür.</p>
-    <p>Dürüst bir %80 aralık, ayların yaklaşık %80'ini kapsar. Bundan çok daha azı aralığın fazla dar ve fazla iddialı olduğunu, çok daha fazlası ise gerekenden geniş olduğunu gösterir. Bu sitedeki aralık şöyle kurulur: bugünkü fiyat, fiyatların geçmişte aynı sayıda ayda yaptığı hareketler kadar genişletilir.</p>
+    <p>İyi ayarlanmış bir %80 aralığı, ayların yaklaşık %80'inde gerçekleşen fiyatı içermelidir. Bundan çok daha azı aralığın fazla dar ve fazla iddialı olduğunu, çok daha fazlası ise gerekenden geniş olduğunu gösterir. Bu sitedeki aralık şöyle kurulur: bugünkü fiyat, fiyatların geçmişte aynı sayıda ayda yaptığı hareketler kadar genişletilir.</p>
   </section>
   <section class="panel" id="season">
     <h3>Sezon (Eylül'den Ağustos'a)</h3>

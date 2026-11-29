@@ -504,11 +504,13 @@ def _ranges():
 
 def test_ranges_subtitle_base_coverage_and_no_better_method():
     assert ph.ranges_subtitle(_ranges(), "naive_emp") == (
-        "A well-calibrated 80% range should contain the actual price about 80% of the time. Naive range (past moves) held 82% to "
-        "84%, and no other method scored better at any horizon.")
+        "A well-calibrated 80% range should contain the actual price about 80% of the time. "
+        "Naive range (past moves) held 82% to 84% of the time, and no other method scored "
+        "better at any horizon.")
     r = _ranges()
     r.loc[(r["method"] == "sarima") & (r["horizon"] == 1), "skill"] = 0.01
-    assert "1 of 4 other scores beat it" in ph.ranges_subtitle(r, "naive_emp")
+    assert ph.ranges_subtitle(r, "naive_emp").endswith(
+        "held 82% to 84% of the time, and 1 of 4 other scores beat it.")
 
 
 def test_ranges_order_base_first_then_by_skill():

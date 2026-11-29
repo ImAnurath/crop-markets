@@ -199,7 +199,7 @@ The 80% range, 3 months ahead
 3 months ahead, the 80% range held 84% of the time (197 of 234 months); 7 of the 37 misses fell in a shock period.
 Naive range (past moves): the price 3 months earlier times the 10th and 90th percentiles of all earlier 3-month moves. Development period, USD per kg; marked months fell outside the range.
 Range methods compared
-A well-calibrated 80% range should contain the actual price about 80% of the time. Naive range (past moves) held 82% to 84%, and no other method scored better at any horizon.
+A well-calibrated 80% range should contain the actual price about 80% of the time. Naive range (past moves) held 82% to 84% of the time, and no other method scored better at any horizon.
 [data-scroll-hint] Scroll for more →
 Range forecasts: coverage, width and skill by months ahead
 80% range held

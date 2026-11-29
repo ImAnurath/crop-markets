@@ -256,8 +256,8 @@ forecast:
   f3_less: "{horizon} months ahead, naive missed by {miss}/kg on average; {name}, the closest challenger, missed by {pct} less."
   band_all_held: "{horizon} months ahead, the 80% range held {pct} of the time ({held} of {n} months)."
   band_misses: "{horizon} months ahead, the 80% range held {pct} of the time ({held} of {n} months); {in_shock} of the {misses} misses fell in a shock period."
-  ranges_none: "A well-calibrated 80% range should contain the actual price about 80% of the time. {method} held {held}, and no other method scored better at any horizon."
-  ranges_some: "A well-calibrated 80% range should contain the actual price about 80% of the time. {method} held {held}, and {better} of {total} other scores beat it."
+  ranges_none: "A well-calibrated 80% range should contain the actual price about 80% of the time. {method} held {held} of the time, and no other method scored better at any horizon."
+  ranges_some: "A well-calibrated 80% range should contain the actual price about 80% of the time. {method} held {held} of the time, and {better} of {total} other scores beat it."
 
 crop_check:
   row_on_time: "{method}, {source}, on time"
