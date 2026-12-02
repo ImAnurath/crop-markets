@@ -1,6 +1,6 @@
 """Run forecasting methods through the walk-forward backtest and print the score table.
 
-Dev mode (default) uses the data without the last 24 months (the holdout) and writes
+Dev mode (default) uses target months up to 2024-09 (before the holdout) and writes
 reports/backtest/dev/<method>.csv. After running, every CSV in the folder is scored together,
 so methods run at different times appear in one table.
 
@@ -16,9 +16,9 @@ results go to reports/backtest/dev_try/, and a scale-free table (MAE and MAPE ra
 naive, log MAE, calm vs lira-crisis split) is printed too. The holdout is not available for
 the lira target: it has already been scored once for this project.
 
-Holdout mode (--holdout) runs on the full data, from 6 months before the holdout so every
-horizon is scored on every holdout month, keeps only target months inside the holdout, and
-writes reports/backtest/holdout/<method>.csv. The holdout is meant to be scored once: the
+Holdout mode (--holdout) runs on the fixed holdout, target months 2024-10 to 2026-09, from 6
+months before it so every horizon is scored on every holdout month, and writes
+reports/backtest/holdout/<method>.csv. The holdout is meant to be scored once: the
 script refuses to overwrite an existing holdout file unless --force is given.
 """
 
@@ -31,7 +31,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from hazelnut.forecast.backtest import holdout_start, run_backtest, split_dev
+from hazelnut.forecast.backtest import holdout_window, run_backtest, split_dev
 from hazelnut.forecast.dataset import HORIZONS, load_dataset, load_dataset_try
 from hazelnut.forecast.methods import REGISTRY, TRY_REGISTRY
 from hazelnut.forecast.methods.gbm import Gbm, importances
@@ -144,8 +144,8 @@ def main(argv: list[str] | None = None) -> int:
     target, inputs = load_dataset_try() if lira else load_dataset()
     if args.holdout:
         folder = OUT / "holdout"
-        start_month = holdout_start(target)
-        first_origin, score_from = start_month - 6, start_month
+        target, inputs, first_origin, score_from = holdout_window(target, inputs)
+        start_month = score_from
         for name in args.methods:  # check every method before running any
             check_holdout_guard(folder / f"{name}.csv", args.force)
         print(f"HOLDOUT: target months {start_month} to {target.index[-1]}")
@@ -167,7 +167,7 @@ def main(argv: list[str] | None = None) -> int:
         print_relative(load_results(folder))
     if args.seasons:
         if args.holdout:
-            print_seasons(target, inputs, first_season=season_of(holdout_start(target)))
+            print_seasons(target, inputs, first_season=season_of(start_month))
         else:
             print_seasons(target, inputs)
     if "lightgbm" in args.methods and not args.holdout and not lira:

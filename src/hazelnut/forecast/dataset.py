@@ -22,6 +22,10 @@ Lira target (``load_dataset_try``): the same months priced in TRY/kg, old-lira r
 1,000,000, with two extra inputs:
 - usd_try_eom:      last daily USD/TRY quote of month t (fx_daily.csv, known at the end of t)
 - cpi:              as above (month t-1)
+
+Periods are fixed by target month, not counted back from the end of the data, so a monthly
+refresh never moves them: selection 2005-02 to 2014-12, confirmation 2015-01 to 2024-09
+(together: the development period), seen 2024-10 to 2026-09 (the old holdout, scored once).
 """
 
 from __future__ import annotations
@@ -36,7 +40,12 @@ MANUAL_DIR = DATA_DIR.parent / "manual"
 NATIONAL_CROP_FILE = "national_crop_estimate.csv"
 HORIZONS = (1, 3, 6)
 FIRST_ORIGIN = pd.Period("2005-01", "M")
-HOLDOUT_MONTHS = 24
+SELECTION_START = pd.Period("2005-02", "M")
+SELECTION_END = pd.Period("2014-12", "M")
+CONFIRMATION_START = pd.Period("2015-01", "M")
+CONFIRMATION_END = pd.Period("2024-09", "M")
+SEEN_START = pd.Period("2024-10", "M")
+SEEN_END = pd.Period("2026-09", "M")
 SHOCK_PERIODS: list[tuple[str, str]] = [
     ("2005-01", "2005-12"),
     ("2014-01", "2015-12"),

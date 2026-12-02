@@ -1,7 +1,8 @@
 import numpy as np
 import pandas as pd
+import pytest
 
-from hazelnut.forecast.backtest import holdout_start, run_backtest, split_dev
+from hazelnut.forecast.backtest import holdout_window, run_backtest, split_dev
 
 M = lambda s: pd.Period(s, "M")  # noqa: E731
 
@@ -74,10 +75,16 @@ def test_score_from_filters_target_months():
     assert (res["target_month"] >= M("2005-06")).all()
 
 
-def test_split_dev_drops_last_24_months():
-    target, inputs = make_data(start="2000-01", end="2009-12")
+@pytest.mark.parametrize("end", ["2026-09", "2026-10", "2027-06"])
+def test_dev_ends_at_confirmation_end_however_long_the_data(end):
+    target, inputs = make_data(start="2000-01", end=end)
     dev_t, dev_i = split_dev(target, inputs)
-    assert len(dev_t) == len(target) - 24
-    assert dev_t.index[-1] == M("2007-12")
+    assert dev_t.index[-1] == M("2024-09")
     assert dev_i.index.equals(dev_t.index)
-    assert holdout_start(target) == M("2008-01")
+
+
+def test_holdout_window_is_fixed():
+    target, inputs = make_data(start="2000-01", end="2027-03")
+    t, i, first_origin, score_from = holdout_window(target, inputs)
+    assert t.index[-1] == M("2026-09") and i.index[-1] == M("2026-09")
+    assert (first_origin, score_from) == (M("2024-04"), M("2024-10"))

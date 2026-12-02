@@ -8,7 +8,13 @@ from typing import Protocol
 
 import pandas as pd
 
-from hazelnut.forecast.dataset import FIRST_ORIGIN, HOLDOUT_MONTHS, HORIZONS
+from hazelnut.forecast.dataset import (
+    CONFIRMATION_END,
+    FIRST_ORIGIN,
+    HORIZONS,
+    SEEN_END,
+    SEEN_START,
+)
 
 COLUMNS = ["method", "origin", "horizon", "target_month", "forecast", "actual", "fallback"]
 
@@ -28,13 +34,18 @@ class Method(Protocol):
 
 
 def split_dev(target: pd.Series, inputs: pd.DataFrame) -> tuple[pd.Series, pd.DataFrame]:
-    """Drop the holdout months (the last ``HOLDOUT_MONTHS`` of the target)."""
-    dev = target.iloc[:-HOLDOUT_MONTHS]
+    """The development period: everything up to ``CONFIRMATION_END`` (2024-09)."""
+    dev = target.loc[:CONFIRMATION_END]
     return dev, inputs.loc[dev.index]
 
 
-def holdout_start(target: pd.Series) -> pd.Period:
-    return target.index[-HOLDOUT_MONTHS]
+def holdout_window(
+    target: pd.Series, inputs: pd.DataFrame
+) -> tuple[pd.Series, pd.DataFrame, pd.Period, pd.Period]:
+    """The old holdout (target months 2024-10 to 2026-09): data cut at its end, the first origin
+    6 months before it (so every horizon reaches its first month) and the first scored month."""
+    t = target.loc[:SEEN_END]
+    return t, inputs.loc[t.index], SEEN_START - 6, SEEN_START
 
 
 def _valid(value) -> bool:

@@ -160,3 +160,14 @@ def test_real_data_shapes():
     assert np.isfinite(inputs.loc[M("2015-08"), "crop_change"])
     assert np.isfinite(inputs.loc[M("2015-08"), "nat_crop_change"])
     assert inputs.loc[M("2018-10"), "nat_crop_estimate_t"] == inputs.loc[M("2018-07"), "nat_crop_estimate_t"]
+
+
+def test_periods_are_fixed_dates():
+    from hazelnut.forecast import dataset as d
+
+    M = lambda s: pd.Period(s, "M")  # noqa: E731
+    assert (d.SELECTION_START, d.SELECTION_END) == (M("2005-02"), M("2014-12"))
+    assert (d.CONFIRMATION_START, d.CONFIRMATION_END) == (M("2015-01"), M("2024-09"))
+    assert (d.SEEN_START, d.SEEN_END) == (M("2024-10"), M("2026-09"))
+    assert d.FIRST_ORIGIN + 1 == d.SELECTION_START
+    assert not hasattr(d, "HOLDOUT_MONTHS")
