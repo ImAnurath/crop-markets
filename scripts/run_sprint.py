@@ -28,7 +28,8 @@ import pandas as pd
 from hazelnut.forecast.backtest import run_backtest
 from hazelnut.forecast.dataset import load_dataset, load_dataset_try
 from hazelnut.forecast.intervals import run_quantile_backtest
-from hazelnut.forecast.methods import QUANTILE_REGISTRY, REGISTRY, TRY_REGISTRY
+from hazelnut.forecast.methods import MOVE_REGISTRY, QUANTILE_REGISTRY, REGISTRY, TRY_REGISTRY
+from hazelnut.forecast.moves import run_move_backtest
 from hazelnut.forecast.sprint import (
     PERIODS,
     REPORTS,
@@ -46,8 +47,9 @@ from hazelnut.forecast.sprint import (
     save_results,
 )
 
-REGISTRIES = {"t1": REGISTRY, "t2": TRY_REGISTRY, "t4": QUANTILE_REGISTRY}
-HARNESSES = {"t1": run_backtest, "t2": run_backtest, "t4": run_quantile_backtest}
+REGISTRIES = {"t1": REGISTRY, "t2": TRY_REGISTRY, "t3": MOVE_REGISTRY, "t4": QUANTILE_REGISTRY}
+HARNESSES = {"t1": run_backtest, "t2": run_backtest, "t3": run_move_backtest,
+             "t4": run_quantile_backtest}
 
 
 def run(target: str, period: str, methods: list[str], *, force: bool,
@@ -88,8 +90,6 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--force", action="store_true", help="allow a confirmation re-run")
     parser.add_argument("methods", nargs="+")
     args = parser.parse_args(argv)
-    if args.target not in REGISTRIES:
-        parser.error(f"--target {args.target} is not available yet")
     data = load_dataset_try() if args.target == "t2" else load_dataset()
     try:
         run(args.target, args.period, args.methods, force=args.force, data=data,

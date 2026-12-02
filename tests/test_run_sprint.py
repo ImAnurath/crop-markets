@@ -84,3 +84,12 @@ def test_main_reports_a_refusal(sprint, monkeypatch, capsys, data, reports):
     monkeypatch.setattr(sprint, "load_dataset", lambda: data)
     assert sprint.main(["--target", "t1", "--period", "selection", "sarima"]) == 1
     assert "not in the experiment log" in capsys.readouterr().err
+
+
+def test_t3_run_writes_both_probabilities(sprint, data, reports):
+    [path] = sprint.run("t3", "selection", ["base_rate"], force=False, data=data,
+                        reports=reports, today=D, commit="abc")
+    r = pd.read_csv(path)
+    assert {"p_up", "p_down", "up", "down"} <= set(r.columns)
+    assert r[["p_up", "p_down"]].stack().between(0, 1).all()
+    assert r["target_month"].max() == "2014-12"

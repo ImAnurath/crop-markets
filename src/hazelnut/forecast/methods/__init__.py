@@ -4,6 +4,7 @@
 - ``QUANTILE_REGISTRY``: range (quantile) methods for the USD target.
 - ``TRY_REGISTRY``: point methods for the lira target (``dataset.load_dataset_try``). Its
   baseline keeps the name "naive" (lira naive).
+- ``MOVE_REGISTRY``: big-move (+-10%) probability methods for the USD target (``moves.py``).
 """
 
 from __future__ import annotations
@@ -12,6 +13,7 @@ from collections.abc import Callable
 from functools import partial
 
 from hazelnut.forecast.backtest import Method
+from hazelnut.forecast.moves import BaseRate
 from hazelnut.forecast.methods.baselines import EmpiricalNaive, Naive, SeasonalNaive
 from hazelnut.forecast.methods.chronos import ChronosBolt
 from hazelnut.forecast.methods.gbm import Gbm, QuantileGbm
@@ -56,4 +58,8 @@ TRY_REGISTRY: dict[str, Callable[[], Method]] = {
     "composed_fx_infl": partial(Composed, "infl"),
     "try_sarima": lambda: Renamed(Sarimax(exog=False), "try_sarima"),
     "try_lightgbm": lambda: Renamed(Gbm(), "try_lightgbm"),
+}
+
+MOVE_REGISTRY: dict[str, Callable[[], object]] = {
+    "base_rate": BaseRate,
 }
