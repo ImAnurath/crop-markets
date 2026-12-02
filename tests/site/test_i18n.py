@@ -130,7 +130,8 @@ def test_ranges_are_written_as_percents(name):
                                   "site/i18n/glossary.md", "site/methods.qmd"])
 def test_range_coverage_is_a_target_not_a_promise(name):
     text = (REPO / name).read_text(encoding="utf-8")
-    assert [old for old in ("honest 80% range", "Dürüst bir %80", "%80 aralık ")
+    assert [old for old in ("honest 80% range", "Dürüst bir %80", "%80 aralık ",
+                             "İyi ayarlanmış")
             if old in text] == []
 
 

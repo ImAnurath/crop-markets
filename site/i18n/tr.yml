@@ -223,8 +223,8 @@ forecast:
   f3_less: "{horizon} ay ileride naif tahmin ortalama {miss}/kg saptı; en yakın rakip {name} ise {pct} daha az saptı."
   band_all_held: "{horizon} ay ileride %80 aralığı {n} ayın {held} tanesinde tuttu ({pct})."
   band_misses: "{horizon} ay ileride %80 aralığı {n} ayın {held} tanesinde tuttu ({pct}); aralığın dışında kalan {misses} ayın {in_shock} tanesi bir şok dönemine denk geldi."
-  ranges_none: "İyi ayarlanmış bir %80 aralığı, gerçekleşen fiyatı zamanın yaklaşık %80'inde içermelidir. {method} için bu oran {held} oldu ve başka hiçbir yöntem hiçbir ufukta daha iyi puan almadı."
-  ranges_some: "İyi ayarlanmış bir %80 aralığı, gerçekleşen fiyatı zamanın yaklaşık %80'inde içermelidir. {method} için bu oran {held} oldu; diğer {total} puanın {better} tanesi bu yöntemi geçti."
+  ranges_none: "İyi kalibre edilmiş bir %80 aralığı, gerçekleşen fiyatı zamanın yaklaşık %80'inde içermelidir. {method} için bu oran {held} oldu ve başka hiçbir yöntem hiçbir ufukta daha iyi puan almadı."
+  ranges_some: "İyi kalibre edilmiş bir %80 aralığı, gerçekleşen fiyatı zamanın yaklaşık %80'inde içermelidir. {method} için bu oran {held} oldu; diğer {total} puanın {better} tanesi bu yöntemi geçti."
 crop_check:
   row_on_time: "{method}, {source}, zamanında"
   row_late: "{method}, {source}, bir ay gecikmeli"
