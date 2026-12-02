@@ -32,7 +32,7 @@ import plotly.io as pio
 
 from hazelnut.site import i18n
 from hazelnut.site.i18n import t
-from hazelnut.site.labels import OTHER_PARTNER, method_name, partner_label
+from hazelnut.site.labels import OTHER_PARTNER, method_name, partner_label, shock_span
 from hazelnut.site.plotly_locales import LOCALES
 
 # Dark-theme tokens (global constraints). site.js swaps in the light ones.
@@ -52,7 +52,7 @@ MONO = "'Geist Mono', ui-monospace, monospace"
 # Plotly config for every chart: no toolbar, resize with the panel.
 CONFIG = {"displayModeBar": False, "responsive": True, "scrollZoom": False}
 
-_SHOCK_OPACITY = 0.12
+_SHOCK_OPACITY = 0.24
 
 
 def _merge(base: dict, extra: dict) -> dict:
@@ -112,6 +112,18 @@ def _shock_shapes(shocks: Sequence[tuple[str, str]]) -> list[dict]:
              y0=0, y1=1, fillcolor=ACCENT, opacity=_SHOCK_OPACITY,
              line=dict(width=0), layer="below")
         for a, b in shocks
+    ]
+
+
+def _shock_labels(shocks: Sequence[tuple[str, str]]) -> list[dict]:
+    """Each shock's years, centred in its band at the bottom of the plot. They sit on the
+    date axis, so Plotly hides a label whose band is outside the window."""
+    return [
+        dict(name="shock", text=shock_span(a, b), showarrow=False,
+             x=s["x0"] + (s["x1"] - s["x0"]) / 2, xref="x", xanchor="center",
+             y=0, yref="paper", yanchor="bottom",
+             font=dict(family=FONT, size=11, color=MUTED))
+        for (a, b), s in zip(shocks, _shock_shapes(shocks))
     ]
 
 
@@ -225,7 +237,7 @@ def price_history(
     local_label: str,
 ) -> go.Figure:
     """Monthly price line, USD shown and the local currency one click away, shock
-    periods shaded amber.
+    periods shaded amber and labelled with their years.
 
     ``prices`` needs ``month`` (YYYY-MM), ``usd_kg`` and ``local_col``; ``shocks`` is a
     list of (first month, last month) pairs. ``local_col``/``local_label`` come from the
@@ -299,6 +311,7 @@ def price_history(
                 ),
             ],
             shapes=shapes,
+            annotations=_shock_labels(shocks),
         )
     )
     return fig
@@ -317,30 +330,30 @@ def price_range_fig(rng: pd.DataFrame) -> go.Figure:
     def col(name: str) -> list[float]:
         return [today, *rng[name].astype(float)]
 
-    hover = t("chart.range.band_hover")
+    # One tooltip, on the middle line: the middle and both ranges. At "Today" every
+    # quantile is the same price, so only that price shows.
+    quantiles = [list(q) for q in zip(*(col(c) for c in ("q10", "q90", "q05", "q95")))]
     band = dict(mode="lines", line=dict(width=0), hoverinfo="skip", showlegend=False)
     fig = go.Figure(
         [
             go.Scatter(x=x, y=col("q05"), **band, meta="accent-fill"),
             go.Scatter(x=x, y=col("q95"), **band, fill="tonexty", fillcolor=ACCENT_SOFTER,
-                       meta="accent-fill", name=t("chart.range.nine_in_ten")),
+                       meta="accent-fill", name=t("chart.range.range90")),
             go.Scatter(x=x, y=col("q10"), **band, meta="accent-fill"),
             go.Scatter(x=x, y=col("q90"), **band, fill="tonexty", fillcolor=ACCENT_SOFT,
-                       meta="accent-fill", name=t("chart.range.eight_in_ten")),
+                       meta="accent-fill", name=t("chart.range.range80")),
             go.Scatter(x=x, y=col("q50"), mode="lines", name=t("chart.range.middle"),
-                       line=dict(color=FG, width=2), meta="fg",
-                       hovertemplate=t("chart.range.middle_hover")),
+                       line=dict(color=FG, width=2), meta="fg", customdata=quantiles,
+                       hovertemplate=[t("chart.range.today_hover"),
+                                      *[t("chart.range.middle_hover")] * len(rng)]),
             go.Scatter(x=x, y=[today] * len(x), mode="lines", name=t("chart.range.todays_price"),
                        line=dict(color=ACCENT, width=1, dash="dash"), meta="accent",
                        hoverinfo="skip"),
             go.Scatter(x=[start], y=[today], mode="markers", name=t("chart.range.today"),
                        marker=dict(color=ACCENT, size=10, line=dict(width=2, color=PANEL)),
-                       meta="accent",
-                       hovertemplate=t("chart.range.today_hover")),
+                       meta="accent", hoverinfo="skip"),
         ]
     )
-    for trace in fig.data[:4]:
-        trace.hovertemplate = hover
     fig.update_layout(
         layout(
             height=300,
@@ -616,7 +629,7 @@ def forecast_vs_actual(f: pd.DataFrame, other_name: str,
 
 
 def range_band(band: pd.DataFrame) -> go.Figure:
-    """A backtest's 8-in-10 range (q10..q90, amber band) against the actual price, with the
+    """A backtest's 80% range (q10..q90, amber band) against the actual price, with the
     months that fell outside it marked. ``band`` is ``range_band_3m.csv``."""
     xs = _dates(band["target_month"])
     actual = band["actual"].astype(float).reset_index(drop=True)

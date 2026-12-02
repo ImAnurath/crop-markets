@@ -38,6 +38,15 @@ ranges = ph.read_csv_or_none(data_dir / "results" / "ranges.csv")
 # The shocks the price subtitle names (hazelnut copy); dates come from SHOCK_PERIODS.
 SHOCK_NAMES = {y: t(f"{crop.slug}.dashboard.shock.y{y}") for y in ("2014", "2025")}
 named_shocks = [(SHOCK_NAMES[a[:4]], (a, b)) for a, b in SHOCK_PERIODS if a[:4] in SHOCK_NAMES]
+# Where each shaded period's explanation comes from (its text is in site/i18n).
+SHOCK_SOURCES = {
+    "2005": "https://www.confectionerynews.com/Article/2005/08/25/Hazelnut-prices-to-stabilise-in-forthcoming-months/",
+    "2014": "https://www.pbs.org/newshour/economy/soaring-hazelnut-prices-drive-sweets-lovers-nuts",
+    "2025": "https://www.dailysabah.com/business/economy/hazelnut-prices-soar-after-frost-hits-major-producer-turkiye",
+}
+shock_reasons = {y: (t(f"{crop.slug}.dashboard.why.y{y}.text"),
+                     t(f"{crop.slug}.dashboard.why.y{y}.source"), url)
+                 for y, url in SHOCK_SOURCES.items()}
 RANGE_METHOD = "naive_emp"  # price_range.csv is the empirical-naive range (site_data.py)
 ```
 
@@ -73,6 +82,7 @@ else:
                       local=local.label), quote=False)
         + "</p>"
     )
+    ph.raw_html(ph.shock_reasons_html(t("dashboard.why_title"), SHOCK_PERIODS, shock_reasons))
 ```
 :::
 
@@ -93,6 +103,7 @@ if not show_range:
 ```{python}
 if show_range:
     charts.show(charts.price_range_fig(price_range))
+    ph.raw_html(ph.range_legend_html())
     # Shown instead of the chart while the price chart is on a currency the range was
     # not tested in (the script at the end of the page listens to its USD/TL buttons).
     ph.raw_html(f'<div class="range-note" role="status" data-currencies="{range_label}">'

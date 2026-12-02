@@ -102,6 +102,7 @@ dashboard:
   eyebrow: "Crops / {crop} / Dashboard"
   h1: "The price, and what we can honestly say about it"
   price_foot: "Shaded: the {years} supply shocks. The {local} view uses a log scale."
+  why_title: "Why did prices jump?"
   range_title: "Where the price could be in 6 months"
   range_fallback: "The range past price moves of this size have covered."
   # Shown instead of the range chart while the price chart is on another currency.
@@ -163,15 +164,15 @@ price:
   fallback: "Monthly exchange price; shaded periods are supply shocks."
 
 range:
-  subtitle: "If past {horizon}-month moves repeat, eight times in ten the {month} price lands between {low} and {high}."
-  coverage_note: "In testing, the 8-in-10 band held {pct} of the time at {span}."
+  subtitle: "If past {horizon}-month moves repeat, 80% of the time the {month} price lands between {low} and {high}."
+  coverage_note: "In testing, the 80% range held {pct} of the time at {span}."
 
 exports:
   other: "Other"
   subtitle: "{names} took {share} of export volume in the 12 months to {period}."
   share_first: "{partner}'s share of {what} went from {first_share} in {first} to {last_share} in {last}"
   share_next: "{partner}'s from {first_share} to {last_share}"
-  ratio_subtitle: "{a} sold for a median {median} times {b} (8 in 10 months between {low} and {high} times)."
+  ratio_subtitle: "{a} sold for a median {median} times {b} (80% of months between {low} and {high} times)."
 
 season:
   to_date_note: "{season} is season to date ({span}), so its average is provisional."
@@ -214,9 +215,9 @@ seasonality:
 gap:
   median_below: "{name}'s monthly price ran a median {pct} below {ref}'s over {n} months"
   median_above: "{name}'s monthly price ran a median {pct} above {ref}'s over {n} months"
-  band_below: "8 in 10 months fell between {low} and {high} below"
-  band_above: "8 in 10 months fell between {low} and {high} above"
-  band_mixed: "8 in 10 months fell between {low} below and {high} above"
+  band_below: "80% of months fell between {low} and {high} below"
+  band_above: "80% of months fell between {low} and {high} above"
+  band_mixed: "80% of months fell between {low} below and {high} above"
   outlier_note: "Left out: {months}, when {name}'s average was more than {limit} away from {ref}'s (most likely entry errors in the source)."
   detail_discount: "{name} was dearer in {dearer} of {n} months; its widest discount was {pct}, in {month}."
   detail_premium: "{name} was dearer in {dearer} of {n} months; its widest premium was {pct}, in {month}."
@@ -253,10 +254,10 @@ forecast:
   holdout_repeat_note: "{n} of the holdout scores that beat naive also beat it in development at the same horizon."
   f3_more: "{horizon} months ahead, naive missed by {miss}/kg on average; {name}, the closest challenger, missed by {pct} more."
   f3_less: "{horizon} months ahead, naive missed by {miss}/kg on average; {name}, the closest challenger, missed by {pct} less."
-  band_all_held: "{horizon} months ahead, the 8-in-10 range held {pct} of the time ({held} of {n} months)."
-  band_misses: "{horizon} months ahead, the 8-in-10 range held {pct} of the time ({held} of {n} months); {in_shock} of the {misses} misses fell in a shock period."
-  ranges_none: "An honest 8-in-10 range holds about 80% of the time. {method} held {held}, and no other method scored better at any horizon."
-  ranges_some: "An honest 8-in-10 range holds about 80% of the time. {method} held {held}, and {better} of {total} other scores beat it."
+  band_all_held: "{horizon} months ahead, the 80% range held {pct} of the time ({held} of {n} months)."
+  band_misses: "{horizon} months ahead, the 80% range held {pct} of the time ({held} of {n} months); {in_shock} of the {misses} misses fell in a shock period."
+  ranges_none: "A well-calibrated 80% range should contain the actual price about 80% of the time. {method} held {held} of the time, and no other method scored better at any horizon."
+  ranges_some: "A well-calibrated 80% range should contain the actual price about 80% of the time. {method} held {held} of the time, and {better} of {total} other scores beat it."
 
 crop_check:
   row_on_time: "{method}, {source}, on time"
@@ -373,7 +374,7 @@ methods_page:
   facts_foot: "{link}: every table behind these lines."
   fact_dev: "Development period, walk-forward in {currency}, {count} forecasts per horizon: {finding}"
   fact_holdout: "Holdout, {first} to {last}: {finding}"
-  fact_range: "The 8-in-10 range from past price moves held {held} of the time in the backtest, at {horizons} months ahead."
+  fact_range: "The 80% range from past price moves held {held} of the time in the backtest, at {horizons} months ahead."
   holdout_none: "The final months of the backtest were set aside before any method was built."
   holdout_one: "For {crop} the holdout is {span}. It was set aside before any method was built."
   holdout_many: "For {crop} the holdout is {span}{more}. Each was set aside before any method was built."
@@ -404,11 +405,11 @@ chart:
     usd_hover: "$%{y:.2f} /kg<extra></extra>"
     local_hover: "%{y:,.2f} {unit}/kg<extra></extra>"
   range:
-    band_hover: "%{x}<br>$%{y:.2f}<extra>%{meta}</extra>"
-    nine_in_ten: "9 in 10"
-    eight_in_ten: "8 in 10"
+    range90: "90% range"
+    range80: "80% range"
     middle: "Middle"
-    middle_hover: "%{x}<br>middle $%{y:.2f}<extra></extra>"
+    middle_legend: "Middle estimate"
+    middle_hover: "%{x}<br>middle $%{y:.2f}<br>80% range $%{customdata[0]:.2f} to $%{customdata[1]:.2f}<br>90% range $%{customdata[2]:.2f} to $%{customdata[3]:.2f}<extra></extra>"
     todays_price: "Today's price"
     today: "Today"
     today_hover: "%{x}<br>today $%{y:.2f}<extra></extra>"
@@ -437,7 +438,7 @@ chart:
   actual: "Actual"
   band:
     low: "Range low"
-    range: "8-in-10 range"
+    range: "80% range"
     range_hover: "range $%{customdata:.2f} to $%{y:.2f}<extra></extra>"
     actual_hover: "actual $%{y:.2f}<extra></extra>"
     outside: "Outside the range"
@@ -570,6 +571,17 @@ hazelnut:
     shock:
       y2014: "the 2014 frost"
       y2025: "the 2025 short crop"
+    # Why each shaded period's price jumped; the source links are in dashboard.qmd.
+    why:
+      y2005:
+        text: "Most of the rise came before the shaded year. Two poor harvests in a row pushed prices up, and speculators added to it."
+        source: "Confectionery News, August 2005"
+      y2014:
+        text: "A spring frost destroyed flower buds. An executive at the trading company Olam said the expected crop had fallen from 800,000 to 520,000 tonnes."
+        source: "PBS News, August 2014"
+      y2025:
+        text: "An April frost cut the expected harvest, and prices began rising before it started."
+        source: "Daily Sabah, August 2025"
   timing_note: "A harvest's crop estimate is used only from August of that year, when it is normally out; moving every estimate a month later changed the error ratios by at most 0.03, so the rule shows no sign of a leak."
   # The hazelnut analysis pages' own prose (site/hazelnut/analyses/*.qmd). Each page's
   # key is its slug with "_" for "-"; title and summary are its card on the analyses list.
@@ -637,7 +649,7 @@ hazelnut:
       found_none_beat: "Nothing we tried beat naive, the forecast that next month's price is this month's, at 1, 3 or 6 months ahead in the development period."
       found_holdout_none: "On the holdout (scored once, never tuned on) no method beat it at every horizon."
       found_shocks: "In supply shocks the errors grew {low} to {high} times, naive's included."
-      found_band: "What can honestly be offered is a range: the spread of past moves gave an 8-in-10 range that held {pct} of the time {horizon} months ahead."
+      found_band: "What can honestly be offered is a range: the spread of past moves gave an 80% range that held {pct} of the time {horizon} months ahead."
       found_fallback: "How the forecasting methods scored against naive."
       ratio_head: "Error ÷ naive's"
       dev_title: "Development period: error against naive"
@@ -663,19 +675,19 @@ hazelnut:
       check_caption: "Error divided by naive's with the crop estimate on time and a month late"
       check_row_head: "Method and crop input"
       check_foot: "Development period. \"On time\" is the standard rule: a year's crop estimate is used from August of that year. \"A month late\" uses every estimate one month later (the 2018 Giresun estimate from November), to test that rule for a leak; the national rows use that late timing too, so they are not the report's main comparison. At the standard timing, the crop-estimate report found the national estimate worse than Giresun's at every method and horizon."
-      band_title: "The 8-in-10 range, {horizon} months ahead"
-      band_fallback: "The backtest's 8-in-10 range against the actual price."
+      band_title: "The 80% range, {horizon} months ahead"
+      band_fallback: "The backtest's 80% range against the actual price."
       band_foot: "{method}: the price {horizon} months earlier times the 10th and 90th percentiles of all earlier {horizon}-month moves. Development period, USD per kg; marked months fell outside the range."
       ranges_title: "Range methods compared"
       ranges_fallback: "Coverage, width and skill of each range method."
-      held80_head: "8 in 10 held"
-      held90_head: "9 in 10 held"
-      width_head: "8-in-10 width"
+      held80_head: "80% range held"
+      held90_head: "90% range held"
+      width_head: "80% range width"
       skill_head: "Skill"
       ranges_caption: "Range forecasts: coverage, width and skill by months ahead"
       skill_link: "Skill"
       pinball_link: "pinball loss"
-      ranges_foot: "Held: share of months the actual price fell inside the range. Width: the average 8-in-10 range, USD per kg. {skill}: 1 minus the method's {pinball} (averaged over five quantiles) divided by the first row's; above 0 would beat it. Development period."
+      ranges_foot: "Held: share of months the actual price fell inside the range. Width: the average 80% range, USD per kg. {skill}: 1 minus the method's {pinball} (averaged over five quantiles) divided by the first row's; above 0 would beat it. Development period."
       lira_split_title: "Last USD price × the lira's depreciation trend"
       lira_split_fallback: "Error divided by TL naive's, crisis and calm months."
       lira_split_foot: "{mape} divided by TL naive's, development period (36-month trend). Lira crises: {periods}. This is the lira's own depreciation trend, in the 2018-24 crisis years, suggestive (6 variants tried); it is no hazelnut-market signal."

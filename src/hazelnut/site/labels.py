@@ -12,6 +12,14 @@ METHODS = ("naive", "seasonal_naive", "sarima", "sarimax", "season_reg", "lightg
            "naive_emp", "naive_vol", "lightgbm_q")
 
 
+def shock_span(first: str, last: str) -> str:
+    """A shock's years: "2005", "2014-15" or "1999-2001"."""
+    ya, yb = first[:4], last[:4]
+    if ya == yb:
+        return ya
+    return f"{ya}-{yb[2:]}" if ya[:2] == yb[:2] else f"{ya}-{yb}"
+
+
 # The Methods page card that explains each method (its anchor id).
 METHOD_ANCHORS = {
     "naive": "naive", "seasonal_naive": "seasonal-naive", "sarima": "sarima",

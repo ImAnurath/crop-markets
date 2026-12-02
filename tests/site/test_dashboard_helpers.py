@@ -1,9 +1,14 @@
 """Dashboard helpers in page_helpers: load-or-None, panel heads and computed takeaways."""
+import re
+from pathlib import Path
+
 import pandas as pd
 import pytest
 
 from hazelnut.site import page_helpers as ph
 from hazelnut.site.labels import METHODS, method_name
+
+REPO = Path(__file__).resolve().parents[2]
 
 
 # --- loading ----------------------------------------------------------------------------
@@ -105,7 +110,7 @@ RANGE = pd.DataFrame({
 
 def test_range_subtitle_uses_the_longest_horizon():
     assert ph.range_subtitle(RANGE) == (
-        "If past 6-month moves repeat, eight times in ten the March 2027 price "
+        "If past 6-month moves repeat, 80% of the time the March 2027 price "
         "lands between $3.07 and $6.05."
     )
 
@@ -114,7 +119,7 @@ def test_range_coverage_note():
     ranges = pd.DataFrame({"method": ["naive_emp", "naive_emp", "sarima"], "horizon": [1, 6, 6],
                            "cov80": [0.81, 0.8312, 0.5]})
     assert ph.range_coverage_note(ranges, "naive_emp", 6) == (
-        "In testing, the 8-in-10 band held 83% of the time at 6 months."
+        "In testing, the 80% range held 83% of the time at 6 months."
     )
     assert ph.range_coverage_note(ranges, "naive_emp", 3) is None
     assert ph.range_coverage_note(None, "naive_emp", 6) is None
@@ -262,6 +267,31 @@ def test_read_json_or_none(tmp_path):
     assert ph.read_json_or_none(tmp_path / "nope.json") is None
     f.write_text("{not json", encoding="utf-8")
     assert ph.read_json_or_none(f) is None
+
+
+def test_range_legend_names_both_lines_and_both_ranges():
+    out = ph.range_legend_html()
+    assert re.findall(r'class="(key-[^"]+)"', out) == ["key-middle", "key-today", "key-80", "key-90"]
+    assert re.findall(r"</i>([^<]+)</li>", out) == [
+        "Middle estimate", "Today's price", "80% range", "90% range"]
+
+
+def test_range_legend_hides_with_the_chart():
+    scss = (REPO / "site/theme/tokens.scss").read_text(encoding="utf-8")
+    assert ".range-body.is-untested .range-legend" in scss
+
+
+def test_shock_reasons_skip_a_shock_without_an_explanation():
+    shocks = [("2014-01", "2015-12"), ("2030-01", "2030-12")]
+    out = ph.shock_reasons_html(
+        "Why?", shocks, {"2014": ("Frost & <loss>.", "PBS", "https://x.test/?a=1&b=2")})
+    assert out.count("<li>") == 1 and "<strong>2014-15</strong>" in out and "2030" not in out
+    assert "Frost &amp; &lt;loss&gt;." in out
+    assert '<a href="https://x.test/?a=1&amp;b=2">PBS</a>' in out
+
+
+def test_shock_reasons_with_nothing_to_explain():
+    assert ph.shock_reasons_html("Why?", [("2030-01", "2030-12")], {}) == ""
 
 
 def test_shock_years_label():

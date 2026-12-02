@@ -19,10 +19,18 @@ Data as of October 2026 · refreshed weekly (some sources from December 2025)
 Giresun in-shell price
 The 2014 frost took the price from $2.92 to $7.59 in 14 months; the 2025 short crop, from $3.69 to $7.56 in 9 months.
 Shaded: the 2005, 2014-15 and 2025 supply shocks. The TL view uses a log scale.
+Why did prices jump?
+2005 Most of the rise came before the shaded year. Two poor harvests in a row pushed prices up, and speculators added to it. Confectionery News, August 2005
+2014-15 A spring frost destroyed flower buds. An executive at the trading company Olam said the expected crop had fallen from 800,000 to 520,000 tonnes. PBS News, August 2014
+2025 An April frost cut the expected harvest, and prices began rising before it started. Daily Sabah, August 2025
 Where the price could be in 6 months
-If past 6-month moves repeat, eight times in ten the April 2027 price lands between $2.95 and $5.83.
+If past 6-month moves repeat, 80% of the time the April 2027 price lands between $2.95 and $5.83.
+Middle estimate
+Today's price
+80% range
+90% range
 Range tested in USD only
-In testing, the 8-in-10 band held 83% of the time at 6 months.
+In testing, the 80% range held 83% of the time at 6 months.
 Where the exports go
 Italy and Germany took 51% of export volume in the 12 months to December 2025.
 Share of export volume (net weight). Source: UN Comtrade.

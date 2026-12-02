@@ -228,10 +228,43 @@ a:hover { color: var(--accent); }
 /* Dashboard page head: eyebrow and title left, as-of stamp right */
 .dash-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--s3) var(--s5); margin: var(--s7) 0 var(--s6); }
 .dash-head h1 { font-size: clamp(28px, 3vw, 40px); max-width: none; margin: var(--s3) 0 0; }
+// Why prices jumped, under the price chart
+.why { margin-top: var(--s4); }
+.why h3 { font-size: 14px; font-weight: 500; letter-spacing: 0; margin: 0 0 var(--s2); }
+.why ul { list-style: none; margin: 0; padding: 0; }
+.why li { color: var(--muted); font-size: 13px; margin: 0 0 var(--s2); }
+.why li:last-child { margin-bottom: 0; }
+.why strong { color: var(--fg); font-weight: 500; }
 // The range panel swaps its chart for a note when the price chart is on an untested currency
 .range-body { position: relative; }
 .range-note { display: none; }
-.range-body.is-untested .chart { visibility: hidden; }
+.range-body.is-untested .chart,
+.range-body.is-untested .range-legend { visibility: hidden; }
+// The range chart's legend; the swatches copy the chart's lines and fills (charts.py)
+.range-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s4);
+  list-style: none;
+  margin: var(--s3) 0 0;
+  padding: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.range-legend li { display: flex; align-items: center; gap: var(--s2); margin: 0; }
+.range-legend i { flex: none; width: 18px; }
+.range-legend .key-middle { border-top: 2px solid var(--fg); }
+.range-legend .key-today { border-top: 1px dashed var(--accent); }
+.range-legend .key-80,
+.range-legend .key-90 {
+  height: 12px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+// The 80% band is drawn on top of the 90% band
+.range-legend .key-80 {
+  background-image: linear-gradient(color-mix(in srgb, var(--accent) 14%, transparent) 0 0);
+}
 .range-body.is-untested .range-note {
   display: grid;
   place-items: center;

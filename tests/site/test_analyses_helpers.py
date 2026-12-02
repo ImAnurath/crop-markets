@@ -124,7 +124,7 @@ def test_ratio_subtitle_median_and_8_in_10_band():
     assert stats.n == 10 and stats.median == pytest.approx(2.0)
     sub = ph.ratio_subtitle(stats, "Shelled exports", "the exchange price")
     assert sub.startswith("Shelled exports sold for a median 2.00 times the exchange price")
-    assert "8 in 10 months between" in sub
+    assert "80% of months between" in sub
 
 
 # --- exchanges --------------------------------------------------------------------------
@@ -154,7 +154,7 @@ def test_gap_subtitle_all_below_band_runs_from_small_to_large():
                                 -0.17, -0.3]})
     sub = ph.gap_subtitle(gap, "Ordu", "Giresun")
     lo, hi = gap["gap"].quantile(0.9), gap["gap"].quantile(0.1)  # smallest, largest discount
-    assert sub.endswith(f"8 in 10 months fell between {abs(lo) * 100:.1f}% and "
+    assert sub.endswith(f"80% of months fell between {abs(lo) * 100:.1f}% and "
                         f"{abs(hi) * 100:.1f}% below.")
     assert abs(lo) < abs(hi)
 
@@ -165,7 +165,7 @@ def test_gap_subtitle_all_above_band_runs_from_small_to_large():
     sub = ph.gap_subtitle(gap, "Ordu", "Giresun")
     lo, hi = gap["gap"].quantile(0.1), gap["gap"].quantile(0.9)
     assert sub.startswith("Ordu's monthly price ran a median 10.0% above Giresun's")
-    assert sub.endswith(f"8 in 10 months fell between {lo * 100:.1f}% and {hi * 100:.1f}% above.")
+    assert sub.endswith(f"80% of months fell between {lo * 100:.1f}% and {hi * 100:.1f}% above.")
 
 
 # --- crop and frost ---------------------------------------------------------------------
@@ -389,7 +389,7 @@ def test_band_subtitle_counts_held_and_shock_misses():
         "q10": [4.0, 4.0, 4.0, 2.0, 2.0], "q90": [6.0, 6.0, 6.0, 4.0, 4.0],
     })
     sub = ph.band_subtitle(band, [("2005-01", "2005-12")], horizon=3)
-    assert sub == ("3 months ahead, the 8-in-10 range held 60% of the time (3 of 5 months); "
+    assert sub == ("3 months ahead, the 80% range held 60% of the time (3 of 5 months); "
                    "1 of the 2 misses fell in a shock period.")
 
 
@@ -504,11 +504,13 @@ def _ranges():
 
 def test_ranges_subtitle_base_coverage_and_no_better_method():
     assert ph.ranges_subtitle(_ranges(), "naive_emp") == (
-        "An honest 8-in-10 range holds about 80% of the time. Naive range (past moves) held 82% to "
-        "84%, and no other method scored better at any horizon.")
+        "A well-calibrated 80% range should contain the actual price about 80% of the time. "
+        "Naive range (past moves) held 82% to 84% of the time, and no other method scored "
+        "better at any horizon.")
     r = _ranges()
     r.loc[(r["method"] == "sarima") & (r["horizon"] == 1), "skill"] = 0.01
-    assert "1 of 4 other scores beat it" in ph.ranges_subtitle(r, "naive_emp")
+    assert ph.ranges_subtitle(r, "naive_emp").endswith(
+        "held 82% to 84% of the time, and 1 of 4 other scores beat it.")
 
 
 def test_ranges_order_base_first_then_by_skill():

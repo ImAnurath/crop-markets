@@ -22,7 +22,7 @@ from hazelnut.site import i18n
 from hazelnut.site.config import CropConfig, LocalCurrency
 from hazelnut.site.i18n import MINUS, join_names, month_label, month_name, plural, t
 from hazelnut.site.labels import (OTHER_PARTNER, METHOD_ANCHORS, crop_estimate_label,
-                                  method_name, scroll_hint)
+                                  method_name, scroll_hint, shock_span)
 
 ARROW = '<svg class="ico" aria-hidden="true"><use href="#arrow-right"/></svg>'
 
@@ -296,24 +296,50 @@ def price_subtitle(prices: pd.DataFrame, named_shocks: Sequence[tuple[str, tuple
 
 def shock_years_label(shocks: Sequence[tuple[str, str]]) -> str:
     """[("2005-01", "2005-12"), ("2014-01", "2015-12")] -> "2005 and 2014-15"."""
-    def years(a: str, b: str) -> str:
-        ya, yb = a[:4], b[:4]
-        if ya == yb:
-            return ya
-        return f"{ya}-{yb[2:]}" if ya[:2] == yb[:2] else f"{ya}-{yb}"
-    return _join_names([years(a, b) for a, b in shocks])
+    return _join_names([shock_span(a, b) for a, b in shocks])
+
+
+def shock_reasons_html(title: str, shocks: Sequence[tuple[str, str]],
+                       reasons: Mapping[str, tuple[str, str, str]]) -> str:
+    """Why the price jumped in each shaded period, with a source link each.
+
+    ``reasons`` maps a shock's first year to (text, source name, URL). A shock without an
+    entry is skipped; with none left the result is empty."""
+    items = []
+    for first, last in shocks:
+        if first[:4] not in reasons:
+            continue
+        text, source, url = reasons[first[:4]]
+        items.append(f"<li><strong>{escape(shock_span(first, last))}</strong> "
+                     f"{escape(text, quote=False)} "
+                     f'<a href="{escape(url)}">{escape(source, quote=False)}</a></li>')
+    if not items:
+        return ""
+    return (f'<section class="why"><h3>{escape(title, quote=False)}</h3>'
+            f'<ul>{"".join(items)}</ul></section>')
 
 
 def range_subtitle(rng: pd.DataFrame) -> str:
-    """The 8-in-10 band at the longest horizon, in words."""
+    """The 80% range at the longest horizon, in words."""
     row = rng.sort_values("horizon").iloc[-1]
     return t("range.subtitle", horizon=int(row["horizon"]),
              month=month_label(str(row["target_month"])),
              low=fmt_usd(float(row["q10"])), high=fmt_usd(float(row["q90"])))
 
 
+def range_legend_html() -> str:
+    """The range chart's legend. HTML rather than Plotly's, so the swatches follow the theme
+    and clicking an entry can't hide part of the chart."""
+    items = [("middle", "middle_legend"), ("today", "todays_price"),
+             ("80", "range80"), ("90", "range90")]
+    return '<ul class="range-legend">' + "".join(
+        f'<li><i class="key-{key}" aria-hidden="true"></i>'
+        f'{escape(t(f"chart.range.{label}"), quote=False)}</li>'
+        for key, label in items) + "</ul>"
+
+
 def range_coverage_note(ranges: pd.DataFrame | None, method: str, horizon: int) -> str | None:
-    """How often the 8-in-10 band held in the backtest (``results/ranges.csv``), or None."""
+    """How often the 80% range held in the backtest (``results/ranges.csv``), or None."""
     if ranges is None or not {"method", "horizon", "cov80"} <= set(ranges.columns):
         return None
     hit = ranges[(ranges["method"] == method) & (ranges["horizon"] == horizon)]
@@ -648,7 +674,7 @@ def _gap_pct(x: float) -> str:
 
 
 def gap_subtitle(gap: pd.DataFrame, name: str, ref_name: str) -> str:
-    """"Ordu's monthly price ran a median 9.7% below Giresun's over 308 months; 8 in 10 ..."."""
+    """"Ordu's monthly price ran a median 9.7% below Giresun's over 308 months; 80% of ..."."""
     g = gap["gap"].dropna()
     med, lo, hi = float(g.median()), float(g.quantile(0.1)), float(g.quantile(0.9))
     median = t("gap.median_below" if med < 0 else "gap.median_above", name=name,
@@ -925,14 +951,14 @@ def _band_rows(band: pd.DataFrame) -> tuple[pd.DataFrame, pd.Series]:
 
 
 def band_held(band: pd.DataFrame) -> tuple[float, int, int]:
-    """(share held, months held, months) for an 8-in-10 band; the edges count as held, as
+    """(share held, months held, months) for an 80% range; the edges count as held, as
     in the backtest's coverage score."""
     b, held = _band_rows(band)
     return float(held.mean()), int(held.sum()), len(b)
 
 
 def band_subtitle(band: pd.DataFrame, shocks: Sequence[tuple[str, str]], horizon: int) -> str:
-    """How often the 8-in-10 range (q10..q90, edges count as held) held, and how many of its
+    """How often the 80% range (q10..q90, edges count as held) held, and how many of its
     misses fell in a shock period."""
     b, held = _band_rows(band)
     share, n_held, n = band_held(band)
@@ -1056,7 +1082,7 @@ def ranges_order(ranges: pd.DataFrame, base: str) -> list[str]:
 
 
 def ranges_subtitle(ranges: pd.DataFrame, base: str) -> str:
-    """How often ``base``'s 8-in-10 range held, and whether any method's skill beat it."""
+    """How often ``base``'s 80% range held, and whether any method's skill beat it."""
     b = ranges[ranges["method"] == base]
     covs = sorted(round(float(c) * 100) for c in b["cov80"])
     held = _span(_pct_points(covs[0]), _pct_points(covs[-1]))
