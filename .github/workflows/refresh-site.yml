@@ -10,6 +10,9 @@
 #   deleted, so its tables are not rebuilt and the site keeps that source's last good
 #   files from the committed site/data/ (marked stale in the manifest).
 # - build_tables.py: never stops the job (each table is built on its own).
+# - live_forecasts.py: never stops the job. It appends this month's forecasts to
+#   data/live/forecasts.csv (append-only) and re-scores the live log; a failure is a warning,
+#   so that month's forecasts are missing rather than made from stale data.
 # - build_site_data.py: the gate. It fails when a core output (monthly prices, price range,
 #   headline stats) cannot be rebuilt (or its row count drops more than 10%) or validation
 #   finds a problem; the job stops and the site already online stays as it was.
@@ -91,6 +94,11 @@ jobs:
       - name: Build interim tables
         run: python scripts/build_tables.py
 
+      # Warning only: see the header. Commits with the site data below (main only).
+      - name: Live forecasts (warning only)
+        continue-on-error: true
+        run: python scripts/live_forecasts.py
+
       - name: Build site data (gate; writes the run summary)
         run: python scripts/build_site_data.py
 
@@ -109,7 +117,7 @@ jobs:
       # so it is left out here and check_countries.py warns instead (Ruling F1).
       - name: Site tests
         run: |
-          pytest tests/site tests/test_fetch_raw.py -q \
+          pytest tests/site tests/test_fetch_raw.py tests/test_live.py -q \
             --deselect tests/site/test_i18n.py::test_every_destination_in_the_site_data_has_a_country_entry
 
       - name: Render site (English, then Turkish into site/_site/tr)
@@ -138,12 +146,12 @@ jobs:
             --deselect tests/site/test_rendered_text.py::test_rendered_english_text_matches_the_snapshot \
             --deselect tests/site/test_i18n.py::test_every_destination_in_the_site_data_has_a_country_entry
 
-      - name: Commit refreshed site data
+      - name: Commit refreshed site data and live forecasts
         if: github.ref == 'refs/heads/main'
         run: |
-          git add -- site/data
-          if git diff --cached --quiet -- site/data; then
-            echo "site/data unchanged; nothing to commit"
+          git add -- site/data data/live
+          if git diff --cached --quiet -- site/data data/live; then
+            echo "site/data and data/live unchanged; nothing to commit"
             exit 0
           fi
           as_of=$(python - <<'EOF'

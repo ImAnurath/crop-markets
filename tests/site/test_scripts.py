@@ -304,3 +304,20 @@ def test_workflow_run_scripts_have_no_literal_escapes():
     for job in yaml.safe_load(workflow.read_text(encoding="utf-8"))["jobs"].values():
         for step in job.get("steps", []):
             assert "\\n" not in step.get("run", ""), step.get("name")
+
+
+def test_workflow_logs_live_forecasts_without_blocking_the_site():
+    import yaml
+
+    workflow = SCRIPTS.parent / ".github" / "workflows" / "refresh-site.yml"
+    steps = yaml.safe_load(workflow.read_text(encoding="utf-8"))["jobs"]["build"]["steps"]
+    runs = [s.get("run", "") for s in steps]
+    tables = next(i for i, r in enumerate(runs) if "scripts/build_tables.py" in r)
+    live = next(i for i, r in enumerate(runs) if "scripts/live_forecasts.py" in r)
+    gate = next(i for i, r in enumerate(runs) if "scripts/build_site_data.py" in r)
+    assert tables < live < gate and steps[live].get("continue-on-error") is True
+    commit = next(r for r in runs if "git commit" in r)
+    assert "git add -- site/data data/live" in commit
+    assert "git diff --cached --quiet -- site/data data/live" in commit
+    site_tests = next(r for r in runs if "pytest tests/site tests/test_fetch_raw.py" in r)
+    assert "tests/test_live.py" in site_tests
