@@ -64,14 +64,17 @@ def run_quantile_backtest(
     first_origin: pd.Period = FIRST_ORIGIN,
     horizons: Sequence[int] = HORIZONS,
     levels: Sequence[float] = LEVELS,
+    score_from: pd.Period | None = None,
 ) -> pd.DataFrame:
     """One row per (origin, horizon): method, origin, horizon, target_month, actual, fallback and
-    one column per level (q05, q10, q50, q90, q95)."""
+    one column per level (q05, q10, q50, q90, q95). Target months before ``score_from`` are
+    skipped, as in ``backtest.run_backtest``."""
     last = target.index[-1]
     fallback_method = EmpiricalNaive()
     rows = []
     for origin in pd.period_range(first_origin, last - 1, freq="M"):
-        wanted = [h for h in horizons if origin + h <= last and pd.notna(target[origin + h])]
+        wanted = [h for h in horizons if origin + h <= last and pd.notna(target[origin + h])
+                  and (score_from is None or origin + h >= score_from)]
         if not wanted:
             continue
         history, visible = target.loc[:origin], inputs.loc[:origin]

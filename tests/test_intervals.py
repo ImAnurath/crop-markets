@@ -138,3 +138,11 @@ def test_quantile_registry():
     assert {"naive_emp", "naive_vol", "sarima", "chronos", "lightgbm_q"} <= set(QUANTILE_REGISTRY)
     for name in ("naive_emp", "naive_vol", "lightgbm_q"):
         assert QUANTILE_REGISTRY[name]().name == name
+
+
+def test_quantile_score_from_filters_target_months():
+    target, inputs = random_walk()
+    res = run_quantile_backtest(EmpiricalNaive(), target, inputs, first_origin=M("2003-01"),
+                                score_from=M("2004-01"))
+    assert len(res) and (res["target_month"] >= M("2004-01")).all()
+    assert res["target_month"].min() == M("2004-01")
