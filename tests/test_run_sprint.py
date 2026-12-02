@@ -93,3 +93,41 @@ def test_t3_run_writes_both_probabilities(sprint, data, reports):
     assert {"p_up", "p_down", "up", "down"} <= set(r.columns)
     assert r[["p_up", "p_down"]].stack().between(0, 1).all()
     assert r["target_month"].max() == "2014-12"
+
+
+def _registered(**row):
+    values = {c: "" for c in LEDGER_COLUMNS}
+    values.update(id="T1-01", registered_on="2026-12-01", target="t1", method="sarima",
+                  status="frozen", period_seen_before="no", leakage_review="pass")
+    values.update(row)
+    return pd.DataFrame([values], columns=LEDGER_COLUMNS)
+
+
+def test_only_the_committed_ledger_counts(sprint, data, reports):
+    _registered().to_csv(ledger_path(reports), index=False)  # registered, but not committed
+    committed = pd.DataFrame(columns=LEDGER_COLUMNS)
+    with pytest.raises(SprintRefusal, match="not in the experiment log"):
+        sprint.run("t1", "selection", ["sarima"], force=False, data=data, reports=reports,
+                   today=D, commit="abc", ledger=committed)
+
+
+def test_confirmation_refused_with_uncommitted_changes(sprint, data, reports):
+    with pytest.raises(SprintRefusal, match="uncommitted"):
+        sprint.run("t1", "confirmation", ["naive"], force=False, data=data, reports=reports,
+                   today=D, commit="abc", dirty=["src/hazelnut/forecast/x.py"])
+    assert not results_path("confirmation", "t1", "naive", reports).exists()
+
+
+def test_selection_on_uncommitted_code_is_marked_dirty(sprint, data, reports):
+    sprint.run("t1", "selection", ["naive"], force=False, data=data, reports=reports,
+               today=D, commit="abc", dirty=["scripts/run_sprint.py"])
+    assert list(read_runs(runs_path(reports))["commit"]) == ["abc-dirty"]
+
+
+def test_committed_ledger_reads_head():
+    from hazelnut.forecast.sprint import committed_ledger, read_ledger
+
+    head = committed_ledger()
+    assert list(head.columns) == LEDGER_COLUMNS
+    assert len(head) >= 10 and head["id"].is_unique  # the ten lira rows are committed
+    assert set(head["id"]) <= set(read_ledger(ledger_path())["id"])

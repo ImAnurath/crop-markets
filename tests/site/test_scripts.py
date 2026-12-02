@@ -316,6 +316,7 @@ def test_workflow_logs_live_forecasts_without_blocking_the_site():
     live = next(i for i, r in enumerate(runs) if "scripts/live_forecasts.py" in r)
     gate = next(i for i, r in enumerate(runs) if "scripts/build_site_data.py" in r)
     assert tables < live < gate and steps[live].get("continue-on-error") is True
+    assert "::warning::" in runs[live]  # a failure shows as a warning, not just a red step
     commit = next(r for r in runs if "git commit" in r)
     assert "git add -- site/data data/live" in commit
     assert "git diff --cached --quiet -- site/data data/live" in commit

@@ -24,6 +24,7 @@ from hazelnut.forecast.dataset import SHOCK_PERIODS, load_dataset
 from hazelnut.forecast.intervals import run_quantile_backtest
 from hazelnut.forecast.methods import QUANTILE_REGISTRY
 from hazelnut.forecast.metrics import score_quantiles, score_quantiles_by_period
+from hazelnut.forecast.sprint import PRE_SPRINT_METHODS
 
 ROOT = Path(__file__).resolve().parent.parent
 FOLDER = ROOT / "reports" / "backtest" / "dev_ranges"
@@ -112,6 +113,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("methods", nargs="*", choices=sorted(QUANTILE_REGISTRY))
     parser.add_argument("--figure", choices=sorted(QUANTILE_REGISTRY), help="plot this method's band")
     args = parser.parse_args(argv)
+    new = [m for m in args.methods if m not in PRE_SPRINT_METHODS["ranges"]]
+    if new:
+        parser.error(f"new in the forecast sprint: {', '.join(new)}; the development period holds "
+                     "the confirmation months, so run them with scripts/run_sprint.py")
 
     target, inputs = split_dev(*load_dataset())
     print(f"dev data: {target.index[0]} to {target.index[-1]} ({len(target)} months)")

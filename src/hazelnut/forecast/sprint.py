@@ -12,6 +12,7 @@ the candidate is frozen; a forced re-run is allowed and recorded.
 
 from __future__ import annotations
 
+import io
 import subprocess
 from collections.abc import Iterable
 from datetime import date
@@ -46,6 +47,18 @@ LEDGER_COLUMNS = [
 ]
 RUN_COLUMNS = ["run_on", "target", "period", "method", "rows", "forced", "commit"]
 PERIOD_COLUMNS = ("origin", "target_month")
+# Methods that existed before the sprint (registries at d8750bc). The old development scripts
+# (run_backtest.py, run_intervals.py) score the whole 2005-2024 period, confirmation included,
+# so they refuse anything else: a new method can only be scored through run_sprint.py.
+PRE_SPRINT_METHODS = {
+    "usd": frozenset({"naive", "seasonal_naive", "sarima", "sarimax", "season_reg", "lightgbm",
+                      "chronos", "sarimax_nat", "season_reg_nat", "lightgbm_nat"}),
+    "try": frozenset({"naive", "try_drift_12", "try_drift_36", "composed_fx_drift_12",
+                      "composed_fx_drift_36", "composed_fx_spot", "composed_fx_spot_drift_12",
+                      "composed_fx_spot_drift_36", "composed_fx_infl", "try_sarima",
+                      "try_lightgbm"}),
+    "ranges": frozenset({"naive_emp", "naive_vol", "sarima", "chronos", "lightgbm_q"}),
+}
 MAX_HORIZON = 6
 
 
@@ -124,6 +137,39 @@ def load_results(paths: Iterable[Path]) -> pd.DataFrame:
         results[col] = pd.PeriodIndex(results[col], freq="M")
     results["fallback"] = results["fallback"].astype(bool)
     return results
+
+
+# Paths whose uncommitted changes block a confirmation run (code, the ledger, sprint results).
+TRACKED_FOR_RUNS = ("src", "scripts", "reports/experiments/ledger.csv", "reports/sprint")
+
+
+def _git(*args: str) -> str | None:
+    try:
+        out = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, check=True)
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    return out.stdout.decode("utf-8")
+
+
+def committed_ledger(reports: Path = REPORTS) -> pd.DataFrame:
+    """The experiment log as of the last commit: a run only counts registrations that are
+    already in git history. Empty if the ledger is not committed yet."""
+    try:
+        rel = ledger_path(reports).relative_to(ROOT).as_posix()
+    except ValueError:  # outside the repository: nothing is committed
+        return pd.DataFrame(columns=LEDGER_COLUMNS)
+    text = _git("show", f"HEAD:{rel}")
+    if not text:
+        return pd.DataFrame(columns=LEDGER_COLUMNS)
+    return pd.read_csv(io.StringIO(text), dtype=str, keep_default_na=False)
+
+
+def uncommitted_changes() -> list[str]:
+    """Changed or untracked files under ``TRACKED_FOR_RUNS`` (git status --porcelain)."""
+    text = _git("status", "--porcelain", "--", *TRACKED_FOR_RUNS)
+    if text is None:
+        return ["(git status failed)"]
+    return [line[3:] for line in text.splitlines() if line.strip()]
 
 
 def git_commit() -> str:

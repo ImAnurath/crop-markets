@@ -2,9 +2,12 @@
 
 Only this script writes reports/sprint/<period>/<target>/<method>.csv. Every run is appended to
 reports/experiments/runs.csv. Before anything runs, every method named is checked against the
-experiment log (reports/experiments/ledger.csv): it must be registered first, and the
+experiment log (reports/experiments/ledger.csv) as of the last commit: it must be registered,
+and committed, first, and the
 confirmation period is scored once per method, after the candidate is frozen (and, for a method
-new in the sprint, after its leakage review passed). --force allows a re-run; it is logged.
+new in the sprint, after its leakage review passed), with no uncommitted changes to code,
+the ledger or results, so a forced re-run (--force, logged) never loses the first result from
+git history. A selection run on uncommitted code is logged with a "-dirty" commit.
 
 Targets: t1 USD price, t2 lira price, t3 big moves (+-10%), t4 price range.
 Periods: selection (target months 2005-02..2014-12), confirmation (2015-01..2024-09).
@@ -37,6 +40,7 @@ from hazelnut.forecast.sprint import (
     SprintRefusal,
     append_run,
     check_can_run,
+    committed_ledger,
     git_commit,
     ledger_path,
     period_window,
@@ -45,6 +49,7 @@ from hazelnut.forecast.sprint import (
     results_path,
     runs_path,
     save_results,
+    uncommitted_changes,
 )
 
 REGISTRIES = {"t1": REGISTRY, "t2": TRY_REGISTRY, "t3": MOVE_REGISTRY, "t4": QUANTILE_REGISTRY}
@@ -53,13 +58,23 @@ HARNESSES = {"t1": run_backtest, "t2": run_backtest, "t3": run_move_backtest,
 
 
 def run(target: str, period: str, methods: list[str], *, force: bool,
-        data: tuple[pd.Series, pd.DataFrame], reports: Path, today: date,
-        commit: str) -> list[Path]:
+        data: tuple[pd.Series, pd.DataFrame], reports: Path, today: date, commit: str,
+        ledger: pd.DataFrame | None = None, dirty: list[str] = ()) -> list[Path]:
+    """``ledger``: the committed experiment log (default: the file under ``reports``).
+    ``dirty``: uncommitted changes to code, the ledger or sprint results; they block a
+    confirmation run and mark a selection run's commit "-dirty"."""
     registry, harness = REGISTRIES[target], HARNESSES[target]
     unknown = [m for m in methods if m not in registry]
     if unknown:
         raise SprintRefusal(f"not a {target} method: {', '.join(unknown)}")
-    ledger, runs = read_ledger(ledger_path(reports)), read_runs(runs_path(reports))
+    if period == "confirmation" and dirty:
+        raise SprintRefusal("uncommitted changes (commit code, ledger and results before a "
+                            f"confirmation run): {', '.join(dirty[:5])}")
+    if dirty:
+        commit = f"{commit}-dirty"
+    if ledger is None:
+        ledger = read_ledger(ledger_path(reports))
+    runs = read_runs(runs_path(reports))
     forced = {m: check_can_run(ledger, runs, target, period, m, today=today, force=force)
               for m in methods}  # every method is checked before any runs
 
@@ -93,7 +108,8 @@ def main(argv: list[str] | None = None) -> int:
     data = load_dataset_try() if args.target == "t2" else load_dataset()
     try:
         run(args.target, args.period, args.methods, force=args.force, data=data,
-            reports=REPORTS, today=datetime.now(timezone.utc).date(), commit=git_commit())
+            reports=REPORTS, today=datetime.now(timezone.utc).date(), commit=git_commit(),
+            ledger=committed_ledger(REPORTS), dirty=uncommitted_changes())
     except SprintRefusal as refusal:
         print(f"refused: {refusal}", file=sys.stderr)
         return 1

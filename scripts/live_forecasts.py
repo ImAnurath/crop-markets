@@ -33,7 +33,8 @@ def main(today: date | None = None) -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     today = today or datetime.now(timezone.utc).date()
     try:
-        usd, lira = load_dataset(), load_dataset_try()
+        # strict=False: a failed non-price source only silences the methods that need it
+        usd, lira = load_dataset(strict=False), load_dataset_try(strict=False)
         added = log_month(usd, lira, today, FORECASTS, "rule@" + git_commit())
         origin, lira_origin = live_origin(usd[0], today), live_origin(lira[0], today)
         if origin is None and lira_origin is None:

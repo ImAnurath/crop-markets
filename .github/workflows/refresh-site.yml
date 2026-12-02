@@ -97,7 +97,11 @@ jobs:
       # Warning only: see the header. Commits with the site data below (main only).
       - name: Live forecasts (warning only)
         continue-on-error: true
-        run: python scripts/live_forecasts.py
+        run: |
+          python scripts/live_forecasts.py || {
+            echo "::warning::live forecasts failed; this month's forecasts may be missing (see this step's log)"
+            exit 1
+          }
 
       - name: Build site data (gate; writes the run summary)
         run: python scripts/build_site_data.py

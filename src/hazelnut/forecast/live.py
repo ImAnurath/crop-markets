@@ -98,6 +98,9 @@ def append_forecasts(path: Path, rows: Iterable[dict[str, str]]) -> int:
     seen = set()
     if text.strip():
         old = pd.read_csv(io.StringIO(text), dtype=str, keep_default_na=False)
+        if list(old.columns) != FORECAST_COLUMNS:  # appending would put values under wrong heads
+            raise ValueError(f"{path} has columns {list(old.columns)}, expected "
+                             f"{FORECAST_COLUMNS}; migrate the log before appending")
         seen = set(zip(*(old[k] for k in KEY)))
     buf = io.StringIO()
     writer = csv.writer(buf, lineterminator=nl)

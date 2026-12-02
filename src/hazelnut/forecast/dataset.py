@@ -72,8 +72,26 @@ _FILES = {
 }
 
 
-def load_tables(data_dir: Path = DATA_DIR, manual_dir: Path = MANUAL_DIR) -> dict[str, pd.DataFrame]:
-    tables = {key: pd.read_csv(data_dir / name) for key, name in _FILES.items()}
+# Input columns each table feeds; with strict=False a missing table gives these as NaN.
+_TABLE_COLUMNS = {
+    "cpi": ["cpi"],
+    "comtrade": ["exports_kg"],
+    "faostat": ["fao_production_t"],
+    "giresun_crop": ["crop_estimate_t", "crop_change"],
+    "weather": ["frost_days"],
+    "giresun_volume": ["volume_kg"],
+}
+
+
+def load_tables(data_dir: Path = DATA_DIR, manual_dir: Path = MANUAL_DIR,
+                strict: bool = True) -> dict[str, pd.DataFrame]:
+    """Every interim table. With ``strict=False`` (the live forecasts) only the price table is
+    required: a missing input table is left out and its input columns become NaN, so methods
+    that need it can't forecast while the others still do."""
+    tables = {}
+    for key, name in _FILES.items():
+        if strict or key == "giresun_price" or (data_dir / name).exists():
+            tables[key] = pd.read_csv(data_dir / name)
     if (manual_dir / NATIONAL_CROP_FILE).exists():
         tables["national_crop"] = pd.read_csv(manual_dir / NATIONAL_CROP_FILE)
     return tables
@@ -206,30 +224,35 @@ def volume_feature(volume: pd.DataFrame, months: pd.PeriodIndex) -> pd.Series:
 
 def build_inputs(tables: dict[str, pd.DataFrame]) -> pd.DataFrame:
     months = target_series(tables["giresun_price"]).index
-    parts = [
-        fx_feature(tables["giresun_price"], months),
-        cpi_feature(tables["cpi"], months),
-        exports_feature(tables["comtrade"], months),
-        fao_feature(tables["faostat"], months),
-        crop_feature(tables["giresun_crop"], months),
-        frost_feature(tables["weather"], months),
-        volume_feature(tables["giresun_volume"], months),
-    ]
+    features = {
+        "cpi": cpi_feature, "comtrade": exports_feature, "faostat": fao_feature,
+        "giresun_crop": crop_feature, "weather": frost_feature, "giresun_volume": volume_feature,
+    }
+    parts = [fx_feature(tables["giresun_price"], months)]
+    for key, feature in features.items():
+        if key in tables:
+            parts.append(feature(tables[key], months))
+        else:
+            parts.append(pd.DataFrame(np.nan, index=months, columns=_TABLE_COLUMNS[key]))
     if "national_crop" in tables:
         parts.append(national_crop_feature(tables["national_crop"], months))
     return pd.concat(parts, axis=1)
 
 
-def load_dataset(data_dir: Path = DATA_DIR) -> tuple[pd.Series, pd.DataFrame]:
-    tables = load_tables(data_dir)
+def load_dataset(data_dir: Path = DATA_DIR, strict: bool = True) -> tuple[pd.Series, pd.DataFrame]:
+    tables = load_tables(data_dir, strict=strict)
     return target_series(tables["giresun_price"]), build_inputs(tables)
 
 
-def load_dataset_try(data_dir: Path = DATA_DIR) -> tuple[pd.Series, pd.DataFrame]:
+def load_dataset_try(data_dir: Path = DATA_DIR,
+                     strict: bool = True) -> tuple[pd.Series, pd.DataFrame]:
     """Lira target (TRY/kg) and the USD inputs plus ``usd_try_eom``, on the same months."""
-    tables = load_tables(data_dir)
+    tables = load_tables(data_dir, strict=strict)
     target = target_series_try(tables["giresun_price"])
     inputs = build_inputs(tables).reindex(target.index)
-    fx_daily = pd.read_csv(data_dir / "fx_daily.csv")
-    inputs["usd_try_eom"] = fx_eom_feature(fx_daily, target.index)
+    fx_path = data_dir / "fx_daily.csv"
+    if strict or fx_path.exists():
+        inputs["usd_try_eom"] = fx_eom_feature(pd.read_csv(fx_path), target.index)
+    else:
+        inputs["usd_try_eom"] = np.nan
     return target, inputs

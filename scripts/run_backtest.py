@@ -36,6 +36,7 @@ from hazelnut.forecast.dataset import HORIZONS, load_dataset, load_dataset_try
 from hazelnut.forecast.methods import REGISTRY, TRY_REGISTRY
 from hazelnut.forecast.methods.gbm import Gbm, importances
 from hazelnut.forecast.methods.season import season_backtest, season_of
+from hazelnut.forecast.sprint import PRE_SPRINT_METHODS
 from hazelnut.forecast.metrics import score, score_by_period, score_relative
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -140,6 +141,10 @@ def main(argv: list[str] | None = None) -> int:
         parser.error(f"not available for --currency {args.currency}: {', '.join(unknown)}")
     if lira and (args.holdout or args.seasons):
         parser.error("--currency try runs on the development period only (no --holdout/--seasons)")
+    new = [m for m in args.methods if m not in PRE_SPRINT_METHODS[args.currency]]
+    if new and not args.holdout:
+        parser.error(f"new in the forecast sprint: {', '.join(new)}; the development period holds "
+                     "the confirmation months, so run them with scripts/run_sprint.py")
 
     target, inputs = load_dataset_try() if lira else load_dataset()
     if args.holdout:

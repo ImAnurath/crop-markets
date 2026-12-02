@@ -171,3 +171,39 @@ def test_periods_are_fixed_dates():
     assert (d.SEEN_START, d.SEEN_END) == (M("2024-10"), M("2026-09"))
     assert d.FIRST_ORIGIN + 1 == d.SELECTION_START
     assert not hasattr(d, "HOLDOUT_MONTHS")
+
+
+_REAL = pytest.mark.skipif(not (DATA_DIR / "giresun_monthly_price.csv").exists(),
+                           reason="data/interim not built")
+
+
+def _interim_without(tmp_path, *missing):
+    import shutil
+
+    tmp_path.mkdir(exist_ok=True)
+    for f in DATA_DIR.glob("*.csv"):
+        if f.name not in missing:
+            shutil.copy(f, tmp_path / f.name)
+    return tmp_path
+
+
+@_REAL
+def test_a_missing_input_table_becomes_empty_columns_when_not_strict(tmp_path):
+    from hazelnut.forecast.dataset import load_dataset_try
+
+    data = _interim_without(tmp_path, "comtrade_monthly.csv", "fx_daily.csv")
+    full_target, full_inputs = load_dataset()
+    target, inputs = load_dataset(data, strict=False)
+    assert target.equals(full_target) and list(inputs.columns) == list(full_inputs.columns)
+    assert inputs["exports_kg"].isna().all()
+    assert inputs["usd_try"].equals(full_inputs["usd_try"])
+    _, lira_inputs = load_dataset_try(data, strict=False)
+    assert lira_inputs["usd_try_eom"].isna().all()
+
+
+@_REAL
+def test_missing_tables_still_fail_by_default_and_prices_are_always_required(tmp_path):
+    with pytest.raises(FileNotFoundError):
+        load_dataset(_interim_without(tmp_path / "a", "comtrade_monthly.csv"))
+    with pytest.raises(FileNotFoundError):
+        load_dataset(_interim_without(tmp_path / "b", "giresun_monthly_price.csv"), strict=False)

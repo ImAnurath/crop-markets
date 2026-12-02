@@ -170,8 +170,8 @@ def _script(monkeypatch, tmp_path, usd, lira):
     spec.loader.exec_module(module)
     monkeypatch.setattr(module, "FORECASTS", _empty_log(tmp_path))
     monkeypatch.setattr(module, "SCORES", tmp_path / "scores.csv")
-    monkeypatch.setattr(module, "load_dataset", lambda: usd)
-    monkeypatch.setattr(module, "load_dataset_try", lambda: lira)
+    monkeypatch.setattr(module, "load_dataset", lambda strict=True: usd)
+    monkeypatch.setattr(module, "load_dataset_try", lambda strict=True: lira)
     monkeypatch.setattr(module, "git_commit", lambda: "abc")
     return module
 
@@ -189,6 +189,50 @@ def test_script_logs_and_scores(monkeypatch, tmp_path, capsys):
 def test_script_returns_1_on_error(monkeypatch, tmp_path, capsys):
     usd, lira = _data(end="2026-11")
     script = _script(monkeypatch, tmp_path, usd, lira)
-    monkeypatch.setattr(script, "load_dataset", lambda: (_ for _ in ()).throw(OSError("no data")))
+    monkeypatch.setattr(script, "load_dataset",
+                        lambda strict=True: (_ for _ in ()).throw(OSError("no data")))
     assert script.main(today=date(2026, 12, 2)) == 1
     assert "no data" in capsys.readouterr().err
+
+
+def _edits_to_committed_rows(versions):
+    """Indexes i where version i+1 does not start with every line of version i."""
+    out = []
+    for i, (older, newer) in enumerate(zip(versions, versions[1:])):
+        old, new = older.splitlines(), newer.splitlines()
+        if new[: len(old)] != old:
+            out.append(i)
+    return out
+
+
+def test_history_check_spots_an_edited_row():
+    head = "origin,target\n"
+    assert _edits_to_committed_rows([head, head + "a,t1\n", head + "a,t1\nb,t1\n"]) == []
+    assert _edits_to_committed_rows([head + "a,t1\n", head + "A,t1\nb,t1\n"]) == [0]
+    assert _edits_to_committed_rows([head + "a,t1\nb,t1\n", head + "a,t1\n"]) == [0]
+
+
+def test_every_committed_version_of_the_live_log_only_appends():
+    shas = _git_show_log()
+    if len(shas) < 2:
+        pytest.skip("fewer than two committed versions (or a shallow clone)")
+    versions = [_git_show(f"{sha}:data/live/forecasts.csv") for sha in reversed(shas)]
+    assert _edits_to_committed_rows(versions) == []
+
+
+def _git_show_log():
+    try:
+        out = subprocess.run(["git", "log", "--format=%H", "--", "data/live/forecasts.csv"],
+                             cwd=ROOT, capture_output=True, check=True)
+    except (OSError, subprocess.CalledProcessError):
+        return []
+    return out.stdout.decode("utf-8").split()
+
+
+def test_append_refuses_a_log_whose_columns_differ(tmp_path):
+    path = tmp_path / "f.csv"
+    path.write_text("origin,target,method,horizon\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="columns"):
+        append_forecasts(path, [_row(origin="2026-11", target="t1", method="naive",
+                                     horizon="1", point="4.3")])
+    assert path.read_text(encoding="utf-8") == "origin,target,method,horizon\n"
