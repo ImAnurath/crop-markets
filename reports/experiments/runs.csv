@@ -34,3 +34,5 @@ run_on,target,period,method,rows,forced,commit
 2026-12-05,t3,selection,lightgbm_clf,350,False,8111dbdd5017
 2026-12-05,t3,selection,vol_normal,350,False,8111dbdd5017
 2026-12-05,t3,selection,calendar_rate,350,False,8111dbdd5017
+2026-12-05,t1,selection,crop_surprise,350,False,fa7b424b852b
+2026-12-05,t1,selection,lightgbm_new,350,False,fa7b424b852b
