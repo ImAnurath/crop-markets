@@ -28,3 +28,5 @@ run_on,target,period,method,rows,forced,commit
 2026-12-02,t3,confirmation,base_rate,351,False,83d903a55453
 2026-12-02,t4,confirmation,naive_emp,351,False,83d903a55453
 2026-12-05,t2,selection,composed_fx_combo,350,False,38cb34ef5d9d
+2026-12-05,t4,selection,conformal_emp,350,False,4e5c23d7e8c4
+2026-12-05,t4,selection,regime_emp,350,False,4e5c23d7e8c4
