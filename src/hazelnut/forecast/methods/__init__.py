@@ -19,6 +19,7 @@ from hazelnut.forecast.methods.chronos import ChronosBolt
 from hazelnut.forecast.methods.combo import MeanForecast, MeanQuantiles
 from hazelnut.forecast.methods.gbm import Gbm, QuantileGbm
 from hazelnut.forecast.methods.lira import Composed, Renamed, TryDrift
+from hazelnut.forecast.methods.ranges import ConformalEmp, RegimeEmp
 from hazelnut.forecast.methods.sarimax import Sarimax
 from hazelnut.forecast.methods.season import SeasonRegression
 
@@ -51,6 +52,8 @@ QUANTILE_REGISTRY: dict[str, Callable[[], object]] = {
     # Sprint Wave 2 candidates.
     "emp_sarima_avg": partial(MeanQuantiles, "emp_sarima_avg",
                               [EmpiricalNaive, partial(Sarimax, exog=False)]),
+    "conformal_emp": ConformalEmp,
+    "regime_emp": RegimeEmp,
 }
 
 TRY_REGISTRY: dict[str, Callable[[], Method]] = {
