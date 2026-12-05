@@ -20,3 +20,7 @@ T3D-02,2026-12-05,t3_down,A LightGBM classifier on the same inputs beats the bas
 T4-01,2026-12-05,t4,naive_emp rescaled from recent coverage misses beats naive_emp,docs/superpowers/specs/2026-11-28-forecast-sprint-design.md,conformal_emp,registered,,,,,,,,,,,,,no,pending,
 T4-02,2026-12-05,t4,The quantile average of naive_emp and SARIMA beats naive_emp,docs/superpowers/specs/2026-11-28-forecast-sprint-design.md,emp_sarima_avg,registered,,,,,,,,,,,,,yes,pending,
 T4-03,2026-12-05,t4,naive_emp conditioned on a trailing volatility regime beats naive_emp,docs/superpowers/specs/2026-11-28-forecast-sprint-design.md,regime_emp,registered,,,,,,,,,,,,,no,pending,
+T3U-03,2026-12-05,t3_up,A zero-drift normal with 24-month realized volatility gives big-move probabilities that beat the base rate,https://www.nber.org/papers/w10009,vol_normal,registered,,,,,,,,,,,,,no,pending,
+T3D-03,2026-12-05,t3_down,A zero-drift normal with 24-month realized volatility gives big-move probabilities that beat the base rate,https://www.nber.org/papers/w10009,vol_normal,registered,,,,,,,,,,,,,no,pending,
+T3U-04,2026-12-05,t3_up,A month-of-origin base rate shrunk toward the pooled rate (12 pseudo-observations) beats the base rate,https://www.ers.usda.gov/amber-waves/2012/june/wasde,calendar_rate,registered,,,,,,,,,,,,,no,pending,
+T3D-04,2026-12-05,t3_down,A month-of-origin base rate shrunk toward the pooled rate (12 pseudo-observations) beats the base rate,https://www.ers.usda.gov/amber-waves/2012/june/wasde,calendar_rate,registered,,,,,,,,,,,,,no,pending,
