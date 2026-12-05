@@ -38,3 +38,5 @@ run_on,target,period,method,rows,forced,commit
 2026-12-05,t1,selection,lightgbm_new,350,False,fa7b424b852b
 2026-12-05,t4,selection,emp_sarima_avg,350,False,7cd41407b6cf
 2026-12-05,t1,selection,combo_mean,350,False,e88780bdcc05
+2026-12-05,t3,confirmation,vol_normal,351,False,8591db7903f7
+2026-12-05,t3,confirmation,calendar_rate,351,False,8591db7903f7
