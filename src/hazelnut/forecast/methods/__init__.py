@@ -23,6 +23,7 @@ from hazelnut.forecast.methods.gbm import Gbm, QuantileGbm
 from hazelnut.forecast.methods.lira import Composed, Renamed, TryDrift
 from hazelnut.forecast.methods.ranges import ConformalEmp, RegimeEmp
 from hazelnut.forecast.methods.sarimax import Sarimax
+from hazelnut.forecast.methods.scout import CalendarRate, VolNormal
 from hazelnut.forecast.methods.season import SeasonRegression
 
 REGISTRY: dict[str, Callable[[], Method]] = {
@@ -83,4 +84,7 @@ MOVE_REGISTRY: dict[str, Callable[[], object]] = {
     # Sprint Wave 2 candidates.
     "logistic": partial(MoveClassifier, "logistic", "logistic"),
     "lightgbm_clf": partial(MoveClassifier, "lightgbm", "lightgbm_clf"),
+    # Scout additions (reports/experiments/ideas.md).
+    "vol_normal": VolNormal,
+    "calendar_rate": CalendarRate,
 }
