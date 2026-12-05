@@ -17,6 +17,13 @@ Every timing shift happens here, once, so methods never need to think about it:
   nat_crop_change:  official national crop estimate for harvest year Y (data/manual), visible from
                     the month in its visible_from column (August of Y unless the announcement is
                     known to be later); nat_crop_change = log(est_Y / est_{Y-1})
+- crop_surprise,
+  crop_vs_kfmib:    first-published Ministry estimate against last season's, and against the
+                    exporters' (KFMİB) figure, from their announcement months
+                    (crop_estimate_announcements.csv; see crop_surprise_feature)
+- tmo_gap:          TMO purchase price against the market TRY price, from the announcement
+                    month, held up to 12 months (tmo_purchase_price.csv; see tmo_feature)
+                    The last three appear only when their data/manual file exists.
 
 Lira target (``load_dataset_try``): the same months priced in TRY/kg, old-lira rows divided by
 1,000,000, with two extra inputs:
@@ -83,6 +90,14 @@ _TABLE_COLUMNS = {
 }
 
 
+# Optional hand-collected inputs (sprint Wave 2); each row has its publication date.
+_MANUAL_FILES = {
+    "crop_announcements": "crop_estimate_announcements.csv",
+    "tmo": "tmo_purchase_price.csv",
+}
+_DATED = ("day", "month")  # date_precision values whose announced month is trusted
+
+
 def load_tables(data_dir: Path = DATA_DIR, manual_dir: Path = MANUAL_DIR,
                 strict: bool = True) -> dict[str, pd.DataFrame]:
     """Every interim table. With ``strict=False`` (the live forecasts) only the price table is
@@ -94,6 +109,11 @@ def load_tables(data_dir: Path = DATA_DIR, manual_dir: Path = MANUAL_DIR,
             tables[key] = pd.read_csv(data_dir / name)
     if (manual_dir / NATIONAL_CROP_FILE).exists():
         tables["national_crop"] = pd.read_csv(manual_dir / NATIONAL_CROP_FILE)
+    for key, name in _MANUAL_FILES.items():
+        if (manual_dir / name).exists():
+            tables[key] = pd.read_csv(manual_dir / name, dtype={"announced": str},
+                                      keep_default_na=False, na_values={"estimate_t": [""],
+                                      "price_try_per_kg": [""]})
     return tables
 
 
@@ -177,6 +197,100 @@ def national_crop_feature(national: pd.DataFrame, months: pd.PeriodIndex) -> pd.
     )
 
 
+def _announced_month(row) -> pd.Period | None:
+    """The announcement month if its date is trusted (precision day or month), else None."""
+    text = str(row["announced"]).strip()
+    if row["date_precision"] in _DATED and text:
+        return pd.Period(text[:7], "M")
+    return None
+
+
+def _first_dated(rows: pd.DataFrame, value_col: str) -> tuple[float, pd.Period] | None:
+    """(value, month) of the earliest dated row with a value, or None."""
+    dated = [(m, float(v)) for (_, r), v in zip(rows.iterrows(), rows[value_col])
+             if pd.notna(v) and (m := _announced_month(r)) is not None]
+    if not dated:
+        return None
+    month, value = min(dated, key=lambda t: t[0])
+    return value, month
+
+
+def _current_season(known: dict[int, pd.Period], month: pd.Period) -> int | None:
+    seen = [y for y, k in known.items() if k <= month]
+    return max(seen) if seen else None
+
+
+def crop_surprise_feature(announcements: pd.DataFrame, national: pd.DataFrame,
+                          months: pd.PeriodIndex) -> pd.DataFrame:
+    """Crop-estimate surprise per month, from first-published figures.
+
+    Each season's estimate is the Ministry's first-published national figure, known from its
+    announcement month (precision day or month). A Ministry figure without a trusted date, or a
+    season with no Ministry row, uses ``national`` (the exchange's record), known from its
+    ``visible_from`` month + 1. Row m holds the latest season known by m:
+
+    - crop_surprise: log(estimate / last season's estimate)
+    - crop_vs_kfmib: log(Ministry estimate / KFMİB estimate) for that season, once both are
+      known (the later of the two months); NaN without a dated KFMİB figure.
+    """
+    nat = {int(y): (float(v), pd.Period(str(vis), "M") + 1)
+           for y, v, vis in zip(national["year"], national["estimate_t"],
+                                national["visible_from"])}
+    ann = announcements[announcements["scope"] == "national"]
+    ministry = ann[ann["source"].str.contains("Ministry")]
+    kfmib = ann[ann["source"].str.contains("KFMİB")]
+    est: dict[int, float] = {}
+    known: dict[int, pd.Period] = {}
+    for year in sorted(set(nat) | set(ministry["year"].astype(int))):
+        rows = ministry[ministry["year"].astype(int) == year]
+        first = _first_dated(rows, "estimate_t")
+        if first is None and year in nat:
+            values = rows["estimate_t"].dropna()
+            first = (float(values.iloc[0]) if len(values) else nat[year][0], nat[year][1])
+        if first is not None:
+            est[year], known[year] = first
+    exporters = {}
+    for year in set(kfmib["year"].astype(int)):
+        got = _first_dated(kfmib[kfmib["year"].astype(int) == year], "estimate_t")
+        if got is not None:
+            exporters[year] = got
+    surprise, versus = [], []
+    for m in months:
+        y = _current_season(known, m)
+        s = v = np.nan
+        if y is not None:
+            if y - 1 in est and known[y - 1] <= m:
+                s = float(np.log(est[y] / est[y - 1]))
+            if y in exporters and exporters[y][1] <= m:
+                v = float(np.log(est[y] / exporters[y][0]))
+        surprise.append(s)
+        versus.append(v)
+    return pd.DataFrame({"crop_surprise": surprise, "crop_vs_kfmib": versus}, index=months)
+
+
+TMO_HOLD = 12  # months a TMO price stays current (a season with no purchase has none)
+
+
+def tmo_feature(tmo: pd.DataFrame, price_try: pd.Series, months: pd.PeriodIndex) -> pd.Series:
+    """tmo_gap: log(TMO purchase price / market TRY price in the announcement month), from the
+    first dated announcement of each season, held for TMO_HOLD months or until the next one."""
+    events = []
+    for season in sorted(set(tmo["season"].astype(int))):
+        rows = tmo[tmo["season"].astype(int) == season]
+        first = _first_dated(rows, "price_try_per_kg")
+        if first is None:
+            continue
+        price, month = first
+        market = price_try.get(month, np.nan)
+        events.append((month, float(np.log(price / market)) if pd.notna(market) else np.nan))
+    events.sort(key=lambda e: e[0])
+    out = []
+    for m in months:
+        live = [(a, g) for a, g in events if a <= m and (m - a).n < TMO_HOLD]
+        out.append(live[-1][1] if live else np.nan)
+    return pd.Series(out, index=months, name="tmo_gap")
+
+
 def frost_feature(weather: pd.DataFrame, months: pd.PeriodIndex) -> pd.Series:
     dates = pd.to_datetime(weather["date"])
     spring = weather[dates.dt.month.isin([3, 4])].assign(year=dates.dt.year)
@@ -236,6 +350,13 @@ def build_inputs(tables: dict[str, pd.DataFrame]) -> pd.DataFrame:
             parts.append(pd.DataFrame(np.nan, index=months, columns=_TABLE_COLUMNS[key]))
     if "national_crop" in tables:
         parts.append(national_crop_feature(tables["national_crop"], months))
+    if "crop_announcements" in tables:
+        national = tables.get("national_crop",
+                              pd.DataFrame(columns=["year", "estimate_t", "visible_from"]))
+        parts.append(crop_surprise_feature(tables["crop_announcements"], national, months))
+    if "tmo" in tables:
+        price_try = target_series_try(tables["giresun_price"])
+        parts.append(tmo_feature(tables["tmo"], price_try, months))
     return pd.concat(parts, axis=1)
 
 

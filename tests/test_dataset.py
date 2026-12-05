@@ -207,3 +207,86 @@ def test_missing_tables_still_fail_by_default_and_prices_are_always_required(tmp
         load_dataset(_interim_without(tmp_path / "a", "comtrade_monthly.csv"))
     with pytest.raises(FileNotFoundError):
         load_dataset(_interim_without(tmp_path / "b", "giresun_monthly_price.csv"), strict=False)
+
+
+# --- Wave 2 inputs: crop-estimate surprise and TMO gap ---
+
+from hazelnut.forecast.dataset import (  # noqa: E402
+    build_inputs,
+    crop_surprise_feature,
+    load_tables,
+    tmo_feature,
+)
+
+ANN_COLS = ["year", "scope", "source", "estimate_t", "announced", "date_precision",
+            "source_url", "note"]
+
+
+def _ann(rows):
+    return pd.DataFrame([dict(zip(ANN_COLS, r)) for r in rows], columns=ANN_COLS)
+
+
+def _national(rows):
+    return pd.DataFrame(rows, columns=["year", "estimate_t", "visible_from"])
+
+
+def test_crop_surprise_waits_for_the_announcement():
+    national = _national([(2015, 600.0, "2015-08"), (2016, 470.0, "2016-08")])
+    ann = _ann([(2016, "national", "Ministry", 480.0, "2016-07-12", "day", "http://x", "")])
+    f = crop_surprise_feature(ann, national, months("2016-05", "2016-08"))
+    assert f.loc[M("2016-06"), "crop_surprise"] != pytest.approx(np.log(480 / 600))
+    assert f.loc[M("2016-07"), "crop_surprise"] == pytest.approx(np.log(480 / 600))
+    assert f.loc[M("2016-08"), "crop_surprise"] == pytest.approx(np.log(480 / 600))
+
+
+def test_unverified_estimate_known_a_month_after_visible_from():
+    national = _national([(2018, 500.0, "2018-08"), (2019, 770.0, "2019-08")])
+    ann = _ann([(2019, "national", "Ministry", 776.0, "", "unverified", "http://x", "")])
+    f = crop_surprise_feature(ann, national, months("2019-07", "2019-10"))
+    assert f.loc[M("2019-08"), "crop_surprise"] != pytest.approx(np.log(776 / 500))
+    assert f.loc[M("2019-09"), "crop_surprise"] == pytest.approx(np.log(776 / 500))
+    # A year with no Ministry row uses the national file, also from visible_from + 1.
+    assert np.isnan(f.loc[M("2019-07"), "crop_surprise"])  # 2017 is absent: no 2018 change
+
+
+def test_crop_vs_kfmib_from_the_later_announcement():
+    national = _national([(2025, 450.0, "2025-08"), (2026, 700.0, "2026-08")])
+    ann = _ann([
+        (2026, "national", "Ministry", 705.0, "2026-07-28", "day", "http://x", ""),
+        (2026, "national", "KFMİB expert panel", 805.0, "2026-08-02", "day", "http://x", ""),
+    ])
+    f = crop_surprise_feature(ann, national, months("2026-06", "2026-09"))
+    assert np.isnan(f.loc[M("2026-07"), "crop_vs_kfmib"])
+    assert f.loc[M("2026-08"), "crop_vs_kfmib"] == pytest.approx(np.log(705 / 805))
+    assert f.loc[M("2026-07"), "crop_surprise"] == pytest.approx(np.log(705 / 450))
+
+
+def test_tmo_gap_first_announcement_only_and_nan_without_purchase():
+    tmo = pd.DataFrame({
+        "season": [2017, 2017, 2018, 2019],
+        "announced": ["2017-08-17", "2017-10-01", "", "2019-08-05"],
+        "date_precision": ["day", "day", "none", "day"],
+        "price_try_per_kg": [10.0, 12.0, np.nan, 20.0],
+        "source_url": ["http://x"] * 4, "note": [""] * 4,
+    })
+    idx = months("2017-07", "2019-09")
+    price = pd.Series(8.0, index=idx)
+    g = tmo_feature(tmo, price, idx)
+    assert g.name == "tmo_gap"
+    assert np.isnan(g[M("2017-07")])
+    assert g[M("2017-08")] == pytest.approx(np.log(10 / 8))
+    assert g[M("2017-11")] == pytest.approx(np.log(10 / 8))  # the revision is ignored
+    assert g[M("2018-07")] == pytest.approx(np.log(10 / 8))  # 11 months after
+    assert np.isnan(g[M("2018-08")])  # 12 months after: dropped (2018 had no purchase)
+    assert np.isnan(g[M("2018-09")])  # 13 months after
+    assert g[M("2019-08")] == pytest.approx(np.log(20 / 8))
+
+
+@_REAL
+def test_new_inputs_leave_existing_columns_unchanged():
+    tables = load_tables()
+    old = {k: v for k, v in tables.items() if k not in ("crop_announcements", "tmo")}
+    with_new, without = build_inputs(tables), build_inputs(old)
+    pd.testing.assert_frame_equal(with_new[without.columns], without)
+    for col in ("crop_surprise", "crop_vs_kfmib", "tmo_gap"):
+        assert col in with_new.columns
