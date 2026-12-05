@@ -166,3 +166,19 @@ def apply_verdicts(ledger: pd.DataFrame, scores: pd.DataFrame,
         elif review == "pass":
             out.at[i, "status"] = "confirmed"
     return out
+
+
+def close_selection(ledger: pd.DataFrame) -> pd.DataFrame:
+    """Reject the ``registered`` rows that failed the selection period: a selection skill is
+    filled in at some claim horizon and none of them is above 0. The note "failed selection" is
+    appended. Rows not run yet (no selection skill) and every other status are left alone."""
+    out = ledger.copy()
+    for i in out.index[out["status"] == "registered"]:
+        claims = CLAIM_HORIZONS.get(out.at[i, "target"], HORIZONS)
+        values = [out.at[i, f"selection_skill_h{h}"] for h in claims]
+        filled = [float(v) for v in values if str(v).strip() not in ("", "nan")]
+        if filled and not any(v > 0 for v in filled):
+            out.at[i, "status"] = "rejected"
+            note = out.at[i, "notes"]
+            out.at[i, "notes"] = f"{note}; failed selection" if note else "failed selection"
+    return out

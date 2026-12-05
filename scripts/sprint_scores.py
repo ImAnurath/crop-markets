@@ -3,7 +3,8 @@
 Reads reports/sprint/{selection,confirmation}/<target>/*.csv, fills the score columns of
 reports/experiments/ledger.csv (skills per period and horizon, Holm-corrected one-sided
 Diebold-Mariano p-values, skill without the best shock period) and sets each scored row's
-status (see hazelnut.forecast.winrule). Prints one table per ledger target.
+status (see hazelnut.forecast.winrule): a registered candidate with no selection skill above 0
+at a claim horizon is rejected ("failed selection"). Prints one table per ledger target.
 
 Usage: python scripts/sprint_scores.py
 """
@@ -26,7 +27,7 @@ from hazelnut.forecast.sprint import (
     read_ledger,
     write_ledger,
 )
-from hazelnut.forecast.winrule import apply_verdicts, evaluate
+from hazelnut.forecast.winrule import apply_verdicts, close_selection, evaluate
 
 
 def _target(ledger_target: str) -> str:
@@ -43,6 +44,7 @@ def score_all(reports: Path = REPORTS) -> pd.DataFrame:
             continue
         scores = evaluate(sel, conf, lt, BASELINES[target])
         ledger = apply_verdicts(ledger, scores, lt)
+    ledger = close_selection(ledger)  # registered rows that failed selection get no confirmation
     write_ledger(ledger, ledger_path(reports))
     return ledger
 

@@ -140,3 +140,40 @@ def test_verdicts():
     assert list(out["status"]) == ["confirmed", "frozen", "rejected"]
     assert out.loc["a", "confirmation_skill_h3"] == "0.0400"
     assert out.loc["a", "p_holm_h3"] == "0.01"
+
+
+# --- close_selection (Wave 2) ---
+
+from hazelnut.forecast.winrule import close_selection  # noqa: E402
+
+
+def _sel_row(method, status, target="t1", skills=("", "", "")):
+    row = {c: "" for c in LEDGER_COLUMNS}
+    row.update(id=f"X-{method}", registered_on="2026-12-05", target=target, method=method,
+               status=status, period_seen_before="no", leakage_review="pending", notes="n")
+    for h, v in zip((1, 3, 6), skills):
+        row[f"selection_skill_h{h}"] = v
+    return row
+
+
+def test_close_selection_rejects_only_registered_failures():
+    ledger = pd.DataFrame([
+        _sel_row("pass", "registered", skills=("-0.1", "0.0200", "-0.3")),
+        _sel_row("fail", "registered", skills=("-0.1", "0.0000", "-0.3")),
+        _sel_row("frozen", "frozen", skills=("-0.1", "-0.1", "-0.1")),
+        _sel_row("confirmed", "confirmed", skills=("-0.1", "-0.1", "-0.1")),
+        _sel_row("not_run", "registered"),
+    ], columns=LEDGER_COLUMNS)
+    out = close_selection(ledger).set_index("method")
+    assert list(out["status"]) == ["registered", "rejected", "frozen", "confirmed", "registered"]
+    assert out.loc["fail", "notes"] == "n; failed selection"
+    assert out.loc["pass", "notes"] == "n"
+
+
+def test_close_selection_uses_claim_horizons():
+    ledger = pd.DataFrame([
+        _sel_row("up_h1_only", "registered", target="t3_up", skills=("0.05", "-0.01", "0.2")),
+        _sel_row("up_h3", "registered", target="t3_up", skills=("-0.05", "0.01", "-0.2")),
+    ], columns=LEDGER_COLUMNS)
+    out = close_selection(ledger).set_index("method")
+    assert list(out["status"]) == ["rejected", "registered"]
