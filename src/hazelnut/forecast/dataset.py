@@ -232,6 +232,7 @@ def crop_surprise_feature(announcements: pd.DataFrame, national: pd.DataFrame,
     - crop_surprise: log(estimate / last season's estimate)
     - crop_vs_kfmib: log(Ministry estimate / KFMİB estimate) for that season, once both are
       known (the later of the two months); NaN without a dated KFMİB figure.
+    - crop_season: the harvest year those two columns belong to (NaN before any).
     """
     nat = {int(y): (float(v), pd.Period(str(vis), "M") + 1)
            for y, v, vis in zip(national["year"], national["estimate_t"],
@@ -254,10 +255,11 @@ def crop_surprise_feature(announcements: pd.DataFrame, national: pd.DataFrame,
         got = _first_dated(kfmib[kfmib["year"].astype(int) == year], "estimate_t")
         if got is not None:
             exporters[year] = got
-    surprise, versus = [], []
+    surprise, versus, seasons = [], [], []
     for m in months:
         y = _current_season(known, m)
         s = v = np.nan
+        seasons.append(np.nan if y is None else float(y))
         if y is not None:
             if y - 1 in est and known[y - 1] <= m:
                 s = float(np.log(est[y] / est[y - 1]))
@@ -265,7 +267,8 @@ def crop_surprise_feature(announcements: pd.DataFrame, national: pd.DataFrame,
                 v = float(np.log(est[y] / exporters[y][0]))
         surprise.append(s)
         versus.append(v)
-    return pd.DataFrame({"crop_surprise": surprise, "crop_vs_kfmib": versus}, index=months)
+    return pd.DataFrame({"crop_surprise": surprise, "crop_vs_kfmib": versus,
+                         "crop_season": seasons}, index=months)
 
 
 TMO_HOLD = 12  # months a TMO price stays current (a season with no purchase has none)

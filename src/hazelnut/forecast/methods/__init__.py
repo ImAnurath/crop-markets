@@ -18,6 +18,7 @@ from hazelnut.forecast.methods.baselines import EmpiricalNaive, Naive, SeasonalN
 from hazelnut.forecast.methods.chronos import ChronosBolt
 from hazelnut.forecast.methods.classifiers import MoveClassifier
 from hazelnut.forecast.methods.combo import MeanForecast, MeanQuantiles
+from hazelnut.forecast.methods.crop import CropSurprise
 from hazelnut.forecast.methods.gbm import Gbm, QuantileGbm
 from hazelnut.forecast.methods.lira import Composed, Renamed, TryDrift
 from hazelnut.forecast.methods.ranges import ConformalEmp, RegimeEmp
@@ -40,6 +41,9 @@ REGISTRY: dict[str, Callable[[], Method]] = {
 # Sprint Wave 2 candidates.
 REGISTRY["combo_mean"] = partial(
     MeanForecast, "combo_mean", [Naive, partial(Sarimax, exog=False), SeasonalNaive])
+REGISTRY["crop_surprise"] = CropSurprise
+REGISTRY["lightgbm_new"] = partial(Gbm, name="lightgbm_new",
+                                   extra=("crop_surprise", "crop_vs_kfmib", "tmo_gap"))
 
 # Range methods: each has ``quantiles(history, inputs, horizons, levels)`` (see intervals.py).
 VOL_WINDOW = 12  # months of 1-month log changes behind the volatility scaling

@@ -32,15 +32,18 @@ PARAMS = dict(
 
 
 class Gbm:
-    """``crop_col`` picks the crop input: the Giresun estimate (default) or nat_crop_change."""
+    """``crop_col`` picks the crop input: the Giresun estimate (default) or nat_crop_change.
+    ``extra`` adds input columns as features (lightgbm_new)."""
 
-    def __init__(self, crop_col: str = "crop_change", name: str = "lightgbm"):
+    def __init__(self, crop_col: str = "crop_change", name: str = "lightgbm",
+                 extra: Sequence[str] = ()):
         self.crop_col = crop_col
+        self.extra = tuple(extra)
         self.name = name
         self.models: dict[int, LGBMRegressor] = {}  # the last fitted model per horizon
 
     def forecast(self, history: pd.Series, inputs: pd.DataFrame, horizons: Sequence[int]):
-        features = make_features(history, inputs, self.crop_col)
+        features = make_features(history, inputs, self.crop_col, self.extra)
         last_price = float(history.dropna().iloc[-1])
         origin_row = features.iloc[[-1]]
         out: dict[int, float | None] = {}

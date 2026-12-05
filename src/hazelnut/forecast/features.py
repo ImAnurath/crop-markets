@@ -7,6 +7,8 @@ never contains anything that was unknown at the end of month t.
 
 from __future__ import annotations
 
+from collections.abc import Sequence
+
 import numpy as np
 import pandas as pd
 
@@ -28,12 +30,14 @@ FEATURES = [
 
 
 def make_features(
-    history: pd.Series, inputs: pd.DataFrame, crop_col: str = "crop_change"
+    history: pd.Series, inputs: pd.DataFrame, crop_col: str = "crop_change",
+    extra: Sequence[str] = (),
 ) -> pd.DataFrame:
     """One row per month of ``history``. NaN where a lag reaches before the data.
 
     The ``crop_change`` feature is taken from the inputs column ``crop_col`` (the Giresun
-    estimate by default, or ``nat_crop_change`` for the national estimate).
+    estimate by default, or ``nat_crop_change`` for the national estimate). ``extra`` input
+    columns are appended as they are (a missing one raises KeyError).
     """
     idx = history.index
     inp = inputs.reindex(idx)
@@ -60,7 +64,9 @@ def make_features(
         },
         index=idx,
     )
-    return f[FEATURES]
+    for col in extra:
+        f[col] = inp[col]
+    return f[FEATURES + list(extra)]
 
 
 def training_set(
