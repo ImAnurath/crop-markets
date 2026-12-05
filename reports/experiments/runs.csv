@@ -30,3 +30,7 @@ run_on,target,period,method,rows,forced,commit
 2026-12-05,t2,selection,composed_fx_combo,350,False,38cb34ef5d9d
 2026-12-05,t4,selection,conformal_emp,350,False,4e5c23d7e8c4
 2026-12-05,t4,selection,regime_emp,350,False,4e5c23d7e8c4
+2026-12-05,t3,selection,logistic,350,False,8111dbdd5017
+2026-12-05,t3,selection,lightgbm_clf,350,False,8111dbdd5017
+2026-12-05,t3,selection,vol_normal,350,False,8111dbdd5017
+2026-12-05,t3,selection,calendar_rate,350,False,8111dbdd5017
