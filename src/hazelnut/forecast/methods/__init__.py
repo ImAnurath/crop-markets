@@ -16,6 +16,7 @@ from hazelnut.forecast.backtest import Method
 from hazelnut.forecast.moves import BaseRate
 from hazelnut.forecast.methods.baselines import EmpiricalNaive, Naive, SeasonalNaive
 from hazelnut.forecast.methods.chronos import ChronosBolt
+from hazelnut.forecast.methods.combo import MeanForecast, MeanQuantiles
 from hazelnut.forecast.methods.gbm import Gbm, QuantileGbm
 from hazelnut.forecast.methods.lira import Composed, Renamed, TryDrift
 from hazelnut.forecast.methods.sarimax import Sarimax
@@ -34,6 +35,9 @@ REGISTRY: dict[str, Callable[[], Method]] = {
     "season_reg_nat": partial(SeasonRegression, crop_col="nat_crop_change", name="season_reg_nat"),
     "lightgbm_nat": partial(Gbm, crop_col="nat_crop_change", name="lightgbm_nat"),
 }
+# Sprint Wave 2 candidates.
+REGISTRY["combo_mean"] = partial(
+    MeanForecast, "combo_mean", [Naive, partial(Sarimax, exog=False), SeasonalNaive])
 
 # Range methods: each has ``quantiles(history, inputs, horizons, levels)`` (see intervals.py).
 VOL_WINDOW = 12  # months of 1-month log changes behind the volatility scaling
@@ -44,6 +48,9 @@ QUANTILE_REGISTRY: dict[str, Callable[[], object]] = {
     "sarima": partial(Sarimax, exog=False),
     "chronos": ChronosBolt,
     "lightgbm_q": QuantileGbm,
+    # Sprint Wave 2 candidates.
+    "emp_sarima_avg": partial(MeanQuantiles, "emp_sarima_avg",
+                              [EmpiricalNaive, partial(Sarimax, exog=False)]),
 }
 
 TRY_REGISTRY: dict[str, Callable[[], Method]] = {
@@ -58,6 +65,9 @@ TRY_REGISTRY: dict[str, Callable[[], Method]] = {
     "composed_fx_infl": partial(Composed, "infl"),
     "try_sarima": lambda: Renamed(Sarimax(exog=False), "try_sarima"),
     "try_lightgbm": lambda: Renamed(Gbm(), "try_lightgbm"),
+    # Sprint Wave 2 candidate.
+    "composed_fx_combo": partial(MeanForecast, "composed_fx_combo",
+                                 [partial(Composed, "drift", 36), partial(Composed, "infl")]),
 }
 
 MOVE_REGISTRY: dict[str, Callable[[], object]] = {
