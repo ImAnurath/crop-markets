@@ -50,3 +50,55 @@ def test_confirmation_ran_once_per_method_unless_forced():
     conf = runs[runs["period"] == "confirmation"]
     for (target, method), g in conf.groupby(["target", "method"], sort=False):
         assert list(g["forced"]) == ["False"] + ["True"] * (len(g) - 1), (target, method)
+
+
+# --- register (Wave 2) ---
+
+import pandas as pd  # noqa: E402
+import pytest  # noqa: E402
+
+from hazelnut.forecast.sprint import register  # noqa: E402
+
+DAY = date(2026, 12, 5)
+
+
+def _empty():
+    return pd.DataFrame(columns=LEDGER_COLUMNS)
+
+
+def test_register_adds_a_pending_row():
+    out = register(_empty(), id="T1-01", target="t1", method="combo_mean", hypothesis="h",
+                   source="s", seen_before=True, today=DAY)
+    assert len(out) == 1
+    row = out.iloc[0]
+    assert (row["id"], row["target"], row["method"]) == ("T1-01", "t1", "combo_mean")
+    assert row["status"] == "registered"
+    assert row["leakage_review"] == "pending"
+    assert row["period_seen_before"] == "yes"
+    assert row["registered_on"] == "2026-12-05"
+    assert list(out.columns) == LEDGER_COLUMNS
+
+
+def test_register_t3_adds_up_and_down_rows():
+    out = register(_empty(), id="01", target="t3", method="logistic", hypothesis="h",
+                   source="s", seen_before=False, today=DAY)
+    assert list(out["id"]) == ["T3U-01", "T3D-01"]
+    assert list(out["target"]) == ["t3_up", "t3_down"]
+    assert set(out["period_seen_before"]) == {"no"}
+
+
+def test_register_refuses_duplicates():
+    one = register(_empty(), id="T1-01", target="t1", method="a", hypothesis="h", source="s",
+                   seen_before=False, today=DAY)
+    with pytest.raises(ValueError):
+        register(one, id="T1-01", target="t1", method="b", hypothesis="h", source="s",
+                 seen_before=False, today=DAY)
+    with pytest.raises(ValueError):
+        register(one, id="T1-02", target="t1", method="a", hypothesis="h", source="s",
+                 seen_before=False, today=DAY)
+
+
+def test_register_refuses_unknown_target():
+    with pytest.raises(ValueError):
+        register(_empty(), id="T5-01", target="t5", method="a", hypothesis="h", source="s",
+                 seen_before=False, today=DAY)

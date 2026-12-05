@@ -106,6 +106,33 @@ def write_ledger(ledger: pd.DataFrame, path: Path) -> None:
     ledger[LEDGER_COLUMNS].to_csv(path, index=False)
 
 
+def register(ledger: pd.DataFrame, *, id: str, target: str, method: str, hypothesis: str,
+             source: str, seen_before: bool, today: date) -> pd.DataFrame:
+    """The ledger with a new candidate added as ``registered`` with a pending leakage review.
+    For t3, ``id`` is the number part and two rows are added (``T3U-<id>``/t3_up and
+    ``T3D-<id>``/t3_down); otherwise it is the full id. Raises ``ValueError`` on an unknown
+    target, an id already used, or a (ledger target, method) pair already registered."""
+    if target not in TARGETS:
+        raise ValueError(f"unknown target {target!r}")
+    if target == "t3":
+        pairs = [(f"T3U-{id}", "t3_up"), (f"T3D-{id}", "t3_down")]
+    else:
+        pairs = [(id, target)]
+    rows = []
+    for row_id, lt in pairs:
+        if (ledger["id"] == row_id).any():
+            raise ValueError(f"id {row_id} is already in the ledger")
+        if ((ledger["target"] == lt) & (ledger["method"] == method)).any():
+            raise ValueError(f"{lt}/{method} is already in the ledger")
+        row = {c: "" for c in LEDGER_COLUMNS}
+        row.update(id=row_id, registered_on=today.isoformat(), target=lt, hypothesis=hypothesis,
+                   source=source, method=method, status="registered",
+                   period_seen_before="yes" if seen_before else "no", leakage_review="pending")
+        rows.append(row)
+    new = pd.DataFrame(rows, columns=LEDGER_COLUMNS)
+    return pd.concat([ledger[LEDGER_COLUMNS], new], ignore_index=True) if len(ledger) else new
+
+
 def read_runs(path: Path) -> pd.DataFrame:
     return _read_strings(path, RUN_COLUMNS)
 
