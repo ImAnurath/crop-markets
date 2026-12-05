@@ -177,3 +177,15 @@ def test_close_selection_uses_claim_horizons():
     ], columns=LEDGER_COLUMNS)
     out = close_selection(ledger).set_index("method")
     assert list(out["status"]) == ["rejected", "registered"]
+
+
+def test_a_rejected_row_stays_rejected():
+    row = _ledger_row("a", "pass")
+    row["status"] = "rejected"
+    ledger = pd.DataFrame([row], columns=LEDGER_COLUMNS)
+    good = {f"{k}_h{h}": v for h in (1, 3, 6) for k, v in (
+        ("selection_skill", 0.05), ("confirmation_skill", 0.04), ("p_holm", 0.01),
+        ("skill_without_best_shock", 0.02))}
+    out = apply_verdicts(ledger, pd.DataFrame([good], index=["a"]), "t1")
+    assert out.iloc[0]["status"] == "rejected"
+    assert out.iloc[0]["confirmation_skill_h3"] == "0.0400"

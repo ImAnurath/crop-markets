@@ -151,7 +151,8 @@ def apply_verdicts(ledger: pd.DataFrame, scores: pd.DataFrame,
                    ledger_target: str) -> pd.DataFrame:
     """Write the scores into the ledger rows of ``ledger_target`` and set their status:
     confirmed (a claim horizon passes rules 1-4 and the leakage review passed), rejected (no
-    claim horizon passes rules 1-4, or the review failed), otherwise unchanged."""
+    claim horizon passes rules 1-4, or the review failed), otherwise unchanged. A row already
+    rejected stays rejected (its scores are still filled in)."""
     out = ledger.copy()
     claims = CLAIM_HORIZONS[ledger_target]
     for i in out.index[(out["target"] == ledger_target) & out["method"].isin(scores.index)]:
@@ -160,6 +161,8 @@ def apply_verdicts(ledger: pd.DataFrame, scores: pd.DataFrame,
             out.at[i, col] = _fmt(col, s[col])
         if all(np.isnan(s[f"confirmation_skill_h{h}"]) for h in claims):
             continue  # not scored on confirmation yet
+        if out.at[i, "status"] == "rejected":
+            continue  # e.g. the t3 direction that failed selection: the rejection stands
         review = out.at[i, "leakage_review"]
         if review == "fail" or not any(_passes(s, h) for h in claims):
             out.at[i, "status"] = "rejected"

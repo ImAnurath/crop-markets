@@ -215,16 +215,23 @@ def check_can_run(ledger: pd.DataFrame, runs: pd.DataFrame, target: str, period:
     1. Every method but the target's baseline needs one ledger row per ledger target,
        registered on or before ``today``.
     2. Confirmation: each of those rows is frozen, and its leakage review passed unless the
-       period was seen before the sprint.
+       period was seen before the sprint. For t3, a direction already rejected is skipped
+       when the other one is frozen.
     3. Confirmation: only once per (target, method) unless forced.
     """
     if method != BASELINES[target]:
+        found = {}
         for lt in ledger_targets(target):
             rows = ledger[(ledger["target"] == lt) & (ledger["method"] == method)]
             if len(rows) != 1:
                 raise SprintRefusal(f"{lt}/{method} is not in the experiment log "
                                     f"({len(rows)} rows; register it before running)")
-            row = rows.iloc[0]
+            found[lt] = rows.iloc[0]
+        # t3: a direction already rejected (failed selection) is skipped on confirmation, as
+        # long as the other one is frozen; its rejection stands whatever the run shows.
+        if period == "confirmation" and any(r["status"] == "frozen" for r in found.values()):
+            found = {lt: r for lt, r in found.items() if r["status"] != "rejected"}
+        for lt, row in found.items():
             if date.fromisoformat(row["registered_on"]) > today:
                 raise SprintRefusal(f"{lt}/{method} was registered after {today}")
             if period == "confirmation":

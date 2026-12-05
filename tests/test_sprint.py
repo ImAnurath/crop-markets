@@ -107,3 +107,30 @@ def test_runs_round_trip(tmp_path):
     assert list(runs.columns) == RUN_COLUMNS
     assert list(runs["forced"]) == ["False", "True"]
     assert list(runs["run_on"]) == ["2026-12-03", "2026-12-03"]
+
+
+def _t3(up_status, down_status):
+    rows = [{c: "" for c in LEDGER_COLUMNS} for _ in range(2)]
+    for row, lt, status in zip(rows, ("t3_up", "t3_down"), (up_status, down_status)):
+        row.update(target=lt, method="vol", registered_on="2026-12-01", status=status,
+                   leakage_review="pass" if status == "frozen" else "pending",
+                   period_seen_before="no")
+    return pd.DataFrame(rows, columns=LEDGER_COLUMNS)
+
+
+@pytest.mark.parametrize("up,down,error", [
+    ("frozen", "rejected", None),  # one direction passed selection: its confirmation runs
+    ("rejected", "frozen", None),
+    ("frozen", "registered", "not frozen"),  # the other one is still undecided
+    ("rejected", "rejected", "not frozen"),
+])
+def test_t3_confirmation_needs_one_frozen_direction_and_no_open_one(up, down, error):
+    def call():
+        return check_can_run(_t3(up, down), _runs(), "t3", "confirmation", "vol", today=D,
+                             force=False)
+
+    if error:
+        with pytest.raises(SprintRefusal, match=error):
+            call()
+    else:
+        assert call() is False
