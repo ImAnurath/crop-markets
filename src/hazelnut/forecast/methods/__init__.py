@@ -16,6 +16,7 @@ from hazelnut.forecast.backtest import Method
 from hazelnut.forecast.moves import BaseRate
 from hazelnut.forecast.methods.baselines import EmpiricalNaive, Naive, SeasonalNaive
 from hazelnut.forecast.methods.chronos import ChronosBolt
+from hazelnut.forecast.methods.classifiers import MoveClassifier
 from hazelnut.forecast.methods.combo import MeanForecast, MeanQuantiles
 from hazelnut.forecast.methods.gbm import Gbm, QuantileGbm
 from hazelnut.forecast.methods.lira import Composed, Renamed, TryDrift
@@ -75,4 +76,7 @@ TRY_REGISTRY: dict[str, Callable[[], Method]] = {
 
 MOVE_REGISTRY: dict[str, Callable[[], object]] = {
     "base_rate": BaseRate,
+    # Sprint Wave 2 candidates.
+    "logistic": partial(MoveClassifier, "logistic", "logistic"),
+    "lightgbm_clf": partial(MoveClassifier, "lightgbm", "lightgbm_clf"),
 }
