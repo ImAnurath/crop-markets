@@ -41,3 +41,4 @@ run_on,target,period,method,rows,forced,commit
 2026-12-05,t3,confirmation,vol_normal,351,False,8591db7903f7
 2026-12-05,t3,confirmation,calendar_rate,351,False,8591db7903f7
 2026-12-05,t2,confirmation,composed_fx_combo,351,False,74cb3a642ee2
+2026-12-07,t4,confirmation,emp_sarima_avg,351,False,14e1dd6029ed
