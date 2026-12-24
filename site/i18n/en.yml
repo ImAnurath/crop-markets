@@ -93,6 +93,18 @@ crop:
     country: "Turkey"
     # The local currency's label in the overview's price tile ("Price, TL").
     local_name: "TL"
+  wheat:
+    name: "Wheat + flour"
+    country: "Turkey"
+    local_name: "TL"
+  olive-oil:
+    name: "Olive oil"
+    country: "Turkey"
+    local_name: "TL"
+  sunflower:
+    name: "Sunflower"
+    country: "Turkey"
+    local_name: "TL"
 
 overview:
   eyebrow: "Crops / {crop} / {exchanges}"

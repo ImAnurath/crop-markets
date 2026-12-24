@@ -84,6 +84,19 @@ crop:
     name: "Fındık"
     country: "Türkiye"
     local_name: "TL"
+  wheat:
+    name: "Buğday + un"
+    country: "Türkiye"
+    local_name: "TL"
+  olive-oil:
+    name: "Zeytinyağı"
+    country: "Türkiye"
+    local_name: "TL"
+  sunflower:
+    name: "Ayçiçeği"
+    country: "Türkiye"
+    local_name: "TL"
+
 overview:
   eyebrow: "Ürünler / {crop} / {exchanges}"
   market_eyebrow: "Bu ayki piyasa"

@@ -6,7 +6,7 @@ Each output is built fresh when its source tables are present and its builder su
 Otherwise the last good file in ``out_dir`` is kept and marked ``stale`` in the manifest.
 An output whose row count falls more than ``MAX_ROW_DROP`` below the previous build's counts
 as failed (a partial source download), so it falls back the same way.
-If a core output cannot be built fresh, ``SiteDataError`` is raised before any file is touched.
+If a core output (the module's ``CORE_OUTPUTS``) cannot be built fresh, ``SiteDataError`` is raised before any file is touched.
 """
 
 from __future__ import annotations
@@ -26,10 +26,10 @@ from hazelnut.forecast.dataset import DATA_DIR as INTERIM_DIR
 from hazelnut.forecast.dataset import MANUAL_DIR
 from hazelnut.forecast.intervals import LEVELS, column
 from hazelnut.forecast.methods.baselines import EmpiricalNaive
+from hazelnut.ingest.store import STORE
 from hazelnut.site.config import CropConfig, LocalCurrency
 from hazelnut.site.crops import crop_module
 
-CORE_OUTPUTS = ("prices_monthly", "price_range", "stats")
 HORIZONS = (1, 3, 6)
 MAX_ROW_DROP = 0.10  # a fresh output this much smaller than the last build is treated as failed
 
@@ -39,9 +39,11 @@ class SiteDataError(Exception):
 
 
 def load_interim_tables(
-    crop: CropConfig, interim_dir: Path = INTERIM_DIR, manual_dir: Path = MANUAL_DIR
+    crop: CropConfig, interim_dir: Path = INTERIM_DIR, manual_dir: Path = MANUAL_DIR,
+    store_dir: Path = STORE,
 ) -> dict[str, pd.DataFrame]:
-    """Read every input table of the crop (its ``INPUT_FILES``) that exists and parses; never raises."""
+    """Read every input table of the crop (its ``INPUT_FILES``, and the history store if its module
+    has ``load_store``) that exists and parses; never raises."""
     folders = {"interim": Path(interim_dir), "manual": Path(manual_dir)}
     files = {key: folders[folder] / name for key, (folder, name) in crop_module(crop.slug).INPUT_FILES.items()}
     tables: dict[str, pd.DataFrame] = {}
@@ -51,6 +53,12 @@ def load_interim_tables(
                 tables[key] = pd.read_csv(path)
         except Exception:
             continue
+    load_store = getattr(crop_module(crop.slug), "load_store", None)
+    if load_store:
+        try:
+            tables.update(load_store(crop.slug, store_dir))
+        except Exception as exc:
+            print(f"{crop.slug}: cannot read the store: {type(exc).__name__}: {exc}")
     return tables
 
 
@@ -185,6 +193,7 @@ def write_site_data(
     frames: dict[str, pd.DataFrame] = {}
     errors: dict[str, str] = {}
     stats: dict | None = None
+    core = mod.CORE_OUTPUTS
 
     for name, (builder, needs) in builders.items():
         missing = [k for k in needs if k not in tables]
@@ -196,18 +205,20 @@ def write_site_data(
             errors[name] = f"{type(exc).__name__}: {exc}"
 
     if "prices_monthly" in frames:
+        if "price_range" in core:
+            try:
+                frames["price_range"] = price_range(frames["prices_monthly"], crop.local_currency.column)
+            except Exception as exc:
+                errors["price_range"] = f"{type(exc).__name__}: {exc}"
         try:
-            frames["price_range"] = price_range(frames["prices_monthly"], crop.local_currency.column)
-        except Exception as exc:
-            errors["price_range"] = f"{type(exc).__name__}: {exc}"
-        try:
-            stats = stat_strip(frames["prices_monthly"], frames.get("crop_by_year"),
+            crop_table = frames.get(getattr(mod, "STATS_CROP_TABLE", "crop_by_year"))
+            stats = stat_strip(frames["prices_monthly"], crop_table,
                                local=crop.local_currency, crop_col=getattr(mod, "STATS_CROP_COL", None))
         except Exception as exc:
             errors["stats"] = f"{type(exc).__name__}: {exc}"
     else:
-        errors.setdefault("price_range", "prices_monthly unavailable")
-        errors.setdefault("stats", "prices_monthly unavailable")
+        for name in core:
+            errors.setdefault(name, "prices_monthly unavailable")
 
     for name in list(frames):
         drop = _row_drop(prev.get(name), len(frames[name]))
@@ -215,7 +226,7 @@ def write_site_data(
             errors[name] = drop
             del frames[name]
 
-    failed = [n for n in CORE_OUTPUTS if n in errors or (n != "stats" and n not in frames)]
+    failed = [n for n in core if n in errors or (n != "stats" and n not in frames)]
     if failed or stats is None:
         raise SiteDataError(
             "core outputs failed: "
@@ -233,6 +244,10 @@ def write_site_data(
             entries[name] = {"as_of": _as_of(name, df, tables, getattr(mod, "AS_OF", {})), "rows": int(len(df)), "stale": False}
         (tmp / "stats.json").write_text(json.dumps(stats, indent=2, allow_nan=False), encoding="utf-8")
         written.append("stats.json")
+        if hasattr(mod, "quality"):
+            text = json.dumps(mod.quality(tables), indent=2, allow_nan=False)
+            (tmp / "quality.json").write_text(text, encoding="utf-8")
+            written.append("quality.json")
         entries["stats"] = {"as_of": stats["as_of"], "rows": 1, "stale": False}
         for name in builders:
             if name not in entries:

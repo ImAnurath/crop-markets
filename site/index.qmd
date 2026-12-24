@@ -7,7 +7,7 @@ description-tr: "İhraç ürünleri için fiyatlar, ihracat, hasat miktarları v
 
 ```{python}
 from hazelnut.site import page_helpers as ph
-from hazelnut.site.config import SITE_DIR, load_crops
+from hazelnut.site.config import SITE_DIR, live_crops
 ```
 
 ::: {.home}
@@ -48,6 +48,6 @@ Borsa fiyatları, ihracat, hasat miktarları ve hava durumu; her hafta kamuya a�
 :::
 
 ```{python}
-ph.raw_html(ph.crop_cards_html(load_crops(), data_dir=SITE_DIR / "data"))
+ph.raw_html(ph.crop_cards_html(live_crops(), data_dir=SITE_DIR / "data"))
 ```
 :::

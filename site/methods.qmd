@@ -9,11 +9,11 @@ description-tr: "Bu sitedeki sayıların nasıl üretildiği: tahmin terimlerini
 from hazelnut.site import i18n
 from hazelnut.site import page_helpers as ph
 from hazelnut.site import validate
-from hazelnut.site.config import SITE_DIR, load_crops
+from hazelnut.site.config import SITE_DIR, live_crops
 from hazelnut.site.crops import crop_module
 from hazelnut.site.i18n import t
 
-crops = load_crops()
+crops = live_crops()
 first_month = ph.month_label(str(validate.FIRST_CONTIGUOUS))
 max_lag = validate.MAX_LAG_MONTHS
 holdout_text = ph.holdout_glossary_sentence(

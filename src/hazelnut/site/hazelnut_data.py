@@ -21,6 +21,7 @@ from hazelnut.forecast.dataset import (
     target_series,
     target_series_try,
 )
+from hazelnut.site import seasons
 from hazelnut.site.config import REPO_ROOT
 from hazelnut.site.i18n import has as i18n_has
 from hazelnut.site.i18n import t
@@ -35,6 +36,8 @@ INPUT_FILES: dict[str, tuple[str, str]] = {
     "ordu_daily": ("interim", ORDU_FILE),
     "national_crop": ("manual", NATIONAL_CROP_FILE),
 }
+# Outputs the build cannot do without.
+CORE_OUTPUTS = ("prices_monthly", "price_range", "stats")
 # prices_monthly columns the validation gate checks for gaps and non-positive values.
 PRICE_COLUMNS = ("usd_kg", "try_kg", "usd_try")
 # crop_by_year column the stat strip shows as the crop estimate: Giresun exchange's estimate.
@@ -50,20 +53,19 @@ CROP_CHECK_METHODS = {
 }
 
 
+SEASON_START = 9  # September
+
+
 def season_label(month: pd.Period) -> str:
-    return _label_of_start(month.year if month.month >= 9 else month.year - 1)
+    return seasons.season_label(month, SEASON_START)
 
 
 def _season_start(months: pd.PeriodIndex) -> np.ndarray:
-    return np.where(np.asarray(months.month) >= 9, np.asarray(months.year), np.asarray(months.year) - 1)
-
-
-def _label_of_start(start: int) -> str:
-    return f"{start}/{(start + 1) % 100:02d}"
+    return seasons.season_start(months, SEASON_START)
 
 
 def _seasons(months: pd.PeriodIndex) -> list[str]:
-    return [_label_of_start(int(s)) for s in _season_start(months)]
+    return seasons.season_labels(months, SEASON_START)
 
 
 def prices_monthly(tables: dict[str, pd.DataFrame]) -> pd.DataFrame:
@@ -158,7 +160,7 @@ def crop_by_year(tables: dict[str, pd.DataFrame]) -> pd.DataFrame:
     return pd.DataFrame(
         {
             "year": years.to_numpy(),
-            "season": [_label_of_start(int(y)) for y in years],
+            "season": [seasons.label_of_start(int(y)) for y in years],
             "giresun_estimate_t": crop["estimate_t"].astype(float).to_numpy(),
             "giresun_registered_t": crop["registered_t"].astype(float).to_numpy(),
             "national_estimate_t": national.to_numpy(),

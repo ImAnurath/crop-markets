@@ -1,0 +1,99 @@
+import importlib.util
+import json
+from datetime import date
+from pathlib import Path
+
+import pandas as pd
+import pytest
+
+from hazelnut.site.config import load_crops
+from hazelnut.site.validate import validate_site_data
+
+SCRIPT = Path(__file__).resolve().parents[2] / "scripts" / "build_site_data.py"
+
+
+def published(tmp_path, slug, last, missing=(), mom=0.01):
+    """A crop's site data with a price every month from 2005 except `missing`."""
+    out = tmp_path / slug
+    out.mkdir(parents=True)
+    months = pd.period_range("2005-01", last, freq="M").astype(str)
+    df = pd.DataFrame({"month": months, "try_kg": 10.0, "usd_kg": 1.0, "eur_kg": 0.9})
+    df.loc[df["month"].isin(missing), ["try_kg", "usd_kg", "eur_kg"]] = float("nan")
+    df.to_csv(out / "prices_monthly.csv", index=False)
+    (out / "stats.json").write_text(json.dumps({"as_of": last, "usd_kg": 1.0, "usd_mom": mom, "try_mom": mom}))
+    (out / "manifest.json").write_text(json.dumps(
+        {"as_of": last, "outputs": {"prices_monthly": {}, "stats": {}}}))
+    return out
+
+
+def problems(tmp_path, slug, last="2020-12", today=date(2021, 1, 10), **kwargs):
+    return validate_site_data(load_crops()[slug], published(tmp_path, slug, last, **kwargs), today)
+
+
+@pytest.mark.parametrize("slug, month, allowed", [
+    ("sunflower", "2020-06", True), ("sunflower", "2020-10", False), ("wheat", "2020-06", False)])
+def test_missing_month_allowed_only_in_gap_months(tmp_path, slug, month, allowed):
+    found = problems(tmp_path, slug, missing=[month])
+    assert (found == []) if allowed else any(month in p for p in found)
+
+
+@pytest.mark.parametrize("month, allowed", [("2014-06", True), ("2014-07", False)])
+def test_olive_gap_before_2014_07_is_allowed(tmp_path, month, allowed):
+    assert (problems(tmp_path, "olive-oil", missing=[month]) == []) == allowed
+
+
+def test_a_negative_price_is_never_an_allowed_gap(tmp_path):
+    out = published(tmp_path, "sunflower", "2020-12")
+    df = pd.read_csv(out / "prices_monthly.csv")
+    df.loc[df["month"] == "2020-06", "usd_kg"] = -1.0
+    df.to_csv(out / "prices_monthly.csv", index=False)
+    assert validate_site_data(load_crops()["sunflower"], out, date(2021, 1, 10))
+
+
+def test_sunflower_in_july_with_last_price_in_march_passes(tmp_path):
+    assert problems(tmp_path, "sunflower", last="2026-03", today=date(2026, 7, 6)) == []
+
+
+def test_first_price_after_the_off_season_has_no_monthly_change(tmp_path):
+    assert problems(tmp_path / "a", "sunflower", last="2020-08", today=date(2020, 9, 1), mom=None) == []
+    assert problems(tmp_path / "b", "wheat", last="2020-08", today=date(2020, 9, 1), mom=None)
+
+
+# --- the script: one crop's failure must not take the others down ---
+
+@pytest.fixture
+def script(monkeypatch):
+    spec = importlib.util.spec_from_file_location("build_site_data", SCRIPT)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    monkeypatch.delenv("GITHUB_STEP_SUMMARY", raising=False)
+    return mod
+
+
+def run(script, tmp_path, slug, today):
+    empty = tmp_path / "empty"
+    empty.mkdir(exist_ok=True)
+    return script.main(["--crop", slug, "--interim", str(empty), "--manual", str(empty), "--store", str(empty),
+                        "--out", str(tmp_path), "--today", today])
+
+
+def test_failed_new_crop_keeps_its_files_and_exit_is_0(script, tmp_path, capsys):
+    out = published(tmp_path, "wheat", "2020-12")
+    before = {p.name: p.read_bytes() for p in out.iterdir()}
+    assert run(script, tmp_path, "wheat", "2021-01-10") == 0
+    assert {p.name: p.read_bytes() for p in out.iterdir()} == before
+    assert "::warning::wheat" in capsys.readouterr().out
+
+
+def test_failed_hazelnut_gate_exits_1(script, tmp_path):
+    published(tmp_path, "hazelnut", "2020-12")
+    assert run(script, tmp_path, "hazelnut", "2021-01-10") == 1
+
+
+def test_crop_past_its_lag_exits_1(script, tmp_path):
+    published(tmp_path, "wheat", "2020-08")
+    assert run(script, tmp_path, "wheat", "2021-01-10") == 1
+
+
+def test_new_crop_that_was_never_published_exits_1(script, tmp_path):
+    assert run(script, tmp_path, "wheat", "2021-01-10") == 1

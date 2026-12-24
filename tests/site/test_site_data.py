@@ -5,9 +5,8 @@ import pandas as pd
 import pytest
 
 from hazelnut.site.config import CropConfig, LocalCurrency
-from hazelnut.site.hazelnut_data import BUILDERS, crop_by_year, prices_monthly
+from hazelnut.site.hazelnut_data import BUILDERS, CORE_OUTPUTS, crop_by_year, prices_monthly
 from hazelnut.site.site_data import (
-    CORE_OUTPUTS,
     SiteDataError,
     load_interim_tables,
     price_range,

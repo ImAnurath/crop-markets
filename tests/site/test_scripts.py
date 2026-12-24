@@ -43,7 +43,7 @@ def dirs(tiny_tables, tmp_path):
 
 def _argv(dirs, *extra):
     interim, manual, out, backtest = dirs
-    return ["--interim", str(interim), "--manual", str(manual), "--out", str(out),
+    return ["--crop", "hazelnut", "--interim", str(interim), "--manual", str(manual), "--out", str(out),
             "--backtest", str(backtest), "--today", "2008-02-15", *extra]
 
 
@@ -195,6 +195,7 @@ def test_second_crop_uses_its_own_columns_and_gets_no_results(build_site_data, d
         BUILDERS={"prices_monthly": (prices, ("giresun_price",))},
         INPUT_FILES={"giresun_price": hd.INPUT_FILES["giresun_price"]},
         PRICE_COLUMNS=("usd_kg", "inr_kg", "usd_inr"),
+        CORE_OUTPUTS=("prices_monthly", "price_range", "stats"),
     )
     crop = CropConfig("pepper", "Pepper", "India", (), (), (), ("usd",), LocalCurrency("Rs", "inr_kg"))
     monkeypatch.setitem(crops.CROP_MODULES, "pepper", module)
