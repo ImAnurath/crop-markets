@@ -78,8 +78,8 @@ def test_explorer_config_is_json_ready():
 
 def test_hazelnut_explorer_sheets_cover_every_exchange():
     crop = load_crops()["hazelnut"]
-    assert set(hazelnut_data.EXPLORER_SHEETS) == set(crop.exchanges)
-    assert set(hazelnut_data.EXPLORER_SHEETS.values()) <= set(hazelnut_data.WORKBOOK_SHEETS)
+    assert set(hazelnut_data.explorer_sheets()) == set(crop.exchanges)
+    assert set(hazelnut_data.explorer_sheets().values()) <= set(hazelnut_data.workbook_sheets())
 
 
 # The explorer's interface text: every string the OJS cells show reaches them through
@@ -164,8 +164,8 @@ def test_explorer_config_in_turkish_has_no_english_leftovers(turkish):
 
     mod = importlib.reload(hazelnut_data)  # the crop module reads its words on import
     try:
-        cfg = ph.explorer_config(load_crops()["hazelnut"], mod.WORKBOOK_SHEETS,
-                                 mod.EXPLORER_SHEETS, mod.WORKBOOK_SOURCES, "../data/hazelnut")
+        cfg = ph.explorer_config(load_crops()["hazelnut"], mod.workbook_sheets(),
+                                 mod.explorer_sheets(), mod.workbook_sources(), "../data/hazelnut")
     finally:
         i18n.LANG = "en"
         importlib.reload(hazelnut_data)
@@ -260,11 +260,11 @@ def test_sources_table_html_links_each_provider_with_its_terms():
 
 
 def test_hazelnut_sources_credit_every_required_provider_with_known_terms():
-    names = [s[0] for s in hazelnut_data.WORKBOOK_SOURCES]
+    names = [s[0] for s in hazelnut_data.workbook_sources()]
     for want in ("UN Comtrade", "FAOSTAT", "TOBB", "Giresun Commodity Exchange",
                  "Ordu Commodity Exchange", "Open-Meteo", "ECB", "OECD"):
         assert want in names
-    terms = {s[0]: s[3] for s in hazelnut_data.WORKBOOK_SOURCES}
+    terms = {s[0]: s[3] for s in hazelnut_data.workbook_sources()}
     for cc in ("Open-Meteo", "FAOSTAT", "OECD"):
         assert terms[cc] == "CC BY 4.0"
     for other in ("UN Comtrade", "TOBB", "Giresun Commodity Exchange", "Ordu Commodity Exchange"):

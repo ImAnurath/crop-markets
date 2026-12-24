@@ -2,13 +2,9 @@ Skip to main content
 [aria-label] Site
 Crop Markets
 [aria-label] Toggle navigation
-Overview
-Dashboard
-Analyses
-Data explorer
+Crops
 Methods
 Downloads
-Excel
 [title] Toggle dark mode
 [aria-label] Toggle dark mode
 Methods
@@ -75,7 +71,6 @@ Hazelnut
 What the forecast tests found
 Development period, walk-forward in USD, 231 to 236 forecasts per horizon: None beat naive at any horizon; the closest lost by 2% to 3%.
 Holdout, October 2024 to September 2026: 24 forecasts per horizon, scored once, never tuned on. No method beat naive at every horizon; 5 of 18 scores came in under 1, each from a method that lost at another horizon.
-A harvest's crop estimate is used only from August of that year, when it is normally out; moving every estimate a month later changed the error ratios by at most 0.03, so the rule shows no sign of a leak.
 The 80% range from past price moves held 82% to 84% of the time in the backtest, at 1, 3 and 6 months ahead.
 Hazelnut forecasting analysis: every table behind these lines.
 Weekly refresh
@@ -92,4 +87,3 @@ Data as of <month> · refreshed weekly
 The month is the latest month of the crop's exchange price series.
 If a table is running on an older copy because its source failed, the stamp adds "(some sources from <month>)", naming the oldest such month, or "(some sources unavailable)" if a table has no earlier copy yet. The workbook's README sheet lists each stale table and its date.
 Crop Markets · data refreshed weekly from public sources · Sources and credits
-Hero photo: Zeynel Cebeci, CC BY-SA 4.0, via Wikimedia Commons (cropped)

@@ -321,5 +321,5 @@ def test_workflow_logs_live_forecasts_without_blocking_the_site():
     commit = next(r for r in runs if "git commit" in r)
     assert "git add -- site/data data/live" in commit
     assert "git diff --cached --quiet -- site/data data/live" in commit
-    site_tests = next(r for r in runs if "pytest tests/site tests/test_fetch_raw.py" in r)
+    site_tests = next(r for r in runs if "pytest tests/site tests/ingest" in r)
     assert "tests/test_live.py" in site_tests

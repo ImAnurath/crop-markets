@@ -119,7 +119,7 @@ def workbook_filename(slug: str, lang: str | None = None) -> str:
 
 def sheet_notes(slug: str) -> dict[str, str]:
     """Each data sheet's one-line note, in workbook order (after the README)."""
-    return {**crop_module(slug).WORKBOOK_SHEET_NOTES, **generic_notes()}
+    return {**crop_module(slug).workbook_sheet_notes(), **generic_notes()}
 
 
 def sheet_list(slug: str) -> list[tuple[str, str]]:
@@ -180,7 +180,7 @@ def build_workbook(data_dir: Path, out_path: Path, crop: CropConfig,
         manifest = {}
 
     mod = crop_module(crop.slug)
-    sheets, sources = mod.WORKBOOK_SHEETS, mod.WORKBOOK_SOURCES
+    sheets, sources = mod.workbook_sheets(), mod.workbook_sources()
     notes = sheet_notes(crop.slug)
     output_sheets = {csv.removesuffix(".csv"): name for name, (csv, _) in sheets.items()}
 
@@ -195,7 +195,7 @@ def build_workbook(data_dir: Path, out_path: Path, crop: CropConfig,
         if df is None:
             _placeholder(ws)
             continue
-        _write_table(ws, df, spec, values=getattr(mod, "WORKBOOK_VALUES", {}))
+        _write_table(ws, df, spec, values=mod.workbook_values())
         ws.freeze_panes = "A2"
         _autowidth(ws)
     ws = wb.create_sheet(_sheet_name("scoreboard"))

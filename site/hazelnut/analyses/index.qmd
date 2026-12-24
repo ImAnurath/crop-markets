@@ -34,6 +34,7 @@ ph.raw_html(
     f"{stamp}</div>"
     f'<p class="lede">{ph.escape(t("analyses.lede"), quote=False)}</p>'
 )
+ph.raw_html(ph.crop_nav_html(crop, "analyses", depth=2))
 ```
 
 ```{python}

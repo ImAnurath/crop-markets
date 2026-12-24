@@ -119,16 +119,14 @@ def t(key: str, **values) -> str:
 
 
 def crop_name(crop) -> str:
-    """A crop's name in the active language (``crop.<slug>.name``), else ``crop.name``."""
-    key = f"crop.{crop.slug}.name"
-    return t(key) if has(key) else crop.name
+    """A crop's name in the active language (``crop.<slug>.name``). A crop without an entry is
+    a ``KeyError``, so a new crop never shows its English name on the Turkish pages."""
+    return t(f"crop.{crop.slug}.name")
 
 
 def crop_country(crop) -> str:
-    """A crop's country in the active language (``crop.<slug>.country``), else
-    ``crop.country``."""
-    key = f"crop.{crop.slug}.country"
-    return t(key) if has(key) else crop.country
+    """A crop's country in the active language (``crop.<slug>.country``)."""
+    return t(f"crop.{crop.slug}.country")
 
 
 def country_key(name: str) -> str:

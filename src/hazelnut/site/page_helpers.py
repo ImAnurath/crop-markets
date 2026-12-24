@@ -21,6 +21,7 @@ import pandas as pd
 from hazelnut.site import i18n
 from hazelnut.site.config import CropConfig, LocalCurrency
 from hazelnut.site.i18n import MINUS, join_names, month_label, month_name, plural, t
+from hazelnut.site.workbook import workbook_filename
 from hazelnut.site.labels import (OTHER_PARTNER, METHOD_ANCHORS, crop_estimate_label,
                                   method_name, scroll_hint, shock_span)
 
@@ -165,7 +166,7 @@ def exchanges_phrase(exchanges) -> str:
 
 def sources_summary(sources) -> tuple[str, str]:
     """("8 public datasets", "Giresun & Ordu exchanges, UN Comtrade, ...") from a crop's
-    ``WORKBOOK_SOURCES`` rows (provider name first). Commodity exchanges (names ending in
+    ``workbook_sources()`` rows (provider name first). Commodity exchanges (names ending in
     the language's "Commodity Exchange") are grouped."""
     suffix = t("sources.exchange_suffix")
     names = [row[0] for row in sources]
@@ -198,6 +199,29 @@ def crop_cards_html(crops: Mapping[str, CropConfig], data_dir: Path) -> str:
             f"<h3>{escape(i18n.crop_name(crop))} {ARROW}</h3>{price}</a>"
         )
     return '<div class="crops">' + "".join(cards) + "</div>"
+
+
+CROP_PAGES = {"overview": "index.qmd", "dashboard": "dashboard.qmd",
+              "analyses": "analyses/index.qmd", "explorer": "explorer.qmd"}
+
+
+def crop_nav_html(crop: CropConfig, active: str, depth: int) -> str:
+    """A crop's own navigation bar: its pages, then its Excel workbook in the active language.
+    ``depth`` is how many folders below the site root the page sits."""
+    root = "../" * depth
+    links = "".join(
+        f'<a href="{root}{escape(crop.slug)}/{path}"{CURRENT if key == active else ""}>'
+        f'{escape(t(f"crop_nav.{key}"), quote=False)}</a>'
+        for key, path in CROP_PAGES.items())
+    excel = (f'<a class="excel" href="{root}downloads/{escape(workbook_filename(crop.slug))}" '
+             f'aria-label="{escape(t("crop_nav.excel_label", crop=i18n.crop_name(crop)))}">'
+             f'{escape(t("crop_nav.excel"), quote=False)}</a>')
+    name = escape(i18n.crop_name(crop))
+    return (f'<nav class="crop-nav" aria-label="{name}"><span class="crop-nav-name">{name}</span>'
+            f"{links}{excel}</nav>")
+
+
+CURRENT = ' aria-current="page"'
 
 
 def raw_html(html: str) -> None:
@@ -1175,7 +1199,7 @@ def facts_foot_html(link_html: str) -> str:
 def explorer_config(crop: CropConfig, sheets: Mapping, exchange_sheets: Mapping[str, str],
                     sources: Sequence, data_href: str) -> dict:
     """JSON-ready settings for the data explorer, built from the crop's config and its
-    workbook spec (``WORKBOOK_SHEETS``), so the explorer and the workbook share files,
+    workbook spec (``workbook_sheets()``), so the explorer and the workbook share files,
     labels and number formats.
 
     ``exchange_sheets`` maps an exchange name to its monthly sheet; exchanges without one are
@@ -1269,7 +1293,7 @@ def sheet_list_html(rows: Sequence[tuple[str, str]]) -> str:
 
 def sources_table_html(sources: Sequence) -> str:
     """The source credits: provider (linked), what the site uses, and the credit and terms.
-    Rows are a crop's ``WORKBOOK_SOURCES``: (provider, what we use, URL, terms)."""
+    Rows are a crop's ``workbook_sources()``: (provider, what we use, URL, terms)."""
     body = "".join(
         f'<tr><td><a href="{escape(url)}">{escape(name)}</a></td><td>{escape(what)}</td>'
         f"<td>{escape(terms)}</td></tr>"

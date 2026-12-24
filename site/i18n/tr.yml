@@ -97,6 +97,15 @@ crop:
     country: "Türkiye"
     local_name: "TL"
 
+# Each crop's own navigation bar, under the site's top bar.
+crop_nav:
+  overview: "Genel bakış"
+  dashboard: "Gösterge paneli"
+  analyses: "Analizler"
+  explorer: "Veri gezgini"
+  excel: "Excel"
+  excel_label: "Excel çalışma kitabının tamamını indirin: {crop}"
+
 overview:
   eyebrow: "Ürünler / {crop} / {exchanges}"
   market_eyebrow: "Bu ayki piyasa"

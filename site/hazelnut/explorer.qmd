@@ -21,13 +21,13 @@ local = crop.local_currency
 
 # Filters, files, labels and number formats all come from the crop config and the workbook
 # spec; the interface text, number locale and month names from site/i18n (cfg["ui"] etc.).
-cfg = ph.explorer_config(crop, mod.WORKBOOK_SHEETS, mod.EXPLORER_SHEETS, mod.WORKBOOK_SOURCES,
+cfg = ph.explorer_config(crop, mod.workbook_sheets(), mod.explorer_sheets(), mod.workbook_sources(),
                          f"../data/{crop.slug}")
 
 # The line under the table for each other exchange: months far from the first exchange's
 # price (most likely source entry errors), which the explorer still shows as published.
 def _frame(name):
-    return ph.read_csv_or_none(data_dir / mod.WORKBOOK_SHEETS[mod.EXPLORER_SHEETS[name]][0],
+    return ph.read_csv_or_none(data_dir / mod.workbook_sheets()[mod.explorer_sheets()[name]][0],
                                required=("month", local.column))
 
 notes = {}
@@ -59,6 +59,7 @@ ph.raw_html(
     f'<h1>{ph.escape(t("explorer.h1"), quote=False)}</h1></div>'
     f"{stamp}</div>"
 )
+ph.raw_html(ph.crop_nav_html(crop, "explorer", depth=1))
 ```
 
 ::: {.content-visible when-profile="en"}

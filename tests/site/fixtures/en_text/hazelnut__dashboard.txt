@@ -2,20 +2,20 @@ Skip to main content
 [aria-label] Site
 Crop Markets
 [aria-label] Toggle navigation
-Overview
-Dashboard
-Analyses
-Data explorer
+Crops
 Methods
 Downloads
-Excel
 [title] Toggle dark mode
 [aria-label] Toggle dark mode
 Hazelnut dashboard
 Giresun hazelnut prices, the six-month price range, export destinations, crop size against price, and how the forecasts scored against naive.
+[aria-label] Hazelnut
+HazelnutOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Hazelnut
+Excel
 Crops / Hazelnut / Dashboard
 The price, and what we can honestly say about it
-Data as of October 2026 · refreshed weekly (some sources from December 2025)
+Data as of November 2026 · refreshed weekly (some sources from December 2025)
 Giresun in-shell price
 The 2014 frost took the price from $2.92 to $7.59 in 14 months; the 2025 short crop, from $3.69 to $7.56 in 9 months.
 Shaded: the 2005, 2014-15 and 2025 supply shocks. The TL view uses a log scale.
@@ -24,7 +24,7 @@ Why did prices jump?
 2014-15 A spring frost destroyed flower buds. An executive at the trading company Olam said the expected crop had fallen from 800,000 to 520,000 tonnes. PBS News, August 2014
 2025 An April frost cut the expected harvest, and prices began rising before it started. Daily Sabah, August 2025
 Where the price could be in 6 months
-If past 6-month moves repeat, 80% of the time the April 2027 price lands between $2.95 and $5.83.
+If past 6-month moves repeat, 80% of the time the May 2027 price lands between $2.78 and $5.52.
 Middle estimate
 Today's price
 80% range
@@ -36,7 +36,7 @@ Italy and Germany took 51% of export volume in the 12 months to December 2025.
 Share of export volume (net weight). Source: UN Comtrade.
 Bigger crop, lower price?
 Over 32 seasons, bigger crops have usually come with lower prices (correlation −0.56).
-Giresun exchange crop estimate against the season's average USD price. 2026/27 is season to date (September to October 2026), so its average is provisional.
+Giresun exchange crop estimate against the season's average USD price. 2026/27 is season to date (September to November 2026), so its average is provisional.
 Forecast scoreboard
 Each method's error divided by naive's (the price stays where it is): above 1 is worse. None beat naive at any horizon.
 Forecast error relative to naive, by months ahead
@@ -74,4 +74,3 @@ Season regression
 1.09
 Ratio of mean absolute errors, over 231 to 236 forecasts per horizon. Holdout (scored once, never tuned on): no method beat naive at every horizon. Forecasting analysis
 Crop Markets · data refreshed weekly from public sources · Sources and credits
-Hero photo: Zeynel Cebeci, CC BY-SA 4.0, via Wikimedia Commons (cropped)

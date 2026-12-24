@@ -252,7 +252,7 @@ def _listed_providers(text):
 def test_sources_summary_counts_and_names_every_provider():
     from hazelnut.site.crops import crop_module
 
-    sources = crop_module("hazelnut").WORKBOOK_SOURCES
+    sources = crop_module("hazelnut").workbook_sources()
     count, text = ph.sources_summary(sources)
     assert count == f"{len(sources)} public datasets"
     assert _listed_providers(text) == len(sources)
@@ -304,7 +304,7 @@ def test_sources_summary_and_exchanges_in_turkish(turkish):
     from hazelnut.site import hazelnut_data
 
     # The crop module reads its words when it is imported; reload it in Turkish.
-    sources = importlib.reload(hazelnut_data).WORKBOOK_SOURCES
+    sources = importlib.reload(hazelnut_data).workbook_sources()
     try:
         count, text = ph.sources_summary(sources)
         assert count == f"{len(sources)} kamuya açık veri seti"

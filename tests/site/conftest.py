@@ -84,6 +84,11 @@ def english_by_default(monkeypatch):
     monkeypatch.delenv("QUARTO_PROFILE", raising=False)
     monkeypatch.delenv("SITE_LANG", raising=False)
     monkeypatch.setattr(i18n, "LANG", "en")
+    # The made-up crops some tests use; a crop without a name entry is an error.
+    for key, text in {"crop.rye.name": "Rye", "crop.rye.country": "Poland",
+                      "crop.figs.name": "Dried figs", "crop.figs.country": "Greece"}.items():
+        for code in i18n.LANGS:
+            monkeypatch.setitem(i18n.strings(code), key, text)
 
 
 @pytest.fixture

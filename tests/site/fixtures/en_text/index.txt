@@ -2,13 +2,9 @@ Skip to main content
 [aria-label] Site
 Crop Markets
 [aria-label] Toggle navigation
-Overview
-Dashboard
-Analyses
-Data explorer
+Crops
 Methods
 Downloads
-Excel
 [title] Toggle dark mode
 [aria-label] Toggle dark mode
 Crop Markets
@@ -20,6 +16,5 @@ Crops
 Pick a crop
 Turkey · Giresun & Ordu exchanges
 Hazelnut
-$4.13/kg in October 2026
+$3.91/kg in November 2026
 Crop Markets · data refreshed weekly from public sources · Sources and credits
-Hero photo: Zeynel Cebeci, CC BY-SA 4.0, via Wikimedia Commons (cropped)
