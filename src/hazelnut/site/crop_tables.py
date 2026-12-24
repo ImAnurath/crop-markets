@@ -36,6 +36,8 @@ INPUT_FILES = {
 }
 STORE_SOURCES = ("tobb", "comtrade", "world")
 CORE_OUTPUTS = ("prices_monthly", "stats")
+WORLD_CODE = 0  # Comtrade's partner code for the world total
+COVERED = 0.99  # share of the value the weighed countries must cover to stand for the world
 PRICE_COLUMNS = ("usd_kg", "try_kg", "eur_kg")
 
 
@@ -118,15 +120,27 @@ def premium_monthly(tables: Tables, spec: TableSpec, start: int) -> pd.DataFrame
     return out.assign(ratio=out["local_usd"] / out["world_usd"]).reset_index(drop=True)
 
 
+def _with_world_weights(c: pd.DataFrame) -> pd.DataFrame:
+    """The trade rows with unreported weights empty (Comtrade writes 0 beside a value). A missing
+    world weight is the sum of the countries' when those with a weight cover the value."""
+    c = c.assign(net_kg=c["net_kg"].mask((c["net_kg"] == 0) & (c["usd"] > 0)))
+    keys = ["date", "flow", "hs_code"]
+    weighed = c[(c["partner"] != WORLD_CODE) & c["net_kg"].notna()].groupby(keys)[["net_kg", "usd"]].sum()
+    lost = c.index[(c["partner"] == WORLD_CODE) & c["net_kg"].isna()]
+    known = weighed.reindex(pd.MultiIndex.from_frame(c.loc[lost, keys]))
+    enough = known["usd"].to_numpy() >= COVERED * c.loc[lost, "usd"].to_numpy()
+    c.loc[lost, "net_kg"] = known["net_kg"].where(enough).to_numpy()
+    return c
+
+
 def trade_monthly(tables: Tables, products: dict[str, str]) -> pd.DataFrame:
-    """Trade by flow, product and partner. A total with an unknown part stays unknown.
-    Comtrade writes a weight of 0 beside a value when the weight was not reported."""
-    c = tables["comtrade"]
+    """Trade by flow, product and partner. A total with an unknown part stays unknown."""
+    c = _with_world_weights(tables["comtrade"])
     names = dict(tables["partners"].itertuples(index=False))
     df = pd.DataFrame({
         "month": c["date"], "flow": c["flow"].map(FLOWS), "product": c["hs_code"].map(products),
         "partner": [names.get(p, str(p)) for p in c["partner"]], "usd": c["usd"],
-        "net_kg": c["net_kg"].mask((c["net_kg"] == 0) & (c["usd"] > 0))})
+        "net_kg": c["net_kg"]})
     keys = ["month", "flow", "product", "partner"]
     return df.groupby(keys)[["net_kg", "usd"]].sum(skipna=False).reset_index()
 

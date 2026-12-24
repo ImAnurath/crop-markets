@@ -191,15 +191,17 @@ def oil_found(flows: pd.DataFrame, partners: pd.DataFrame) -> str | None:
 
 
 def war_found(prices: pd.DataFrame, start: str) -> str | None:
-    """The price from the month before ``start`` to its peak within a year, and when it was back."""
+    """The price from the month before ``start`` to its peak within a year, and when it was back
+    (two priced months in a row at or below where it started)."""
     s = pd.Series(prices["usd_kg"].to_numpy(dtype=float), index=pd.PeriodIndex(prices["month"].astype(str), freq="M"))
     event = pd.Period(start[:7], freq="M")
     base, after = s.get(event - 1), s.loc[event:].dropna()
     if base is None or pd.isna(base) or after.empty:
         return None
     peak = after.loc[:event + 11].idxmax()
-    back = after.loc[peak:]
-    back = back[back <= base]
+    later = after.loc[peak:]
+    # One low month can be a single sale: "back" means the next priced month is low too.
+    back = later[(later <= base) & (later.shift(-1) <= base)]
     key = "sunflower.analyses.war_shock"
     values = dict(base_month=month_label(str(event - 1)), base=ph.fmt_price(base), peak=ph.fmt_price(after[peak]),
                   peak_month=month_label(str(peak)), rise=i18n.fmt_pct(after[peak] / base - 1, 0))

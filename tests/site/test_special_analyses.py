@@ -133,3 +133,9 @@ def test_monthly_bars_and_gap_line_can_carry_events():
 def test_share_lines_take_quarters():
     fig = charts.share_lines(pd.DataFrame({"Ukraine": [0.5, 0.2]}, index=["2021Q4", "2022Q1"]))
     assert list(fig.data[0].x) == ["2021Q4", "2022Q1"]
+
+
+def test_one_low_month_is_not_a_return():
+    # Sunflower 2022: May fell below January on one exchange, June was back up, August stayed down.
+    p = pd.DataFrame({"month": months("2022-01", 9), "usd_kg": [.689, .697, .995, .903, .686, .776, np.nan, .662, .586]})
+    assert "August 2022" in an.war_found(p, "2022-02-24")

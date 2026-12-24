@@ -141,3 +141,14 @@ def test_stats_without_previous_month_are_null_not_nan(tables):
     stats = stat_strip(build("prices_monthly", tables), None, local=crop.local_currency, crop_col=None)
     assert stats["as_of"] == "2006-12" and stats["usd_mom"] is None and stats["try_mom"] is None
     json.dumps(stats, allow_nan=False)
+
+
+@pytest.mark.parametrize("unweighed_usd, expected", [(1.0, 300.0), (50.0, None)])
+def test_a_missing_world_weight_is_the_sum_of_the_countries_when_they_cover_the_value(unweighed_usd, expected):
+    # Comtrade drops the world weight when a single small country did not report one.
+    rows = [("2021-11", "X", "1101", 0, 0.0, 100.0 + unweighed_usd), ("2021-11", "X", "1101", 368, 200.0, 60.0),
+            ("2021-11", "X", "1101", 760, 100.0, 40.0), ("2021-11", "X", "1101", 800, 0.0, unweighed_usd)]
+    tables = {"comtrade": pd.DataFrame(rows, columns=["date", "flow", "hs_code", "partner", "net_kg", "usd"]),
+              "partners": pd.DataFrame({"partner": [0, 368, 760, 800], "name": ["World", "Iraq", "Syria", "Uganda"]})}
+    out = ct.trade_monthly(tables, {"1101": "flour"}).set_index("partner")["net_kg"]
+    assert (pd.isna(out["World"]) if expected is None else out["World"] == expected) and pd.isna(out["Uganda"])
