@@ -103,7 +103,8 @@ def test_build_workbook_one_language(build_site_data, build_workbook, dirs, tmp_
     rc = build_workbook.main(["--data", str(dirs[2]), "--out", str(tmp_path / "dl"),
                               "--lang", "en"])
     assert rc == 0
-    assert sorted(p.name for p in (tmp_path / "dl").iterdir()) == ["hazelnut-market-data.xlsx"]
+    assert {p.name for p in (tmp_path / "dl").iterdir()} == {
+        f"{slug}-market-data.xlsx" for slug in ("hazelnut", "wheat", "olive-oil", "sunflower")}
 
 
 def test_build_workbook_unknown_crop(build_workbook, tmp_path):

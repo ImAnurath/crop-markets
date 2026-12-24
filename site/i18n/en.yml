@@ -422,7 +422,21 @@ chart:
     y5: "5y"
     y10: "10y"
     all: "All"
+  premium_hover: "{value} times the world price<extra></extra>"
   price:
+    turkey: "Turkey"
+    try_button: "TL"
+    usd_button: "USD"
+    eur_button: "EUR"
+    try_value: "{value} TL/kg"
+    usd_value: "${value} /kg"
+    eur_value: "€{value} /kg"
+    try_prefix: ""
+    usd_prefix: "$"
+    eur_prefix: "€"
+    try_suffix: " TL"
+    usd_suffix: ""
+    eur_suffix: ""
     usd_hover: "$%{y:.2f} /kg<extra></extra>"
     local_hover: "%{y:,.2f} {unit}/kg<extra></extra>"
   range:
@@ -441,6 +455,8 @@ chart:
     # {share}: the destination's share of exports, filled in by the chart code (Plotly
     # writes "31.0%"; a language that puts the sign first gets it from Python).
     hover: "%{y}<br>{share} of exports<br>%{customdata[0]:,.0f} t · $%{customdata[1]:,.0f}m<extra></extra>"
+  imports:
+    hover: "%{y}<br>{share} of imports<br>%{customdata[0]:,.0f} t · $%{customdata[1]:,.0f}m<extra></extra>"
   crop:
     hover: "%{text}<br>%{x:,.0f} t crop<br>$%{y:.2f} /kg season average<extra></extra>"
     earlier: "Earlier seasons"
@@ -910,3 +926,231 @@ country:
   world: "World"
   yemen: "Yemen"
   zambia: "Zambia"
+
+# Shared pages of the crops fed from the store (site/_shared).
+core:
+  overview:
+    open_dashboard: "Open the dashboard"
+    what_we_found: "What we found"
+    explore: "Explore"
+    explore_title: "Four ways into the data"
+    explore_label: "Explore the data"
+    dashboard: "Dashboard"
+    dashboard_text: "Price at home and abroad, trade and production, all on one page."
+    analyses: "Analyses"
+    explorer: "Data explorer"
+    explorer_text: "Monthly prices from each exchange. Filter them, then take them with you in Excel."
+    methods: "Methods"
+    methods_text: "How each number is made, in plain words, with no jargon left unexplained."
+    production: "Production, {year}"
+    production_estimate: "Production, {year} (estimate)"
+    photo: "Photo: {author}, {licence}, via Wikimedia Commons ({changes})"
+    photo_cropped: "cropped"
+    photo_resized: "resized"
+  dashboard:
+    price_title: "Price at the Turkish exchanges"
+    price_subtitle: "{price} per kg in {month}. The highest month was {peak_month}, at {peak}."
+    price_foot: "Solid: the median of the Turkish exchanges. Dotted: {world}. A month without trades is left empty. The TL view uses a log scale."
+    premium_title: "Turkish price against the world price"
+    premium_above: "In {month} the Turkish price was {gap} above {world}. Since {first} the median month was {median} times that price."
+    premium_below: "In {month} the Turkish price was {gap} below {world}. Since {first} the median month was {median} times that price."
+    premium_foot: "1× means the same price in US dollars."
+    exports_title: "Where the exports go"
+    exports_subtitle: "{names} took {share} of the {product} exports in the 12 months to {period}."
+    exports_foot: "Share of export weight. Source: UN Comtrade."
+    imports_title: "Where the imports come from"
+    imports_subtitle: "{names} supplied {share} of the {product} imports in the 12 months to {period}."
+    imports_foot: "Share of import weight. Source: UN Comtrade."
+    imports_tiny: "Turkey imports almost no {product}: {imported} t in the 12 months to {period}, against {exported} t exported."
+    trade_fallback: "Partners by weight, last 12 months."
+    production_title: "Bigger harvest, lower price?"
+    production_axis: "Production in Turkey"
+    production_foot: "Production in Turkey against the season's average price in US dollars. The newest years can be estimates."
+  seasonality:
+    title: "Seasonality"
+    summary: "Does the price follow the harvest calendar?"
+    h1: "Does the price follow the harvest calendar?"
+    found: "Over {seasons} complete seasons, {low_month} was the cheapest month on average ({low} from the season's mean) and {high_month} the dearest ({high})."
+    found_fallback: "The seasonal pattern needs at least one complete season of prices."
+    panel_title: "Average price by month of the season"
+    foot: "In US dollars, as a change from each season's mean. The thin lines cover the middle half of the seasons: where they are long, the month is hard to predict."
+    gap_foot: "Some months between harvests have no trades in some years, so their averages rest on fewer seasons."
+  trade:
+    title: "Trade"
+    summary: "Who buys, who sells, and at what price?"
+    h1: "Who buys from Turkey, and who sells to it?"
+    found: "{buyer} bought {buyer_share} of the {export_product} exports and {seller} supplied {seller_share} of the {import_product} imports in the 12 months to {period}."
+    found_exports: "{buyer} bought {buyer_share} of the {export_product} exports in the 12 months to {period}."
+    found_fallback: "The trade tables are not available in this build."
+    exports_title: "Biggest buyers of Turkish {product}"
+    imports_title: "Biggest sellers of {product} to Turkey"
+    shares_subtitle: "Share of each complete year's weight, for the five largest partners of the latest year."
+    unit_title: "What a kilogram is worth at the border"
+    unit_subtitle: "Trade value divided by weight, in US dollars per kg."
+    unit_foot: "This is a unit value, not a market price: it mixes qualities and contracts. A month without a reported weight is left empty."
+    unit_name: "{product}, {flow}"
+    exchange_name: "Turkish exchange price"
+  explorer_lede: "Monthly exchange prices. Whatever you filter is what you download. The full workbook, with trade, production and world prices, is on the {link} page."
+  downloads_link: "Downloads"
+
+# Their workbook, data explorer and sources.
+crop_data:
+  sheet:
+    prices:
+      name: "Prices"
+      note: "Monthly price: the median of the Turkish exchanges"
+    exchange:
+      note: "Monthly price at the {exchange} exchange"
+    world:
+      name: "World prices"
+      note: "Monthly world prices"
+    premium:
+      name: "Turkey vs world"
+      note: "The Turkish price as a multiple of the world price"
+    trade:
+      name: "Trade"
+      note: "Monthly imports and exports by country"
+    exports_top:
+      name: "Top buyers"
+      note: "Largest export destinations, last 12 months"
+    imports_top:
+      name: "Top sellers"
+      note: "Largest import origins, last 12 months"
+    unit_values:
+      name: "Unit values"
+      note: "Trade value divided by weight. Not a market price"
+    production:
+      name: "Production"
+      note: "Production in Turkey by year, and the season average price"
+  column:
+    month: "Month"
+    season: "Season"
+    try_kg: "TL/kg"
+    usd_kg: "USD/kg"
+    eur_kg: "EUR/kg"
+    usd_try: "TL per USD"
+    eur_try: "TL per EUR"
+    exchanges: "Exchanges"
+    series: "Price series"
+    local_usd: "Turkey (USD/kg)"
+    world_usd: "World (USD/kg)"
+    ratio: "Turkey / world"
+    flow: "Direction"
+    product: "Product"
+    partner: "Country"
+    net_kg: "Net weight (kg)"
+    usd: "Value (USD)"
+    share: "Share"
+    usd_per_kg: "Unit value (USD/kg)"
+    year: "Year"
+    production_t: "Production (t)"
+    rank: "World rank"
+    estimate: "Estimate"
+    season_avg_usd: "Season average (USD/kg)"
+    trade_days: "Trading days"
+    quantity_kg: "Quantity traded (kg)"
+  flow:
+    export: "export"
+    import: "import"
+  product:
+    wheat: "wheat"
+    flour: "flour"
+    olive_oil: "olive oil"
+    seed: "sunflower seed"
+    oil: "sunflower oil"
+  series:
+    russia_fob: "Russian wheat (export price)"
+    flour_retail_tr: "Flour in Turkish shops"
+    jaen_ev: "Spanish extra virgin (Jaén)"
+    imf_olive: "World olive oil price (IMF)"
+    eu_seed: "EU sunflower seed (import price)"
+    nwe_oil: "Sunflower oil, north-west Europe (export price)"
+    oil_retail_tr: "Sunflower oil in Turkish shops"
+  source:
+    tobb:
+      name: "TOBB exchanges"
+      what: "Daily prices at the Turkish commodity exchanges"
+      terms: "Public price bulletins; source credited"
+    comtrade:
+      name: "UN Comtrade"
+      what: "Monthly imports and exports by country"
+      terms: "Free preview data; source credited"
+    fpma:
+      name: "FAO food price monitor (FPMA)"
+      what: "Monthly world and retail prices"
+      terms: "FAO terms of use; source credited"
+    ec_olive:
+      name: "European Commission olive oil prices"
+      what: "Weekly extra virgin price in Jaén, Spain"
+      terms: "Reuse allowed with credit"
+    imf:
+      name: "IMF commodity prices"
+      what: "Monthly world olive oil price"
+      terms: "IMF terms of use; source credited"
+    faostat:
+      name: "FAOSTAT"
+      what: "Yearly production by country"
+      terms: "CC BY 4.0"
+    tuik:
+      name: "Turkey's agriculture ministry and TurkStat"
+      what: "Production in the newest years"
+      terms: "Public statistics; source credited"
+    ioc:
+      name: "International Olive Council"
+      what: "Olive oil production in the newest years"
+      terms: "Public statistics; source credited"
+    open_meteo:
+      name: "Open-Meteo"
+      what: "Daily rain at six points in the wheat areas"
+      terms: "CC BY 4.0"
+    ecb:
+      name: "European Central Bank"
+      what: "Daily exchange rates"
+      terms: "Free reuse with credit"
+
+# Dated events with a source (data/manual/policy_events.csv).
+event:
+  bulk_export_ban: "Bulk exports stopped"
+  bulk_export_ban_extended: "Stop extended"
+  bulk_export_levy_lifted: "Export levy lifted"
+  processing_import_suspension: "Imports for flour exports stopped"
+  domestic_share_85_percent: "85% Turkish wheat required"
+  domestic_share_75_percent: "75% Turkish wheat required"
+  war_start: "Russia invades Ukraine"
+  sunflower_oil_export_ban: "Oil exports banned"
+  crude_oil_import_duty_zero: "Crude oil duty set at 0%"
+  crude_oil_import_duty_raised_to_10_percent: "Crude oil duty raised to 10%"
+  seed_import_duty_set_to_5_percent: "Seed duty set at 5%"
+
+wheat:
+  overview:
+    h1: "Turkey buys wheat and sells flour."
+    h1_em: "This is the market in between."
+    lede: "Bread wheat prices from the Turkish exchanges since 2005, set beside the Russian export price, the trade in wheat and flour, the harvest and the rain."
+    analyses_text: "The gap to the Black Sea price, wheat into flour, rain and the harvest."
+    photo_alt: "Ripe golden wheat field under a cloudy blue sky in Suşehri, Sivas Province, Turkey"
+    photo_caption: "Wheat field, Suşehri, Sivas."
+    exchanges: "Turkish exchanges"
+    world: "the Russian export price"
+
+"olive-oil":
+  overview:
+    h1: "A big harvest one year, a small one the next."
+    h1_em: "This is Turkey's olive oil market."
+    lede: "Extra virgin prices from the Aegean exchanges since 2005, set beside Spain's price, the exports, the harvest and the export limits."
+    analyses_text: "Turkey against Spain, the two-year harvest cycle, the export limits."
+    photo_alt: "Olive trees on a green hillside above the sea on Cunda Island, Ayvalık, Turkey"
+    photo_caption: "Olive trees, Cunda, Ayvalık."
+    exchanges: "Aegean exchanges"
+    world: "the Spanish price (Jaén)"
+
+sunflower:
+  overview:
+    h1: "Seed from Thrace, oil from across the Black Sea."
+    h1_em: "This is where they meet."
+    lede: "Sunflower seed prices from the Turkish exchanges since 2005, set beside Europe's price, the trade in seed and oil, and the harvest."
+    analyses_text: "Turkey against Europe, oil in and oil out, the 2022 war shock."
+    photo_alt: "Sunflower field in bloom under a blue sky in Bafra, Turkey, with bees on the nearest flower"
+    photo_caption: "Sunflower field, Bafra, Samsun."
+    exchanges: "Turkish exchanges"
+    world: "the EU import price"

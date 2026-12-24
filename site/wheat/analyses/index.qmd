@@ -1,0 +1,12 @@
+---
+title: "Wheat and flour analyses"
+title-tr: "Buğday ve un analizleri"
+description: "What the data says about the Turkish wheat and flour market, one question per page."
+description-tr: "Verinin Türkiye buğday ve un piyasası hakkında söyledikleri, her sayfada bir soru."
+---
+
+```{python}
+SLUG = "wheat"
+```
+
+{{< include ../../_shared/analyses-index.qmd >}}

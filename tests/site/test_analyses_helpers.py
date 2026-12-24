@@ -266,7 +266,8 @@ def test_wide_table_wrappers_carry_the_scroll_hint_text():
 
 def test_explorer_records_wrapper_carries_the_scroll_hint():
     from pathlib import Path
-    qmd = (Path(__file__).parents[2] / "site/hazelnut/explorer.qmd").read_text(encoding="utf-8")
+    shared = Path(__file__).parents[2] / "site/_shared"
+    qmd = "".join((shared / f).read_text(encoding="utf-8") for f in ("explorer-setup.qmd", "explorer.qmd"))
     assert "scroll_hint=scroll_hint()" in qmd
     assert 'class="records-wrap"' in qmd and "data-scroll-hint=${explorer.scroll_hint}" in qmd
 

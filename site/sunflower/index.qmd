@@ -1,0 +1,12 @@
+---
+title: "Sunflower overview"
+title-tr: "Ayçiçeği: genel bakış"
+description: "Turkish sunflower seed and oil market: exchange prices, trade, production and what drives them, updated every week."
+description-tr: "Türkiye ayçiçeği tohumu ve yağı piyasası: borsa fiyatları, dış ticaret, üretim ve bunların arkasındaki etkenler; her hafta güncellenir."
+---
+
+```{python}
+SLUG = "sunflower"
+```
+
+{{< include ../_shared/overview.qmd >}}

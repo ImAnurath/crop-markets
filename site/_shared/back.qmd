@@ -1,0 +1,11 @@
+::: {.content-visible when-profile="en"}
+```{=html}
+<p class="back"><a href="index.qmd">All analyses</a></p>
+```
+:::
+
+::: {.content-visible when-profile="tr"}
+```{=html}
+<p class="back"><a href="index.qmd">Tüm analizler</a></p>
+```
+:::

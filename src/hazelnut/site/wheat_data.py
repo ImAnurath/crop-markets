@@ -85,3 +85,25 @@ BUILDERS = ct.core_builders(CROP, SPEC) | {
     "rain_yield": (rain_yield, ("weather", "faostat_crops")),
 }
 AS_OF = ct.as_of_overrides(SPEC)
+
+SOURCES = ("tobb", "comtrade", "fpma", "faostat", "tuik", "open_meteo", "ecb")
+# The trade page's unit values: (flow, product), at most two lines. With one, the Turkish
+# exchange price is the other.
+UNIT_VALUE_LINES = (("export", "flour"), ("import", "wheat"))
+workbook_values = ct.workbook_values
+
+
+def workbook_sheets() -> dict[str, tuple[str, dict]]:
+    return ct.workbook_sheets(CROP)
+
+
+def workbook_sheet_notes() -> dict[str, str]:
+    return ct.workbook_sheet_notes(CROP)
+
+
+def workbook_sources() -> list[tuple[str, str, str, str]]:
+    return ct.workbook_sources(SOURCES)
+
+
+def explorer_sheets() -> dict[str, str]:
+    return {exchange: exchange for exchange in CROP.exchanges}

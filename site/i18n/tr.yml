@@ -380,7 +380,21 @@ chart:
     y5: "5Y"
     y10: "10Y"
     all: "Tümü"
+  premium_hover: "dünya fiyatının {value} katı<extra></extra>"
   price:
+    turkey: "Türkiye"
+    try_button: "TL"
+    usd_button: "USD"
+    eur_button: "EUR"
+    try_value: "{value} TL/kg"
+    usd_value: "{value} $/kg"
+    eur_value: "{value} €/kg"
+    try_prefix: ""
+    usd_prefix: ""
+    eur_prefix: ""
+    try_suffix: " TL"
+    usd_suffix: " $"
+    eur_suffix: " €"
     usd_hover: "%{y:.2f} $/kg<extra></extra>"
     local_hover: "%{y:,.2f} {unit}/kg<extra></extra>"
   range:
@@ -397,6 +411,8 @@ chart:
   tonnes_tickformat: ",.0f"
   exports:
     hover: "%{y}<br>ihracattaki payı {share}<br>%{customdata[0]:,.0f} t · %{customdata[1]:,.0f} milyon $<extra></extra>"
+  imports:
+    hover: "%{y}<br>ithalattaki payı {share}<br>%{customdata[0]:,.0f} t · %{customdata[1]:,.0f} milyon $<extra></extra>"
   crop:
     hover: "%{text}<br>hasat %{x:,.0f} t<br>sezon ortalaması %{y:.2f} $/kg<extra></extra>"
     earlier: "Önceki sezonlar"
@@ -848,3 +864,231 @@ country:
   world: "Dünya"
   yemen: "Yemen"
   zambia: "Zambiya"
+
+# Shared pages of the crops fed from the store (site/_shared).
+core:
+  overview:
+    open_dashboard: "Gösterge panelini açın"
+    what_we_found: "Neler bulduk"
+    explore: "Keşfedin"
+    explore_title: "Verilere dört giriş yolu"
+    explore_label: "Verileri keşfedin"
+    dashboard: "Gösterge paneli"
+    dashboard_text: "Yurt içi ve dünya fiyatı, dış ticaret ve üretim, hepsi tek sayfada."
+    analyses: "Analizler"
+    explorer: "Veri gezgini"
+    explorer_text: "Her borsanın aylık fiyatları. Filtreleyin, sonra Excel'de yanınıza alın."
+    methods: "Yöntemler"
+    methods_text: "Her sayının nasıl üretildiği; sade bir dille, açıklanmamış terim bırakmadan."
+    production: "Üretim, {year}"
+    production_estimate: "Üretim, {year} (tahmin)"
+    photo: "Fotoğraf: {author}, {licence}, Wikimedia Commons üzerinden ({changes})"
+    photo_cropped: "kırpılmış"
+    photo_resized: "yeniden boyutlandırılmış"
+  dashboard:
+    price_title: "Türkiye borsalarındaki fiyat"
+    price_subtitle: "{month} fiyatı kilogram başına {price}. En yüksek ay {peak_month}: {peak}."
+    price_foot: "Düz çizgi: Türkiye borsalarının ortancası. Noktalı çizgi: {world}. İşlem olmayan aylar boş bırakılır. TL görünümü logaritmik ölçek kullanır."
+    premium_title: "Türkiye fiyatı ve dünya fiyatı"
+    premium_above: "{month} itibarıyla Türkiye fiyatı, {world} ile karşılaştırıldığında {gap} daha yüksekti. {first} ayından bu yana ortanca oran {median} kat."
+    premium_below: "{month} itibarıyla Türkiye fiyatı, {world} ile karşılaştırıldığında {gap} daha düşüktü. {first} ayından bu yana ortanca oran {median} kat."
+    premium_foot: "1×, ABD doları cinsinden aynı fiyat demektir."
+    exports_title: "İhracat nereye gidiyor"
+    exports_subtitle: "{period} itibarıyla son 12 ayda {product} ihracatının {share} kadarı şu ülkelere gitti: {names}."
+    exports_foot: "İhracat ağırlığı içindeki pay. Kaynak: UN Comtrade."
+    imports_title: "İthalat nereden geliyor"
+    imports_subtitle: "{period} itibarıyla son 12 ayda {product} ithalatının {share} kadarı şu ülkelerden geldi: {names}."
+    imports_foot: "İthalat ağırlığı içindeki pay. Kaynak: UN Comtrade."
+    imports_tiny: "Türkiye'nin {product} ithalatı yok denecek kadar az: {period} itibarıyla son 12 ayda {imported} t; ihracat ise {exported} t."
+    trade_fallback: "Ağırlığa göre ülkeler, son 12 ay."
+    production_title: "Hasat büyüdükçe fiyat düşüyor mu?"
+    production_axis: "Türkiye üretimi"
+    production_foot: "Türkiye üretimi ve sezonun ABD doları cinsinden ortalama fiyatı. En yeni yıllar tahmin olabilir."
+  seasonality:
+    title: "Mevsimsellik"
+    summary: "Fiyat hasat takvimini izliyor mu?"
+    h1: "Fiyat hasat takvimini izliyor mu?"
+    found: "{seasons} tam sezonda ortalama olarak en ucuz ay {low_month} (sezon ortalamasına göre {low}), en pahalı ay {high_month} ({high}) oldu."
+    found_fallback: "Mevsimsel görünüm için en az bir tam sezonluk fiyat gerekir."
+    panel_title: "Sezonun aylarına göre ortalama fiyat"
+    foot: "ABD doları cinsinden, her sezonun ortalamasına göre değişim. İnce çizgiler sezonların ortadaki yarısını gösterir: uzun oldukları aylarda fiyatı öngörmek zordur."
+    gap_foot: "Hasatlar arasındaki bazı aylarda kimi yıllar işlem olmaz; bu ayların ortalamaları daha az sezona dayanır."
+  trade:
+    title: "Dış ticaret"
+    summary: "Kim alıyor, kim satıyor, hangi fiyattan?"
+    h1: "Türkiye'den kim alıyor, Türkiye'ye kim satıyor?"
+    found: "{period} itibarıyla son 12 ayda {export_product} ihracatında en büyük alıcının payı {buyer_share} ({buyer}), {import_product} ithalatında en büyük satıcının payı {seller_share} ({seller}) oldu."
+    found_exports: "{period} itibarıyla son 12 ayda {export_product} ihracatında en büyük alıcının payı {buyer_share} ({buyer}) oldu."
+    found_fallback: "Dış ticaret tabloları bu sürümde yok."
+    exports_title: "Türkiye'nin en büyük alıcıları: {product}"
+    imports_title: "Türkiye'nin en büyük satıcıları: {product}"
+    shares_subtitle: "Tamamlanmış her yılın ağırlığı içindeki pay; son yılın en büyük beş ülkesi için."
+    unit_title: "Bir kilogramın sınırdaki değeri"
+    unit_subtitle: "Dış ticaret değerinin ağırlığa bölümü, kilogram başına ABD doları."
+    unit_foot: "Bu bir birim değerdir, piyasa fiyatı değildir: farklı kaliteleri ve sözleşmeleri karıştırır. Ağırlığı bildirilmeyen aylar boş bırakılır."
+    unit_name: "{product}, {flow}"
+    exchange_name: "Türkiye borsa fiyatı"
+  explorer_lede: "Aylık borsa fiyatları. İndirdiğiniz dosya, filtrelediğiniz görünümün aynısıdır. Dış ticareti, üretimi ve dünya fiyatlarını da içeren tam çalışma kitabı {link} sayfasında."
+  downloads_link: "İndirmeler"
+
+# Their workbook, data explorer and sources.
+crop_data:
+  sheet:
+    prices:
+      name: "Fiyatlar"
+      note: "Aylık fiyat: Türkiye borsalarının ortancası"
+    exchange:
+      note: "{exchange} borsasındaki aylık fiyat"
+    world:
+      name: "Dünya fiyatları"
+      note: "Aylık dünya fiyatları"
+    premium:
+      name: "Türkiye ve dünya"
+      note: "Türkiye fiyatının dünya fiyatına oranı"
+    trade:
+      name: "Dış ticaret"
+      note: "Ülkelere göre aylık ithalat ve ihracat"
+    exports_top:
+      name: "En büyük alıcılar"
+      note: "En büyük ihracat pazarları, son 12 ay"
+    imports_top:
+      name: "En büyük satıcılar"
+      note: "En büyük ithalat kaynakları, son 12 ay"
+    unit_values:
+      name: "Birim değerler"
+      note: "Dış ticaret değerinin ağırlığa bölümü. Piyasa fiyatı değildir"
+    production:
+      name: "Üretim"
+      note: "Yıllara göre Türkiye üretimi ve sezon ortalama fiyatı"
+  column:
+    month: "Ay"
+    season: "Sezon"
+    try_kg: "TL/kg"
+    usd_kg: "USD/kg"
+    eur_kg: "EUR/kg"
+    usd_try: "1 USD kaç TL"
+    eur_try: "1 EUR kaç TL"
+    exchanges: "Borsa sayısı"
+    series: "Fiyat serisi"
+    local_usd: "Türkiye (USD/kg)"
+    world_usd: "Dünya (USD/kg)"
+    ratio: "Türkiye / dünya"
+    flow: "Yön"
+    product: "Ürün"
+    partner: "Ülke"
+    net_kg: "Net ağırlık (kg)"
+    usd: "Değer (USD)"
+    share: "Pay"
+    usd_per_kg: "Birim değer (USD/kg)"
+    year: "Yıl"
+    production_t: "Üretim (t)"
+    rank: "Dünya sırası"
+    estimate: "Tahmin mi"
+    season_avg_usd: "Sezon ortalaması (USD/kg)"
+    trade_days: "İşlem günü"
+    quantity_kg: "İşlem miktarı (kg)"
+  flow:
+    export: "ihracat"
+    import: "ithalat"
+  product:
+    wheat: "buğday"
+    flour: "un"
+    olive_oil: "zeytinyağı"
+    seed: "ayçiçeği tohumu"
+    oil: "ayçiçek yağı"
+  series:
+    russia_fob: "Rus buğdayı (ihracat fiyatı)"
+    flour_retail_tr: "Türkiye'de perakende un"
+    jaen_ev: "İspanyol natürel sızma (Jaén)"
+    imf_olive: "Dünya zeytinyağı fiyatı (IMF)"
+    eu_seed: "AB ayçiçeği tohumu (ithalat fiyatı)"
+    nwe_oil: "Ayçiçek yağı, Kuzeybatı Avrupa (ihracat fiyatı)"
+    oil_retail_tr: "Türkiye'de perakende ayçiçek yağı"
+  source:
+    tobb:
+      name: "TOBB borsaları"
+      what: "Türkiye ticaret borsalarındaki günlük fiyatlar"
+      terms: "Kamuya açık fiyat bültenleri; kaynak gösterilir"
+    comtrade:
+      name: "UN Comtrade"
+      what: "Ülkelere göre aylık ithalat ve ihracat"
+      terms: "Ücretsiz önizleme verisi; kaynak gösterilir"
+    fpma:
+      name: "FAO gıda fiyat izleme (FPMA)"
+      what: "Aylık dünya ve perakende fiyatları"
+      terms: "FAO kullanım koşulları; kaynak gösterilir"
+    ec_olive:
+      name: "Avrupa Komisyonu zeytinyağı fiyatları"
+      what: "İspanya Jaén'de haftalık natürel sızma fiyatı"
+      terms: "Kaynak gösterilerek kullanılabilir"
+    imf:
+      name: "IMF emtia fiyatları"
+      what: "Aylık dünya zeytinyağı fiyatı"
+      terms: "IMF kullanım koşulları; kaynak gösterilir"
+    faostat:
+      name: "FAOSTAT"
+      what: "Ülkelere göre yıllık üretim"
+      terms: "CC BY 4.0"
+    tuik:
+      name: "Tarım ve Orman Bakanlığı ve TÜİK"
+      what: "En yeni yılların üretimi"
+      terms: "Kamuya açık istatistikler; kaynak gösterilir"
+    ioc:
+      name: "Uluslararası Zeytin Konseyi"
+      what: "En yeni yılların zeytinyağı üretimi"
+      terms: "Kamuya açık istatistikler; kaynak gösterilir"
+    open_meteo:
+      name: "Open-Meteo"
+      what: "Buğday bölgelerindeki altı noktada günlük yağış"
+      terms: "CC BY 4.0"
+    ecb:
+      name: "Avrupa Merkez Bankası"
+      what: "Günlük döviz kurları"
+      terms: "Kaynak gösterilerek serbestçe kullanılabilir"
+
+# Dated events with a source (data/manual/policy_events.csv).
+event:
+  bulk_export_ban: "Dökme ihracat durduruldu"
+  bulk_export_ban_extended: "Durdurma uzatıldı"
+  bulk_export_levy_lifted: "İhracat kesintisi kaldırıldı"
+  processing_import_suspension: "Un ihracatı için ithalat durduruldu"
+  domestic_share_85_percent: "%85 yerli buğday şartı"
+  domestic_share_75_percent: "%75 yerli buğday şartı"
+  war_start: "Rusya Ukrayna'yı işgal etti"
+  sunflower_oil_export_ban: "Yağ ihracatı yasaklandı"
+  crude_oil_import_duty_zero: "Ham yağ vergisi %0 oldu"
+  crude_oil_import_duty_raised_to_10_percent: "Ham yağ vergisi %10'a çıktı"
+  seed_import_duty_set_to_5_percent: "Tohum vergisi %5 oldu"
+
+wheat:
+  overview:
+    h1: "Türkiye buğday alır, un satar."
+    h1_em: "Aradaki piyasa burada."
+    lede: "2005'ten bu yana Türkiye borsalarının ekmeklik buğday fiyatları; Rusya'nın ihracat fiyatı, buğday ve un ticareti, hasat ve yağışla yan yana."
+    analyses_text: "Karadeniz fiyatıyla fark, buğdaydan una, yağış ve hasat."
+    photo_alt: "Sivas'ın Suşehri ilçesinde bulutlu mavi gök altında olgun, altın sarısı buğday tarlası"
+    photo_caption: "Buğday tarlası, Suşehri, Sivas."
+    exchanges: "Türkiye borsaları"
+    world: "Rusya ihracat fiyatı"
+
+"olive-oil":
+  overview:
+    h1: "Bir yıl var, bir yıl yok."
+    h1_em: "Türkiye'nin zeytinyağı piyasası."
+    lede: "2005'ten bu yana Ege borsalarının natürel sızma fiyatları; İspanya fiyatı, ihracat, hasat ve ihracat kısıtlarıyla yan yana."
+    analyses_text: "Türkiye ve İspanya, iki yıllık hasat döngüsü, ihracat kısıtları."
+    photo_alt: "Ayvalık Cunda Adası'nda denize bakan yeşil bir yamaçta zeytin ağaçları"
+    photo_caption: "Zeytin ağaçları, Cunda, Ayvalık."
+    exchanges: "Ege borsaları"
+    world: "İspanya fiyatı (Jaén)"
+
+sunflower:
+  overview:
+    h1: "Tohum Trakya'dan, yağ Karadeniz'in ötesinden."
+    h1_em: "İkisi bu piyasada buluşuyor."
+    lede: "2005'ten bu yana Türkiye borsalarının ayçiçeği tohumu fiyatları; Avrupa fiyatı, tohum ve yağ ticareti ve hasatla yan yana."
+    analyses_text: "Türkiye ve Avrupa, giren yağ ve çıkan yağ, 2022 savaş şoku."
+    photo_alt: "Bafra'da mavi gök altında çiçek açmış ayçiçeği tarlası; en yakın çiçekte arılar"
+    photo_caption: "Ayçiçeği tarlası, Bafra, Samsun."
+    exchanges: "Türkiye borsaları"
+    world: "AB ithalat fiyatı"

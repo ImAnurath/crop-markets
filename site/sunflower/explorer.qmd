@@ -1,0 +1,29 @@
+---
+title: "Sunflower data explorer"
+title-tr: "Ayçiçeği: veri gezgini"
+description: "Monthly sunflower seed and oil prices from each Turkish exchange, filtered in the browser and downloadable as Excel."
+description-tr: "Türkiye borsalarının aylık ayçiçeği tohumu ve yağı fiyatları; tarayıcıda filtreleyip Excel olarak indirebilirsiniz."
+---
+
+```{python}
+SLUG = "sunflower"
+```
+
+{{< include ../_shared/explorer-setup.qmd >}}
+
+```{python}
+link = f'<a href="../downloads.qmd">{ph.escape(t("core.downloads_link"))}</a>'
+ph.raw_html(f'<div class="lede explorer-lede"><p>{t("core.explorer_lede", link=link)}</p></div>')
+```
+
+```{ojs}
+//| output: false
+// FileAttachment takes only literal paths, so this page names its files here.
+attachments = new Map([
+  ["../data/sunflower/ex_uzunkopru.csv", FileAttachment("../data/sunflower/ex_uzunkopru.csv")],
+  ["../data/sunflower/ex_edirne.csv", FileAttachment("../data/sunflower/ex_edirne.csv")],
+  ["../data/sunflower/ex_bandirma.csv", FileAttachment("../data/sunflower/ex_bandirma.csv")],
+])
+```
+
+{{< include ../_shared/explorer.qmd >}}

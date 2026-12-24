@@ -1,0 +1,47 @@
+```{python}
+from hazelnut.site import charts, i18n
+from hazelnut.site import core_pages as cp
+from hazelnut.site import page_helpers as ph
+from hazelnut.site.config import SITE_DIR, load_crops
+from hazelnut.site.i18n import t
+
+crop = load_crops()[SLUG]
+data_dir = SITE_DIR / "data" / crop.slug
+manifest = ph.read_json_or_none(data_dir / "manifest.json")
+stamp = ph.as_of_stamp(manifest) if manifest is not None else None
+K = "core.seasonality"
+
+prices = ph.read_csv_or_none(data_dir / "prices_monthly.csv", required=("month", "season", "usd_kg"))
+profile = None
+if prices is not None:
+    profile = ph.seasonal_profile(prices, start=crop.season_start, gap_months=crop.gap_months)
+    profile = None if profile.empty else profile
+ph.raw_html(ph.crop_nav_html(crop, "analyses", depth=2))
+```
+
+```{python}
+if profile is None:
+    found = t(f"{K}.found_fallback")
+else:
+    solid = ph.well_covered(profile)
+    lo, hi = solid.loc[solid["mean"].idxmin()], solid.loc[solid["mean"].idxmax()]
+    found = t(f"{K}.found", seasons=int(profile["seasons"].max()), low_month=lo["label"],
+              low=ph.fmt_change(lo["mean"]), high_month=hi["label"], high=ph.fmt_change(hi["mean"]))
+ph.raw_html(ph.analysis_head_html(i18n.crop_name(crop), t(f"{K}.title"), t(f"{K}.h1"), found, stamp))
+```
+
+::: {.dash}
+
+::: {#panel-season .panel .span-12}
+```{python}
+if profile is None:
+    cp.panel(t(f"{K}.panel_title"), t(f"{K}.found_fallback"))
+else:
+    foot = t(f"{K}.foot") + (" " + t(f"{K}.gap_foot") if crop.gap_months else "")
+    cp.panel(t(f"{K}.panel_title"), ph.seasonality_subtitle(solid), charts.season_profile(profile), foot)
+```
+:::
+
+:::
+
+{{< include ../../_shared/back.qmd >}}

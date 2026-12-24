@@ -117,9 +117,16 @@ def workbook_filename(slug: str, lang: str | None = None) -> str:
     return f"{slug}-market-data.xlsx" if lang == i18n.DEFAULT else f"{slug}-market-data-{lang}.xlsx"
 
 
+def has_forecasts(slug: str) -> bool:
+    return hasattr(crop_module(slug), "BACKTEST_DIR")
+
+
 def sheet_notes(slug: str) -> dict[str, str]:
     """Each data sheet's one-line note, in workbook order (after the README)."""
-    return {**crop_module(slug).workbook_sheet_notes(), **generic_notes()}
+    generic = generic_notes()
+    if not has_forecasts(slug):
+        del generic[_sheet_name("scoreboard")]
+    return {**crop_module(slug).workbook_sheet_notes(), **generic}
 
 
 def sheet_list(slug: str) -> list[tuple[str, str]]:
@@ -198,9 +205,10 @@ def build_workbook(data_dir: Path, out_path: Path, crop: CropConfig,
         _write_table(ws, df, spec, values=mod.workbook_values())
         ws.freeze_panes = "A2"
         _autowidth(ws)
-    ws = wb.create_sheet(_sheet_name("scoreboard"))
-    sheet_ok[ws.title] = _scoreboard(ws, data_dir)
-    _autowidth(ws)
+    if has_forecasts(crop.slug):
+        ws = wb.create_sheet(_sheet_name("scoreboard"))
+        sheet_ok[ws.title] = _scoreboard(ws, data_dir)
+        _autowidth(ws)
     _sources(wb.create_sheet(_sheet_name("sources")), sources)
     _readme(readme, crop, site_url, manifest, sheet_ok, notes, output_sheets)
 

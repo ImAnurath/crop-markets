@@ -16,7 +16,9 @@ import pandas as pd
 
 from hazelnut.ingest import prices as px
 from hazelnut.ingest import store, world
+from hazelnut.site import sheets
 from hazelnut.site.config import CropConfig
+from hazelnut.site.labels import partner_label
 from hazelnut.site.seasons import label_of_start, season_labels, season_start
 
 FIRST_MONTH = "2005-01"  # the new lira
@@ -224,3 +226,59 @@ def as_of_overrides(spec: TableSpec) -> dict[str, Callable[[Tables], str | None]
             return str(months.max()) if len(months) else None
         return as_of
     return {"exports_top": last("X", spec.top_export), "imports_top": last("M", spec.top_import)}
+
+
+# --- workbook, data explorer and sources: words are "crop_data.*" in site/i18n ---------------
+
+PRICE, KG, TONNES, SHARE = "0.000", "#,##0", "#,##0", "0.0%"
+WORDS = "crop_data"
+_PARTNERS = {"partner": None, "net_kg": KG, "usd": KG, "share": SHARE}
+LAYOUT = {
+    "prices": ("prices_monthly.csv", {"month": None, "season": None, "try_kg": PRICE, "usd_kg": PRICE,
+                                      "eur_kg": PRICE, "usd_try": "0.0000", "eur_try": "0.0000", "exchanges": "0"}),
+    "world": ("world_monthly.csv", {"month": None, "series": None, "usd_kg": PRICE, "eur_kg": PRICE}),
+    "premium": ("premium_monthly.csv", {"month": None, "local_usd": PRICE, "world_usd": PRICE, "ratio": "0.00"}),
+    "trade": ("trade_monthly.csv", {"month": None, "flow": None, "product": None, "partner": None,
+                                    "net_kg": KG, "usd": KG}),
+    "exports_top": ("exports_top.csv", _PARTNERS),
+    "imports_top": ("imports_top.csv", _PARTNERS),
+    "unit_values": ("unit_values.csv", {"month": None, "flow": None, "product": None, "usd_per_kg": PRICE}),
+    "production": ("production_by_year.csv", {"year": "0", "season": None, "production_t": TONNES, "rank": "0",
+                                              "estimate": None, "season_avg_usd": PRICE}),
+}
+EXCHANGE_COLUMNS = {"month": None, "season": None, "try_kg": PRICE, "usd_kg": PRICE, "trade_days": "0",
+                    "quantity_kg": KG}
+SOURCE_URLS = {
+    "tobb": "https://borsa.tobb.org.tr/",
+    "comtrade": "https://comtradeplus.un.org/",
+    "fpma": "https://fpma.fao.org/",
+    "ec_olive": "https://agridata.ec.europa.eu/extensions/DashboardOliveOil/OliveOilPrices.html",
+    "imf": "https://data.imf.org/",
+    "faostat": "https://www.fao.org/faostat/",
+    "tuik": "https://data.tuik.gov.tr/",
+    "ioc": "https://www.internationaloliveoil.org/",
+    "open_meteo": "https://open-meteo.com/",
+    "ecb": "https://data.ecb.europa.eu/",
+}
+
+
+def workbook_sheets(crop: CropConfig) -> dict[str, tuple[str, dict]]:
+    """The shared sheets, then one sheet per exchange, named after it."""
+    names = sheets.named_sheets(WORDS, LAYOUT)
+    _, columns = sheets.named_sheets(WORDS, {"prices": ("", EXCHANGE_COLUMNS)}).popitem()[1]
+    return names | {ex: (f"ex_{exchange_slug(ex)}.csv", columns) for ex in crop.exchanges}
+
+
+def workbook_sheet_notes(crop: CropConfig) -> dict[str, str]:
+    return sheets.notes(WORDS, LAYOUT) | {
+        ex: sheets.t(f"{WORDS}.sheet.exchange.note", exchange=ex) for ex in crop.exchanges}
+
+
+def workbook_values() -> dict[str, Callable[[str], str]]:
+    return {"partner": partner_label, **{
+        column: (lambda code, kind=kind: sheets.word(WORDS, kind, code))
+        for column, kind in (("product", "product"), ("flow", "flow"), ("series", "series"))}}
+
+
+def workbook_sources(keys: tuple[str, ...]) -> list[tuple[str, str, str, str]]:
+    return sheets.sources(WORDS, {k: SOURCE_URLS[k] for k in keys})

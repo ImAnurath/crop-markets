@@ -1,0 +1,12 @@
+---
+title: "Olive oil analyses"
+title-tr: "Zeytinyağı analizleri"
+description: "What the data says about the Turkish olive oil market, one question per page."
+description-tr: "Verinin Türkiye zeytinyağı piyasası hakkında söyledikleri, her sayfada bir soru."
+---
+
+```{python}
+SLUG = "olive-oil"
+```
+
+{{< include ../../_shared/analyses-index.qmd >}}

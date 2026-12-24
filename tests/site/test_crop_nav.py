@@ -63,6 +63,9 @@ def test_top_bar_has_crops_methods_downloads(lang, words):
 
 
 def test_every_crop_page_shows_its_navigation():
-    for page in SITE_DIR.glob("hazelnut/**/*.qmd"):
+    for page in [p for slug in load_crops() for p in SITE_DIR.glob(f"{slug}/**/*.qmd")]:
         depth = len(page.relative_to(SITE_DIR).parts) - 1
-        assert re.search(rf'crop_nav_html\(crop, "\w+", depth={depth}\)', page.read_text(encoding="utf-8")), page
+        text = page.read_text(encoding="utf-8")
+        for included in re.findall(r"include (?:\.\./)+_shared/([\w-]+\.qmd)", text):
+            text += (SITE_DIR / "_shared" / included).read_text(encoding="utf-8")
+        assert re.search(rf'crop_nav_html\(crop, "\w+", depth={depth}\)', text), page

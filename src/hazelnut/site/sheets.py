@@ -34,7 +34,7 @@ def sources(prefix: str, urls: Mapping[str, str]) -> list[tuple[str, str, str, s
              t(f"{prefix}.source.{key}.terms")) for key, url in urls.items()]
 
 
-def product_label(prefix: str, code: str) -> str:
-    """A product code in words; a code without an entry stays as it is."""
-    key = f"{prefix}.product.{code}"
+def word(prefix: str, kind: str, code: str) -> str:
+    """A data code (a product, a flow, a price series) in words; without an entry it stays as it is."""
+    key = f"{prefix}.{kind}.{code}"
     return t(key) if has(key) else code

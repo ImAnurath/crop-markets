@@ -75,3 +75,25 @@ def _last_import(tables: ct.Tables) -> str:
 
 AS_OF = ct.as_of_overrides(SPEC)
 AS_OF |= {"oil_partners": AS_OF["exports_top"], "supplier_shares": _last_import}
+
+SOURCES = ("tobb", "comtrade", "fpma", "faostat", "tuik", "ecb")
+# The trade page's unit values: (flow, product), at most two lines. With one, the Turkish
+# exchange price is the other.
+UNIT_VALUE_LINES = (("export", "oil"), ("import", "oil"))
+workbook_values = ct.workbook_values
+
+
+def workbook_sheets() -> dict[str, tuple[str, dict]]:
+    return ct.workbook_sheets(CROP)
+
+
+def workbook_sheet_notes() -> dict[str, str]:
+    return ct.workbook_sheet_notes(CROP)
+
+
+def workbook_sources() -> list[tuple[str, str, str, str]]:
+    return ct.workbook_sources(SOURCES)
+
+
+def explorer_sheets() -> dict[str, str]:
+    return {exchange: exchange for exchange in CROP.exchanges}

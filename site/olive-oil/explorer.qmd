@@ -1,0 +1,28 @@
+---
+title: "Olive oil data explorer"
+title-tr: "Zeytinyağı: veri gezgini"
+description: "Monthly olive oil prices from each Turkish exchange, filtered in the browser and downloadable as Excel."
+description-tr: "Türkiye borsalarının aylık zeytinyağı fiyatları; tarayıcıda filtreleyip Excel olarak indirebilirsiniz."
+---
+
+```{python}
+SLUG = "olive-oil"
+```
+
+{{< include ../_shared/explorer-setup.qmd >}}
+
+```{python}
+link = f'<a href="../downloads.qmd">{ph.escape(t("core.downloads_link"))}</a>'
+ph.raw_html(f'<div class="lede explorer-lede"><p>{t("core.explorer_lede", link=link)}</p></div>')
+```
+
+```{ojs}
+//| output: false
+// FileAttachment takes only literal paths, so this page names its files here.
+attachments = new Map([
+  ["../data/olive-oil/ex_edremit.csv", FileAttachment("../data/olive-oil/ex_edremit.csv")],
+  ["../data/olive-oil/ex_aydin.csv", FileAttachment("../data/olive-oil/ex_aydin.csv")],
+])
+```
+
+{{< include ../_shared/explorer.qmd >}}

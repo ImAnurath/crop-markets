@@ -528,3 +528,61 @@ def test_destination_names_are_unchanged_in_english_charts():
     top = pd.DataFrame({"partner": ["Italy", "Other"], "net_kg": [3e7, 1e7],
                         "fob_usd": [1, 1], "share": [0.6, 0.4]})
     assert list(charts.bar_top(top).data[0].y) == ["Other", "Italy"]
+
+
+# --- the crops fed from the store ---
+
+def _gappy():
+    return pd.DataFrame({"month": ["2024-03", "2024-04", "2024-08"], "try_kg": [16.0, None, 17.0],
+                         "usd_kg": [0.5, None, 0.52], "eur_kg": [0.46, None, 0.47], "usd_try": [32.0, 32.3, 33.0]})
+
+
+def test_price_lines_leave_gaps_open():
+    fig = charts.price_lines(_gappy())
+    lines = [tr for tr in fig.data if tr.mode == "lines"]
+    assert len(lines) == 3 and all(tr.connectgaps is False for tr in lines)
+    assert lines[0].y[1] is None and [tr.visible for tr in lines] == [True, False, False]
+
+
+def test_price_lines_put_the_world_price_in_every_currency():
+    world = pd.DataFrame({"month": ["2024-03"], "usd_kg": [0.25], "eur_kg": [0.23]})
+    fig = charts.price_lines(_gappy(), world=world, world_name="Russia")
+    russia = [tr for tr in fig.data if tr.name == "Russia"]
+    assert [tr.y[0] for tr in russia] == [8.0, 0.25, 0.23]
+    menu = fig.layout.updatemenus[0]
+    assert [b.label for b in menu.buttons] == ["TL", "USD", "EUR"]
+    assert list(menu.buttons[1].args[0]["visible"]) == [False, False, True, True, False, False]
+
+
+def test_small_price_axes_have_three_decimals():
+    fig = charts.price_lines(_gappy())
+    assert "%{y:.3f}" in fig.data[1].hovertemplate and "%{y:.2f}" in fig.data[0].hovertemplate
+
+
+def test_price_lines_mark_events_on_the_date_axis():
+    from hazelnut.site.page_helpers import Event
+    fig = charts.price_lines(_gappy(), events=[Event("war_start", "2024-04-24", None, "https://x", "War")])
+    assert [s.x0 for s in fig.layout.shapes] == ["2024-04-24"]
+    assert any(a.text == "War" for a in fig.layout.annotations)
+
+
+def test_premium_line_has_a_line_at_one_and_open_gaps():
+    fig = charts.premium_line(pd.DataFrame({"month": ["2024-01", "2024-03"], "ratio": [1.2, 1.4]}))
+    assert [s.y0 for s in fig.layout.shapes] == [1]
+    assert list(fig.data[0].y) == [1.2, None, 1.4] and fig.data[0].connectgaps is False
+
+
+def test_end_labels_keep_a_distance_when_lines_end_close_together():
+    shares = pd.DataFrame({"Iraq": [0.5, 0.45], "Syria": [0.1, 0.050], "Sudan": [0.1, 0.048], "Angola": [0.0, 0.046]},
+                          index=[2024, 2025])
+    fig = charts.share_lines(shares, spread_labels=True)
+    ys = sorted(a.y for a in fig.layout.annotations)
+    assert len(ys) == 4 and all(b - a >= 0.02 for a, b in zip(ys, ys[1:]))
+    assert all(tr.mode == "lines" for tr in fig.data)
+
+
+def test_the_newest_point_at_the_right_edge_is_labelled_to_its_left():
+    df = pd.DataFrame({"year": [2024, 2025, 2026], "season": ["a", "b", "c"], "production_t": [1.0, 2.0, 9.0],
+                       "season_avg_usd": [0.3, 0.2, 0.25]})
+    assert charts.crop_vs_price(df, "production_t", "x").data[1].textposition == "top left"
+    assert charts.crop_vs_price(df.assign(production_t=[9.0, 2.0, 1.0]), "production_t", "x").data[1].textposition == "top center"

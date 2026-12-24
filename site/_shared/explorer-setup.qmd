@@ -1,0 +1,56 @@
+```{python}
+from hazelnut.site import i18n
+from hazelnut.site import page_helpers as ph
+from hazelnut.site.config import SITE_DIR, load_crops
+from hazelnut.site.crops import crop_module
+from hazelnut.site.i18n import t
+from hazelnut.site.labels import scroll_hint
+
+crop = load_crops()[SLUG]
+mod = crop_module(crop.slug)
+data_dir = SITE_DIR / "data" / crop.slug
+manifest = ph.read_json_or_none(data_dir / "manifest.json")
+local = crop.local_currency
+
+# Filters, files, labels and number formats all come from the crop config and the workbook
+# spec; the interface text, number locale and month names from site/i18n (cfg["ui"] etc.).
+cfg = ph.explorer_config(crop, mod.workbook_sheets(), mod.explorer_sheets(), mod.workbook_sources(),
+                         f"../data/{crop.slug}", provider=mod.workbook_sources()[0])
+
+# The line under the table for each other exchange: months far from the first exchange's
+# price (most likely source entry errors), which the explorer still shows as published.
+def _frame(name):
+    return ph.read_csv_or_none(data_dir / mod.workbook_sheets()[mod.explorer_sheets()[name]][0],
+                               required=("month", local.column))
+
+notes = {}
+if cfg["exchanges"]:
+    ref_name = cfg["exchanges"][0]["name"]
+    ref = _frame(ref_name)
+    href = "analyses/exchanges.html" if "exchanges" in crop.analyses else None
+    for ex in cfg["exchanges"][1:]:
+        other = _frame(ex["name"])
+        if ref is not None and other is not None:
+            note = ph.explorer_outlier_note(ref, other, local.column, ex["name"], ref_name, href)
+            if note:
+                notes[ex["name"]] = note
+
+cfg.update(
+    notes=notes,
+    as_of=ph.month_label(manifest["as_of"]) if manifest else None,
+    scroll_hint=scroll_hint(),
+)
+ojs_define(explorer=cfg)
+
+stamp = ""
+if manifest is not None:
+    stamp = (f'<span class="live"><i aria-hidden="true"></i>'
+             f'{ph.escape(ph.as_of_stamp(manifest))}</span>')
+ph.raw_html(ph.crop_nav_html(crop, "explorer", depth=1))
+ph.raw_html(
+    '<div class="dash-head"><div>'
+    f'<span class="eyebrow">{ph.escape(t("explorer.eyebrow", crop=i18n.crop_name(crop)))}</span>'
+    f'<h1>{ph.escape(t("explorer.h1"), quote=False)}</h1></div>'
+    f"{stamp}</div>"
+)
+```

@@ -335,7 +335,7 @@ def test_explorer_download_months_are_in_the_page_language(turkish):
     assert _cfg()["month_format"] == "[$-41F]mmm yyyy"
     i18n.LANG = "en"
     assert _cfg()["month_format"] == "mmm yyyy"
-    ojs = (SITE_DIR / "hazelnut" / "explorer.qmd").read_text(encoding="utf-8")
+    ojs = (SITE_DIR / "_shared" / "explorer.qmd").read_text(encoding="utf-8")
     assert "z: explorer.month_format" in ojs and '"mmm yyyy"' not in ojs
 
 
@@ -358,7 +358,7 @@ def test_explorer_ojs_has_no_interface_text_of_its_own():
 
     from hazelnut.site.config import SITE_DIR
 
-    qmd = (SITE_DIR / "hazelnut" / "explorer.qmd").read_text(encoding="utf-8")
+    qmd = (SITE_DIR / "_shared" / "explorer.qmd").read_text(encoding="utf-8")
     ojs = "\n".join(re.findall(r"```\{ojs\}(.*?)```", qmd, re.S))
     code = "\n".join(line.split("//", 1)[0] for line in ojs.splitlines())  # comments aside
     assert "en-US" not in code and "toLocaleString(explorer.locale" in code

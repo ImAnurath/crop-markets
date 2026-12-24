@@ -1,0 +1,100 @@
+```{python}
+from hazelnut.site import charts, i18n
+from hazelnut.site import core_pages as cp
+from hazelnut.site import page_helpers as ph
+from hazelnut.site.config import SITE_DIR, load_crops
+from hazelnut.site.crops import crop_module
+from hazelnut.site.i18n import t
+
+crop = load_crops()[SLUG]
+mod = crop_module(crop.slug)
+spec = mod.SPEC
+data_dir = SITE_DIR / "data" / crop.slug
+manifest = ph.read_json_or_none(data_dir / "manifest.json")
+stamp = ph.as_of_stamp(manifest) if manifest is not None else None
+K = "core.trade"
+product = lambda code: t(f"crop_data.product.{code}")
+
+trade = ph.read_csv_or_none(data_dir / "trade_monthly.csv",
+                            required=("month", "flow", "product", "partner", "net_kg", "usd"))
+exports_top = ph.read_csv_or_none(data_dir / "exports_top.csv", required=("partner", "net_kg", "share"))
+imports_top = ph.read_csv_or_none(data_dir / "imports_top.csv", required=("partner", "net_kg", "share"))
+units = ph.read_csv_or_none(data_dir / "unit_values.csv", required=("month", "flow", "product", "usd_per_kg"))
+prices = ph.read_csv_or_none(data_dir / "prices_monthly.csv", required=("month", "usd_kg"))
+period = ph.output_month_label(manifest, "exports_top")
+tiny = cp.tiny_imports(exports_top, imports_top)
+ph.raw_html(ph.crop_nav_html(crop, "analyses", depth=2))
+```
+
+```{python}
+def biggest(top):
+    row = top[top["partner"] != ph.OTHER_PARTNER].sort_values("share").iloc[-1]
+    return i18n.country_name(str(row["partner"])), ph.fmt_pct(float(row["share"]))
+
+if exports_top is None or imports_top is None or not period:
+    found = t(f"{K}.found_fallback")
+else:
+    (buyer, buyer_share), (seller, seller_share) = biggest(exports_top), biggest(imports_top)
+    if tiny:
+        found = t(f"{K}.found_exports", buyer=buyer, buyer_share=buyer_share, period=period,
+                  export_product=product(spec.top_export))
+    else:
+        found = t(f"{K}.found", buyer=buyer, buyer_share=buyer_share, seller=seller, seller_share=seller_share,
+                  export_product=product(spec.top_export), import_product=product(spec.top_import), period=period)
+ph.raw_html(ph.analysis_head_html(i18n.crop_name(crop), t(f"{K}.title"), t(f"{K}.h1"), found, stamp))
+```
+
+::: {.dash}
+
+::: {#panel-exports .panel .span-12}
+```{python}
+def shares_of(flow, code):
+    if trade is None:
+        return None
+    shares = ph.yearly_shares(trade[trade["flow"] == flow], code)
+    return None if shares.empty else shares
+
+shares = shares_of("export", spec.top_export)
+cp.panel(t(f"{K}.exports_title", product=product(spec.top_export)), t(f"{K}.shares_subtitle"),
+         None if shares is None else charts.share_lines(shares, highlight=shares.columns[0], spread_labels=True),
+         t("core.dashboard.exports_foot"))
+```
+:::
+
+::: {#panel-imports .panel .span-12}
+```{python}
+title = t(f"{K}.imports_title", product=product(spec.top_import))
+if tiny and period:
+    ph.raw_html(ph.panel_head_html(title, cp.tiny_imports_text(exports_top, imports_top, product(spec.top_import), period)))
+else:
+    shares = shares_of("import", spec.top_import)
+    cp.panel(title, t(f"{K}.shares_subtitle"),
+             None if shares is None else charts.share_lines(shares, highlight=shares.columns[0], spread_labels=True),
+             t("core.dashboard.imports_foot"))
+```
+:::
+
+::: {#panel-units .panel .span-12}
+```{python}
+lines = []
+if units is not None:
+    for flow, code in mod.UNIT_VALUE_LINES:
+        rows = units[(units["flow"] == flow) & (units["product"] == code)]
+        if len(rows):
+            lines.append((t(f"{K}.unit_name", product=product(code), flow=t(f"crop_data.flow.{flow}")),
+                          cp.monthly_series(rows, "usd_per_kg")))
+if len(lines) == 1 and prices is not None:
+    lines.append((t(f"{K}.exchange_name"), cp.monthly_series(prices, "usd_kg")))
+fig = None
+if len(lines) == 2:
+    (a_name, a), (b_name, b) = lines
+    months = sorted(set(a.index) | set(b.index))
+    fig = charts.compare_lines(months, a.reindex(months), b.reindex(months),
+                               i18n.upper_first(a_name), i18n.upper_first(b_name))
+cp.panel(t(f"{K}.unit_title"), t(f"{K}.unit_subtitle"), fig, t(f"{K}.unit_foot"))
+```
+:::
+
+:::
+
+{{< include ../../_shared/back.qmd >}}

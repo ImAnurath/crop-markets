@@ -230,7 +230,7 @@ def workbook_sheets() -> dict[str, tuple[str, dict]]:
 
 def workbook_values() -> dict[str, Callable[[str], str]]:
     """Text values shown in the language's words, by column (every sheet)."""
-    return {"partner": partner_label, "product": lambda code: sheets.product_label("hazelnut", code)}
+    return {"partner": partner_label, "product": lambda code: sheets.word("hazelnut", "product", code)}
 
 
 def workbook_sheet_notes() -> dict[str, str]:
