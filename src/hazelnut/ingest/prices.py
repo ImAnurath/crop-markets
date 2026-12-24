@@ -7,6 +7,7 @@ import pandas as pd
 PER_TONNE = (300, 3000)       # a row this many times the reference is quoted per tonne
 KEEP = (0.6, 1.67)            # a row outside this range of the month's median is dropped
 NEIGHBOURS = 3                # months on each side used to check a month's own median
+THIN_MONTH = 3  # fewer sales than this cannot show a month's usual price
 
 
 @dataclass
@@ -18,14 +19,35 @@ class Quality:
     months_missing: int
 
 
-def _references(price: pd.Series, month: pd.Series) -> pd.Series:
-    """Each month's median, or its neighbours' median when the whole month is per tonne."""
+def _near(medians: pd.Series, m: pd.Period) -> float:
+    """The median of the months around ``m``, without ``m`` itself (NaN when there are none)."""
+    return medians[(medians.index >= m - NEIGHBOURS) & (medians.index <= m + NEIGHBOURS)].drop(m).median()
+
+
+def _month_medians(price: pd.Series, month: pd.Series) -> pd.Series:
     medians = price.groupby(month).median()
     medians.index = pd.PeriodIndex(medians.index, freq="M")
+    return medians
+
+
+def _references(price: pd.Series, month: pd.Series) -> pd.Series:
+    """Each month's median, or its neighbours' median when the whole month is per tonne."""
+    medians = _month_medians(price, month)
     refs = {}
     for m, own in medians.items():
-        near = medians[(medians.index >= m - NEIGHBOURS) & (medians.index <= m + NEIGHBOURS)].drop(m)
-        refs[str(m)] = near.median() if len(near) and own > PER_TONNE[0] * near.median() else own
+        near = _near(medians, m)
+        refs[str(m)] = near if own > PER_TONNE[0] * near else own
+    return month.map(refs)
+
+
+def _usual(price: pd.Series, month: pd.Series) -> pd.Series:
+    """The price a sale is compared with: its month's median, or the neighbours' median when
+    the month has too few sales to show what is usual."""
+    medians, sales = _month_medians(price, month), month.value_counts()
+    refs = {}
+    for m, own in medians.items():
+        near = _near(medians, m)
+        refs[str(m)] = near if sales[str(m)] < THIN_MONTH and near > 0 else own
     return month.map(refs)
 
 
@@ -39,7 +61,7 @@ def clean_daily(df: pd.DataFrame) -> tuple[pd.DataFrame, Quality]:
     price_columns = [c for c in ("price_min", "price_max", "price_avg") if c in df]
     df.loc[per_tonne, price_columns] /= 1000
 
-    times = df["price_avg"] / df.groupby(month)["price_avg"].transform("median")
+    times = df["price_avg"] / _usual(df["price_avg"], month)
     keep = times.between(*KEEP)
     months = pd.PeriodIndex(month[keep].unique(), freq="M")
     span = (months.max() - months.min()).n + 1 if len(months) else 0

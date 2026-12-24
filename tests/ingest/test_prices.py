@@ -66,3 +66,24 @@ def test_month_without_trades_is_an_empty_row():
     head = headline_monthly(ex, "2024-05", "2024-07")
     assert head["month"].tolist() == ["2024-05", "2024-06", "2024-07"]
     assert np.isnan(head["try_kg"].iloc[1]) and head["exchanges"].iloc[1] == 0
+
+
+def _sales(*rows):
+    return pd.DataFrame([dict(date=d, exchange="EDIRNE", price_min=p, price_max=p, price_avg=p, quantity_kg=1000.0)
+                         for d, p in rows])
+
+
+def test_a_lone_odd_sale_is_judged_by_the_months_around_it():
+    # TOBB, sunflower, July 2026: one sale of 11 t at a third of the June and August price.
+    normal = [(f"2026-{m:02d}-{d:02d}", 36.0) for m in (5, 6, 8, 9) for d in (3, 10, 17)]
+    clean, quality = clean_daily(_sales(*normal, ("2026-07-15", 11.97)))
+    assert "2026-07-15" not in set(clean["date"])
+    assert quality.dropped == 1 and quality.months_missing == 1
+
+
+def test_a_real_jump_with_many_sales_stays():
+    # March 2022: the whole market moved, 43 sales.
+    before = [(f"2022-{m:02d}-{d:02d}", 9.0) for m in (1, 2) for d in (3, 10, 17)]
+    march = [(f"2022-03-{d:02d}", 16.0) for d in (3, 10, 17)]
+    clean, quality = clean_daily(_sales(*before, *march))
+    assert quality.dropped == 0 and len(clean) == 9
