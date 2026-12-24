@@ -1359,7 +1359,7 @@ sunflower:
       title: "Oil in, oil out"
       summary: "How much sunflower oil does Turkey buy, and how much does it sell on?"
       h1: "How much oil comes in, and how much goes out?"
-      found: "In {year} exports equalled {ratio} of imports: {exported} t of sunflower oil sold abroad, {imported} t bought. Most recently, {supplier} was the largest supplier and {buyer} the largest buyer."
+      found: "In {year} exports equalled {ratio} of imports: {exported} t of sunflower oil sold abroad, {imported} t bought. Over the latest 12 months of data, the largest supplier: {supplier}; the largest buyer: {buyer}."
       flow_title: "Bought and sold by year"
       flow_sub: "Sunflower oil in tonnes, crude and refined together."
       in_name: "Imported"
