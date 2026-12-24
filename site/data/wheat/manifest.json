@@ -1,0 +1,87 @@
+{
+  "crop": "wheat",
+  "built_at": "2026-12-24T17:15:49.549355+00:00",
+  "as_of": "2026-11",
+  "outputs": {
+    "prices_monthly": {
+      "as_of": "2026-11",
+      "rows": 263,
+      "stale": false
+    },
+    "world_monthly": {
+      "as_of": "2026-11",
+      "rows": 228,
+      "stale": false
+    },
+    "premium_monthly": {
+      "as_of": "2026-11",
+      "rows": 228,
+      "stale": false
+    },
+    "trade_monthly": {
+      "as_of": "2026-08",
+      "rows": 23448,
+      "stale": false
+    },
+    "exports_top": {
+      "as_of": "2026-08",
+      "rows": 11,
+      "stale": false
+    },
+    "imports_top": {
+      "as_of": "2026-08",
+      "rows": 11,
+      "stale": false
+    },
+    "unit_values": {
+      "as_of": "2026-08",
+      "rows": 967,
+      "stale": false
+    },
+    "production_by_year": {
+      "as_of": "2026",
+      "rows": 66,
+      "stale": false
+    },
+    "ex_edirne": {
+      "as_of": "2026-11",
+      "rows": 231,
+      "stale": false
+    },
+    "ex_bandirma": {
+      "as_of": "2026-11",
+      "rows": 249,
+      "stale": false
+    },
+    "ex_uzunkopru": {
+      "as_of": "2026-11",
+      "rows": 257,
+      "stale": false
+    },
+    "ex_sungurlu": {
+      "as_of": "2026-11",
+      "rows": 156,
+      "stale": false
+    },
+    "ex_eskisehir": {
+      "as_of": "2026-11",
+      "rows": 229,
+      "stale": false
+    },
+    "milling_yearly": {
+      "as_of": "2025",
+      "rows": 21,
+      "stale": false
+    },
+    "rain_yield": {
+      "as_of": "2024",
+      "rows": 24,
+      "stale": false
+    },
+    "stats": {
+      "as_of": "2026-11",
+      "rows": 1,
+      "stale": false
+    }
+  }
+}
