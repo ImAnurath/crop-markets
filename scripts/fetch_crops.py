@@ -12,7 +12,7 @@ import sys
 
 import requests
 
-from hazelnut.ingest import comtrade, store, tobb
+from hazelnut.ingest import comtrade, store, tobb, world
 from hazelnut.ingest.specs import SPECS, CropSpec
 
 SESSION = requests.Session()
@@ -52,7 +52,23 @@ def fetch_comtrade(crop: CropSpec, since: dt.date | None) -> None:
     report("comtrade", crop.slug, total)
 
 
-SOURCES = {"tobb": fetch_tobb, "comtrade": fetch_comtrade}
+def fetch_world(crop: CropSpec, since: dt.date | None) -> None:
+    if crop.slug == "hazelnut":
+        return
+    fresh = world.fetch_world(crop.slug, crop.fpma, SESSION)
+    report("world", crop.slug, store.upsert("world", crop.slug, fresh, world.KEYS))
+
+
+def fetch_weather(crop: CropSpec, since: dt.date | None) -> None:
+    if not crop.weather:
+        return
+    # Rain counts from October, so the first harvest year needs the autumn before it.
+    year = since.year if since else dt.date.today().year - 1
+    fresh = world.fetch_weather(crop.weather, year, SESSION)
+    report("weather", crop.slug, store.upsert("weather", crop.slug, fresh, world.WEATHER_KEYS))
+
+
+SOURCES = {"tobb": fetch_tobb, "comtrade": fetch_comtrade, "world": fetch_world, "weather": fetch_weather}
 
 
 def main(argv: list[str] | None = None) -> int:
