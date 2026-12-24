@@ -84,6 +84,46 @@
     return { months: series.months.slice(from), values: values };
   }
 
+  // The rows of a CSV file without quoted cells, each as {column: text}.
+  function parseRows(text) {
+    var lines = text.split(/\r?\n/).filter(Boolean);
+    var columns = lines[0].split(",");
+    return lines.slice(1).map(function (line) {
+      var cells = line.split(","), row = {};
+      columns.forEach(function (c, i) { row[c] = cells[i]; });
+      return row;
+    });
+  }
+
+  // The lines' colour roles; site.js colours them by meta. All are solid, so a gap is a gap.
+  var ROLES = ["fg", "accent", "series-3", "series-4"];
+
+  /* One Plotly line per crop of an index made from prices. The hover also has the price
+     itself. options: names by slug, price ("${value}"), currency, locale, na, hover. */
+  function compareTraces(index, prices, slugs, options) {
+    var first = prices.months.indexOf(index.months[0]);
+    var all = Object.keys(options.names);
+    // A crop keeps its colour whatever else is chosen, as long as there is one for each.
+    var fixed = all.length <= ROLES.length;
+    return slugs.map(function (slug, i) {
+      var ys = index.values[slug];
+      // A month between two gaps has no line, so it gets a dot.
+      var dots = ys.map(function (v, j) {
+        return !missing(v) && missing(ys[j - 1]) && missing(ys[j + 1]) ? 5 : 0;
+      });
+      return {
+        type: "scatter", mode: dots.some(Boolean) ? "lines+markers" : "lines", connectgaps: false,
+        meta: ROLES[fixed ? all.indexOf(slug) : i], name: options.names[slug],
+        x: index.months, y: ys, marker: { size: dots, opacity: 1 },
+        customdata: prices.values[slug].slice(first).map(function (v) {
+          return v === null ? options.na
+            : fill(options.price, { value: formatPrice(v, options.currency, options.locale, options.na) });
+        }),
+        line: { width: 2 }, hovertemplate: options.hover,
+      };
+    });
+  }
+
   // ---- The table ----------------------------------------------------------
   function missing(v) {
     return v === null || v === undefined || v !== v;
@@ -106,7 +146,36 @@
     return value.toLocaleString(locale, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
   }
 
+  // Fills "{name}" fields; one without a value stays as it is.
+  function fill(template, values) {
+    return template.replace(/\{(\w+)\}/g, function (field, key) { return key in values ? values[key] : field; });
+  }
+
+  // A fraction as a signed percent with one decimal, as page_helpers.fmt_change writes it.
+  function formatChange(value, locale, words) {
+    if (missing(value)) return words.na;
+    var percent = Number((value * 100).toFixed(1));
+    var text = Math.abs(percent).toLocaleString(locale, {
+      minimumFractionDigits: 1, maximumFractionDigits: 1, useGrouping: false });
+    if (percent === 0) return fill(words.pct, { value: text });
+    return fill(words.pct_signed, { sign: percent > 0 ? "+" : "\u2212", value: text });
+  }
+
+  // The sort after a click on the header of key; first is that column's first direction.
+  function nextSort(current, key, first) {
+    if (current.key !== key) return { key: key, dir: first };
+    return { key: key, dir: current.dir === "asc" ? "desc" : "asc" };
+  }
+
+  // The selection after a click on slug; a crop over the limit is not added.
+  function toggle(slugs, slug) {
+    if (slugs.indexOf(slug) >= 0) return slugs.filter(function (s) { return s !== slug; });
+    return slugs.length < MAX_CROPS ? slugs.concat(slug) : slugs;
+  }
+
   var api = {
+    MIN_CROPS: MIN_CROPS,
+    MAX_CROPS: MAX_CROPS,
     parseSelection: parseSelection,
     parseOptions: parseOptions,
     compareLink: compareLink,
@@ -114,6 +183,12 @@
     rebase: rebase,
     sortRows: sortRows,
     formatPrice: formatPrice,
+    formatChange: formatChange,
+    fill: fill,
+    nextSort: nextSort,
+    toggle: toggle,
+    parseRows: parseRows,
+    compareTraces: compareTraces,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else window.CropCatalogue = api;

@@ -183,31 +183,6 @@ def sources_summary(sources) -> tuple[str, str]:
     return plural("sources.count", len(names)), ", ".join(listed)
 
 
-def crop_cards_html(crops: Mapping[str, CropConfig], data_dir: Path) -> str:
-    """One card per crop for the home page, each linking ``<slug>/index.qmd``.
-
-    Shows the latest USD price when the crop's ``stats.json`` exists under ``data_dir``.
-    """
-    cards = []
-    for crop in crops.values():
-        price = ""
-        stats_file = Path(data_dir) / crop.slug / "stats.json"
-        if stats_file.exists():
-            stats = json.loads(stats_file.read_text(encoding="utf-8"))
-            if not _missing(stats.get("usd_kg")):
-                text = t("home.crop_price", price=fmt_usd(stats["usd_kg"]),
-                         month=month_label(stats["as_of"]))
-                price = f"<p>{escape(text, quote=False)}</p>"
-        where = escape(t("home.crop_where", country=i18n.crop_country(crop),
-                         exchanges=exchanges_phrase(crop.exchanges)))
-        cards.append(
-            f'<a class="panel crop-card" href="{escape(crop.slug)}/index.qmd">'
-            f'<span class="eyebrow">{where}</span>'
-            f"<h3>{escape(i18n.crop_name(crop))} {ARROW}</h3>{price}</a>"
-        )
-    return '<div class="crops">' + "".join(cards) + "</div>"
-
-
 CROP_PAGES = {"overview": "index.qmd", "dashboard": "dashboard.qmd",
               "analyses": "analyses/index.qmd", "explorer": "explorer.qmd"}
 

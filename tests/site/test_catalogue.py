@@ -53,13 +53,13 @@ def test_hazelnut_production_is_the_national_estimate(tmp_path):
     publish(tmp_path, "hazelnut", prices_monthly=prices().drop(columns="eur_kg"),
             crop_by_year=pd.DataFrame({"year": [2024, 2025, 2026], "giresun_estimate_t": [1.0, 2.0, 3.0],
                                        "national_estimate_t": [700.0, 450.0, np.nan]}))
-    assert build(tmp_path)["hazelnut"]["production"] == {"t": 450.0, "year": 2025}
+    assert build(tmp_path)["hazelnut"]["production"] == {"t": 450.0, "year": 2025, "estimate": True}
 
 
 def test_a_new_crop_has_every_field(tmp_path):
     publish(tmp_path, prices_monthly=prices(),
             exports_top=pd.DataFrame({"partner": ["Other", "Iraq", "Syria"], "share": [0.5, 0.3, 0.2]}),
-            production_by_year=pd.DataFrame({"year": [2024, 2025], "production_t": [20.0, 18.0]}))
+            production_by_year=pd.DataFrame({"year": [2024, 2025], "production_t": [20.0, 18.0], "estimate": [False, True]}))
     crop = build(tmp_path)["wheat"]
     assert set(crop) == {"slug", "group", "as_of", "price", "change_1y", "spark", "role", "top_buyer", "production"}
     assert crop["as_of"] == "2026-10"
@@ -67,7 +67,14 @@ def test_a_new_crop_has_every_field(tmp_path):
     assert crop["change_1y"] == pytest.approx(dict.fromkeys(("try", "usd", "eur"), 103 / 91 - 1))
     assert crop["role"] == {"key": "flour_exporter", "rank": 1, "year": 2024}
     assert crop["top_buyer"] == {"partner": "Iraq", "share": 0.3}
-    assert crop["production"] == {"t": 18.0, "year": 2025}
+    assert crop["production"] == {"t": 18.0, "year": 2025, "estimate": True}
+
+
+@pytest.mark.parametrize("estimate, expected", [([True, False], False), ([False, True], True)])
+def test_production_estimate_is_the_newest_known_years(tmp_path, estimate, expected):
+    publish(tmp_path, prices_monthly=prices(), production_by_year=pd.DataFrame(
+        {"year": [2024, 2025, 2026], "production_t": [20.0, 18.0, np.nan], "estimate": [*estimate, True]}))
+    assert build(tmp_path)["wheat"]["production"] == {"t": 18.0, "year": 2025, "estimate": expected}
 
 
 def test_price_is_the_last_month_with_both_currencies(tmp_path):

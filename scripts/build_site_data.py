@@ -9,6 +9,9 @@ Every other crop is built and checked in a staging copy first: if it fails, its 
 stay, a warning is printed and the exit code is 0, unless those files are older than the crop's
 max_lag_months or do not exist.
 
+Last it writes <out>/catalogue.json and catalogue_prices.csv (home and compare pages) from the
+published files of every crop, also when only one crop was built.
+
 Usage:
     python scripts/build_site_data.py [--crop wheat] [--interim data/interim] [--out site/data]
 """
@@ -26,7 +29,9 @@ import pandas as pd
 
 from hazelnut.forecast.dataset import MANUAL_DIR
 from hazelnut.ingest.store import STORE
-from hazelnut.site.config import REPO_ROOT, SITE_DIR, load_crops
+from hazelnut.ingest.world import fx_monthly
+from hazelnut.site.catalogue import write_catalogue
+from hazelnut.site.config import REPO_ROOT, SITE_DIR, live_crops, load_crops
 from hazelnut.site.crops import crop_module
 from hazelnut.site.results import build_results
 from hazelnut.site.site_data import SiteDataError, load_interim_tables, write_site_data
@@ -102,6 +107,14 @@ def publish_if_good(crop, args, out_dir: Path) -> tuple[list[tuple[str, str, str
     return rows, [], notes
 
 
+def build_catalogue_files(args) -> None:
+    """The catalogue of every published crop; without rates or roles those fields are empty."""
+    read = lambda path: pd.read_csv(path) if path.is_file() else None  # noqa: E731
+    fx = read(args.interim / "fx_daily.csv")
+    write_catalogue(live_crops(), args.out, None if fx is None else fx_monthly(fx),
+                    read(args.manual / "turkey_roles.csv"))
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--crop", default=None, help="build only this crop (default: all)")
@@ -132,6 +145,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"PROBLEM: {problem}")
         _write_summary(crop.slug, rows, problems, notes)
         failed |= bool(problems)
+    args.out.mkdir(parents=True, exist_ok=True)
+    build_catalogue_files(args)
     return 1 if failed else 0
 
 

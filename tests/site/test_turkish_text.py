@@ -29,6 +29,7 @@ SCRIPT = Path(__file__).resolve().parents[2] / "scripts" / "snapshot_text.py"
 # Turkish pages whose prose is translated, relative to the Turkish tree.
 TRANSLATED = (
     "index.html",
+    "compare.html",
     "hazelnut/index.html",
     "hazelnut/dashboard.html",
     "hazelnut/analyses/index.html",

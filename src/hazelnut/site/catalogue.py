@@ -78,7 +78,9 @@ def _production(folder: Path) -> dict | None:
             continue
         known = df.dropna(subset=[column]).sort_values("year")
         if len(known):
-            return {"t": _num(known[column].iloc[-1]), "year": int(known["year"].iloc[-1])}
+            last = known.iloc[-1]
+            # Hazelnut's figure is always its exchange's own estimate.
+            return {"t": _num(last[column]), "year": int(last["year"]), "estimate": bool(last.get("estimate", True))}
     return None
 
 

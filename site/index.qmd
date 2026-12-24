@@ -1,12 +1,12 @@
 ---
 title: "Crop Markets"
 title-tr: "Ürün Piyasaları"
-description: "Prices, exports, crop sizes and tested forecasts for export crops, rebuilt every week from public data."
-description-tr: "İhraç ürünleri için fiyatlar, ihracat, hasat miktarları ve test edilmiş tahminler; her hafta kamuya açık verilerden yeniden hazırlanır."
+description: "Prices, exports and crop sizes for Turkish export crops, rebuilt every week from public data."
+description-tr: "Türkiye'nin ihraç ürünleri için fiyatlar, ihracat ve hasat miktarları; her hafta kamuya açık verilerden yeniden hazırlanır."
 ---
 
 ```{python}
-from hazelnut.site import page_helpers as ph
+from hazelnut.site import catalogue_page as page
 from hazelnut.site.config import SITE_DIR, live_crops
 ```
 
@@ -17,7 +17,7 @@ from hazelnut.site.config import SITE_DIR, live_crops
 # Export crop markets, *built in the open.*
 
 ::: {.lede}
-Exchange prices, exports, crop sizes and weather, collected from public sources every week. Each crop gets an overview, a dashboard, analyses and a data explorer, and its forecasts are tested without hindsight.
+Exchange prices, exports, crop sizes and weather, collected from public sources every week. Each crop has an overview, a dashboard, analyses and a data explorer. Hazelnut also has price forecasts, tested without hindsight.
 :::
 :::
 
@@ -27,7 +27,7 @@ Exchange prices, exports, crop sizes and weather, collected from public sources 
 # İhraç ürünlerinin piyasaları, *şeffaf biçimde izleniyor.*
 
 ::: {.lede}
-Borsa fiyatları, ihracat, hasat miktarları ve hava durumu; her hafta kamuya açık kaynaklardan toplanır. Her ürünün bir genel bakış sayfası, bir gösterge paneli, analizleri ve bir veri gezgini vardır. Tahminler de sonradan öğrenilen hiçbir bilgi kullanılmadan test edilir.
+Borsa fiyatları, ihracat, hasat miktarları ve hava durumu; her hafta kamuya açık kaynaklardan toplanır. Her ürünün bir genel bakış sayfası, bir gösterge paneli, analizleri ve bir veri gezgini vardır. Fındık için ayrıca fiyat tahminleri de var; bunlar sonradan öğrenilen hiçbir bilgi kullanılmadan test edilir.
 :::
 :::
 
@@ -36,18 +36,18 @@ Borsa fiyatları, ihracat, hasat miktarları ve hava durumu; her hafta kamuya a�
 ::: {.content-visible when-profile="en"}
 [Crops]{.eyebrow}
 
-## Pick a crop
+## Pick a crop, or compare a few
 :::
 
 ::: {.content-visible when-profile="tr"}
 [Ürünler]{.eyebrow}
 
-## Bir ürün seçin
+## Bir ürün seçin veya birkaçını karşılaştırın
 :::
 :::
 :::
 
 ```{python}
-ph.raw_html(ph.crop_cards_html(live_crops(), data_dir=SITE_DIR / "data"))
+page.show(page.catalogue_html, live_crops(), SITE_DIR / "data")
 ```
 :::

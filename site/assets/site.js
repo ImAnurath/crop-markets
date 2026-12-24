@@ -90,7 +90,8 @@
     var cs = getComputedStyle(document.documentElement);
     var get = function (n) { return cs.getPropertyValue(n).trim(); };
     return { fg: get("--fg"), muted: get("--muted"), dim: get("--dim"), line: get("--line"),
-             panel: get("--panel"), accent: get("--accent") };
+             panel: get("--panel"), accent: get("--accent"),
+             "series-3": get("--series-3"), "series-4": get("--series-4") };
   }
 
   function rgba(hex, alpha) {
@@ -109,7 +110,8 @@
   }
 
   /* Returns themed copies of a figure's data and layout. Colours are found by role:
-     trace.meta "fg" (neutral marks), "accent" (emphasis), "accent-fill" (amber bands),
+     trace.meta "fg" (neutral marks), "accent" (emphasis), "series-3" and "series-4" (the compare
+     page's third and fourth crop), "accent-fill" (amber bands),
      shape.name "shock" (amber band) or "ref" (dim line), and annotation.name "shock"
      (a band's years). Trace arrays are shared, not copied. */
   function themed(data, layout, t) {
@@ -143,8 +145,8 @@
 
     var out = (data || []).map(function (d) {
       var role = d.meta, tr = Object.assign({}, d);
-      if (role === "fg" || role === "accent") {
-        var c = role === "fg" ? t.fg : t.accent;
+      if (["fg", "accent", "series-3", "series-4"].indexOf(role) >= 0) {
+        var c = t[role];
         if (!d.type || d.type === "scatter") set(tr, "line", { color: c });
         set(tr, "marker", { color: c });
         if (d.marker && d.marker.line && d.marker.line.width) tr.marker.line = Object.assign({}, d.marker.line, { color: t.panel });

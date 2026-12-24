@@ -148,3 +148,58 @@ def test_price_decimals(value, currency, locale, text):
 def test_a_missing_price_is_the_given_text():
     assert js("formatPrice", None, "usd", "en", "N/A") == "N/A"
     assert js("formatPrice", None, "usd", "tr", "yok") == "yok"
+
+
+@pytest.mark.parametrize("value, locale, text", [
+    (0.1234, "en-US", "+12.3%"), (-0.035, "en-US", "\u22123.5%"), (0.0001, "en-US", "0.0%"), (-0.0001, "en-US", "0.0%"),
+    (12.345, "en-US", "+1234.5%"), (None, "en-US", "N/A"),
+])
+def test_change_text(value, locale, text):
+    words = {"pct": "{value}%", "pct_signed": "{sign}{value}%", "na": "N/A"}
+    assert js("formatChange", value, locale, words) == text
+
+
+def test_change_text_in_turkish():
+    words = {"pct": "%{value}", "pct_signed": "{sign}%{value}", "na": "N/A"}
+    assert js("formatChange", -0.315, "tr-TR", words) == "\u2212%31,5"
+
+
+@pytest.mark.parametrize("current, key, first, expected", [
+    ({"key": None, "dir": None}, "price", "desc", {"key": "price", "dir": "desc"}),
+    ({"key": "price", "dir": "desc"}, "price", "desc", {"key": "price", "dir": "asc"}),
+    ({"key": "price", "dir": "asc"}, "price", "desc", {"key": "price", "dir": "desc"}),
+    ({"key": "price", "dir": "asc"}, "name", "asc", {"key": "name", "dir": "asc"}),
+])
+def test_a_second_click_on_a_header_turns_the_sort_around(current, key, first, expected):
+    assert js("nextSort", current, key, first) == expected
+
+
+def test_toggle_adds_at_the_end_and_removes():
+    assert js("toggle", ["wheat"], "fig") == ["wheat", "fig"]
+    assert js("toggle", ["wheat", "fig"], "wheat") == ["fig"]
+    four = ["wheat", "fig", "hazelnut", "sunflower"]
+    assert js("toggle", four, "olive-oil") == four
+
+
+def test_price_file_rows():
+    text = "month,crop,try_kg,usd_kg,eur_kg\r\n2020-01,wheat,1.5,,0.2\n\n"
+    assert js("parseRows", text) == [{"month": "2020-01", "crop": "wheat", "try_kg": "1.5", "usd_kg": "", "eur_kg": "0.2"}]
+
+
+def test_compare_traces_keep_gaps_and_tell_four_lines_apart():
+    slugs = KNOWN[:4]
+    index = {"months": ["2020-01", "2020-02"], "values": {s: [100, None] for s in slugs}}
+    prices = {"months": ["2019-12", "2020-01", "2020-02"], "values": {s: [1, 2, None] for s in slugs}}
+    options = {"names": {s: s.upper() for s in slugs}, "price": "${value}", "currency": "usd", "locale": "en-US",
+               "na": "N/A", "hover": "%{fullData.name}: %{y:.0f} (%{customdata})<extra></extra>"}
+    traces = js("compareTraces", index, prices, slugs, options)
+    assert [t["name"] for t in traces] == [s.upper() for s in slugs]
+    for t in traces:
+        assert t["x"] == ["2020-01", "2020-02"] and t["y"] == [100, None] and t["connectgaps"] is False
+        assert t["customdata"] == ["$2.00", "N/A"]
+        assert t["mode"] == "lines+markers" and t["marker"]["size"] == [5, 0]  # a month between gaps is a dot
+    assert [t["meta"] for t in traces] == ["fg", "accent", "series-3", "series-4"]  # roles site.js colours
+    whole = {**index, "values": {s: [100, 90] for s in slugs}}
+    assert js("compareTraces", whole, prices, slugs, options)[0]["mode"] == "lines"
+    # A crop keeps its colour when another one is dropped.
+    assert [t["meta"] for t in js("compareTraces", index, prices, slugs[2:], options)] == ["series-3", "series-4"]

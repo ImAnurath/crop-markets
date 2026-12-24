@@ -34,6 +34,11 @@ Each photo's credit line is in its caption on the crop's overview page.
 - **Source:** <https://commons.wikimedia.org/wiki/File:Bafra_Sunflower_-_panoramio.jpg>
 - **Changes:** cropped and resized to 1200 × 900 and recompressed (JPEG quality 82).
 
+## thumb-hazelnut.jpg, thumb-wheat.jpg, thumb-olive-oil.jpg, thumb-sunflower.jpg
+
+- **Source:** hero.jpg, wheat.jpg, olive-oil.jpg and sunflower.jpg above; same authors and licences.
+- **Changes:** cropped to a square and resized to 132 × 132 (JPEG quality 80), for the crop table. Each row links to the crop page, which shows the photo with its credit.
+
 ## favicon.svg, icons.svg
 
 Drawn for this site (hexagon mark; Lucide-style line icons). No third-party assets.

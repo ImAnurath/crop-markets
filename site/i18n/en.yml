@@ -136,9 +136,83 @@ dashboard:
   scoreboard_title: "Forecast scoreboard"
   scoreboard_fallback: "Each method's error relative to naive."
 
-home:
-  crop_where: "{country} · {exchanges}"
-  crop_price: "{price}/kg in {month}"
+catalogue:
+  caption: "Crops with their price per kg, change over 1 year, Turkey's world role, top buyer and production"
+  scroll_label: "Crop table"
+  show: "Show"
+  all: "All"
+  group:
+    nuts: "Nuts"
+    cereals: "Cereals"
+    oils: "Oils & oilseeds"
+  currency: "Currency"
+  currency_name:
+    try: "TL"
+    usd: "USD"
+    eur: "EUR"
+  price:
+    try: "{value} TL"
+    usd: "${value}"
+    eur: "€{value}"
+  column:
+    pick: "Compare"
+    name: "Crop"
+    price: "Price per kg"
+    change: "1-year change"
+    spark: "Last 5 years"
+    rank: "Turkey's world role"
+    buyer: "Top buyer"
+    production: "Production"
+    as_of: "Price month"
+  ordinal:
+    st: "{n}st"
+    nd: "{n}nd"
+    rd: "{n}rd"
+    th: "{n}th"
+  role:
+    producer: "{rank} producer, {year}"
+    flour_exporter: "{rank} flour exporter, {year}"
+    wheat_importer: "{rank} wheat importer, {year}"
+    olive_oil_exporter: "{rank} olive oil exporter, {year}"
+    oil_importer: "{rank} sunflower oil importer, {year}"
+    oil_exporter: "{rank} sunflower oil exporter, {year}"
+  buyer: "{name} ({share})"
+  production: "{tonnes} t ({year})"
+  production_estimate: "{tonnes} t ({year}, estimate)"
+  spark_label: "{crop}: price over the last 5 years"
+  select: "Select {crop} to compare"
+  pick:
+    none: "Select 2 to 4 crops to compare their prices."
+    one: "1 crop selected. Select at least one more."
+    ready: "{n} crops selected."
+    full: "{n} crops selected, the most you can compare."
+  compare: "Compare selected"
+  foot: "Prices are monthly averages from Turkish commodity exchanges. The 1-year change is against the same month a year earlier. Top buyer: share of export volume over the last 12 months of data; for wheat this is flour, for sunflower it is sunflower oil. N/A: no figure."
+
+compare:
+  eyebrow: "Crops"
+  eyebrow_here: "Compare"
+  h1: "Compare crop prices"
+  lede: "Pick 2 to 4 crops. Every price starts at 100, so you can see which crop rose or fell more, whatever a kilo costs. The page address keeps your choice, so you can share it."
+  crops: "Crops"
+  start: "Start"
+  chart_title: "Prices from the same starting point"
+  # {month} is the first month in which every chosen crop has a price.
+  subtitle:
+    try: "Price per kg in TL, {month} = 100"
+    usd: "Price per kg in USD, {month} = 100"
+    eur: "Price per kg in EUR, {month} = 100"
+  hover: "%{fullData.name}: %{y:,.0f} (%{customdata})<extra></extra>"
+  foot: "150 means 50% above the starting month, 50 means half of it. A gap in a line is a month without trades. TL prices include Turkish inflation; choose USD or EUR to compare in another currency."
+  table_title: "The crops side by side"
+  table_sub: "Latest price, change over 1 year, Turkey's world role, top buyer and production."
+  noscript: "The chart needs JavaScript. The table below shows the latest figures for every crop."
+  problem:
+    pick_two: "Pick at least two crops to compare."
+    unknown_crop: "The link names a crop that is not on this site. It was left out."
+    too_many: "You can compare up to four crops. The first four in the link are shown."
+    no_common_month: "These crops have no month with a price for all of them from this start on. Pick an earlier start."
+    failed: "The price file could not be loaded. Reload the page to try again."
 
 strip:
   price_usd: "Price, USD"

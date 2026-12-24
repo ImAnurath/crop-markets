@@ -44,6 +44,7 @@ QUESTIONS = HERE / "i18n_review_questions.yml"
 # Pages in site order: (group id, heading, source, rendered page).
 PAGES = [
     {"id": "home", "title": "Home", "qmd": "index.qmd"},
+    {"id": "compare", "title": "Compare", "qmd": "compare.qmd"},
     {"id": "overview", "title": "Hazelnut overview", "qmd": "hazelnut/index.qmd"},
     {"id": "dashboard", "title": "Dashboard", "qmd": "hazelnut/dashboard.qmd"},
     {"id": "analyses", "title": "Analyses (index)", "qmd": "hazelnut/analyses/index.qmd"},
@@ -71,7 +72,7 @@ GROUPS = [(p["id"], p["title"]) for p in PAGES] + SHARED
 # Key prefix (a whole key or a key path) -> group; the longest match wins.
 # hazelnut.analyses.<slug>.* goes to that analysis page.
 PREFIXES = {
-    "home": "home", "overview": "overview", "strip": "overview",
+    "catalogue": "home", "compare": "compare", "overview": "overview", "strip": "overview",
     "dashboard": "dashboard", "hazelnut.dashboard": "dashboard",
     "analyses": "analyses", "explorer": "explorer", "downloads": "downloads",
     "methods_page": "methods",

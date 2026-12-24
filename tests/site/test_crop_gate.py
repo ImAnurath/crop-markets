@@ -97,3 +97,34 @@ def test_crop_past_its_lag_exits_1(script, tmp_path):
 
 def test_new_crop_that_was_never_published_exits_1(script, tmp_path):
     assert run(script, tmp_path, "wheat", "2021-01-10") == 1
+
+
+# --- the catalogue of every crop is written after the crops ---
+
+def catalogue_slugs(out):
+    return [c["slug"] for c in json.loads((out / "catalogue.json").read_text(encoding="utf-8"))["crops"]]
+
+
+def test_one_crop_build_writes_the_catalogue_of_every_published_crop(script, tmp_path):
+    for slug in ("hazelnut", "wheat", "sunflower"):
+        published(tmp_path, slug, "2020-12")
+    assert run(script, tmp_path, "wheat", "2021-01-10") == 0
+    assert catalogue_slugs(tmp_path) == ["hazelnut", "wheat", "sunflower"]
+    prices = pd.read_csv(tmp_path / "catalogue_prices.csv")
+    assert prices["crop"].unique().tolist() == ["hazelnut", "wheat", "sunflower"]
+
+
+def test_the_catalogue_uses_the_exchange_rates_and_the_roles(script, tmp_path):
+    out = published(tmp_path, "hazelnut", "2020-12")
+    df = pd.read_csv(out / "prices_monthly.csv").drop(columns="eur_kg")
+    df.to_csv(out / "prices_monthly.csv", index=False)
+    published(tmp_path, "wheat", "2020-12")
+    interim = tmp_path / "interim"
+    interim.mkdir()
+    pd.DataFrame({"date": ["2020-12-01", "2020-12-02"], "eur_try": 9.0, "eur_usd": [1.2, 1.3], "usd_try": 8.0}
+                 ).to_csv(interim / "fx_daily.csv", index=False)
+    script.main(["--crop", "wheat", "--interim", str(interim), "--store", str(interim), "--out", str(tmp_path),
+                 "--today", "2021-01-10"])
+    crops = json.loads((tmp_path / "catalogue.json").read_text(encoding="utf-8"))["crops"]
+    assert crops[0]["price"]["eur"] == pytest.approx(1 / 1.25)
+    assert crops[0]["role"]["key"] == "producer"

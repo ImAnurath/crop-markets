@@ -1,0 +1,21 @@
+---
+title: "Compare crop prices"
+title-tr: "Ürün fiyatlarını karşılaştırın"
+description: "Compare the prices of 2 to 4 Turkish export crops from the same starting point, in TL, USD or EUR."
+description-tr: "Türkiye'nin ihraç ürünlerinden 2 ila 4 tanesinin fiyatını aynı noktadan başlatarak TL, USD veya EUR ile karşılaştırın."
+---
+
+```{python}
+from html import escape
+
+from hazelnut.site import catalogue_page as page
+from hazelnut.site import page_helpers as ph
+from hazelnut.site.config import SITE_DIR, live_crops
+from hazelnut.site.i18n import t
+
+w = lambda key: escape(t(f"compare.{key}"), quote=False)
+ph.raw_html(f'<div class="dash-head"><div><span class="eyebrow"><a href="index.qmd">{w("eyebrow")}</a> / '
+            f'{w("eyebrow_here")}</span><h1>{w("h1")}</h1></div></div>'
+            f'<div class="lede"><p>{w("lede")}</p></div>')
+page.show(page.compare_html, live_crops(), SITE_DIR / "data")
+```

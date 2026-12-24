@@ -1,0 +1,56 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Compare crop prices
+Compare the prices of 2 to 4 Turkish export crops from the same starting point, in TL, USD or EUR.
+Crops / Compare
+Compare crop prices
+Pick 2 to 4 crops. Every price starts at 100, so you can see which crop rose or fell more, whatever a kilo costs. The page address keeps your choice, so you can share it.
+The crops side by side
+Latest price, change over 1 year, Turkey's world role, top buyer and production.
+[aria-label] Crop table
+[data-scroll-hint] Scroll for more →
+[aria-label] Crops with their price per kg, change over 1 year, Turkey's world role, top buyer and production
+Crop
+Price per kg
+1-year change
+Last 5 years
+Turkey's world role
+Top buyer
+Production
+Price month
+HazelnutNuts
+196.68 TL
+−38.1%
+1st producer, 2024
+Italy (29%)
+704,946 t (2026, estimate)
+November 2026
+Wheat + flourCereals
+17.11 TL
++24.9%
+1st flour exporter, 2024
+Iraq (43%)
+24,750,000 t (2026, estimate)
+November 2026
+Olive oilOils & oilseeds
+211.48 TL
+−20.0%
+3rd producer, 2023
+Saudi Arabia (20%)
+520,000 t (2026, estimate)
+November 2026
+SunflowerOils & oilseeds
+34.01 TL
++10.6%
+2nd sunflower oil importer, 2024
+Iraq (74%)
+2,358,000 t (2026, estimate)
+November 2026
+Crop Markets · data refreshed weekly from public sources · Sources and credits

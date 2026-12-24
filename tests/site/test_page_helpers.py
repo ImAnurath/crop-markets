@@ -217,21 +217,6 @@ def test_exchanges_phrase():
     assert ph.exchanges_phrase(("A", "B", "C")) == "A, B & C exchanges"
 
 
-def test_crop_cards_link_each_crop_relatively(tmp_path):
-    (tmp_path / "hazelnut").mkdir()
-    (tmp_path / "hazelnut" / "stats.json").write_text(json.dumps(STATS), encoding="utf-8")
-    crops = {"hazelnut": crop(), "figs": crop("figs", "Dried figs", "Greece", ("Aydin",))}
-    html = ph.crop_cards_html(crops, data_dir=tmp_path)
-    assert 'href="hazelnut/index.qmd"' in html
-    assert 'href="figs/index.qmd"' in html
-    assert 'href="/' not in html
-    assert "Hazelnut" in html and "Turkey" in html and "Giresun &amp; Ordu exchanges" in html
-    assert "$4.28/kg in September 2026" in html
-    # A crop without built data still gets a card, just no price line.
-    figs = html.split('href="figs/index.qmd"')[1]
-    assert "Dried figs" in figs and "Greece" in figs and "/kg" not in figs
-
-
 def test_meta_row_carries_the_label_and_stamp():
     html = ph.market_meta_html(manifest(stats="2026-07"))
     assert '<span class="eyebrow">The market this month</span>' in html
