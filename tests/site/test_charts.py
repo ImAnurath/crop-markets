@@ -539,7 +539,7 @@ def _gappy():
 
 def test_price_lines_leave_gaps_open():
     fig = charts.price_lines(_gappy())
-    lines = [tr for tr in fig.data if tr.mode == "lines"]
+    lines = [tr for tr in fig.data if tr.mode.startswith("lines")]
     assert len(lines) == 3 and all(tr.connectgaps is False for tr in lines)
     assert lines[0].y[1] is None and [tr.visible for tr in lines] == [True, False, False]
 
@@ -586,3 +586,45 @@ def test_the_newest_point_at_the_right_edge_is_labelled_to_its_left():
                        "season_avg_usd": [0.3, 0.2, 0.25]})
     assert charts.crop_vs_price(df, "production_t", "x").data[1].textposition == "top left"
     assert charts.crop_vs_price(df.assign(production_t=[9.0, 2.0, 1.0]), "production_t", "x").data[1].textposition == "top center"
+
+
+def _dots(trace):
+    """The points of a line that are drawn as a dot."""
+    if "markers" not in trace.mode:
+        return []
+    return [x for x, size in zip(trace.x, trace.marker.size) if size > 0]
+
+
+def test_a_month_without_neighbours_is_drawn_as_a_dot():
+    # A line needs two points: without a dot the newest month can be in the text but not in the chart.
+    p = pd.DataFrame({"month": ["2026-07", "2026-08", "2026-10"], "ratio": [1.3, 1.4, 1.8]})
+    line = charts.premium_line(p).data[0]
+    assert [str(x)[:7] for x in _dots(line)] == ["2026-10"]
+    gap = charts.gap_line(p["month"], p["ratio"], 1.4).data[0]
+    assert len(_dots(gap)) == 1
+    prices = pd.DataFrame({"month": ["2026-07", "2026-08", "2026-09", "2026-10"], "usd_kg": [.3, .3, None, .4],
+                           "usd_try": [40.0] * 4})
+    assert len(_dots(charts.price_lines(prices, currencies=("usd",)).data[0])) == 1
+    years = pd.DataFrame({"year": [2005, 2006, 2008], "a": [1.0, 2.0, 3.0]})
+    assert _dots(charts.yearly_lines(years, {"a": "A"}).data[0]) == [2008]
+
+
+def test_a_line_without_lone_months_stays_a_plain_line():
+    p = pd.DataFrame({"month": ["2026-07", "2026-08"], "ratio": [1.3, 1.4]})
+    assert charts.premium_line(p).data[0].mode == "lines"
+
+
+def test_event_lines_do_not_cross_other_events_labels():
+    # Labels sit left of their line, so an earlier line must stop below every later label.
+    from hazelnut.site.page_helpers import Event
+    events = [Event("k", f"2022-0{m}-01", "", "https://x.example", f"E{m}") for m in (2, 3, 7, 9)]
+    marks = charts._event_marks(events)
+    tops = [s["y1"] for s in marks["shapes"]]
+    labels = [a["y"] for a in marks["annotations"]]
+    assert labels == sorted(labels) and tops == labels and len(set(labels)) == 4
+
+
+def test_a_tiny_share_is_not_shown_as_zero():
+    top = pd.DataFrame({"partner": ["Italy", "France"], "net_kg": [999.0, 1.0], "usd": [9.0, 1.0], "share": [0.999, 0.001]})
+    bar = charts.bar_top(top).data[0]
+    assert list(bar.text) == ["<1%", "100%"]

@@ -1091,9 +1091,9 @@ data_made:
     unit_value:
       name: "Unit value"
       text: "The value of a shipment divided by its weight. It is the closest thing to a price for flour and sunflower oil, which the Turkish exchanges hardly trade. It mixes qualities and contracts, so it is not a market price."
-    fob_cif:
-      name: "Export price (f.o.b.) and import price (c.i.f.)"
-      text: "F.o.b. is the price at the port of departure. C.i.f. also includes freight and insurance to the port of arrival, so it is normally higher for the same goods."
+    cif:
+      name: "Import price (c.i.f.)"
+      text: "C.i.f. includes freight and insurance to the port of arrival. It is normally higher than the f.o.b. export price of the same goods."
     median_price:
       name: "Median price"
       text: "Put the exchanges' prices in order and take the middle one. Unlike an average, it barely moves when a single exchange reports something odd."

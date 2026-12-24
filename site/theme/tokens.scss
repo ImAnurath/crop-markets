@@ -373,6 +373,7 @@ table.metric.sources td:last-child { white-space: nowrap; }
   table.metric.sources td:first-child, table.metric.sources td:last-child { white-space: normal; }
 }
 .glossary { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: var(--s4); }
+.dash + .glossary { margin-top: var(--s4); }
 .glossary .panel h3 { font-size: 17px; margin: 0 0 var(--s2); }
 .glossary .panel p { margin: 0; color: var(--muted); font-size: 15px; }
 .glossary .panel p + p { margin-top: var(--s2); }

@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from hazelnut.site.config import SITE_DIR
+from hazelnut.site.config import SITE_DIR, live_crops
 
 RENDERED = SITE_DIR / "_site"
 TR = "tr"
@@ -306,7 +306,10 @@ def test_pages_link_their_language_s_workbook(lang, page):
     # The Downloads button, and the Excel link in the crop pages' own bar.
     text = (_tree(lang) / page).read_text(encoding="utf-8")
     links = {h.rsplit("/", 1)[-1] for h in XLSX_HREF.findall(text)}
-    assert links == {WORKBOOKS[lang]}, links
+    # A crop's pages link its own workbook; the downloads page links every live crop's.
+    own = {WORKBOOKS[lang]}
+    every = {WORKBOOKS[lang].replace("hazelnut", slug, 1) for slug in live_crops()}
+    assert links == (every if page == "downloads.html" else own), links
 
 
 @needs_both_trees

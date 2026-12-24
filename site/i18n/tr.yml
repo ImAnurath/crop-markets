@@ -1029,9 +1029,9 @@ data_made:
     unit_value:
       name: "Birim değer"
       text: "Bir sevkiyatın değerinin ağırlığına bölümüdür. Türkiye borsalarında neredeyse hiç işlem görmeyen un ve ayçiçek yağı için fiyata en yakın ölçüdür. Farklı kalite ve sözleşmeleri karıştırdığından piyasa fiyatı değildir."
-    fob_cif:
-      name: "İhracat fiyatı (FOB) ve ithalat fiyatı (CIF)"
-      text: "FOB, malın çıkış limanındaki fiyatıdır. CIF, varış limanına kadar navlun ve sigortayı da içerir; bu yüzden aynı mal için genellikle daha yüksektir."
+    cif:
+      name: "İthalat fiyatı (CIF)"
+      text: "CIF, varış limanına kadar navlun ve sigortayı da içerir. Bu yüzden aynı malın FOB ihracat fiyatından genellikle daha yüksektir."
     median_price:
       name: "Ortanca fiyat"
       text: "Borsaların fiyatları sıraya dizilir ve ortadaki alınır. Ortalamadan farklı olarak, tek bir borsa aykırı bir fiyat bildirdiğinde neredeyse hiç değişmez."

@@ -15,7 +15,7 @@ from hazelnut.site.labels import scroll_hint
 
 STEPS = ("fetch", "store", "clean", "tables", "checks", "pages")
 RULES = ("units", "outliers", "median", "gaps", "currency")
-TERMS = ("unit_value", "fob_cif", "median_price")
+TERMS = ("unit_value", "cif", "median_price")
 
 
 def _w(key: str, **values) -> str:

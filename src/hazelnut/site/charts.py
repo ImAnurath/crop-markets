@@ -317,6 +317,16 @@ def price_history(
     return fig
 
 
+def _line_mode(ys: Sequence) -> dict:
+    """The mode of a line with gaps. A point with a gap on both sides has no line to be on, so it
+    gets a dot; a line without such points stays a plain line."""
+    known = [False, *(v is not None and not pd.isna(v) for v in ys), False]
+    lone = [known[i] and not known[i - 1] and not known[i + 1] for i in range(1, len(known) - 1)]
+    if not any(lone):
+        return dict(mode="lines")
+    return dict(mode="lines+markers", marker=dict(size=[5 if x else 0 for x in lone], color=FG, line=dict(width=0)))
+
+
 def _price_decimals(values: pd.Series) -> int:
     """Three decimals where prices are below 1, as in ``page_helpers.fmt_price``."""
     v = values.dropna()
@@ -324,15 +334,17 @@ def _price_decimals(values: pd.Series) -> int:
 
 
 def _event_marks(events: Sequence) -> dict:
-    """A dashed line at each event's start, with its label at the top of the plot. Labels of
-    neighbouring events step down so they do not cover each other."""
+    """A dashed line at each event's start, with its label left of the line's top. The newest is
+    the highest and each earlier one stops a step lower, so no line crosses a label.
+    ``events`` are in date order."""
     line = dict(color=DIM, width=1, dash="dash")
+    tops = [1 - 0.07 * (len(events) - 1 - i) for i in range(len(events))]
     return dict(
-        shapes=[dict(type="line", name="ref", xref="x", x0=e.start, x1=e.start, yref="paper", y0=0, y1=1,
-                     line=line, layer="below") for e in events],
+        shapes=[dict(type="line", name="ref", xref="x", x0=e.start, x1=e.start, yref="paper", y0=0, y1=top,
+                     line=line, layer="below") for e, top in zip(events, tops)],
         annotations=[dict(name="shock", text=html.escape(e.label), showarrow=False, x=e.start, xref="x",
-                          xanchor="right", y=1 - 0.07 * (i % 4), yref="paper", yanchor="top",
-                          font=dict(family=FONT, size=11, color=MUTED)) for i, e in enumerate(events)],
+                          xanchor="right", y=top, yref="paper", yanchor="top",
+                          font=dict(family=FONT, size=11, color=MUTED)) for e, top in zip(events, tops)],
     )
 
 
@@ -358,8 +370,9 @@ def price_lines(prices: pd.DataFrame, currencies: Sequence[str] = ("try", "usd",
             columns.append((world_name, f"world_{cur}", dict(color=FG, width=1.5, dash="dot"), 0.75))
         dp = _price_decimals(df[f"{cur}_kg"])
         for name, col, line, opacity in columns:
+            ys = [None if pd.isna(v) else float(v) for v in df[col]]
             traces.append(go.Scatter(
-                x=x, y=[None if pd.isna(v) else float(v) for v in df[col]], name=name, mode="lines", meta="fg",
+                x=x, y=ys, name=name, **_line_mode(ys), meta="fg",
                 line=line, opacity=opacity, visible=i == 0, connectgaps=False, yaxis=f"y{n}",
                 hovertemplate=f"{html.escape(name)} {t(f'chart.price.{cur}_value', value=f'%{{y:.{dp}f}}')}<extra></extra>"))
         marks = {"tickprefix": t(f"chart.price.{cur}_prefix"), "ticksuffix": t(f"chart.price.{cur}_suffix")}
@@ -412,7 +425,7 @@ def premium_line(premium: pd.DataFrame, events: Sequence = ()) -> go.Figure:
     s = pd.Series(premium["ratio"].to_numpy(dtype=float), index=pd.PeriodIndex(premium["month"].astype(str), freq="M"))
     s = s.reindex(pd.period_range(s.index.min(), s.index.max(), freq="M"))
     fig = go.Figure(go.Scatter(
-        x=pd.Series(s.index.to_timestamp()), y=[None if pd.isna(v) else float(v) for v in s], mode="lines", meta="fg",
+        x=pd.Series(s.index.to_timestamp()), y=[None if pd.isna(v) else float(v) for v in s], **_line_mode(s), meta="fg",
         line=dict(color=FG, width=1.5), connectgaps=False,
         hovertemplate=t("chart.premium_hover", value="%{y:.2f}")))
     marks = _event_marks(events)
@@ -473,6 +486,16 @@ def price_range_fig(rng: pd.DataFrame) -> go.Figure:
     return fig
 
 
+def _tiny(shares: pd.Series) -> pd.Series:
+    """Shares above zero that would round to 0%."""
+    return (shares > 0) & (shares < 0.005)
+
+
+def _share_texts(shares: pd.Series) -> list[str | None]:
+    """Whole percents, with "<1%" for a share that would round to zero."""
+    return ["<" + i18n.fmt_pct(0.01) if tiny else text for tiny, text in zip(_tiny(shares), _pct_texts(shares, 0))]
+
+
 def bar_top(top: pd.DataFrame, flow: str = "export") -> go.Figure:
     """Horizontal bars of export (or import) share by partner, largest at the top and the
     "Other" bucket always last.
@@ -487,10 +510,11 @@ def bar_top(top: pd.DataFrame, flow: str = "export") -> go.Figure:
     tonnes = top["net_kg"] / 1000
     musd = top["fob_usd" if "fob_usd" in top else "usd"] / 1e6
     if _d3_percents():
-        label = dict(text=top["share"], texttemplate="%{x:.0%}")
+        label = (dict(text=_share_texts(top["share"]), texttemplate="%{text}") if _tiny(top["share"]).any()
+                 else dict(text=top["share"], texttemplate="%{x:.0%}"))
         custom, share = list(zip(tonnes, musd)), "%{x:.1%}"
     else:
-        label = dict(text=_pct_texts(top["share"], 0), texttemplate="%{text}")
+        label = dict(text=_share_texts(top["share"]), texttemplate="%{text}")
         custom = list(zip(tonnes, musd, _pct_texts(top["share"], 1)))
         share = "%{customdata[2]}"
     fig = go.Figure(
@@ -680,7 +704,7 @@ def gap_line(x, gap, median: float, events: Sequence = ()) -> go.Figure:
              dict(customdata=_pct_texts(ys, 1, signed=True),
                   hovertemplate="%{customdata}<extra></extra>"))
     fig = go.Figure([
-        go.Scatter(x=xs, y=ys, name=t("chart.gap"), mode="lines", meta="fg",
+        go.Scatter(x=xs, y=ys, name=t("chart.gap"), **_line_mode(ys), meta="fg",
                    line=dict(color=FG, width=1.5), connectgaps=False, **hover),
         go.Scatter(x=[xs.min(), xs.max()], y=[median, median], name=label, mode="lines",
                    meta="accent", line=dict(color=ACCENT, width=1.5, dash="dash"),
@@ -704,7 +728,7 @@ def yearly_lines(df: pd.DataFrame, columns: dict[str, str], usd: bool = False) -
     value = (lambda n: t("chart.compare_hover", name=n)) if usd else (
         lambda n: f"{n} %{{y:,.0f}} {t('unit.tonnes')}<extra></extra>")
     fig = go.Figure([go.Scatter(
-        x=list(d.index), y=[None if pd.isna(v) else float(v) for v in d[col]], name=name, mode="lines", meta="fg",
+        x=list(d.index), y=[None if pd.isna(v) else float(v) for v in d[col]], name=name, **_line_mode(d[col]), meta="fg",
         connectgaps=False, line=dict(color=FG, width=2 if i == 0 else 1.5, dash=None if i == 0 else "dot"),
         hovertemplate=value(html.escape(name))) for i, (col, name) in enumerate(columns.items())])
     axis = dict(**_usd_axis(), tickformat=".2f") if usd else dict(
