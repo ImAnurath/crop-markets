@@ -1,0 +1,44 @@
+---
+title: "Wheat and flour: Turkey vs the Black Sea"
+title-tr: "Buğday ve un: Türkiye ve Karadeniz"
+description: "How much more does wheat cost in Turkey, and when did that change?"
+description-tr: "Buğday Türkiye'de ne kadar daha pahalı, bu fark ne zaman değişti?"
+---
+
+```{python}
+from hazelnut.site import analyses as an
+from hazelnut.site import charts
+from hazelnut.site import core_pages as cp
+from hazelnut.site import page_helpers as ph
+from hazelnut.site.i18n import t
+
+page = an.open_page("wheat", "price-gap")
+w = page.words
+premium = page.table("premium_monthly", "month", "ratio")
+prices = page.table("prices_monthly", "month", "try_kg", "usd_kg", "eur_kg", "usd_try")
+page.head(None if premium is None else an.price_gap_found(premium))
+```
+
+::: {.dash}
+
+::: {#panel-prices .panel .span-12}
+```{python}
+cp.panel(w("price_title"), w("price_sub"), None if prices is None else charts.price_lines(
+    prices, ("usd", "eur", "try"), page.world("russia_fob"), t("crop_data.series.russia_fob"), page.events))
+```
+:::
+
+::: {#panel-ratio .panel .span-12}
+```{python}
+cp.panel(w("ratio_title"), w("ratio_sub"), None if premium is None else charts.premium_line(premium, page.events))
+ph.raw_html(an.events_html(page.events))
+```
+:::
+
+:::
+
+```{python}
+page.limits()
+```
+
+{{< include ../../_shared/back.qmd >}}

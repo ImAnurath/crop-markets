@@ -929,6 +929,14 @@ country:
 
 # Shared pages of the crops fed from the store (site/_shared).
 core:
+  no_answer: "This answer needs data that is not available in this build."
+  limits: "What this cannot show:"
+  source: "source"
+  events: "Marked dates:"
+  date: "{day} {month} {year}"
+  date_range: "{start} to {end}"
+  above: "{gap} above"
+  below: "{gap} below"
   overview:
     open_dashboard: "Open the dashboard"
     what_we_found: "What we found"
@@ -962,6 +970,7 @@ core:
     imports_subtitle: "{names} supplied {share} of the {product} imports in the 12 months to {period}."
     imports_foot: "Share of import weight. Source: UN Comtrade."
     imports_tiny: "Turkey imports almost no {product}: {imported} t in the 12 months to {period}, against {exported} t exported."
+    trade_source: "Source: UN Comtrade."
     trade_fallback: "Partners by weight, last 12 months."
     production_title: "Bigger harvest, lower price?"
     production_axis: "Production in Turkey"
@@ -992,6 +1001,67 @@ core:
     exchange_name: "Turkish exchange price"
   explorer_lede: "Monthly exchange prices. Whatever you filter is what you download. The full workbook, with trade, production and world prices, is on the {link} page."
   downloads_link: "Downloads"
+
+# Methods page: how the data is made.
+data_made:
+  eyebrow: "From source to page"
+  h2: "How the data is made"
+  pipeline_title: "Six steps, every week"
+  pipeline_sub: "Wheat, olive oil and sunflower. The history is kept, so only new data is fetched."
+  rules_title: "The cleaning rules"
+  rules_sub: "Applied to the daily exchange prices, before anything is drawn."
+  table_title: "What cleaning did"
+  table_sub: "Daily price rows since 2005."
+  table_caption: "Rows collected, fixed and dropped per product"
+  step:
+    fetch:
+      name: "Fetch"
+      text: "New prices, trade and weather from the public sources"
+    store:
+      name: "Store"
+      text: "Added to the history; a revised figure replaces the old one"
+    clean:
+      name: "Clean"
+      text: "Unit mistakes fixed, impossible prices dropped"
+    tables:
+      name: "Tables"
+      text: "Monthly prices, trade and production per crop"
+    checks:
+      name: "Checks"
+      text: "A crop that fails keeps its last good data"
+    pages:
+      name: "Pages"
+      text: "The site and the Excel files are rebuilt"
+  rule:
+    units: "Some rows give the price per tonne instead of per kg. They are about 1,000 times too high, so they are divided by 1,000."
+    outliers: "A sale below {low} or above {high} of its month's middle price is dropped. In a month with fewer than {few} sales, the months around it are used instead."
+    median: "Each exchange gets one price a month, weighted by the quantity sold. The crop's price is the middle one of the exchanges, so one odd exchange cannot move it far."
+    gaps: "A month without sales stays empty and is drawn as a gap. Filling it would invent a price nobody paid."
+    currency: "Dollar and euro prices use the European Central Bank's average rate of the same month."
+  term:
+    unit_value:
+      name: "Unit value"
+      text: "The value of a shipment divided by its weight. It is the closest thing to a price for flour and sunflower oil, which the Turkish exchanges hardly trade. It mixes qualities and contracts, so it is not a market price."
+    fob_cif:
+      name: "Export price (f.o.b.) and import price (c.i.f.)"
+      text: "F.o.b. is the price at the port of departure. C.i.f. also includes freight and insurance to the port of arrival, so it is normally higher for the same goods."
+    median_price:
+      name: "Median price"
+      text: "Put the exchanges' prices in order and take the middle one. Unlike an average, it barely moves when a single exchange reports something odd."
+  column:
+    product: "Product"
+    rows: "Rows collected"
+    unit_fixed: "Units fixed"
+    dropped: "Dropped"
+    dropped_share: "Dropped, by weight"
+    months_missing: "Empty months"
+  product:
+    bread: "Bread wheat"
+    durum: "Durum wheat"
+    extra_virgin: "Extra virgin olive oil"
+    edible: "Edible olive oil"
+    crude: "Crude olive oil"
+    oilseed: "Oilseed sunflower"
 
 # Their workbook, data explorer and sources.
 crop_data:
@@ -1123,6 +1193,43 @@ event:
   seed_import_duty_set_to_5_percent: "Seed duty set at 5%"
 
 wheat:
+  analyses:
+    price_gap:
+      title: "Turkey vs the Black Sea"
+      summary: "How much more does wheat cost in Turkey, and when did that change?"
+      h1: "How much more does wheat cost in Turkey?"
+      found_more: "In {month} bread wheat cost {gap} more in Turkey than Russian wheat at the port. Taking whole years, the Turkish price ranged from {low} in {low_year} to {high} in {high_year}."
+      found_less: "In {month} bread wheat cost {gap} less in Turkey than Russian wheat at the port. Taking whole years, the Turkish price ranged from {low} in {low_year} to {high} in {high_year}."
+      price_title: "The two prices"
+      price_sub: "Bread wheat at the Turkish exchanges and Russian wheat for export."
+      ratio_title: "The Turkish price as a multiple of the Russian one"
+      ratio_sub: "At 1× both cost the same in US dollars."
+      limits: "The Russian price is at the port, before freight, import duty and trade costs, so some gap is normal. The dates show when rules changed, not that a rule moved the price."
+    grain_to_flour:
+      title: "Imported wheat, exported flour"
+      summary: "How does Turkey import wheat and lead the world in flour?"
+      h1: "How much of the imported wheat leaves again as flour?"
+      found: "In {year} Turkey imported {imported} t of wheat and exported flour that takes about {equivalent} t of wheat to make: {share} of the imported weight."
+      flow_title: "Wheat in, flour out"
+      flow_sub: "Yearly weight. Flour is counted as the wheat needed to make it (1.33 kg of wheat per kg of flour)."
+      wheat_name: "Wheat imported"
+      flour_name: "Flour exported, as wheat"
+      value_title: "What a kilogram is worth"
+      value_sub: "Yearly trade value divided by weight, in US dollars."
+      wheat_value: "Wheat, import"
+      flour_value: "Flour, export"
+      limits: "Flour can also be made from Turkish wheat; trade data cannot tell which wheat went into it. Years in which part of the import weight was not reported are left empty."
+    rain:
+      title: "Rain and the harvest"
+      summary: "How much of a good or bad harvest is October to May rain?"
+      h1: "How much of the harvest is rain?"
+      found: "About {part} of the ups and downs of the wheat yield go together with the rain from October to May (correlation {r} over {n} harvests)."
+      found_not: "Wetter seasons have not come with better wheat yields (correlation {r} over {n} harvests)."
+      panel_title: "Rain against yield"
+      panel_sub: "Each dot is one harvest. The yield is shown as its distance from the long-run trend; the best and worst years are named."
+      x: "Rain, October to May"
+      y: "Yield against its trend"
+      limits: "Rain is the average of six points in the wheat areas, not every field. Frost, heat, seed and fertiliser also matter, and moving together does not prove a cause."
   overview:
     h1: "Turkey buys wheat and sells flour."
     h1_em: "This is the market in between."
@@ -1134,6 +1241,47 @@ wheat:
     world: "the Russian export price"
 
 "olive-oil":
+  analyses:
+    spain:
+      title: "Turkey vs Spain"
+      summary: "Is Turkish extra virgin cheaper than Spain's?"
+      h1: "Is Turkish extra virgin cheaper than Spain's?"
+      found_dearer: "Not in {month}: it was {gap} dearer in euros. Over {n} months it was dearer {share} of the time, and the middle month's gap was {median}."
+      found_cheaper: "Yes in {month}: it was {gap} cheaper in euros. Over {n} months, though, it was dearer {share} of the time, and the middle month's gap was {median}."
+      price_title: "The two prices, in euros"
+      price_sub: "Extra virgin at the Aegean exchanges and in Jaén, Spain's largest olive oil region."
+      tr: "Turkey"
+      es: "Spain (Jaén)"
+      gap_title: "The gap"
+      gap_sub: "Above zero, Turkey is dearer."
+      limits: "The Turkish exchanges trade small amounts, so single months can be uneven. Oils of the same grade still differ in taste and packing, and transport is not included."
+    two_year_cycle:
+      title: "The two-year cycle"
+      summary: "How strong is the swing between good and bad years, and does the price follow?"
+      h1: "Does a bad olive year follow a good one?"
+      found_cycle: "Yes: a rise in the harvest is usually followed by a fall, and a fall by a rise (correlation {r} between one year's change and the next)."
+      found_no_cycle: "Not reliably: one year's change says little about the next (correlation {r})."
+      price_strong: "The price usually moves the other way (correlation {r} over {n} seasons)."
+      price_loose: "The price loosely moves the other way (correlation {r} over {n} seasons)."
+      price_none: "The price does not follow it clearly (correlation {r} over {n} seasons)."
+      harvest_title: "Turkey's olive harvest"
+      harvest_sub: "All olives, for oil and for the table, in tonnes."
+      harvest_name: "Olives"
+      price_title: "Harvest change against price change"
+      price_sub: "Each dot is one season against the season before. The newest is named."
+      x: "Change in the harvest"
+      y: "Change in the price"
+      limits: "The harvest counts table olives too. Turkish prices also follow Spain and the lira, so a harvest alone does not set them."
+    export_limits:
+      title: "The export limits"
+      summary: "What happened when bulk exports were stopped in 2023?"
+      h1: "What happened when bulk exports were stopped?"
+      found: "In the 12 months from {month} Turkey exported {after} t of olive oil, against {before} t in the 12 months before ({change}). The average gap to Spain's price went from {gap_before} to {gap_after}."
+      export_title: "Olive oil exports by month"
+      export_sub: "All olive oil, bulk and bottled, in tonnes."
+      gap_title: "Turkey's price against Spain's"
+      gap_sub: "Below zero, Turkey is cheaper."
+      limits: "The 2023 harvest was also a small one, and trade figures here do not separate bulk from bottled oil. So the change cannot be put down to the limits alone."
   overview:
     h1: "A big harvest one year, a small one the next."
     h1_em: "This is Turkey's olive oil market."
@@ -1145,6 +1293,43 @@ wheat:
     world: "the Spanish price (Jaén)"
 
 sunflower:
+  analyses:
+    europe:
+      title: "Turkey vs Europe"
+      summary: "Does the Turkish seed price follow Europe's?"
+      h1: "Does the Turkish price follow Europe's?"
+      found_strong: "Yes: from month to month the two prices move together closely (correlation {r} over {n} months). The middle month's Turkish price was {median} times Europe's."
+      found_loose: "Loosely: the levels stay close, but from month to month the two prices only partly move together (correlation {r} over {n} months). The middle month's Turkish price was {median} times Europe's."
+      found_none: "Not from month to month: the changes show no clear link (correlation {r} over {n} months). The middle month's Turkish price was {median} times Europe's."
+      price_title: "The two prices"
+      price_sub: "Sunflower seed at the Turkish exchanges and imported into the EU."
+      ratio_title: "The Turkish price as a multiple of Europe's"
+      ratio_sub: "At 1× both cost the same in US dollars."
+      limits: "There are few Turkish trades between April and July, so those months are often empty. Import duty keeps the two markets partly apart."
+    oil_in_oil_out:
+      title: "Oil in, oil out"
+      summary: "How much sunflower oil does Turkey buy, and how much does it sell on?"
+      h1: "How much oil comes in, and how much goes out?"
+      found: "In {year} exports equalled {ratio} of imports: {exported} t of sunflower oil sold abroad, {imported} t bought. Most recently, {supplier} was the largest supplier and {buyer} the largest buyer."
+      flow_title: "Bought and sold by year"
+      flow_sub: "Sunflower oil in tonnes, crude and refined together."
+      in_name: "Imported"
+      out_name: "Exported"
+      from_title: "Where it comes from"
+      to_title: "Where it goes"
+      limits: "Trade data counts weights, it does not follow the oil. Exported oil can also be pressed in Turkey, from Turkish or imported seed. The codes include a little safflower oil."
+    war_shock:
+      title: "The 2022 war shock"
+      summary: "What happened to prices and suppliers after February 2022?"
+      h1: "What happened after Russia invaded Ukraine?"
+      found: "The Turkish seed price rose {rise}, from {base} per kg in {base_month} to {peak} in {peak_month}. By {back_month} it was back at or below where it started."
+      found_not_back: "The Turkish seed price rose {rise}, from {base} per kg in {base_month} to {peak} in {peak_month}, and has not been back to that level since."
+      price_title: "The price since 2020"
+      price_sub: "Sunflower seed at the Turkish exchanges and imported into the EU."
+      oil_title: "Who supplied the oil"
+      seed_title: "Who supplied the seed"
+      share_sub: "Share of each quarter's import weight, for the five largest suppliers since 2020. The largest is in amber."
+      limits: "World prices were already rising before February 2022, and duties changed in the same months. The charts show what happened together, not how much each one did."
   overview:
     h1: "Seed from Thrace, oil from across the Black Sea."
     h1_em: "This is where they meet."

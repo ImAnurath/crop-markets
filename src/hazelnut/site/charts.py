@@ -604,7 +604,7 @@ def _spread(values: Sequence[float], gap: float) -> list[float]:
 def share_lines(shares: pd.DataFrame, highlight: str | None = None, spread_labels: bool = False) -> go.Figure:
     """One line per column (a partner's share by year), labelled at its last point;
     ``highlight`` is drawn in amber. ``spread_labels`` moves labels that would overlap apart."""
-    x = [int(y) for y in shares.index]
+    x = [int(y) if str(y).isdigit() else str(y) for y in shares.index]  # years, or quarters
     d3 = _d3_percents()
     traces = []
     for col in shares.columns:
@@ -668,7 +668,7 @@ def compare_lines(x, a, b, a_name: str, b_name: str, *, prefix: str | None = Non
     return fig
 
 
-def gap_line(x, gap, median: float) -> go.Figure:
+def gap_line(x, gap, median: float, events: Sequence = ()) -> go.Figure:
     """A monthly percent gap as a line, with a zero line and its median dashed in amber.
     Months missing from ``x`` stay gaps in the line."""
     s = pd.Series(list(gap), index=pd.PeriodIndex(pd.Series(x).astype(str), freq="M"), dtype=float)
@@ -690,8 +690,69 @@ def gap_line(x, gap, median: float) -> go.Figure:
         height=280, showlegend=True, hovermode="x unified", margin=dict(t=40),
         xaxis=dict(type="date", hoverformat="%b %Y"),
         yaxis=_pct_axis(*_span([0, median], ys), signed=True),  # with the zero line
-        shapes=[_ref_shape(0)],
+        shapes=[_ref_shape(0), *_event_marks(events)["shapes"]],
+        annotations=_event_marks(events)["annotations"],
     ))
+    return fig
+
+
+def yearly_lines(df: pd.DataFrame, columns: dict[str, str], usd: bool = False) -> go.Figure:
+    """One line per column by year, in tonnes (or USD per kg). ``columns`` maps a column to its
+    name; the second and later lines are dotted. Missing years are gaps."""
+    d = df.set_index("year").astype(float)
+    d = d.reindex(range(int(d.index.min()), int(d.index.max()) + 1))
+    value = (lambda n: t("chart.compare_hover", name=n)) if usd else (
+        lambda n: f"{n} %{{y:,.0f}} {t('unit.tonnes')}<extra></extra>")
+    fig = go.Figure([go.Scatter(
+        x=list(d.index), y=[None if pd.isna(v) else float(v) for v in d[col]], name=name, mode="lines", meta="fg",
+        connectgaps=False, line=dict(color=FG, width=2 if i == 0 else 1.5, dash=None if i == 0 else "dot"),
+        hovertemplate=value(html.escape(name))) for i, (col, name) in enumerate(columns.items())])
+    axis = dict(**_usd_axis(), tickformat=".2f") if usd else dict(
+        tickformat=t("chart.tonnes_tickformat"), ticksuffix=" " + t("unit.tonnes"), rangemode="tozero")
+    fig.update_layout(layout(height=320, showlegend=True, hovermode="x unified", margin=dict(t=40),
+                             xaxis=dict(tickformat="d"), yaxis=axis))
+    return fig
+
+
+def monthly_bars(x, tonnes, events: Sequence = ()) -> go.Figure:
+    """Tonnes per month as bars, with event dates marked."""
+    fig = go.Figure(go.Bar(x=_dates(x), y=[None if pd.isna(v) else float(v) for v in tonnes], meta="fg",
+                           marker=dict(color=FG, opacity=0.7, line=dict(width=0)),
+                           hovertemplate=f"%{{x|%b %Y}}<br>%{{y:,.0f}} {t('unit.tonnes')}<extra></extra>"))
+    fig.update_layout(layout(height=300, bargap=0.2, xaxis=dict(type="date"),
+                             yaxis=dict(tickformat=t("chart.tonnes_tickformat"), ticksuffix=" " + t("unit.tonnes")),
+                             **_event_marks(events)))
+    return fig
+
+
+def change_scatter(df: pd.DataFrame, x: str, y: str, highlight: Sequence[int] = (), *, x_title: str, y_title: str,
+                   x_pct: bool = False, x_suffix: str = "") -> go.Figure:
+    """A yearly change (a share, shown as a percent) against ``x``; ``highlight`` years are amber."""
+    d = df.dropna(subset=[x, y])
+    marked = d["year"].isin(list(highlight))
+
+    def text(row) -> str:
+        first = i18n.fmt_pct(row[x], 0, signed=True) if x_pct else f"{i18n.fmt_tonnes(row[x])}{x_suffix}"
+        return (f"{int(row['year'])}<br>{html.escape(x_title)}: {first}<br>"
+                f"{html.escape(y_title)}: {i18n.fmt_pct(row[y], 0, signed=True)}")
+
+    def trace(part: pd.DataFrame, hl: bool) -> go.Scatter:
+        return go.Scatter(
+            x=[float(v) for v in part[x]], y=[float(v) for v in part[y]], text=[str(int(v)) for v in part["year"]],
+            customdata=[text(row) for _, row in part.iterrows()], hovertemplate="%{customdata}<extra></extra>",
+            mode="markers+text" if hl else "markers", textposition="top center", meta="accent" if hl else "fg",
+            name=t("chart.highlighted" if hl else "chart.other_years"),
+            textfont=dict(family=MONO, size=11, color=MUTED),
+            marker=dict(color=ACCENT, size=11, line=dict(width=2, color=PANEL)) if hl
+            else dict(color=FG, size=8, opacity=0.7))
+
+    fig = go.Figure([trace(d[~marked], False), trace(d[marked], True)])
+    lo, hi = _span([0], d[y])
+    pad = 0.12 * (hi - lo)
+    yaxis = _pct_axis(lo - pad, hi + pad, signed=True)
+    xaxis = _pct_axis(*_span([0], d[x]), signed=True) if x_pct else dict(ticksuffix=x_suffix)
+    fig.update_layout(layout(height=340, xaxis=dict(**xaxis, title=dict(text=x_title), showgrid=False),
+                             yaxis=dict(**yaxis, title=dict(text=y_title)), shapes=[_ref_shape(0)]))
     return fig
 
 

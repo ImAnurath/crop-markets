@@ -68,4 +68,5 @@ def test_every_crop_page_shows_its_navigation():
         text = page.read_text(encoding="utf-8")
         for included in re.findall(r"include (?:\.\./)+_shared/([\w-]+\.qmd)", text):
             text += (SITE_DIR / "_shared" / included).read_text(encoding="utf-8")
-        assert re.search(rf'crop_nav_html\(crop, "\w+", depth={depth}\)', text), page
+        opened = depth == 2 and f'an.open_page("{page.parts[-3]}", "{page.stem}")' in text  # prints the bar
+        assert opened or re.search(rf'crop_nav_html\(crop, "\w+", depth={depth}\)', text), page

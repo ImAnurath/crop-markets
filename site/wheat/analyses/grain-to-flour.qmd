@@ -1,0 +1,43 @@
+---
+title: "Wheat and flour: Imported wheat, exported flour"
+title-tr: "Buğday ve un: İthal buğday, ihraç un"
+description: "How does Turkey import wheat and lead the world in flour?"
+description-tr: "Türkiye nasıl hem buğday ithal edip hem un ihracatında dünya birincisi oluyor?"
+---
+
+```{python}
+from hazelnut.site import analyses as an
+from hazelnut.site import charts
+from hazelnut.site import core_pages as cp
+from hazelnut.site import page_helpers as ph
+from hazelnut.site.i18n import t
+
+page = an.open_page("wheat", "grain-to-flour")
+w = page.words
+milling = page.table("milling_yearly", "year", "wheat_import_t", "flour_wheat_equiv_t", "wheat_usd_kg", "flour_usd_kg")
+page.head(None if milling is None else an.grain_to_flour_found(milling))
+```
+
+::: {.dash}
+
+::: {#panel-flows .panel .span-12}
+```{python}
+cp.panel(w("flow_title"), w("flow_sub"), None if milling is None else charts.yearly_lines(
+    milling, {"wheat_import_t": w("wheat_name"), "flour_wheat_equiv_t": w("flour_name")}), t("core.dashboard.trade_source"))
+```
+:::
+
+::: {#panel-values .panel .span-12}
+```{python}
+cp.panel(w("value_title"), w("value_sub"), None if milling is None else charts.yearly_lines(
+    milling, {"flour_usd_kg": w("flour_value"), "wheat_usd_kg": w("wheat_value")}, usd=True), t("core.trade.unit_foot"))
+```
+:::
+
+:::
+
+```{python}
+page.limits()
+```
+
+{{< include ../../_shared/back.qmd >}}

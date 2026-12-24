@@ -1,0 +1,47 @@
+---
+title: "Olive oil: The export limits"
+title-tr: "Zeytinyağı: İhracat kısıtları"
+description: "What happened when bulk exports were stopped in 2023?"
+description-tr: "2023'te dökme ihracat durdurulunca ne oldu?"
+---
+
+```{python}
+from hazelnut.site import analyses as an
+from hazelnut.site import charts
+from hazelnut.site import core_pages as cp
+from hazelnut.site import page_helpers as ph
+from hazelnut.site.i18n import t
+
+page = an.open_page("olive-oil", "export-limits")
+w = page.words
+monthly = page.table("export_events", "month", "export_t", "gap_pct")
+stop = next((e.start for e in page.events if e.key == "bulk_export_ban"), None)
+page.head(None if monthly is None or stop is None else an.export_limits_found(monthly, stop))
+recent = None if monthly is None else monthly[monthly["month"] >= "2018-01"]
+```
+
+::: {.dash}
+
+::: {#panel-exports .panel .span-12}
+```{python}
+cp.panel(w("export_title"), w("export_sub"), None if recent is None else charts.monthly_bars(
+    recent["month"], recent["export_t"], page.events), t("core.dashboard.trade_source"))
+```
+:::
+
+::: {#panel-gap .panel .span-12}
+```{python}
+has_gap = recent is not None and recent["gap_pct"].notna().any()
+cp.panel(w("gap_title"), w("gap_sub"), charts.gap_line(
+    recent["month"], recent["gap_pct"], float(recent["gap_pct"].median()), page.events) if has_gap else None)
+ph.raw_html(an.events_html(page.events))
+```
+:::
+
+:::
+
+```{python}
+page.limits()
+```
+
+{{< include ../../_shared/back.qmd >}}

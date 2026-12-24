@@ -1,0 +1,43 @@
+---
+title: "Olive oil: Turkey vs Spain"
+title-tr: "Zeytinyağı: Türkiye ve İspanya"
+description: "Is Turkish extra virgin cheaper than Spain's?"
+description-tr: "Türk natürel sızması İspanya'nınkinden ucuz mu?"
+---
+
+```{python}
+from hazelnut.site import analyses as an
+from hazelnut.site import charts
+from hazelnut.site import core_pages as cp
+from hazelnut.site import page_helpers as ph
+from hazelnut.site.i18n import t
+
+page = an.open_page("olive-oil", "spain")
+w = page.words
+gap = page.table("spain_gap", "month", "tr_eur_kg", "es_eur_kg", "gap_pct")
+page.head(None if gap is None else an.spain_found(gap))
+```
+
+::: {.dash}
+
+::: {#panel-prices .panel .span-12}
+```{python}
+cp.panel(w("price_title"), w("price_sub"), None if gap is None else charts.compare_lines(
+    gap["month"], gap["tr_eur_kg"], gap["es_eur_kg"], w("tr"), w("es"), suffix=" €"))
+```
+:::
+
+::: {#panel-gap .panel .span-12}
+```{python}
+cp.panel(w("gap_title"), w("gap_sub"),
+         None if gap is None else charts.gap_line(gap["month"], gap["gap_pct"], float(gap["gap_pct"].median())))
+```
+:::
+
+:::
+
+```{python}
+page.limits()
+```
+
+{{< include ../../_shared/back.qmd >}}

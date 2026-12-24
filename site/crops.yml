@@ -22,7 +22,7 @@ wheat:
   season_start: 6
   exchanges: [Edirne, Bandırma, Uzunköprü, Sungurlu, Eskişehir]
   sections: [overview, dashboard, analyses, explorer]
-  analyses: [seasonality, trade]
+  analyses: [seasonality, trade, price-gap, grain-to-flour, rain]
   range_currencies: []
   local_currency: {label: TL, column: try_kg}
 
@@ -35,7 +35,7 @@ olive-oil:
   gaps_before: "2014-07"
   exchanges: [Edremit, Aydın]
   sections: [overview, dashboard, analyses, explorer]
-  analyses: [seasonality, trade]
+  analyses: [seasonality, trade, spain, two-year-cycle, export-limits]
   range_currencies: []
   local_currency: {label: TL, column: try_kg}
 
@@ -49,6 +49,6 @@ sunflower:
   max_lag_months: 5  # its off-season is four months long
   exchanges: [Uzunköprü, Edirne, Bandırma]
   sections: [overview, dashboard, analyses, explorer]
-  analyses: [seasonality, trade]
+  analyses: [seasonality, trade, europe, oil-in-oil-out, war-shock]
   range_currencies: []
   local_currency: {label: TL, column: try_kg}
