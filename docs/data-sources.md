@@ -40,9 +40,33 @@ TOBB exchange codes: 5DÜ10 Düzce, 5FA10 Fatsa, 5GI10 Giresun, 5OR10 Ordu, 5AD2
 Derived series worth noting: export value divided by export quantity from Comtrade gives a
 monthly unit value, which works as an international price for Turkish hazelnuts.
 
+## Wheat, olive oil and sunflower
+
+Added in December 2026. All of these were pulled and stored; `src/hazelnut/ingest/` has the code and
+`data/store/<source>/<crop>/<year>.csv` the history.
+
+| Source | What we use | History | Access |
+|---|---|---|---|
+| TOBB exchange price system | Daily prices and quantities at every exchange: bread and durum wheat, extra virgin, edible and crude olive oil, oilseed sunflower | 2005 to today | Public web form, one request per grade and year |
+| UN Comtrade | Monthly imports and exports by country: wheat 1001, flour 1101, olive oil 1509, sunflower seed 1206, sunflower oil 151211 and 151219 | 2005 to about 3 months ago | Free preview API: at most 500 rows per reply and a daily limit on calls |
+| FAO food price monitor (FPMA) | Russian wheat export price, EU sunflower seed import price, north-west Europe sunflower oil price; flour and sunflower oil in Turkish shops | Seed and oil from 2006 and 1996, Russian wheat from October 2006, Turkish shop prices from 2022 | JSON, no key |
+| European Commission olive oil prices | Weekly extra virgin price in Jaén, EUR | June 2010 to today | JSON, no key |
+| IMF commodity prices | Monthly world olive oil price, USD | 1992 to today | SDMX API, no key |
+| FAOSTAT | Yearly production, area and yield by country: wheat, sunflower seed, olives, olive oil | 1961 to 2024 | Bulk zip download |
+| Turkey's agriculture ministry and TÜİK | Production in 2025 and 2026 | Yearly | Copied by hand into `data/manual/recent_production.csv` |
+| International Olive Council | Olive oil production in 2024 and 2025 | Yearly | Copied by hand; its series is not the same as FAOSTAT's (451,000 t against 302,400 t for 2022) |
+| Open-Meteo archive | Daily rain at six points in the wheat areas | 2000 to today | Free API, no key |
+| European Central Bank | Daily exchange rates | 2005 to today | CSV, no key |
+
+Known limits:
+- Flour and sunflower oil have almost no Turkish exchange price. They are shown as trade value divided by weight.
+- Turkey's wheat import weights are missing for some months of 2006-2009 and 2013. They stay empty.
+- Russia has not reported to Comtrade since 2022, so ranks of exporters leave it out.
+- `scripts/trade_ranks.py` prints the figures behind `data/manual/turkey_roles.csv`.
+
 ## Checked and not useful
 
-- TÜRİB (Turkish product exchange): no hazelnut trading found.
+- TÜRİB (Turkish product exchange): it listed only 29 hazelnut trades, from 2020 to 2023; too few to use.
 - TMO website: no downloadable hazelnut tables.
 - INC (International Nut and Dried Fruit Council): yearly narrative review, not data tables.
 - USDA FAS GAIN "Turkey: Tree Nuts Annual": yearly PDF reports, useful for reading, not for data.
