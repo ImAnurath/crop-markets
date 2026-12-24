@@ -12,7 +12,7 @@ import sys
 
 import requests
 
-from hazelnut.ingest import store, tobb
+from hazelnut.ingest import comtrade, store, tobb
 from hazelnut.ingest.specs import SPECS, CropSpec
 
 SESSION = requests.Session()
@@ -36,7 +36,23 @@ def fetch_tobb(crop: CropSpec, since: dt.date | None) -> None:
     report("tobb", crop.slug, store.upsert("tobb", crop.slug, fresh, tobb.KEYS))
 
 
-SOURCES = {"tobb": fetch_tobb}
+def fetch_comtrade(crop: CropSpec, since: dt.date | None) -> None:
+    """Saved after every month, so an interrupted first load resumes where it stopped."""
+    start = since.strftime("%Y-%m") if since else crop.trade_start
+    stored = store.read("comtrade", crop.slug)
+    total = store.UpsertResult()
+    for month in comtrade.months_to_fetch(stored, start, dt.date.today()):
+        fresh = comtrade.fetch_month(crop.comtrade, crop.flows, month, SESSION)
+        got = store.upsert("comtrade", crop.slug, fresh, comtrade.KEYS)
+        total.added += got.added
+        total.replaced += got.replaced
+        total.kept += got.kept
+    names = comtrade.fetch_partners(SESSION)
+    names.to_csv(store.STORE / "comtrade" / "partners.csv", index=False, lineterminator="\n")
+    report("comtrade", crop.slug, total)
+
+
+SOURCES = {"tobb": fetch_tobb, "comtrade": fetch_comtrade}
 
 
 def main(argv: list[str] | None = None) -> int:

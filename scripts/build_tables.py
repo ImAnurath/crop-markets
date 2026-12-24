@@ -18,6 +18,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from hazelnut.ingest import comtrade, store
+
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
 OUT = ROOT / "data" / "interim"
@@ -155,20 +157,8 @@ def giresun_tables() -> None:
 # --- Drivers --------------------------------------------------------------------------
 
 def comtrade_monthly() -> None:
-    folder = latest("comtrade")
-    partners = {p["PartnerCode"]: p["PartnerDesc"]
-                for p in json.loads((folder / "partner_areas.json").read_text(encoding="utf-8"))["results"]}
-    rows = []
-    for path in sorted(folder.glob("[0-9]*.json")):
-        for r in json.loads(path.read_text(encoding="utf-8")).get("data", []):
-            rows.append({
-                "month": f"{r['period'][:4]}-{r['period'][4:]}",
-                "hs_code": r["cmdCode"],
-                "product": {"080221": "in_shell", "080222": "shelled"}.get(r["cmdCode"], r["cmdCode"]),
-                "partner": partners.get(r["partnerCode"], str(r["partnerCode"])),
-                "net_kg": r["netWgt"], "fob_usd": r["primaryValue"],
-            })
-    save(pd.DataFrame(rows).sort_values(["month", "hs_code", "partner"]), "comtrade_monthly")
+    names = comtrade.partner_names(store.STORE / "comtrade" / "partners.csv")
+    save(comtrade.hazelnut_monthly(store.read("comtrade", "hazelnut"), names), "comtrade_monthly")
 
 
 def faostat_tables() -> None:

@@ -10,7 +10,6 @@ Usage:
 
 import argparse
 import datetime as dt
-import json
 import re
 import sys
 import time
@@ -102,47 +101,6 @@ def fetch_giresun() -> None:
 
 # --- Drivers --------------------------------------------------------------------------
 
-def fetch_comtrade(start: str = "2000-01") -> None:
-    """Turkey's monthly hazelnut exports by partner (HS 080221 in-shell, 080222 shelled).
-
-    The free preview API allows one month per call and limits call rate, so this takes
-    roughly ten minutes. Months already saved today are skipped, so a rerun resumes.
-    """
-    out = out_dir("comtrade")
-    ref = out / "partner_areas.json"
-    if not ref.exists():
-        ref.write_bytes(get("https://comtradeapi.un.org/files/v1/app/reference/partnerAreas.json").content)
-
-    year, month = map(int, start.split("-"))
-    empty_streak = 0
-    while (year, month) <= (TODAY.year, TODAY.month):
-        period = f"{year}{month:02d}"
-        target = out / f"{period}.json"
-        if not target.exists():
-            url = (
-                "https://comtradeapi.un.org/public/v1/preview/C/M/HS"
-                f"?reporterCode=792&period={period}&cmdCode=080221,080222&flowCode=X"
-            )
-            for attempt in range(5):
-                resp = SESSION.get(url, timeout=60)
-                if resp.status_code == 429:  # rate limited, back off and retry
-                    time.sleep(3 * (attempt + 1))
-                    continue
-                resp.raise_for_status()
-                break
-            resp.raise_for_status()  # still rate limited after every retry: fail the source
-            payload = resp.json()
-            if payload.get("count", 0) >= 500:
-                print(f"  warning: {period} hit the 500-row cap, data may be truncated")
-            target.write_text(json.dumps(payload), encoding="utf-8")
-            time.sleep(1.2)
-            empty_streak = empty_streak + 1 if not payload.get("count") else 0
-        month += 1
-        if month == 13:
-            year, month = year + 1, 1
-    print(f"comtrade: done, last {empty_streak} months empty (normal reporting lag)")
-
-
 def fetch_faostat() -> None:
     """FAOSTAT bulk files: crop production (all countries) and producer prices."""
     out = out_dir("faostat")
@@ -217,7 +175,7 @@ def fetch_cpi() -> None:
 
 SOURCES = {
     "ordu": fetch_ordu, "tobb": fetch_tobb, "giresun": fetch_giresun,
-    "comtrade": fetch_comtrade, "faostat": fetch_faostat, "weather": fetch_weather,
+    "faostat": fetch_faostat, "weather": fetch_weather,
     "fx": fetch_fx, "cpi": fetch_cpi,
 }
 

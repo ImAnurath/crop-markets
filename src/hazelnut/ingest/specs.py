@@ -10,9 +10,14 @@ class CropSpec:
     comtrade: tuple[str, ...]                     # HS codes
     fpma: dict[str, str]                          # series -> FAO FPMA id
     weather: dict[str, tuple[float, float]]       # place -> (latitude, longitude)
+    flows: str = "M,X"                            # imports and exports
+    trade_start: str = "2005-01"
 
 
 SPECS = {
+    # Hazelnut's other sources are fetched by scripts/fetch_raw.py.
+    "hazelnut": CropSpec(slug="hazelnut", tobb={}, comtrade=("080221", "080222"), fpma={}, weather={},
+                         flows="X", trade_start="2000-01"),
     "wheat": CropSpec(
         slug="wheat",
         # Every milling grade. Feed and off-spec wheat (824, 825, 831) are left out.
