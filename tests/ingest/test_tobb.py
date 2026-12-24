@@ -15,7 +15,7 @@ COLUMNS = ["date", "exchange", "price_min", "price_max", "price_avg", "quantity_
 
 class FakeReply:
     def __init__(self, text):
-        self.text = text
+        self.text, self.status_code = text, 200
 
     def raise_for_status(self):
         pass

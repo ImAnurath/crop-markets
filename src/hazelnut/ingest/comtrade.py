@@ -6,7 +6,8 @@ import time
 from pathlib import Path
 
 import pandas as pd
-import requests
+
+from hazelnut.ingest.http import send
 
 URL = "https://comtradeapi.un.org/public/v1/preview/C/M/HS"
 PARTNERS_URL = "https://comtradeapi.un.org/files/v1/app/reference/partnerAreas.json"
@@ -17,12 +18,7 @@ KEYS = ["date", "flow", "hs_code", "partner"]
 
 
 def _get(session, url: str, params: dict | None = None) -> dict:
-    for attempt in range(5):
-        reply = session.get(url, params=params, timeout=60)
-        if reply.status_code != 429:
-            break
-        time.sleep(3 * (attempt + 1))  # rate limited, back off and retry
-    reply.raise_for_status()
+    reply = send(lambda: session.get(url, params=params, timeout=60), waits=(3, 6, 9, 30))
     time.sleep(1.2)
     return reply.json()
 

@@ -5,6 +5,8 @@ import time
 
 import pandas as pd
 
+from hazelnut.ingest.http import send
+
 FPMA_URL = "https://fpma.fao.org/giews/v4/price_module/api/v1/FpmaSeriePrice/{}/"
 EC_URL = "https://ec.europa.eu/agrifood/api/oliveOil/prices"
 IMF_URL = "https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.RES/PCPS/+/G001.POLVOIL.USD.M"
@@ -25,13 +27,7 @@ FAO_CHINA = 351          # mainland + Taiwan + Hong Kong + Macao, which are also
 
 
 def _get_json(session, url: str, params: dict | None = None):
-    for attempt in range(4):
-        reply = session.get(url, params=params, timeout=120)
-        if reply.status_code != 429 and reply.status_code < 500:
-            break
-        time.sleep(20 * (attempt + 1))
-    reply.raise_for_status()
-    return reply.json()
+    return send(lambda: session.get(url, params=params, timeout=120), waits=(20, 40, 60)).json()
 
 
 def parse_fpma(payload: dict) -> pd.DataFrame:

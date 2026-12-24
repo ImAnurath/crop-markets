@@ -9,6 +9,7 @@ import certifi
 import pandas as pd
 import requests
 
+from hazelnut.ingest.http import send
 from hazelnut.ingest.specs import CropSpec
 from hazelnut.ingest.store import REPO_ROOT
 
@@ -81,9 +82,9 @@ def fetch(spec: CropSpec, start: dt.date, session: requests.Session,
                     "borsa": ALL_EXCHANGES, "siralama1": "tarih", "siralama2": "borsa_adi",
                     "gonder": "Sorgula",
                 }
-                reply = session.post(f"{URL}?ana_kod={group}&alt_kod={code}",
-                                     data=form, verify=ca, timeout=120)
-                reply.raise_for_status()
+                url = f"{URL}?ana_kod={group}&alt_kod={code}"
+                reply = send(lambda: session.post(url, data=form, verify=ca, timeout=120),
+                             waits=(5, 15, 45))
                 frames.append(parse_rows(reply.text).assign(product=product, code=str(code)))
                 time.sleep(0.5)
     df = pd.concat([f for f in frames if not f.empty] or frames[:1], ignore_index=True)
