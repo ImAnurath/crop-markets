@@ -175,7 +175,7 @@ catalogue:
     ready: "{n} ürün seçildi."
     full: "{n} ürün seçildi; en fazla bu kadar ürün karşılaştırılabilir."
   compare: "Seçilenleri karşılaştır"
-  foot: "Fiyatlar, Türkiye'deki ticaret borsalarının aylık ortalamalarıdır. 1 yıllık değişim, bir önceki yılın aynı ayına göredir. En büyük alıcı: verideki son 12 ayın ihracat hacmindeki pay; buğdayda un, ayçiçeğinde ayçiçek yağı ihracatı esas alınır. N/A: veri yok."
+  foot: "Fiyatlar, Türkiye'deki ticaret borsalarının aylık fiyatlarıdır. 1 yıllık değişim, bir önceki yılın aynı ayına göredir. En büyük alıcı: verideki son 12 ayın ihracat hacmindeki pay; buğdayda un, ayçiçeğinde ayçiçek yağı ihracatı esas alınır. N/A: veri yok."
 
 compare:
   eyebrow: "Ürünler"

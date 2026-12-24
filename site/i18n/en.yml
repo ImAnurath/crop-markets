@@ -187,7 +187,7 @@ catalogue:
     ready: "{n} crops selected."
     full: "{n} crops selected, the most you can compare."
   compare: "Compare selected"
-  foot: "Prices are monthly averages from Turkish commodity exchanges. The 1-year change is against the same month a year earlier. Top buyer: share of export volume over the last 12 months of data; for wheat this is flour, for sunflower it is sunflower oil. N/A: no figure."
+  foot: "Prices are monthly prices at Turkish commodity exchanges. The 1-year change is against the same month a year earlier. Top buyer: share of export volume over the last 12 months of data; for wheat this is flour, for sunflower it is sunflower oil. N/A: no figure."
 
 compare:
   eyebrow: "Crops"
