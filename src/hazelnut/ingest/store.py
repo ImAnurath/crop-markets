@@ -31,7 +31,7 @@ def _files(source: str, crop: str, root: Path) -> list[Path]:
 
 def read(source: str, crop: str, root: Path = STORE) -> pd.DataFrame:
     """Everything stored for one source and crop; an empty frame if there is nothing."""
-    frames = [pd.read_csv(f, dtype=TEXT_COLUMNS, float_precision="round_trip")
+    frames = [pd.read_csv(f, dtype=TEXT_COLUMNS)
               for f in _files(source, crop, root)]
     return pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
 

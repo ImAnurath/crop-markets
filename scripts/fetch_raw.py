@@ -16,8 +16,9 @@ import sys
 import time
 from pathlib import Path
 
-import certifi
 import requests
+
+from hazelnut.ingest.tobb import tobb_ca_bundle
 
 ROOT = Path(__file__).resolve().parent.parent
 TODAY = dt.date.today()
@@ -64,23 +65,6 @@ TOBB_EXCHANGES = {
     "5DÜ10": "duzce", "5FA10": "fatsa", "5GI10": "giresun",
     "5OR10": "ordu", "5AD20": "sakarya", "5TR10": "trabzon",
 }
-
-
-def tobb_ca_bundle() -> str:
-    """CA bundle that also trusts the intermediate certificate TOBB's server forgets to send.
-
-    Browsers fetch the missing intermediate on their own; Python does not, so plain
-    requests fail with "unable to verify the first certificate". certs/sectigo_dv_r36.pem
-    is that public intermediate, downloaded from Sectigo. Verification stays fully on.
-    """
-    bundle = ROOT / "data" / "raw" / ".tobb_ca_bundle.pem"
-    bundle.parent.mkdir(parents=True, exist_ok=True)
-    bundle.write_text(
-        Path(certifi.where()).read_text(encoding="utf-8")
-        + (ROOT / "certs" / "sectigo_dv_r36.pem").read_text(encoding="utf-8"),
-        encoding="utf-8",
-    )
-    return str(bundle)
 
 
 def fetch_tobb() -> None:
