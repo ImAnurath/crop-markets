@@ -305,3 +305,11 @@ def test_case_in_turkish_keeps_dotted_and_dotless_i(turkish):
     assert i18n.lower("İNCİR") == "incir"
     assert i18n.lower("IĞDIR") == "ığdır"
     assert i18n.lower("Fındık") == "fındık"
+
+
+def test_missing_countries_also_reads_the_trade_tables(tmp_path):
+    (tmp_path / "wheat").mkdir()
+    (tmp_path / "wheat" / "trade_monthly.csv").write_text(
+        "month,flow,product,partner,net_kg,usd\n2024-01,export,flour,Isle of Atlantis,1,1\n"
+        "2024-01,export,flour,World,1,1\n", encoding="utf-8")
+    assert i18n.missing_countries(tmp_path) == ["Isle of Atlantis"]

@@ -145,14 +145,16 @@ def country_name(name: str) -> str:
 
 
 def missing_countries(data_dir=None) -> list[str]:
-    """The export destinations in the site data (the ``partner`` column of every crop's
-    ``exports_monthly.csv`` under ``data_dir``, default ``site/data``) that have no
+    """The trade partners in the site data (the ``partner`` column of every crop's
+    ``exports_monthly.csv`` or ``trade_monthly.csv`` under ``data_dir``, default ``site/data``) that have no
     ``country.<key>`` entry, sorted. ``country_name`` shows them under their UN Comtrade
     (English) name on every page."""
     names = set()
-    for path in sorted(Path(data_dir or SITE_DIR / "data").glob("*/exports_monthly.csv")):
+    folder = Path(data_dir or SITE_DIR / "data")
+    for path in sorted([*folder.glob("*/exports_monthly.csv"), *folder.glob("*/trade_monthly.csv")]):
         with path.open(encoding="utf-8", newline="") as f:
             names.update(row["partner"] for row in csv.DictReader(f))
+    names.discard("World")  # the total, never shown as a country
     return sorted(n for n in names if n and not has(f"country.{country_key(n)}"))
 
 
