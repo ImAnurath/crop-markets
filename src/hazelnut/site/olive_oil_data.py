@@ -2,6 +2,10 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
+
+import pandas as pd
+
 from hazelnut.site import crop_tables as ct
 from hazelnut.site.config import load_crops
 
@@ -22,5 +26,48 @@ STATS_CROP_TABLE, STATS_CROP_COL = "production_by_year", "production_t"
 load_store = ct.load_store
 quality = ct.quality
 
-BUILDERS = ct.core_builders(CROP, SPEC)
+
+def spain_gap(tables: ct.Tables) -> pd.DataFrame:
+    """Turkish and Spanish extra virgin in EUR per kg, one row for every month of Turkish prices.
+    ``gap_pct`` is a share; negative means Turkey is cheaper."""
+    turkey = ct.prices_monthly(tables, SPEC.headline, CROP.season_start)[["month", "eur_kg"]]
+    w = ct.world_monthly(tables)
+    spain = w.loc[w["series"] == SPEC.world_series, ["month", "eur_kg"]]
+    out = (turkey.rename(columns={"eur_kg": "tr_eur_kg"})
+           .merge(spain.rename(columns={"eur_kg": "es_eur_kg"}), on="month", how="left"))
+    return out.assign(gap_pct=out["tr_eur_kg"] / out["es_eur_kg"] - 1)
+
+
+def bearing(tables: ct.Tables) -> pd.DataFrame:
+    """Turkey's olive harvest, its change on the year before (a share) and the season's average price."""
+    # The newer national figures are for oil, so only FAOSTAT is used.
+    fao_only = {name: df for name, df in tables.items() if name != "recent_production"}
+    out = ct.production_by_year(fao_only, CROP, replace(SPEC, fao_item="Olives"))
+    olives = out.set_index("year")["production_t"]
+    before = olives.reindex(out["year"] - 1).to_numpy()
+    return pd.DataFrame({"year": out["year"], "olives_t": out["production_t"],
+                         "change_pct": out["production_t"] / before - 1, "season_avg_usd": out["season_avg_usd"]})
+
+
+def cycle_correlation(harvests: pd.DataFrame) -> float:
+    """How closely each yearly change follows the one before it (``bearing`` table).
+    Near -1: good and bad years take turns. Near 0: no two-year cycle."""
+    return float(harvests["change_pct"].autocorr(lag=1))
+
+
+def export_events(tables: ct.Tables) -> pd.DataFrame:
+    """Olive oil exports to the world in tonnes, beside the gap to Spain. Months without data are empty."""
+    trade = ct.trade_monthly(tables, SPEC.products)
+    w = trade[(trade["flow"] == "export") & (trade["partner"] == "World")].set_index("month")["net_kg"]
+    months = pd.period_range(w.index.min(), w.index.max(), freq="M").astype(str)
+    out = (w.reindex(months) / 1000).rename("export_t").rename_axis("month").reset_index()
+    return out.merge(spain_gap(tables)[["month", "gap_pct"]], on="month", how="left")
+
+
+PRICED = ("tobb", "fx_daily")
+BUILDERS = ct.core_builders(CROP, SPEC) | {
+    "spain_gap": (spain_gap, (*PRICED, "world")),
+    "bearing": (bearing, ("faostat_crops", *PRICED)),
+    "export_events": (export_events, ("comtrade", "partners", *PRICED, "world")),
+}
 AS_OF = ct.as_of_overrides(SPEC)

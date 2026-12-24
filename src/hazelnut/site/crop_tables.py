@@ -117,12 +117,14 @@ def premium_monthly(tables: Tables, spec: TableSpec, start: int) -> pd.DataFrame
 
 
 def trade_monthly(tables: Tables, products: dict[str, str]) -> pd.DataFrame:
-    """Trade by flow, product and partner. A total with an unknown part stays unknown."""
+    """Trade by flow, product and partner. A total with an unknown part stays unknown.
+    Comtrade writes a weight of 0 beside a value when the weight was not reported."""
     c = tables["comtrade"]
     names = dict(tables["partners"].itertuples(index=False))
     df = pd.DataFrame({
         "month": c["date"], "flow": c["flow"].map(FLOWS), "product": c["hs_code"].map(products),
-        "partner": [names.get(p, str(p)) for p in c["partner"]], "net_kg": c["net_kg"], "usd": c["usd"]})
+        "partner": [names.get(p, str(p)) for p in c["partner"]], "usd": c["usd"],
+        "net_kg": c["net_kg"].mask((c["net_kg"] == 0) & (c["usd"] > 0))})
     keys = ["month", "flow", "product", "partner"]
     return df.groupby(keys)[["net_kg", "usd"]].sum(skipna=False).reset_index()
 
@@ -137,6 +139,15 @@ def top_partners(trade: pd.DataFrame, flow: str, product: str, months: int = 12,
     if len(rest):
         head = pd.concat([head, rest.sum().to_frame("Other").T])
     return head.assign(share=head["net_kg"] / head["net_kg"].sum()).rename_axis("partner").reset_index()
+
+
+def world_yearly(trade: pd.DataFrame, flow: str, product: str) -> pd.DataFrame:
+    """Trade with the world by calendar year, only years with 12 months of data.
+    A flow without rows in such a year is zero; a year with an unknown weight stays unknown."""
+    months = pd.Series(trade["month"].unique()).str[:4].astype(int).value_counts()
+    w = trade[(trade["flow"] == flow) & (trade["product"] == product) & (trade["partner"] == "World")]
+    totals = w.groupby(w["month"].str[:4].astype(int))[["net_kg", "usd"]].sum(skipna=False)
+    return totals.reindex(sorted(months[months == 12].index), fill_value=0.0).rename_axis("year")
 
 
 def unit_values(trade: pd.DataFrame) -> pd.DataFrame:
