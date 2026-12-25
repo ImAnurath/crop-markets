@@ -9,8 +9,8 @@ import certifi
 import pandas as pd
 import requests
 
+from hazelnut.crops import CropSpec
 from hazelnut.ingest.http import send
-from hazelnut.ingest.specs import CropSpec
 from hazelnut.ingest.store import REPO_ROOT
 
 URL = "https://borsa.tobb.org.tr/fiyat_sorgu2.php"

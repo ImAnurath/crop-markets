@@ -1,0 +1,100 @@
+crop:
+  wheat:
+    name: "Buğday + un"
+    country: "Türkiye"
+    local_name: "TL"
+
+catalogue:
+  role:
+    flour_exporter: "Un ihracatında {rank} sırada, {year}"
+    wheat_importer: "Buğday ithalatında {rank} sırada, {year}"
+
+# Shared pages of the crops fed from the store (site/_shared).
+core:
+  outlook:
+    product:
+      flour: "Un"
+    harvest:
+      wheat: "Buğday"
+  effect:
+    product:
+      wheat: "Buğday"
+      flour: "Un"
+
+# Methods page: how the data is made.
+data_made:
+  product:
+    bread: "Ekmeklik buğday"
+    durum: "Makarnalık buğday"
+
+# Their workbook, data explorer and sources.
+crop_data:
+  product:
+    wheat: "buğday"
+    flour: "un"
+  series:
+    russia_fob: "Rus buğdayı (ihracat fiyatı)"
+    flour_retail_tr: "Türkiye'de perakende un"
+
+# Dated events with a source (events.csv).
+event:
+  processing_import_suspension: "Un ihracatı için ithalat durduruldu"
+  domestic_share_85_percent: "%85 yerli buğday şartı"
+  domestic_share_75_percent: "%75 yerli buğday şartı"
+
+wheat:
+  # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
+  page:
+    name: "Buğday ve un"
+    thing: "buğday ve un"
+  analyses:
+    import_stop:
+      title: "İthalat durdurması"
+      summary: "2024'te un için buğday ithalatı durdurulunca ne oldu?"
+      h1: "2024'teki ithalat durdurması neyi değiştirdi?"
+      limits: "Türkiye, işlenecek buğdayın ithalatını Haziran 2024'te durdurdu ve ekimden itibaren bir kısmına yeniden izin verdi; yani durdurmayı izleyen yıl ikisini de içerir. Hasat ve dünya fiyatları da değişti."
+    price_gap:
+      title: "Türkiye ve Karadeniz"
+      summary: "Buğday Türkiye'de ne kadar daha pahalı, bu fark ne zaman değişti?"
+      h1: "Buğday Türkiye'de ne kadar daha pahalı?"
+      found_more: "{month} itibarıyla ekmeklik buğday Türkiye'de, limandaki Rus buğdayına göre {gap} daha pahalıydı. Yıllık ortalamalara bakınca Türkiye fiyatı {low_year} yılında {low}, {high_year} yılında {high}."
+      found_less: "{month} itibarıyla ekmeklik buğday Türkiye'de, limandaki Rus buğdayına göre {gap} daha ucuzdu. Yıllık ortalamalara bakınca Türkiye fiyatı {low_year} yılında {low}, {high_year} yılında {high}."
+      price_title: "İki fiyat"
+      price_sub: "Türkiye borsalarında ekmeklik buğday ve ihracat için Rus buğdayı."
+      ratio_title: "Türkiye fiyatı, Rusya fiyatının kaç katı"
+      ratio_sub: "1× çizgisinde ikisi ABD doları cinsinden aynı fiyattadır."
+      limits: "Rusya fiyatı limandaki fiyattır; navlun, gümrük vergisi ve ticaret masrafı içermez, bu yüzden bir miktar fark normaldir. Tarihler kuralların ne zaman değiştiğini gösterir, fiyatı kuralın değiştirdiğini göstermez."
+    grain_to_flour:
+      title: "İthal buğday, ihraç un"
+      summary: "Türkiye nasıl hem buğday ithal edip hem un ihracatında dünya birincisi oluyor?"
+      h1: "İthal edilen buğdayın ne kadarı un olarak geri çıkıyor?"
+      found: "{year} yılında Türkiye {imported} t buğday ithal etti; ihraç ettiği unu üretmek için yaklaşık {equivalent} t buğday gerekir. Bu, ithal edilen ağırlığın {share} kadarıdır."
+      flow_title: "Giren buğday, çıkan un"
+      flow_sub: "Yıllık ağırlık. Un, üretimi için gereken buğday olarak sayılır (1 kg un için 1,33 kg buğday)."
+      wheat_name: "İthal edilen buğday"
+      flour_name: "İhraç edilen un (buğday karşılığı)"
+      value_title: "Bir kilogramın değeri"
+      value_sub: "Yıllık dış ticaret değerinin ağırlığa bölümü, ABD doları."
+      wheat_value: "Buğday, ithalat"
+      flour_value: "Un, ihracat"
+      limits: "Un yerli buğdaydan da yapılabilir; ticaret verisi hangi buğdayın kullanıldığını söyleyemez. İthalat ağırlığının bir kısmı bildirilmeyen yıllar boş bırakılır."
+    rain:
+      title: "Yağış ve hasat"
+      summary: "İyi ya da kötü hasadın ne kadarı ekim-mayıs yağışıyla ilgili?"
+      h1: "Hasadın ne kadarı yağışla ilgili?"
+      found: "Buğday verimindeki iniş çıkışların yaklaşık {part} kadarı ekim-mayıs yağışıyla birlikte hareket ediyor ({n} hasatta korelasyon {r})."
+      found_not: "Daha yağışlı sezonlarda buğday verimi daha yüksek olmadı ({n} hasatta korelasyon {r})."
+      panel_title: "Yağış ve verim"
+      panel_sub: "Her nokta bir hasattır. Verim, uzun dönem eğiliminden farkı olarak gösterilir; en iyi ve en kötü yıllar etiketlidir."
+      x: "Yağış, ekim-mayıs"
+      y: "Verimin eğilimden farkı"
+      limits: "Yağış, buğday bölgelerindeki altı noktanın ortalamasıdır; her tarlayı temsil etmez. Don, sıcak, tohum ve gübre de etkilidir; birlikte hareket etmek neden-sonuç kanıtı değildir."
+  overview:
+    h1: "Türkiye buğday alır, un satar."
+    h1_em: "Aradaki piyasa burada."
+    lede: "2005'ten bu yana Türkiye borsalarının ekmeklik buğday fiyatları; Rusya'nın ihracat fiyatı, buğday ve un ticareti, hasat ve yağışla yan yana."
+    analyses_text: "Karadeniz fiyatıyla fark, buğdaydan una, yağış ve hasat."
+    photo_alt: "Sivas'ın Suşehri ilçesinde bulutlu mavi gök altında olgun, altın sarısı buğday tarlası"
+    photo_caption: "Buğday tarlası, Suşehri, Sivas."
+    exchanges: "Türkiye borsaları"
+    world: "Rusya ihracat fiyatı"

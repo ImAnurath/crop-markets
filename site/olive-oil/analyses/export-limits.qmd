@@ -6,6 +6,7 @@ description-tr: "2023'te dökme ihracat durdurulunca ne oldu?"
 ---
 
 ```{python}
+from hazelnut.crops.olive_oil import analyses as own
 from hazelnut.site import analyses as an
 from hazelnut.site import charts
 from hazelnut.site import core_pages as cp
@@ -17,7 +18,7 @@ page = an.open_page("olive-oil", "export-limits")
 w = page.words
 monthly = page.table("export_events", "month", "export_t", "gap_pct")
 stop = next((e.start for e in page.events if e.key == "bulk_export_ban"), None)
-page.head(None if monthly is None or stop is None else an.export_limits_found(monthly, stop))
+page.head(None if monthly is None or stop is None else own.export_limits_found(monthly, stop))
 recent = None if monthly is None else monthly[monthly["month"] >= "2018-01"]
 ```
 

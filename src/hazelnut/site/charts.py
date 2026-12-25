@@ -242,7 +242,7 @@ def price_history(
 
     ``prices`` needs ``month`` (YYYY-MM), ``usd_kg`` and ``local_col``; ``shocks`` is a
     list of (first month, last month) pairs. ``local_col``/``local_label`` come from the
-    crop's ``local_currency`` in ``site/crops.yml``.
+    crop's ``local_currency`` in its ``crop.yml``.
     """
     usd_name = t("chart.usd")
     x = pd.to_datetime(prices["month"].astype(str) + "-01").reset_index(drop=True)

@@ -6,6 +6,7 @@ description-tr: "Türk natürel sızması İspanya'nınkinden ucuz mu?"
 ---
 
 ```{python}
+from hazelnut.crops.olive_oil import analyses as own
 from hazelnut.site import analyses as an
 from hazelnut.site import charts
 from hazelnut.site import core_pages as cp
@@ -15,7 +16,7 @@ from hazelnut.site.i18n import t
 page = an.open_page("olive-oil", "spain")
 w = page.words
 gap = page.table("spain_gap", "month", "tr_eur_kg", "es_eur_kg", "gap_pct")
-page.head(None if gap is None else an.spain_found(gap))
+page.head(None if gap is None else own.spain_found(gap))
 ```
 
 ::: {.dash}

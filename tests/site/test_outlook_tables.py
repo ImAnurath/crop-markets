@@ -15,18 +15,18 @@ from hazelnut.site.site_data import _as_of, write_site_data
 COMMON = {"price_moves", "export_normal", "export_outlook", "export_test", "harvest_estimate"}
 
 
-@pytest.mark.parametrize("slug", ["hazelnut", "wheat", "olive-oil", "sunflower"])
+@pytest.mark.parametrize("slug", load_crops())
 def test_every_crop_has_the_outlook_tables_and_none_is_a_core_output(slug):
     mod = crop_module(slug)
-    events = set() if slug == "hazelnut" else {"event_effects", "event_paths"}
+    events = {"event_effects", "event_paths"} if getattr(mod, "EFFECTS", ()) else set()
     assert set(mod.OUTLOOK_BUILDERS) == COMMON | events
     assert not set(mod.OUTLOOK_BUILDERS) & (set(mod.BUILDERS) | set(mod.CORE_OUTPUTS))
 
 
-@pytest.mark.parametrize("slug", ["wheat", "olive-oil", "sunflower"])
+@pytest.mark.parametrize("slug", load_crops())
 def test_every_effect_starts_in_the_first_full_month_of_a_sourced_event(slug):
     starts = {e.key: e.start for e in events_for(slug)}
-    for effect in crop_module(slug).EFFECTS:
+    for effect in getattr(crop_module(slug), "EFFECTS", ()):
         day = pd.Timestamp(starts[effect.event_key])
         first = day.to_period("M") if day.day == 1 else day.to_period("M") + 1
         assert effect.first_month == str(first), effect

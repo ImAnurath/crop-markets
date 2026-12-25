@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
+from hazelnut.crops import CropSpec, fetch_specs
 from hazelnut.ingest import tobb
-from hazelnut.ingest.specs import SPECS, CropSpec
 
 HERE = Path(__file__).resolve().parent
 ROWS = (HERE / "fixtures" / "tobb_rows.html").read_text(encoding="utf-8")
@@ -37,7 +37,7 @@ def no_waiting(monkeypatch):
 
 
 def one_product(*codes):
-    return CropSpec(slug="x", tobb={"seed": (4, codes)}, comtrade=(), fpma={}, weather={})
+    return CropSpec(slug="x", tobb={"seed": (4, codes)}, comtrade=(), world={}, weather={})
 
 
 def test_exchange_name_is_plain_and_stable():
@@ -60,7 +60,7 @@ def test_page_without_rows_gives_an_empty_frame_with_columns():
 
 
 def test_bread_wheat_has_19_codes_and_not_durum():
-    _, codes = SPECS["wheat"].tobb["bread"]
+    _, codes = fetch_specs()["wheat"].tobb["bread"]
     assert len(codes) == len(set(codes)) == 19 and 807 not in codes
 
 

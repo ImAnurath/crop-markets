@@ -9,6 +9,7 @@ import pytest
 from hazelnut.site import i18n
 
 REPO = Path(__file__).resolve().parents[2]
+CROP_TEXTS = [p.relative_to(REPO).as_posix() for p in REPO.glob("src/hazelnut/crops/*/??.yml")]
 
 
 def test_english_by_default():
@@ -120,14 +121,14 @@ OLD_ODDS = re.compile(
 
 
 @pytest.mark.parametrize("name", ["site/i18n/en.yml", "site/i18n/tr.yml",
-                                  "site/i18n/glossary.md", "site/methods.qmd"])
+                                  "site/i18n/glossary.md", "site/methods.qmd", *CROP_TEXTS])
 def test_ranges_are_written_as_percents(name):
     text = (REPO / name).read_text(encoding="utf-8")
     assert [m.group(0) for m in OLD_ODDS.finditer(text)] == []
 
 
 @pytest.mark.parametrize("name", ["site/i18n/en.yml", "site/i18n/tr.yml",
-                                  "site/i18n/glossary.md", "site/methods.qmd"])
+                                  "site/i18n/glossary.md", "site/methods.qmd", *CROP_TEXTS])
 def test_range_coverage_is_a_target_not_a_promise(name):
     text = (REPO / name).read_text(encoding="utf-8")
     assert [old for old in ("honest 80% range", "Dürüst bir %80", "%80 aralık ",
@@ -136,7 +137,7 @@ def test_range_coverage_is_a_target_not_a_promise(name):
 
 
 def test_turkish_puts_the_percent_sign_first():
-    assert not re.search(r"\b[89]0%", (REPO / "site/i18n/tr.yml").read_text(encoding="utf-8"))
+    assert not [key for key, text in i18n.strings("tr").items() if re.search(r"\b\d+%(?!\{)", text)]
 
 
 def test_english_formats():
@@ -201,7 +202,7 @@ def test_plotly_locale_in_turkish_matches_plotlys_tr_locale(turkish):
     assert [i18n.month_name(m) for m in range(1, 13)] == fmt["months"]
 
 
-def test_english_crop_names_match_crops_yml():
+def test_english_crop_names_match_crop_yml():
     from hazelnut.site.config import load_crops
 
     for crop in load_crops().values():

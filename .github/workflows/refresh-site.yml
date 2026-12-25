@@ -18,7 +18,7 @@
 # - build_site_data.py: one gate per crop, and no crop can stop another. A crop fails its gate
 #   when a core output (monthly prices, price range, headline stats) cannot be rebuilt (or its
 #   row count drops more than 10%), validation finds a problem, or its data is older than its
-#   max_lag_months in site/crops.yml. It then keeps its last good data with a ::warning::,
+#   max_lag_months in its crop.yml. It then keeps its last good data with a ::warning::,
 #   the other crops are published, and the held-crops job fails after the deploy, so the run
 #   is marked failed while the site is up to date for every other crop.
 # - check_countries.py: never stops the job (Ruling F1). An export destination in the
@@ -139,12 +139,13 @@ jobs:
       # The rendered-site tests skip here (no site/_site yet); they run after the render.
       # The country-coverage test is a development gate: on refreshed Comtrade data a new or
       # renamed partner would block the deploy of both languages for a missing Turkish name,
-      # so it is left out here and check_countries.py warns instead (Ruling F1).
+      # so it is left out here and check_countries.py warns instead (Ruling F1). A crop test that
+      # checks a figure on the data as committed is marked committed_data and left out too: a
+      # source that revises its past must not stop the site.
       - name: Site tests
         run: |
-          pytest tests/site tests/ingest tests/test_live.py -q \
-            --deselect tests/site/test_i18n.py::test_every_destination_in_the_site_data_has_a_country_entry \
-            --deselect tests/site/test_wheat_tables.py::test_correlation_matches_research
+          pytest tests/site tests/crops tests/ingest tests/test_live.py -q -m "not committed_data" \
+            --deselect tests/site/test_i18n.py::test_every_destination_in_the_site_data_has_a_country_entry
 
       - name: Render site (English, then Turkish into site/_site/tr)
         run: |
@@ -170,8 +171,7 @@ jobs:
           done
           pytest tests/site -q -rs \
             --deselect tests/site/test_rendered_text.py::test_rendered_english_text_matches_the_snapshot \
-            --deselect tests/site/test_i18n.py::test_every_destination_in_the_site_data_has_a_country_entry \
-            --deselect tests/site/test_wheat_tables.py::test_correlation_matches_research
+            --deselect tests/site/test_i18n.py::test_every_destination_in_the_site_data_has_a_country_entry
 
       - name: Commit refreshed site data and live forecasts
         if: github.ref == 'refs/heads/main'

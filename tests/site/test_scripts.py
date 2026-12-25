@@ -1,15 +1,15 @@
 import importlib.util
 import json
+import sys
 from pathlib import Path
 from types import SimpleNamespace
 
 import pandas as pd
 import pytest
 
-from hazelnut.site import crops
-from hazelnut.site import hazelnut_data as hd
-from hazelnut.site.config import CropConfig, LocalCurrency
-from hazelnut.site.hazelnut_data import INPUT_FILES
+from hazelnut.crops.hazelnut import data as hd
+from hazelnut.crops.hazelnut.data import INPUT_FILES
+from hazelnut.site.config import CropConfig, LocalCurrency, load_crops
 
 SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"
 
@@ -104,7 +104,7 @@ def test_build_workbook_one_language(build_site_data, build_workbook, dirs, tmp_
                               "--lang", "en"])
     assert rc == 0
     assert {p.name for p in (tmp_path / "dl").iterdir()} == {
-        f"{slug}-market-data.xlsx" for slug in ("hazelnut", "wheat", "olive-oil", "sunflower")}
+        f"{slug}-market-data.xlsx" for slug in load_crops()}
 
 
 def test_build_workbook_unknown_crop(build_workbook, tmp_path):
@@ -199,7 +199,7 @@ def test_second_crop_uses_its_own_columns_and_gets_no_results(build_site_data, d
         CORE_OUTPUTS=("prices_monthly", "price_range", "stats"),
     )
     crop = CropConfig("pepper", "Pepper", "India", (), (), (), ("usd",), LocalCurrency("Rs", "inr_kg"))
-    monkeypatch.setitem(crops.CROP_MODULES, "pepper", module)
+    monkeypatch.setitem(sys.modules, "hazelnut.crops.pepper.data", module)
     monkeypatch.setattr(build_site_data, "load_crops", lambda: {"pepper": crop})
     assert build_site_data.main(_argv_no_backtest(dirs, "--crop", "pepper")) == 0
     out = dirs[2] / "pepper"
@@ -277,7 +277,6 @@ def test_check_countries_is_quiet_when_every_destination_has_an_entry(tmp_path, 
     assert "every export destination" in summary.read_text(encoding="utf-8")
 
 
-LIVE_DATA_TEST = "tests/site/test_wheat_tables.py::test_correlation_matches_research"
 COUNTRY_TEST = "tests/site/test_i18n.py::test_every_destination_in_the_site_data_has_a_country_entry"
 
 
@@ -293,10 +292,9 @@ def test_workflow_warns_about_countries_instead_of_failing():
     pytest_runs = [r for r in runs if "pytest tests/site" in r]
     assert len(pytest_runs) == 2
     assert all(f"--deselect {COUNTRY_TEST}" in r for r in pytest_runs)
-    # Checks one past finding on whatever FAOSTAT serves today: a revision must not stop the site.
-    from tests.site import test_wheat_tables
-    assert hasattr(test_wheat_tables, LIVE_DATA_TEST.rsplit("::", 1)[1])
-    assert all(f"--deselect {LIVE_DATA_TEST}" in r for r in pytest_runs)
+    # A finding checked on whatever a source serves today: a revision must not stop the site.
+    crop_runs = [r for r in runs if "tests/crops" in r]
+    assert crop_runs and all('-m "not committed_data"' in r for r in crop_runs)
     warn = next(i for i, r in enumerate(runs) if "scripts/check_countries.py" in r)
     gate = next(i for i, r in enumerate(runs) if "scripts/build_site_data.py" in r)
     assert warn > gate and steps[warn].get("continue-on-error") is True
@@ -327,5 +325,5 @@ def test_workflow_logs_live_forecasts_without_blocking_the_site():
     commit = next(r for r in runs if "git commit" in r)
     assert "git add -- site/data data/live" in commit
     assert "git diff --cached --quiet -- site/data data/live" in commit
-    site_tests = next(r for r in runs if "pytest tests/site tests/ingest" in r)
+    site_tests = next(r for r in runs if "pytest tests/site tests/crops tests/ingest" in r)
     assert "tests/test_live.py" in site_tests

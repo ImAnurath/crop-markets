@@ -12,8 +12,8 @@ import sys
 
 import requests
 
+from hazelnut.crops import CropSpec, fetch_specs
 from hazelnut.ingest import comtrade, store, tobb, world
-from hazelnut.ingest.specs import SPECS, CropSpec
 
 SHOWN = 12  # kept months listed in one warning
 SESSION = requests.Session()
@@ -64,7 +64,7 @@ def fetch_comtrade(crop: CropSpec, since: dt.date | None) -> None:
 
 
 def fetch_world(crop: CropSpec, since: dt.date | None) -> None:
-    if crop.slug == "hazelnut":
+    if not crop.world:
         return
     fresh = world.fetch_world(crop.slug, crop.fpma, SESSION)
     report("world", crop.slug, store.upsert(
@@ -86,9 +86,10 @@ SOURCES = {"tobb": fetch_tobb, "comtrade": fetch_comtrade, "world": fetch_world,
 
 
 def main(argv: list[str] | None = None) -> int:
+    specs = fetch_specs()
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("sources", nargs="*", help=f"any of: {', '.join(SOURCES)} (default: all)")
-    parser.add_argument("--crop", choices=list(SPECS))
+    parser.add_argument("--crop", choices=list(specs))
     parser.add_argument("--since", type=dt.date.fromisoformat, metavar="YYYY-MM-DD")
     args = parser.parse_args(argv)
     unknown = [s for s in args.sources if s not in SOURCES]
@@ -97,9 +98,9 @@ def main(argv: list[str] | None = None) -> int:
 
     failed = []
     for source in args.sources or list(SOURCES):
-        for slug in [args.crop] if args.crop else list(SPECS):
+        for slug in [args.crop] if args.crop else list(specs):
             try:
-                SOURCES[source](SPECS[slug], args.since)
+                SOURCES[source](specs[slug], args.since)
             except Exception as exc:  # one broken source must not block the others
                 print(f"{source}/{slug}: FAILED: {type(exc).__name__}: {exc}")
                 failed.append(f"{source}/{slug}")

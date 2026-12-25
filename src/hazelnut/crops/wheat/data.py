@@ -8,8 +8,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from hazelnut.crops import fetch_specs
 from hazelnut.ingest import store
-from hazelnut.ingest.specs import SPECS
 from hazelnut.site import crop_tables as ct
 from hazelnut.site import outlook as ol
 from hazelnut.site import outlook_tables as ot
@@ -63,8 +63,9 @@ def season_rain(weather: pd.DataFrame) -> pd.Series:
     days = pd.PeriodIndex(weather["date"], freq="D")
     w = weather.assign(year=days.year + (days.month >= 10))[days.month.isin(RAIN_MONTHS)]
     by_place = w.groupby(["year", "location"])["precipitation_sum"].agg(["sum", "count"])
-    total = by_place["sum"].unstack().reindex(columns=list(SPECS["wheat"].weather))
-    count = by_place["count"].unstack().reindex(columns=list(SPECS["wheat"].weather))
+    places = list(fetch_specs()["wheat"].weather)
+    total = by_place["sum"].unstack().reindex(columns=places)
+    count = by_place["count"].unstack().reindex(columns=places)
     needed = [len(pd.period_range(f"{y - 1}-10-01", f"{y}-05-31", freq="D")) for y in total.index]
     return total[count.eq(needed, axis=0).all(axis=1)].mean(axis=1)
 

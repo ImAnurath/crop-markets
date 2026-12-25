@@ -7,10 +7,10 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from hazelnut.ingest.specs import SPECS
+from hazelnut.crops import fetch_specs
 
 SCRIPT = Path(__file__).resolve().parents[2] / "scripts" / "fetch_crops.py"
-WHEAT = SPECS["wheat"]
+WHEAT = fetch_specs()["wheat"]
 NAMES = pd.DataFrame({"partner": range(20), "name": ["World"] + [f"P{i}" for i in range(1, 20)]})
 
 

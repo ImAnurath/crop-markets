@@ -32,7 +32,6 @@ Builders = dict[str, tuple[Callable[[Tables], pd.DataFrame], tuple[str, ...]]]
 INPUT_FILES = {
     "fx_daily": ("interim", "fx_daily.csv"),
     "faostat_crops": ("interim", "faostat_crops.csv"),
-    "recent_production": ("manual", "recent_production.csv"),
 }
 STORE_SOURCES = ("tobb", "comtrade", "world")
 CORE_OUTPUTS = ("prices_monthly", "stats")

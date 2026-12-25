@@ -1,0 +1,96 @@
+crop:
+  sunflower:
+    name: "Ayçiçeği"
+    country: "Türkiye"
+    local_name: "TL"
+
+catalogue:
+  role:
+    oil_importer: "Ayçiçek yağı ithalatında {rank} sırada, {year}"
+    oil_exporter: "Ayçiçek yağı ihracatında {rank} sırada, {year}"
+
+# Shared pages of the crops fed from the store (site/_shared).
+core:
+  outlook:
+    product:
+      oil: "Ayçiçek yağı"
+    harvest:
+      sunflower: "Ayçiçeği tohumu"
+  effect:
+    product:
+      oil: "Ayçiçek yağı"
+      seed: "Ayçiçeği tohumu"
+
+# Methods page: how the data is made.
+data_made:
+  product:
+    oilseed: "Yağlık ayçiçeği"
+
+# Their workbook, data explorer and sources.
+crop_data:
+  product:
+    seed: "ayçiçeği tohumu"
+    oil: "ayçiçek yağı"
+  series:
+    eu_seed: "AB ayçiçeği tohumu (ithalat fiyatı)"
+    nwe_oil: "Ayçiçek yağı, Kuzeybatı Avrupa (ihracat fiyatı)"
+    oil_retail_tr: "Türkiye'de perakende ayçiçek yağı"
+
+# Dated events with a source (events.csv).
+event:
+  sunflower_oil_export_ban: "Yağ ihracatı yasaklandı"
+  crude_oil_import_duty_zero: "Ham yağ vergisi %0 oldu"
+  crude_oil_import_duty_raised_to_10_percent: "Ham yağ vergisi %10'a çıktı"
+  seed_import_duty_set_to_5_percent: "Tohum vergisi %5 oldu"
+
+sunflower:
+  # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
+  page:
+    name: "Ayçiçeği"
+    thing: "ayçiçeği tohumu ve yağı"
+  analyses:
+    europe:
+      title: "Türkiye ve Avrupa"
+      summary: "Türkiye'de tohum fiyatı Avrupa'yı izliyor mu?"
+      h1: "Türkiye fiyatı Avrupa'yı izliyor mu?"
+      found_strong: "Evet: iki fiyat aydan aya birlikte hareket ediyor ({n} ayda korelasyon {r}). Ortanca ayda Türkiye fiyatı Avrupa fiyatının {median} katıydı."
+      found_loose: "Kısmen: düzeyler birbirine yakın, ama iki fiyat aydan aya yalnızca kısmen birlikte hareket ediyor ({n} ayda korelasyon {r}). Ortanca ayda Türkiye fiyatı Avrupa fiyatının {median} katıydı."
+      found_none: "Aydan aya değil: değişimler arasında belirgin bir bağ yok ({n} ayda korelasyon {r}). Ortanca ayda Türkiye fiyatı Avrupa fiyatının {median} katıydı."
+      price_title: "İki fiyat"
+      price_sub: "Türkiye borsalarında ve AB'ye ithalatta ayçiçeği tohumu."
+      ratio_title: "Türkiye fiyatı, Avrupa fiyatının kaç katı"
+      ratio_sub: "1× çizgisinde ikisi ABD doları cinsinden aynı fiyattadır."
+      limits: "Türkiye'de nisan-temmuz arasında az işlem olur, bu aylar çoğu zaman boştur. Karşılaştırmaya gümrük vergisi dahil değildir."
+    oil_in_oil_out:
+      title: "Giren yağ, çıkan yağ"
+      summary: "Türkiye ne kadar ayçiçek yağı alıyor, ne kadarını satıyor?"
+      h1: "Ne kadar yağ giriyor, ne kadarı çıkıyor?"
+      found: "{year} yılında ihracat, ithalatın {ratio} kadarına eşitti: {exported} t ayçiçek yağı satıldı, {imported} t alındı. Verisi olan son 12 ayda en büyük satıcı {supplier}, en büyük alıcı {buyer}."
+      flow_title: "Yıllara göre alınan ve satılan"
+      flow_sub: "Ton cinsinden ayçiçek yağı, ham ve rafine birlikte."
+      in_name: "İthal edilen"
+      out_name: "İhraç edilen"
+      from_title: "Nereden geliyor"
+      to_title: "Nereye gidiyor"
+      limits: "Ticaret verisi ağırlıkları sayar, yağın izini sürmez. İhraç edilen yağ, yerli ya da ithal tohumdan Türkiye'de de üretilmiş olabilir. Kodlar az miktarda aspir yağı da içerir."
+    war_shock:
+      title: "2022 savaş şoku"
+      summary: "Şubat 2022'den sonra fiyatlara ve satıcılara ne oldu?"
+      h1: "Rusya Ukrayna'yı işgal edince ne oldu?"
+      found: "Türkiye'de tohum fiyatı {rise} arttı: {base_month} itibarıyla kilogramı {base}, {peak_month} itibarıyla {peak}. {back_month} itibarıyla başladığı düzeye ya da altına indi."
+      found_not_back: "Türkiye'de tohum fiyatı {rise} arttı: {base_month} itibarıyla kilogramı {base}, {peak_month} itibarıyla {peak}. O günden beri eski düzeyine inmedi."
+      price_title: "2020'den bu yana fiyat"
+      price_sub: "Türkiye borsalarında ve AB'ye ithalatta ayçiçeği tohumu."
+      oil_title: "Yağı kim sattı"
+      seed_title: "Tohumu kim sattı"
+      share_sub: "2020'den bu yana en büyük beş satıcının her çeyrekteki ithalat ağırlığı içindeki payı. En büyüğü amber renkte."
+      limits: "Dünya fiyatları Şubat 2022'den önce de yükseliyordu ve aynı aylarda gümrük vergileri değişti. Grafikler birlikte ne olduğunu gösterir, her birinin payını göstermez."
+  overview:
+    h1: "Tohum Trakya'dan, yağ Karadeniz'in ötesinden."
+    h1_em: "İkisi bu piyasada buluşuyor."
+    lede: "2005'ten bu yana Türkiye borsalarının ayçiçeği tohumu fiyatları; Avrupa fiyatı, tohum ve yağ ticareti ve hasatla yan yana."
+    analyses_text: "Türkiye ve Avrupa, giren yağ ve çıkan yağ, 2022 savaş şoku."
+    photo_alt: "Bafra'da mavi gök altında çiçek açmış ayçiçeği tarlası; en yakın çiçekte arılar"
+    photo_caption: "Ayçiçeği tarlası, Bafra, Samsun."
+    exchanges: "Türkiye borsaları"
+    world: "AB ithalat fiyatı"

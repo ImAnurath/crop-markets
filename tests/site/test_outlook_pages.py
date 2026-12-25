@@ -88,8 +88,9 @@ def test_every_crop_has_both_pages_and_words_in_both_languages(monkeypatch):
             assert f'SLUG = "{slug}"' in text and f"_shared/{name}.qmd" in text
         for lang in i18n.LANGS:
             monkeypatch.setattr(i18n, "LANG", lang)
-            for key in (f"product.{op.EXPORT[slug]}", f"harvest.{slug}", op.CLUE[slug]):
-                assert i18n.has(f"core.outlook.{key}"), (lang, key)
+            product = f"core.outlook.product.{crop.outlook.export}"
+            for key in (product, f"core.outlook.harvest.{slug}", op.clue_key(slug)):
+                assert key in i18n.strings(lang), (lang, key)
 
 
 def test_turkish_charts_write_the_percent_sign_first(turkish):

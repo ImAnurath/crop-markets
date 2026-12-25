@@ -37,12 +37,16 @@ def test_imports_that_are_tiny_beside_exports():
 
 
 def test_every_photo_is_there_and_credited():
-    credits = (SITE_DIR / "assets" / "CREDITS.md").read_text(encoding="utf-8")
-    for slug in ("wheat", "olive-oil", "sunflower"):
-        photo = cp.PHOTOS[slug]
+    for slug, crop in load_crops().items():
+        shared_page = "_shared/overview.qmd" in (SITE_DIR / slug / "index.qmd").read_text(encoding="utf-8")
+        assert (crop.photo is not None) == shared_page, slug  # a page of its own names its own photo
+        assert (SITE_DIR / "assets" / f"thumb-{slug}.jpg").is_file()
+        if crop.photo is None:
+            continue
+        photo = crop.photo
         assert (SITE_DIR / "assets" / f"{slug}.jpg").is_file()
-        assert photo.author in credits and photo.page in credits
-        block = cp.hero_photo_html(load_crops()[slug])
+        assert photo.page.startswith("https://") and photo.licence_url.startswith("https://")
+        block = cp.hero_photo_html(crop)
         assert photo.author in block and photo.licence in block and photo.page in block and 'alt="' in block
 
 
@@ -53,28 +57,6 @@ def test_unit_values_keep_missing_months_open():
     assert list(s.index) == ["2024-01", "2024-02", "2024-03"] and pd.isna(s["2024-02"])
 
 
-def _made(ranks):
-    return pd.DataFrame({"year": range(2022, 2022 + len(ranks)), "rank": ranks})
-
-
-@pytest.mark.parametrize("lang, name", [("en", "International Olive Council"), ("tr", "Uluslararası Zeytin Konseyi")])
-def test_the_olive_oil_production_note_says_where_the_source_changes(monkeypatch, lang, name):
-    monkeypatch.setattr(i18n, "LANG", lang)
-    note = cp.production_foot("olive-oil", _made([3.0, 3.0, None, None]))
-    assert name in note and "2024" in note
-
-
-def test_the_production_note_is_silent_when_one_source_gives_every_year():
-    plain = cp.production_foot("wheat", _made([3.0, None]))
-    assert cp.production_foot("olive-oil", _made([3.0, 3.0])) == plain
-    assert "Olive" not in plain
-
-
 def test_production_label_without_any_crop_year_names_no_year():
     # FAOSTAT failed on the first build, so neither a figure nor a year is known.
     assert cp.production_label({"crop_year": None}, None) == "Production"
-
-
-def test_production_note_holds_when_the_first_newer_figure_is_a_fall():
-    note = cp.production_foot("olive-oil", _made([3.0, 3.0, 3.0, None]))
-    assert "2025" in note and "jump" not in note

@@ -6,7 +6,6 @@ import re
 from hazelnut.ingest import prices
 from hazelnut.site import data_made
 from hazelnut.site.config import SITE_DIR, load_crops
-from hazelnut.site.crops import crop_module
 
 QUALITY = {"bread": {"rows": 99656, "unit_fixed": 320, "dropped": 55, "dropped_kg_share": 0.000674, "months_missing": 0},
            "durum": {"rows": 4040, "unit_fixed": 12, "dropped": 3, "dropped_kg_share": 0.0, "months_missing": 18}}
@@ -40,12 +39,3 @@ def test_the_methods_page_shows_the_section():
     page = (SITE_DIR / "methods.qmd").read_text(encoding="utf-8")
     for part in ("pipeline_html()", "rules_html()", "quality_table_html(crops", "terms_html()"):
         assert f"data_made.{part}" in page
-
-
-def test_every_crop_names_every_provider_it_uses():
-    needed = {"wheat": {"TOBB", "Comtrade", "FPMA", "FAOSTAT", "Open-Meteo", "Central Bank"},
-              "olive-oil": {"TOBB", "Comtrade", "European Commission", "IMF", "FAOSTAT", "Olive Council", "Central Bank"},
-              "sunflower": {"TOBB", "Comtrade", "FPMA", "FAOSTAT", "Central Bank"}}
-    for slug, providers in needed.items():
-        names = " | ".join(row[0] for row in crop_module(slug).workbook_sources())
-        assert all(p in names for p in providers), (slug, names)

@@ -204,7 +204,7 @@ OUTLOOK_BUILDERS = ot.builders(
 
 # --- Excel workbook content for this crop ---------------------------------------------
 # Sheet names, column headers, notes and source credits are this crop's entries in
-# site/i18n/{en,tr}.yml ("hazelnut.*"), read in the active language on every call.
+# {en,tr}.yml ("hazelnut.*"), read in the active language on every call.
 
 PRICE, KG, SHARE, TONNES = "0.00", "#,##0", "0.0%", "#,##0"
 

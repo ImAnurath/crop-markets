@@ -6,7 +6,7 @@ import pandas as pd
 import pytest
 from openpyxl import load_workbook
 
-from hazelnut.site import hazelnut_data
+from hazelnut.crops.hazelnut import data as hazelnut_data
 from hazelnut.site import page_helpers as ph
 from hazelnut.site import validate
 from hazelnut.site import workbook as wbmod

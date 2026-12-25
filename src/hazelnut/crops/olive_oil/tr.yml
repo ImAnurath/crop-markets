@@ -1,0 +1,98 @@
+crop:
+  olive-oil:
+    name: "Zeytinyağı"
+    country: "Türkiye"
+    local_name: "TL"
+
+catalogue:
+  role:
+    olive_oil_exporter: "Zeytinyağı ihracatında {rank} sırada, {year}"
+
+# Shared pages of the crops fed from the store (site/_shared).
+core:
+  outlook:
+    product:
+      olive_oil: "Zeytinyağı"
+    harvest:
+      olive-oil: "Zeytin"
+  effect:
+    product:
+      olive_oil: "Zeytinyağı"
+
+# Methods page: how the data is made.
+data_made:
+  product:
+    extra_virgin: "Natürel sızma zeytinyağı"
+    edible: "Yemeklik zeytinyağı"
+    crude: "Ham zeytinyağı"
+
+# Their workbook, data explorer and sources.
+crop_data:
+  product:
+    olive_oil: "zeytinyağı"
+  series:
+    jaen_ev: "İspanyol natürel sızma (Jaén)"
+    imf_olive: "Dünya zeytinyağı fiyatı (IMF)"
+
+# Dated events with a source (events.csv).
+event:
+  bulk_export_ban: "Dökme ihracat durduruldu"
+  bulk_export_ban_extended: "Durdurma uzatıldı"
+  bulk_export_levy_lifted: "İhracat kesintisi kaldırıldı"
+
+olive-oil:
+  # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
+  page:
+    name: "Zeytinyağı"
+    thing: "zeytinyağı"
+  production_break: "{year} ve sonrasının rakamları Uluslararası Zeytin Konseyi'nden. Konsey, önceki yılların kaynağı olan FAOSTAT'tan daha yüksek rakamlar veriyor (2022 için 302.400 tona karşı 451.000 ton). Bu yüzden önceki yıllarla doğrudan karşılaştırılamaz."
+  analyses:
+    spain:
+      title: "Türkiye ve İspanya"
+      summary: "Türk natürel sızması İspanya'nınkinden ucuz mu?"
+      h1: "Türk natürel sızması İspanya'nınkinden ucuz mu?"
+      found_dearer: "{month} itibarıyla hayır: avro cinsinden {gap} daha pahalıydı. {n} ayın {share} kadarında daha pahalıydı; ortanca ayın farkı {median} oldu."
+      found_cheaper: "{month} itibarıyla evet: avro cinsinden {gap} daha ucuzdu. Yine de {n} ayın {share} kadarında daha pahalıydı; ortanca ayın farkı {median} oldu."
+      price_title: "Avro cinsinden iki fiyat"
+      price_sub: "Ege borsalarında ve İspanya'nın en büyük zeytinyağı bölgesi Jaén'de natürel sızma."
+      tr: "Türkiye"
+      es: "İspanya (Jaén)"
+      gap_title: "Fark"
+      gap_sub: "Sıfırın üstünde Türkiye daha pahalıdır."
+      limits: "Türkiye borsalarında işlem miktarı düşüktür, bu yüzden tek tek aylar oynak olabilir. Aynı sınıftaki yağlar tat ve ambalaj bakımından farklıdır; taşıma dahil değildir."
+    two_year_cycle:
+      title: "İki yıllık döngü"
+      summary: "Var yılı ile yok yılı arasındaki salınım ne kadar güçlü, fiyat bunu izliyor mu?"
+      h1: "Zeytinde var yılını yok yılı mı izliyor?"
+      found_cycle: "Evet: hasattaki artışı genellikle düşüş, düşüşü de artış izliyor (art arda iki yılın değişimi arasındaki korelasyon {r})."
+      found_no_cycle: "Düzenli olarak değil: bir yılın değişimi sonraki yıl hakkında az şey söylüyor (korelasyon {r})."
+      price_strong: "Fiyat genellikle ters yönde hareket ediyor ({n} sezonda korelasyon {r})."
+      price_loose: "Fiyat zayıf biçimde ters yönde hareket ediyor ({n} sezonda korelasyon {r})."
+      price_none: "Fiyat bunu belirgin biçimde izlemiyor ({n} sezonda korelasyon {r})."
+      harvest_title: "Türkiye'nin zeytin hasadı"
+      harvest_sub: "Yağlık ve sofralık bütün zeytin, ton."
+      harvest_name: "Zeytin"
+      price_title: "Hasattaki değişim ve fiyattaki değişim"
+      price_sub: "Her nokta, bir önceki sezona göre bir sezondur. En yenisi etiketlidir."
+      x: "Hasattaki değişim"
+      y: "Fiyattaki değişim"
+      limits: "Hasat sofralık zeytini de içerir. Türkiye fiyatı İspanya'yı ve lirayı da izler; fiyatı tek başına hasat belirlemez."
+    export_limits:
+      title: "İhracat kısıtları"
+      summary: "2023'te dökme ihracat durdurulunca ne oldu?"
+      h1: "Dökme ihracat durdurulunca ne oldu?"
+      found: "{month} itibarıyla başlayan 12 ayda Türkiye {after} t zeytinyağı ihraç etti; önceki 12 ayda bu {before} t idi ({change}). İspanya fiyatıyla ortalama fark {gap_before} düzeyinden {gap_after} düzeyine geldi."
+      export_title: "Aylara göre zeytinyağı ihracatı"
+      export_sub: "Dökme ve ambalajlı bütün zeytinyağı, ton."
+      gap_title: "Türkiye fiyatı ve İspanya fiyatı"
+      gap_sub: "Sıfırın altında Türkiye daha ucuzdur."
+      limits: "2023 hasadı da küçüktü ve buradaki ticaret rakamları dökme ile ambalajlı yağı ayırmaz. Bu yüzden değişim yalnızca kısıtlara bağlanamaz."
+  overview:
+    h1: "Bir yıl var, bir yıl yok."
+    h1_em: "Türkiye'nin zeytinyağı piyasası."
+    lede: "2005'ten bu yana Ege borsalarının natürel sızma fiyatları; İspanya fiyatı, ihracat, hasat ve ihracat kısıtlarıyla yan yana."
+    analyses_text: "Türkiye ve İspanya, iki yıllık hasat döngüsü, ihracat kısıtları."
+    photo_alt: "Ayvalık Cunda Adası'nda denize bakan yeşil bir yamaçta zeytin ağaçları"
+    photo_caption: "Zeytin ağaçları, Cunda, Ayvalık."
+    exchanges: "Ege borsaları"
+    world: "İspanya fiyatı (Jaén)"

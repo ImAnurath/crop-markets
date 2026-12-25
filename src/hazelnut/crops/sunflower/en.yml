@@ -1,0 +1,96 @@
+crop:
+  sunflower:
+    name: "Sunflower"
+    country: "Turkey"
+    local_name: "TL"
+
+catalogue:
+  role:
+    oil_importer: "{rank} sunflower oil importer, {year}"
+    oil_exporter: "{rank} sunflower oil exporter, {year}"
+
+# Shared pages of the crops fed from the store (site/_shared).
+core:
+  outlook:
+    product:
+      oil: "Sunflower oil"
+    harvest:
+      sunflower: "Sunflower seed"
+  effect:
+    product:
+      oil: "Sunflower oil"
+      seed: "Sunflower seed"
+
+# Methods page: how the data is made.
+data_made:
+  product:
+    oilseed: "Oilseed sunflower"
+
+# Their workbook, data explorer and sources.
+crop_data:
+  product:
+    seed: "sunflower seed"
+    oil: "sunflower oil"
+  series:
+    eu_seed: "EU sunflower seed (import price)"
+    nwe_oil: "Sunflower oil, north-west Europe (export price)"
+    oil_retail_tr: "Sunflower oil in Turkish shops"
+
+# Dated events with a source (events.csv).
+event:
+  sunflower_oil_export_ban: "Oil exports banned"
+  crude_oil_import_duty_zero: "Crude oil duty set at 0%"
+  crude_oil_import_duty_raised_to_10_percent: "Crude oil duty raised to 10%"
+  seed_import_duty_set_to_5_percent: "Seed duty set at 5%"
+
+sunflower:
+  # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
+  page:
+    name: "Sunflower"
+    thing: "sunflower seed and oil"
+  analyses:
+    europe:
+      title: "Turkey vs Europe"
+      summary: "Does the Turkish seed price follow Europe's?"
+      h1: "Does the Turkish price follow Europe's?"
+      found_strong: "Yes: from month to month the two prices move together closely (correlation {r} over {n} months). The middle month's Turkish price was {median} times Europe's."
+      found_loose: "Loosely: the levels stay close, but from month to month the two prices only partly move together (correlation {r} over {n} months). The middle month's Turkish price was {median} times Europe's."
+      found_none: "Not from month to month: the changes show no clear link (correlation {r} over {n} months). The middle month's Turkish price was {median} times Europe's."
+      price_title: "The two prices"
+      price_sub: "Sunflower seed at the Turkish exchanges and imported into the EU."
+      ratio_title: "The Turkish price as a multiple of Europe's"
+      ratio_sub: "At 1× both cost the same in US dollars."
+      limits: "There are few Turkish trades between April and July, so those months are often empty. Import duty is not included in the comparison."
+    oil_in_oil_out:
+      title: "Oil in, oil out"
+      summary: "How much sunflower oil does Turkey buy, and how much does it sell on?"
+      h1: "How much oil comes in, and how much goes out?"
+      found: "In {year} exports equalled {ratio} of imports: {exported} t of sunflower oil sold abroad, {imported} t bought. Over the latest 12 months of data, the largest supplier: {supplier}; the largest buyer: {buyer}."
+      flow_title: "Bought and sold by year"
+      flow_sub: "Sunflower oil in tonnes, crude and refined together."
+      in_name: "Imported"
+      out_name: "Exported"
+      from_title: "Where it comes from"
+      to_title: "Where it goes"
+      limits: "Trade data counts weights, it does not follow the oil. Exported oil can also be pressed in Turkey, from Turkish or imported seed. The codes include a little safflower oil."
+    war_shock:
+      title: "The 2022 war shock"
+      summary: "What happened to prices and suppliers after February 2022?"
+      h1: "What happened after Russia invaded Ukraine?"
+      found: "The Turkish seed price rose {rise}, from {base} per kg in {base_month} to {peak} in {peak_month}. By {back_month} it was back at or below where it started."
+      found_not_back: "The Turkish seed price rose {rise}, from {base} per kg in {base_month} to {peak} in {peak_month}, and has not been back to that level since."
+      price_title: "The price since 2020"
+      price_sub: "Sunflower seed at the Turkish exchanges and imported into the EU."
+      oil_title: "Who supplied the oil"
+      seed_title: "Who supplied the seed"
+      share_sub: "Share of each quarter's import weight, for the five largest suppliers since 2020. The largest is in amber."
+      limits: "World prices were already rising before February 2022, and duties changed in the same months. The charts show what happened together, not how much each one did."
+  overview:
+    h1: "Seed from Thrace, oil from across the Black Sea."
+    h1_em: "This is where they meet."
+    lede: "Sunflower seed prices from the Turkish exchanges since 2005, set beside Europe's price, the trade in seed and oil, and the harvest."
+    analyses_text: "Turkey against Europe, oil in and oil out, the 2022 war shock."
+    photo_alt: "Sunflower field in bloom under a blue sky in Bafra, Turkey, with bees on the nearest flower"
+    photo_caption: "Sunflower field, Bafra, Samsun."
+    exchanges: "Turkish exchanges"
+    world: "the EU import price"

@@ -77,7 +77,7 @@ def run(script, tmp_path, slug, today):
                         "--out", str(tmp_path), "--today", today])
 
 
-CROPS = ("hazelnut", "wheat", "olive-oil", "sunflower")
+CROPS = tuple(load_crops())
 
 
 def held(tmp_path):

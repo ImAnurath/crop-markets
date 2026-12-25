@@ -1,0 +1,98 @@
+crop:
+  olive-oil:
+    name: "Olive oil"
+    country: "Turkey"
+    local_name: "TL"
+
+catalogue:
+  role:
+    olive_oil_exporter: "{rank} olive oil exporter, {year}"
+
+# Shared pages of the crops fed from the store (site/_shared).
+core:
+  outlook:
+    product:
+      olive_oil: "Olive oil"
+    harvest:
+      olive-oil: "Olives"
+  effect:
+    product:
+      olive_oil: "Olive oil"
+
+# Methods page: how the data is made.
+data_made:
+  product:
+    extra_virgin: "Extra virgin olive oil"
+    edible: "Edible olive oil"
+    crude: "Crude olive oil"
+
+# Their workbook, data explorer and sources.
+crop_data:
+  product:
+    olive_oil: "olive oil"
+  series:
+    jaen_ev: "Spanish extra virgin (Jaén)"
+    imf_olive: "World olive oil price (IMF)"
+
+# Dated events with a source (events.csv).
+event:
+  bulk_export_ban: "Bulk exports stopped"
+  bulk_export_ban_extended: "Stop extended"
+  bulk_export_levy_lifted: "Export levy lifted"
+
+olive-oil:
+  # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
+  page:
+    name: "Olive oil"
+    thing: "olive oil"
+  production_break: "Figures from {year} on come from the International Olive Council, which counts higher than FAOSTAT, the source for earlier years (for 2022: 451,000 t against 302,400 t). They cannot be compared directly with earlier years."
+  analyses:
+    spain:
+      title: "Turkey vs Spain"
+      summary: "Is Turkish extra virgin cheaper than Spain's?"
+      h1: "Is Turkish extra virgin cheaper than Spain's?"
+      found_dearer: "Not in {month}: it was {gap} dearer in euros. Over {n} months it was dearer {share} of the time, and the middle month's gap was {median}."
+      found_cheaper: "Yes in {month}: it was {gap} cheaper in euros. Over {n} months, though, it was dearer {share} of the time, and the middle month's gap was {median}."
+      price_title: "The two prices, in euros"
+      price_sub: "Extra virgin at the Aegean exchanges and in Jaén, Spain's largest olive oil region."
+      tr: "Turkey"
+      es: "Spain (Jaén)"
+      gap_title: "The gap"
+      gap_sub: "Above zero, Turkey is dearer."
+      limits: "The Turkish exchanges trade small amounts, so single months can be uneven. Oils of the same grade still differ in taste and packing, and transport is not included."
+    two_year_cycle:
+      title: "The two-year cycle"
+      summary: "How strong is the swing between good and bad years, and does the price follow?"
+      h1: "Does a bad olive year follow a good one?"
+      found_cycle: "Yes: a rise in the harvest is usually followed by a fall, and a fall by a rise (correlation {r} between one year's change and the next)."
+      found_no_cycle: "Not reliably: one year's change says little about the next (correlation {r})."
+      price_strong: "The price usually moves the other way (correlation {r} over {n} seasons)."
+      price_loose: "The price loosely moves the other way (correlation {r} over {n} seasons)."
+      price_none: "The price does not follow it clearly (correlation {r} over {n} seasons)."
+      harvest_title: "Turkey's olive harvest"
+      harvest_sub: "All olives, for oil and for the table, in tonnes."
+      harvest_name: "Olives"
+      price_title: "Harvest change against price change"
+      price_sub: "Each dot is one season against the season before. The newest is named."
+      x: "Change in the harvest"
+      y: "Change in the price"
+      limits: "The harvest counts table olives too. Turkish prices also follow Spain and the lira, so a harvest alone does not set them."
+    export_limits:
+      title: "The export limits"
+      summary: "What happened when bulk exports were stopped in 2023?"
+      h1: "What happened when bulk exports were stopped?"
+      found: "In the 12 months from {month} Turkey exported {after} t of olive oil, against {before} t in the 12 months before ({change}). The average gap to Spain's price went from {gap_before} to {gap_after}."
+      export_title: "Olive oil exports by month"
+      export_sub: "All olive oil, bulk and bottled, in tonnes."
+      gap_title: "Turkey's price against Spain's"
+      gap_sub: "Below zero, Turkey is cheaper."
+      limits: "The 2023 harvest was also a small one, and trade figures here do not separate bulk from bottled oil. So the change cannot be put down to the limits alone."
+  overview:
+    h1: "A big harvest one year, a small one the next."
+    h1_em: "This is Turkey's olive oil market."
+    lede: "Extra virgin prices from the Aegean exchanges since 2005, set beside Spain's price, the exports, the harvest and the export limits."
+    analyses_text: "Turkey against Spain, the two-year harvest cycle, the export limits."
+    photo_alt: "Olive trees on a green hillside above the sea on Cunda Island, Ayvalık, Turkey"
+    photo_caption: "Olive trees, Cunda, Ayvalık."
+    exchanges: "Aegean exchanges"
+    world: "the Spanish price (Jaén)"

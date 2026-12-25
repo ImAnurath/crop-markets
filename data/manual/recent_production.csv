@@ -1,7 +1,0 @@
-crop,year,production_t,stage,source_url
-wheat,2025,17950000,final,https://istatistik.tarimorman.gov.tr/Sayfa/Detay/2197
-wheat,2026,24750000,estimate,https://cdniys.tarimorman.gov.tr/api/File/GetGaleriFile/482/DosyaGaleri/10410/tablo_1_bitkisel_uretim_2._tahmini_2026_2.xlsx
-olive-oil,2024,505000,estimate,https://www.internationaloliveoil.org/olive-sector-statistics-december-2025-and-forecasts/
-olive-oil,2025,310000,estimate,https://www.internationaloliveoil.org/wp-content/uploads/2026/12/HO-W.xls
-sunflower,2025,1936549,final,https://cdniys.tarimorman.gov.tr/api/File/GetGaleriFile/482/DosyaGaleri/8925/tablo_1_bitkisel_uretim_istatistikleri_2025.xlsx
-sunflower,2026,2358000,estimate,https://cdniys.tarimorman.gov.tr/api/File/GetGaleriFile/482/DosyaGaleri/10410/tablo_1_bitkisel_uretim_2._tahmini_2026_2.xlsx

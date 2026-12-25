@@ -5,8 +5,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from hazelnut.crops.sunflower import data as sunflower_data
+from hazelnut.crops.wheat import data as wheat_data
 from hazelnut.site import crop_tables as ct
-from hazelnut.site import seasons, sunflower_data, wheat_data
+from hazelnut.site import seasons
 from hazelnut.site.config import load_crops
 from hazelnut.site.site_data import stat_strip, write_site_data
 

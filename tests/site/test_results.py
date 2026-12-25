@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from hazelnut.site.hazelnut_data import CROP_CHECK_METHODS
+from hazelnut.crops.hazelnut.data import CROP_CHECK_METHODS
 from hazelnut.site.results import build_results
 
 MONTHS = pd.period_range("2017-01", "2019-12", freq="M")  # spans the 2018 lira crisis

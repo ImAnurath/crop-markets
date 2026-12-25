@@ -12,4 +12,7 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-markers = ["slow: needs model downloads or long fits"]
+markers = [
+    "slow: needs model downloads or long fits",
+    "committed_data: checks a figure on the data as committed; the weekly job, on refreshed data, leaves it out",
+]

@@ -8,7 +8,8 @@ profile to page cells as ``QUARTO_PROFILE``. Outside Quarto (tests, scripts) the
 when this module is imported (tests set the attribute instead).
 
 Every sentence, label or chart string the Python layer builds comes from
-``site/i18n/{en,tr}.yml`` through ``t(key, **fields)``. Templates are whole sentences
+``site/i18n/{en,tr}.yml`` or a crop's own ``hazelnut/crops/<crop>/{en,tr}.yml``, through
+``t(key, **fields)``. Templates are whole sentences
 with named ``{fields}``; Plotly placeholders such as ``%{y:.2f}`` are left alone. A
 Turkish entry may be the literal ``TODO`` while it waits for translation: ``t`` then
 falls back to English, and ``deploy_problems()`` fails a deploy that includes Turkish.
@@ -26,6 +27,7 @@ from pathlib import Path
 
 import yaml
 
+from hazelnut import crops
 from hazelnut.site.config import SITE_DIR, SITE_URL
 
 LANGS = ("en", "tr")
@@ -33,7 +35,7 @@ DEFAULT = "en"
 I18N_DIR = SITE_DIR / "i18n"
 TODO = "TODO"
 # Comma-separated languages a build is deploying, e.g. "en,tr". When it names Turkish,
-# a TODO entry left in tr.yml is an error (deploy_problems).
+# a TODO entry left in a tr.yml is an error (deploy_problems).
 DEPLOY_FLAG = "SITE_DEPLOY"
 MINUS = "−"  # typographic minus sign, used for negative changes in every language
 
@@ -82,9 +84,18 @@ def _flatten(node: Mapping, prefix: str, out: dict[str, str], source: str) -> No
 
 @lru_cache(maxsize=None)
 def _load(code: str) -> dict[str, str]:
-    path = I18N_DIR / f"{code}.yml"
+    """The shared file, then every crop's. A key belongs to one file."""
+    paths = [I18N_DIR / f"{code}.yml", *(folder / f"{code}.yml" for folder in crops.folders().values())]
     out: dict[str, str] = {}
-    _flatten(yaml.safe_load(path.read_text(encoding="utf-8")) or {}, "", out, path.name)
+    found_in: dict[str, Path] = {}
+    for path in paths:
+        new: dict[str, str] = {}
+        _flatten(yaml.safe_load(path.read_text(encoding="utf-8")) or {}, "", new, f"{path.parent.name}/{path.name}")
+        for key in new:
+            if key in found_in:
+                raise ValueError(f"text {key!r} is defined twice: in {found_in[key]} and in {path}")
+            found_in[key] = path
+        out |= new
     return out
 
 
@@ -112,7 +123,7 @@ def t(key: str, **values) -> str:
     if template is None or template == TODO:
         template = strings(DEFAULT).get(key)
         if template is None:
-            raise KeyError(f"no string {key!r} in site/i18n/{DEFAULT}.yml")
+            raise KeyError(f"no string {key!r} in site/i18n/{DEFAULT}.yml or a crop's {DEFAULT}.yml")
     if not values:
         return template
     return _FIELD.sub(lambda m: str(values[m[1]]) if m[1] in values else m[0], template)

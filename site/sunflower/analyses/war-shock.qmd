@@ -6,6 +6,7 @@ description-tr: "Şubat 2022'den sonra fiyatlara ve satıcılara ne oldu?"
 ---
 
 ```{python}
+from hazelnut.crops.sunflower import analyses as own
 from hazelnut.site import analyses as an
 from hazelnut.site import charts
 from hazelnut.site import core_pages as cp
@@ -18,7 +19,7 @@ w = page.words
 prices = page.table("prices_monthly", "month", "try_kg", "usd_kg", "eur_kg", "usd_try")
 shares = page.table("supplier_shares", "quarter", "product", "partner", "share")
 war = next((e.start for e in page.events if e.key == "war_start"), None)
-page.head(None if prices is None or war is None else an.war_found(prices, war))
+page.head(None if prices is None or war is None else own.war_found(prices, war))
 ```
 
 ::: {.dash}
@@ -36,7 +37,7 @@ ph.raw_html(an.events_html(page.events))
 ```{python}
 fig = None
 if shares is not None and (shares["product"] == "oil").any():
-    wide = an.quarter_shares(shares, "oil")
+    wide = own.quarter_shares(shares, "oil")
     fig = charts.share_lines(wide, highlight=wide.columns[0], spread_labels=True)
 cp.panel(w("oil_title"), w("share_sub"), fig, t("core.dashboard.imports_foot"))
 ```
@@ -46,7 +47,7 @@ cp.panel(w("oil_title"), w("share_sub"), fig, t("core.dashboard.imports_foot"))
 ```{python}
 fig = None
 if shares is not None and (shares["product"] == "seed").any():
-    wide = an.quarter_shares(shares, "seed")
+    wide = own.quarter_shares(shares, "seed")
     fig = charts.share_lines(wide, highlight=wide.columns[0], spread_labels=True)
 cp.panel(w("seed_title"), w("share_sub"), fig, t("core.dashboard.imports_foot"))
 ```

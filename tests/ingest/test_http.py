@@ -5,8 +5,8 @@ import datetime as dt
 import pytest
 import requests
 
+from hazelnut.crops import fetch_specs
 from hazelnut.ingest import comtrade, http, tobb, world
-from hazelnut.ingest.specs import SPECS
 
 
 class Reply:
@@ -75,7 +75,7 @@ def test_every_fetcher_survives_a_dropped_connection():
     prices = Session(dropped, Reply(payload={"datapoints": []}))
     assert world.fetch_world("wheat", {"x": "id"}, prices).empty and prices.calls == 2
     exchange = Session(dropped, Reply(text=""))
-    tobb.fetch(SPECS["sunflower"], dt.date(2026, 1, 1), exchange, today=dt.date(2026, 1, 2))
+    tobb.fetch(fetch_specs()["sunflower"], dt.date(2026, 1, 1), exchange, today=dt.date(2026, 1, 2))
     assert exchange.calls >= 2
 
 

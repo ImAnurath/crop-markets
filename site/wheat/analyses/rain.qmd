@@ -6,6 +6,7 @@ description-tr: "İyi ya da kötü hasadın ne kadarı ekim-mayıs yağışıyla
 ---
 
 ```{python}
+from hazelnut.crops.wheat import analyses as own
 from hazelnut.site import analyses as an
 from hazelnut.site import charts
 from hazelnut.site import core_pages as cp
@@ -15,7 +16,7 @@ from hazelnut.site.i18n import t
 page = an.open_page("wheat", "rain")
 w = page.words
 rain = page.table("rain_yield", "year", "rain_mm", "yield_vs_trend")
-page.head(None if rain is None else an.rain_found(rain))
+page.head(None if rain is None else own.rain_found(rain))
 ```
 
 ::: {.dash}

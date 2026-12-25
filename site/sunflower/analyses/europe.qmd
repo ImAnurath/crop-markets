@@ -6,6 +6,7 @@ description-tr: "Türkiye'de tohum fiyatı Avrupa'yı izliyor mu?"
 ---
 
 ```{python}
+from hazelnut.crops.sunflower import analyses as own
 from hazelnut.site import analyses as an
 from hazelnut.site import charts
 from hazelnut.site import core_pages as cp
@@ -16,7 +17,7 @@ page = an.open_page("sunflower", "europe")
 w = page.words
 premium = page.table("premium_monthly", "month", "local_usd", "world_usd", "ratio")
 prices = page.table("prices_monthly", "month", "try_kg", "usd_kg", "eur_kg", "usd_try")
-page.head(None if premium is None else an.europe_found(premium))
+page.head(None if premium is None else own.europe_found(premium))
 ```
 
 ::: {.dash}

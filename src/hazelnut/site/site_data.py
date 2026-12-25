@@ -1,7 +1,7 @@
 """Site data writer: builds the site tables, the price range and the stat strip, with fallback.
 
 Everything crop-specific (input files, the local price column, the crop-estimate column, "as of"
-overrides) comes from the crop's config and its module in ``hazelnut.site.crops``.
+overrides) comes from the crop's config and its data module (``hazelnut.site.crops``).
 Each output is built fresh when its source tables are present and its builder succeeds.
 Otherwise the last good file in ``out_dir`` is kept and marked ``stale`` in the manifest.
 An output whose row count falls more than ``MAX_ROW_DROP`` below the previous build's counts
@@ -22,6 +22,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from hazelnut import crops
 from hazelnut.forecast.dataset import DATA_DIR as INTERIM_DIR
 from hazelnut.forecast.dataset import MANUAL_DIR
 from hazelnut.forecast.intervals import LEVELS, column
@@ -43,7 +44,8 @@ def load_interim_tables(
     store_dir: Path = STORE,
 ) -> dict[str, pd.DataFrame]:
     """Read every input table of the crop (its ``INPUT_FILES``, and the history store if its module
-    has ``load_store``) that exists and parses; never raises."""
+    has ``load_store``) that exists and parses, and its ``production.csv``. Only a malformed
+    ``production.csv`` raises."""
     folders = {"interim": Path(interim_dir), "manual": Path(manual_dir)}
     files = {key: folders[folder] / name for key, (folder, name) in crop_module(crop.slug).INPUT_FILES.items()}
     tables: dict[str, pd.DataFrame] = {}
@@ -59,6 +61,9 @@ def load_interim_tables(
             tables.update(load_store(crop.slug, store_dir))
         except Exception as exc:
             print(f"{crop.slug}: cannot read the store: {type(exc).__name__}: {exc}")
+    recent = crops.table("production", crop.slug)
+    if len(recent):
+        tables["recent_production"] = recent
     return tables
 
 

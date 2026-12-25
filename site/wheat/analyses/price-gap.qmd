@@ -6,6 +6,7 @@ description-tr: "Buğday Türkiye'de ne kadar daha pahalı, bu fark ne zaman de�
 ---
 
 ```{python}
+from hazelnut.crops.wheat import analyses as own
 from hazelnut.site import analyses as an
 from hazelnut.site import charts
 from hazelnut.site import core_pages as cp
@@ -16,7 +17,7 @@ page = an.open_page("wheat", "price-gap")
 w = page.words
 premium = page.table("premium_monthly", "month", "ratio")
 prices = page.table("prices_monthly", "month", "try_kg", "usd_kg", "eur_kg", "usd_try")
-page.head(None if premium is None else an.price_gap_found(premium))
+page.head(None if premium is None else own.price_gap_found(premium))
 ```
 
 ::: {.dash}

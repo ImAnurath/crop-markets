@@ -15,7 +15,7 @@ crop = load_crops()["hazelnut"]
 manifest = ph.read_json_or_none(SITE_DIR / "data" / crop.slug / "manifest.json")
 
 # Title and one-line summary per analysis (hazelnut copy, hazelnut.analyses.<slug> in
-# site/i18n); the list and its order come from crops.yml `analyses`.
+# site/i18n); the list and its order come from crop.yml `analyses`.
 def entry(slug):
     own = f"{crop.slug}.analyses.{slug.replace('-', '_')}"
     key = own if i18n.has(f"{own}.title") else f"core.{slug.replace('-', '_')}"
