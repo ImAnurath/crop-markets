@@ -1,0 +1,12 @@
+---
+title: "Chickpeas dashboard"
+title-tr: "Nohut: gösterge paneli"
+description: "Turkish chickpea: the price since 2005, the gap to the world price, trade partners and production."
+description-tr: "Türkiye nohut: 2005'ten bu yana fiyat, dünya fiyatıyla fark, ticaret ortakları ve üretim."
+---
+
+```{python}
+SLUG = "chickpea"
+```
+
+{{< include ../_shared/dashboard.qmd >}}

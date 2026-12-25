@@ -1,0 +1,12 @@
+---
+title: "Chickpeas seasonality"
+title-tr: "Nohut: mevsimsellik"
+description: "Does the Turkish chickpea price follow the harvest calendar? Average price by month of the season."
+description-tr: "Türkiye nohut fiyatı hasat takvimini izliyor mu? Sezonun aylarına göre ortalama fiyat."
+---
+
+```{python}
+SLUG = "chickpea"
+```
+
+{{< include ../../_shared/seasonality.qmd >}}

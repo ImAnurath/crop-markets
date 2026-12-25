@@ -1,0 +1,65 @@
+---
+title: "Chickpeas: Imports against exports"
+title-tr: "Nohut: İthalat ve ihracat"
+description: "Does Turkey still sell more chickpeas than it buys?"
+description-tr: "Türkiye hâlâ aldığından çok nohut satıyor mu?"
+---
+
+```{python}
+from hazelnut.crops.chickpea import analyses as own
+from hazelnut.site import analyses as an
+from hazelnut.site import charts
+from hazelnut.site import core_pages as cp
+from hazelnut.site import outlook_pages as op
+from hazelnut.site import page_helpers as ph
+from hazelnut.site.i18n import t
+
+page = an.open_page("chickpea", "in-and-out")
+w = page.words
+flows = page.table("in_and_out", "year", "imported_t", "exported_t", "import_export_ratio")
+effects = page.table("event_effects", "event_key", "flow", "product", "first_month", "gap", "share_as_big")
+paths = page.table("event_paths", "month", "actual_t", "expected_t", "low_t", "high_t")
+trade = page.table("trade_monthly", "month", "flow", "product", "partner", "net_kg")
+page.head(None if flows is None else own.in_and_out_found(flows))
+
+
+def rule_panel(flow):
+    """The months after a rule changed, beside what the months before pointed to."""
+    if effects is None or paths is None or trade is None:
+        cp.panel(w(f"rule_{flow}"), t("core.no_answer"))
+        return
+    effect = effects[effects["flow"] == flow].iloc[0]
+    d = op.effect_band(paths, trade, effect)
+    cp.panel(w(f"rule_{flow}"), op.effect_text(effect),
+             charts.normal_band(d["month"], d["actual_t"], d["low_t"], d["high_t"], d["expected_t"]))
+```
+
+::: {.dash}
+
+::: {#panel-flows .panel .span-12}
+```{python}
+cp.panel(w("flow_title"), "", None if flows is None else charts.yearly_lines(
+    flows, {"imported_t": w("in_name"), "exported_t": w("out_name")}), t("core.dashboard.trade_source"))
+```
+:::
+
+::: {#panel-exports .panel .span-6}
+```{python}
+rule_panel("export")
+```
+:::
+
+::: {#panel-imports .panel .span-6}
+```{python}
+rule_panel("import")
+```
+:::
+
+:::
+
+```{python}
+ph.raw_html(an.events_html(page.events))
+page.limits()
+```
+
+{{< include ../../_shared/back.qmd >}}

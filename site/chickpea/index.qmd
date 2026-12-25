@@ -1,0 +1,12 @@
+---
+title: "Chickpeas overview"
+title-tr: "Nohut: genel bakış"
+description: "Turkish chickpea market: exchange prices, trade, production and what drives them, updated every week."
+description-tr: "Türkiye nohut piyasası: borsa fiyatları, dış ticaret, üretim ve bunların arkasındaki etkenler; her hafta güncellenir."
+---
+
+```{python}
+SLUG = "chickpea"
+```
+
+{{< include ../_shared/overview.qmd >}}

@@ -1,0 +1,12 @@
+---
+title: "Chickpeas: unusual months"
+title-tr: "Nohut: olağan dışı aylar"
+description: "Chickpeas. Which months were far from normal for the season?"
+description-tr: "Nohut. Hangi aylar mevsim normallerinin çok dışında kaldı?"
+---
+
+```{python}
+SLUG = "chickpea"
+```
+
+{{< include ../../_shared/unusual-months.qmd >}}

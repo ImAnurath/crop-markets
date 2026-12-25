@@ -1,0 +1,491 @@
+year,flow,product,partner,net_kg,usd
+2005,export,chickpea,Algeria,6759107.0,5473498.0
+2005,export,chickpea,India,16070811.0,9171750.0
+2005,export,chickpea,Israel,5320207.0,2865166.0
+2005,export,chickpea,Italy,11189751.0,8475397.0
+2005,export,chickpea,Jordan,8923068.0,4450156.0
+2005,export,chickpea,Other,36824786.0,25905395.0
+2005,export,chickpea,Portugal,4610323.0,3760056.0
+2005,export,chickpea,Saudi Arabia,12443429.0,7506260.0
+2005,export,chickpea,Spain,8020635.0,7412699.0
+2005,export,chickpea,Sri Lanka,8261680.0,4311329.0
+2005,export,chickpea,United Kingdom,5168978.0,3694719.0
+2005,export,chickpea,World,123592775.0,83026425.0
+2005,import,chickpea,Iraq,342564.0,173341.0
+2005,import,chickpea,Israel,42900.0,29719.0
+2005,import,chickpea,Italy,20000.0,19055.0
+2005,import,chickpea,Jordan,74850.0,30090.0
+2005,import,chickpea,Libya,107285.0,62010.0
+2005,import,chickpea,Serbia and Montenegro (...2005),36000.0,18564.0
+2005,import,chickpea,Spain,20979.0,25200.0
+2005,import,chickpea,Switzerland,996.0,768.0
+2005,import,chickpea,Uzbekistan,500.0,250.0
+2005,import,chickpea,World,646074.0,358997.0
+2006,export,chickpea,Algeria,4200859.0,3555020.0
+2006,export,chickpea,Egypt,8329980.0,6653247.0
+2006,export,chickpea,Italy,6873763.0,5689207.0
+2006,export,chickpea,Jordan,9435027.0,6680915.0
+2006,export,chickpea,Lebanon,5820679.0,4894683.0
+2006,export,chickpea,Other,31396385.0,25985916.0
+2006,export,chickpea,Pakistan,6080159.0,4717363.0
+2006,export,chickpea,Saudi Arabia,12232300.0,9799889.0
+2006,export,chickpea,Sri Lanka,8045606.0,5702847.0
+2006,export,chickpea,Tunisia,7270968.0,5902336.0
+2006,export,chickpea,United Kingdom,4999521.0,4079062.0
+2006,export,chickpea,World,104685247.0,83660485.0
+2006,import,chickpea,Greece,21479.0,24830.0
+2006,import,chickpea,India,1150731.0,1050513.0
+2006,import,chickpea,Iraq,262220.0,141776.0
+2006,import,chickpea,Italy,84000.0,105476.0
+2006,import,chickpea,Russian Federation,363000.0,247364.0
+2006,import,chickpea,World,1881430.0,1569959.0
+2007,export,chickpea,Egypt,4221365.0,3342609.0
+2007,export,chickpea,Germany,1647040.0,2065137.0
+2007,export,chickpea,Iran,10000000.0,8821986.0
+2007,export,chickpea,Italy,6074588.0,5083813.0
+2007,export,chickpea,Jordan,8674083.0,6288217.0
+2007,export,chickpea,Lebanon,4863827.0,3914713.0
+2007,export,chickpea,Other,17534067.0,15189210.0
+2007,export,chickpea,Saudi Arabia,6006756.0,5153977.0
+2007,export,chickpea,Sri Lanka,2705051.0,1935713.0
+2007,export,chickpea,Syria,3508264.0,2442141.0
+2007,export,chickpea,United Kingdom,3957890.0,3748904.0
+2007,export,chickpea,World,69192931.0,57986420.0
+2007,import,chickpea,Finland,9000.0,10442.0
+2007,import,chickpea,Germany,53850.0,51469.0
+2007,import,chickpea,India,3249009.0,2934992.0
+2007,import,chickpea,Israel,48000.0,35780.0
+2007,import,chickpea,Mexico,44000.0,33167.0
+2007,import,chickpea,Netherlands,19850.0,16123.0
+2007,import,chickpea,Other,100.0,129.0
+2007,import,chickpea,Russian Federation,1464806.0,1001288.0
+2007,import,chickpea,Serbia,25000.0,16430.0
+2007,import,chickpea,USA,149987.0,172156.0
+2007,import,chickpea,Uzbekistan,114545.0,89687.0
+2007,import,chickpea,World,5178147.0,4361663.0
+2008,export,chickpea,Egypt,4815428.0,3974321.0
+2008,export,chickpea,Iran,9974000.0,9177384.0
+2008,export,chickpea,Iraq,9000787.0,6865690.0
+2008,export,chickpea,Israel,3300800.0,2612446.0
+2008,export,chickpea,Italy,6677307.0,5980705.0
+2008,export,chickpea,Jordan,8870755.0,7221292.0
+2008,export,chickpea,Lebanon,4587841.0,4261488.0
+2008,export,chickpea,Other,23091709.0,21723531.0
+2008,export,chickpea,Saudi Arabia,9067963.0,7764848.0
+2008,export,chickpea,Sri Lanka,5041760.0,4149626.0
+2008,export,chickpea,Syria,3909624.0,3026505.0
+2008,export,chickpea,World,88337974.0,76757836.0
+2008,import,chickpea,Germany,1730.0,2258.0
+2008,import,chickpea,India,5970434.0,6147957.0
+2008,import,chickpea,Ireland,17775.0,27502.0
+2008,import,chickpea,Jordan,50015.0,40035.0
+2008,import,chickpea,Lebanon,23904.0,29911.0
+2008,import,chickpea,Mexico,2515780.0,2745534.0
+2008,import,chickpea,Russian Federation,25000.0,18128.0
+2008,import,chickpea,Syria,124.0,12893.0
+2008,import,chickpea,Uzbekistan,155000.0,129706.0
+2008,import,chickpea,World,8759762.0,9153924.0
+2009,export,chickpea,Egypt,4646405.0,3750453.0
+2009,export,chickpea,Iraq,21211045.0,18187220.0
+2009,export,chickpea,Italy,5252004.0,4526773.0
+2009,export,chickpea,Jordan,9354167.0,7641457.0
+2009,export,chickpea,Lebanon,4517592.0,3976243.0
+2009,export,chickpea,Other,20386066.0,17294164.0
+2009,export,chickpea,Saudi Arabia,11884516.0,9861837.0
+2009,export,chickpea,Sri Lanka,2987879.0,2363857.0
+2009,export,chickpea,Tunisia,2722857.0,2543979.0
+2009,export,chickpea,United Arab Emirates,2966900.0,2588646.0
+2009,export,chickpea,United Kingdom,2579763.0,2242367.0
+2009,export,chickpea,World,88509194.0,74976996.0
+2009,import,chickpea,Australia,20000.0,31889.0
+2009,import,chickpea,Germany,11625.0,14715.0
+2009,import,chickpea,India,2643674.0,2323528.0
+2009,import,chickpea,Israel,50.0,246.0
+2009,import,chickpea,Italy,19800.0,24600.0
+2009,import,chickpea,Mexico,1651900.0,1740041.0
+2009,import,chickpea,Russian Federation,30000.0,12901.0
+2009,import,chickpea,Turkmenistan,2200.0,2685.0
+2009,import,chickpea,United Arab Emirates,17685.0,18210.0
+2009,import,chickpea,United Kingdom,7000.0,9029.0
+2009,import,chickpea,World,4403934.0,4177844.0
+2010,export,chickpea,Algeria,2951655.0,1793462.0
+2010,export,chickpea,Germany,1571510.0,1934302.0
+2010,export,chickpea,Iran,1880000.0,1882504.0
+2010,export,chickpea,Iraq,11752518.0,10808445.0
+2010,export,chickpea,Israel,2652500.0,2091945.0
+2010,export,chickpea,Jordan,6794969.0,6611261.0
+2010,export,chickpea,Lebanon,1611485.0,1610071.0
+2010,export,chickpea,Other,13600552.0,14488367.0
+2010,export,chickpea,Saudi Arabia,7503308.0,7745201.0
+2010,export,chickpea,Syria,4801214.0,4088987.0
+2010,export,chickpea,United Arab Emirates,1673942.0,1725904.0
+2010,export,chickpea,World,56793653.0,54780449.0
+2010,import,chickpea,Canada,46000.0,6900.0
+2010,import,chickpea,India,6048722.0,5690424.0
+2010,import,chickpea,Jordan,69000.0,58886.0
+2010,import,chickpea,Mexico,901500.0,1059072.0
+2010,import,chickpea,Russian Federation,10260.0,5661.0
+2010,import,chickpea,Syria,487601.0,441521.0
+2010,import,chickpea,USA,20545.0,21778.0
+2010,import,chickpea,United Kingdom,1910.0,2563.0
+2010,import,chickpea,World,7585538.0,7286805.0
+2011,export,chickpea,Germany,1162298.0,1793924.0
+2011,export,chickpea,Iran,2698708.0,3196341.0
+2011,export,chickpea,Iraq,3019046.0,3523612.0
+2011,export,chickpea,Jordan,2530443.0,3387524.0
+2011,export,chickpea,Kuwait,745862.0,1041057.0
+2011,export,chickpea,Lebanon,853897.0,1258908.0
+2011,export,chickpea,Other,6640379.0,9442589.0
+2011,export,chickpea,Saudi Arabia,3869542.0,5126352.0
+2011,export,chickpea,Syria,4759957.0,4700911.0
+2011,export,chickpea,USA,717245.0,1205433.0
+2011,export,chickpea,United Arab Emirates,1208084.0,1830879.0
+2011,export,chickpea,World,28205461.0,36507530.0
+2011,import,chickpea,Argentina,829980.0,903557.0
+2011,import,chickpea,Australia,283994.0,254174.0
+2011,import,chickpea,Canada,1112721.0,1054075.0
+2011,import,chickpea,Ethiopia,25000.0,20031.0
+2011,import,chickpea,India,2478624.0,3218192.0
+2011,import,chickpea,Mexico,1338361.0,1940905.0
+2011,import,chickpea,Morocco,300000.0,323219.0
+2011,import,chickpea,Other,21463.0,13704.0
+2011,import,chickpea,Russian Federation,1950050.0,1791424.0
+2011,import,chickpea,USA,65160.0,82517.0
+2011,import,chickpea,Ukraine,45000.0,39565.0
+2011,import,chickpea,World,8450353.0,9641363.0
+2012,export,chickpea,Germany,1167157.0,1917763.0
+2012,export,chickpea,Iran,3370095.0,4899076.0
+2012,export,chickpea,Iraq,3597274.0,3194729.0
+2012,export,chickpea,Jordan,2775394.0,3226895.0
+2012,export,chickpea,Kuwait,820335.0,931579.0
+2012,export,chickpea,Lebanon,742000.0,878186.0
+2012,export,chickpea,Netherlands,619777.0,858019.0
+2012,export,chickpea,Other,7277655.0,9001894.0
+2012,export,chickpea,Saudi Arabia,2927421.0,3623660.0
+2012,export,chickpea,Sri Lanka,1097901.0,1240268.0
+2012,export,chickpea,United Arab Emirates,941934.0,1238454.0
+2012,export,chickpea,World,25336943.0,31010523.0
+2012,import,chickpea,Argentina,5442759.0,6878172.0
+2012,import,chickpea,Australia,1075480.0,1042355.0
+2012,import,chickpea,Canada,1037710.0,1237323.0
+2012,import,chickpea,India,5891506.0,9046549.0
+2012,import,chickpea,Iraq,359580.0,534043.0
+2012,import,chickpea,Mexico,17377144.0,23912855.0
+2012,import,chickpea,Myanmar,336230.0,351989.0
+2012,import,chickpea,Other,270500.0,363198.0
+2012,import,chickpea,Russian Federation,2010474.0,1637763.0
+2012,import,chickpea,USA,1011276.0,1384792.0
+2012,import,chickpea,Ukraine,126000.0,186101.0
+2012,import,chickpea,World,34938659.0,46575140.0
+2013,export,chickpea,Algeria,5260043.0,3090439.0
+2013,export,chickpea,Germany,1753708.0,2430759.0
+2013,export,chickpea,Iran,2313890.0,2867898.0
+2013,export,chickpea,Iraq,44254667.0,37683362.0
+2013,export,chickpea,Israel,2136899.0,1351880.0
+2013,export,chickpea,Jordan,7951360.0,6164356.0
+2013,export,chickpea,Lebanon,1948050.0,1801044.0
+2013,export,chickpea,Other,13174638.0,12594925.0
+2013,export,chickpea,Saudi Arabia,5370627.0,3438773.0
+2013,export,chickpea,Spain,2492800.0,1479497.0
+2013,export,chickpea,United Kingdom,3373496.0,2800188.0
+2013,export,chickpea,World,90030178.0,75703121.0
+2013,import,chickpea,Argentina,9549175.0,10164109.0
+2013,import,chickpea,Australia,886820.0,926368.0
+2013,import,chickpea,Canada,5830763.0,6024285.0
+2013,import,chickpea,Egypt,150000.0,172166.0
+2013,import,chickpea,Ethiopia,1137000.0,981447.0
+2013,import,chickpea,India,58832097.0,60867424.0
+2013,import,chickpea,Mexico,14586700.0,19228728.0
+2013,import,chickpea,Other,382872.0,321454.0
+2013,import,chickpea,Russian Federation,72207872.0,34903639.0
+2013,import,chickpea,USA,9690354.0,12355853.0
+2013,import,chickpea,United Kingdom,96000.0,130130.0
+2013,import,chickpea,World,173349653.0,146075603.0
+2014,export,chickpea,Algeria,4997100.0,2769355.0
+2014,export,chickpea,Germany,2231713.0,2766756.0
+2014,export,chickpea,India,16884800.0,7157885.0
+2014,export,chickpea,Iraq,51685485.0,48732350.0
+2014,export,chickpea,Jordan,7297666.0,5874826.0
+2014,export,chickpea,Lebanon,12926300.0,7871779.0
+2014,export,chickpea,Netherlands,2665121.0,2960686.0
+2014,export,chickpea,Other,23294173.0,20395232.0
+2014,export,chickpea,Saudi Arabia,7545652.0,5237386.0
+2014,export,chickpea,Syria,26346174.0,16388565.0
+2014,export,chickpea,United Kingdom,9549847.0,6455894.0
+2014,export,chickpea,World,165424031.0,126610714.0
+2014,import,chickpea,Argentina,3036498.0,3510437.0
+2014,import,chickpea,Australia,189080.0,227013.0
+2014,import,chickpea,Canada,1591268.0,1892708.0
+2014,import,chickpea,India,24000422.0,25212659.0
+2014,import,chickpea,Kazakhstan,692500.0,816747.0
+2014,import,chickpea,Mexico,45089765.0,53617065.0
+2014,import,chickpea,Other,367520.0,373894.0
+2014,import,chickpea,Russian Federation,104057982.0,73207973.0
+2014,import,chickpea,USA,8936740.0,10398626.0
+2014,import,chickpea,Ukraine,1163690.0,1354206.0
+2014,import,chickpea,United Rep. of Tanzania,120000.0,144500.0
+2014,import,chickpea,World,189245465.0,170755828.0
+2015,export,chickpea,Algeria,4515876.0,3041489.0
+2015,export,chickpea,India,12022760.0,6400800.0
+2015,export,chickpea,Iraq,50419639.0,46015029.0
+2015,export,chickpea,Israel,3765000.0,2451361.0
+2015,export,chickpea,Jordan,5183589.0,4030735.0
+2015,export,chickpea,Lebanon,7249900.0,4657957.0
+2015,export,chickpea,Other,20613191.0,21568374.0
+2015,export,chickpea,Saudi Arabia,8525285.0,7345315.0
+2015,export,chickpea,Syria,31255575.0,22197385.0
+2015,export,chickpea,United Arab Emirates,3121608.0,2621018.0
+2015,export,chickpea,United Kingdom,6220210.0,4641782.0
+2015,export,chickpea,World,152892633.0,124971245.0
+2015,import,chickpea,Argentina,3377760.0,3995152.0
+2015,import,chickpea,Canada,14808876.0,10352646.0
+2015,import,chickpea,Ethiopia,798580.0,965689.0
+2015,import,chickpea,India,10894068.0,12041745.0
+2015,import,chickpea,Iran,992690.0,1116992.0
+2015,import,chickpea,Kazakhstan,3962910.0,4748026.0
+2015,import,chickpea,Mexico,27671750.0,32751399.0
+2015,import,chickpea,Other,1175179.0,1252736.0
+2015,import,chickpea,Russian Federation,89085999.0,67273157.0
+2015,import,chickpea,USA,1211005.0,1514046.0
+2015,import,chickpea,Ukraine,1652824.0,1624862.0
+2015,import,chickpea,World,155631641.0,137636450.0
+2016,export,chickpea,Algeria,11477475.0,12619577.0
+2016,export,chickpea,India,8844260.0,8455255.0
+2016,export,chickpea,Iraq,48135690.0,57805030.0
+2016,export,chickpea,Israel,8078000.0,8388507.0
+2016,export,chickpea,Jordan,6795517.0,6478658.0
+2016,export,chickpea,Lebanon,17109612.0,16033681.0
+2016,export,chickpea,Other,25862778.0,32251860.0
+2016,export,chickpea,Pakistan,9465625.0,11678149.0
+2016,export,chickpea,Saudi Arabia,9731420.0,10227425.0
+2016,export,chickpea,Syria,32656095.0,30181545.0
+2016,export,chickpea,United Kingdom,5282379.0,5562661.0
+2016,export,chickpea,World,183438851.0,199682348.0
+2016,import,chickpea,Argentina,3849445.0,4254264.0
+2016,import,chickpea,Bulgaria,1799448.0,2287466.0
+2016,import,chickpea,Canada,15637420.0,15917065.0
+2016,import,chickpea,Greece,661780.0,1096530.0
+2016,import,chickpea,India,12260500.0,13859193.0
+2016,import,chickpea,Kazakhstan,23245400.0,28215552.0
+2016,import,chickpea,Mexico,21666450.0,33278288.0
+2016,import,chickpea,Morocco,1006650.0,1458716.0
+2016,import,chickpea,Other,3365209.0,3929793.0
+2016,import,chickpea,Russian Federation,69904660.0,63090518.0
+2016,import,chickpea,USA,6660548.0,7265709.0
+2016,import,chickpea,World,160057510.0,174653094.0
+2017,export,chickpea,Algeria,10700719.0,9977349.0
+2017,export,chickpea,Germany,2897989.0,4748060.0
+2017,export,chickpea,Iraq,43169790.0,61903264.0
+2017,export,chickpea,Israel,5402250.0,7091976.0
+2017,export,chickpea,Italy,2736160.0,3644374.0
+2017,export,chickpea,Jordan,3127156.0,3809906.0
+2017,export,chickpea,Lebanon,6853450.0,8254656.0
+2017,export,chickpea,Other,20341967.0,27790043.0
+2017,export,chickpea,Saudi Arabia,5158494.0,6136897.0
+2017,export,chickpea,Syria,17382685.0,19004456.0
+2017,export,chickpea,United Kingdom,3324599.0,4897842.0
+2017,export,chickpea,World,121095259.0,157258823.0
+2017,import,chickpea,Argentina,27660505.0,35071455.0
+2017,import,chickpea,Bulgaria,6324870.0,9004403.0
+2017,import,chickpea,Canada,13664320.0,17629422.0
+2017,import,chickpea,Ethiopia,3771000.0,4335905.0
+2017,import,chickpea,India,9010472.0,16044044.0
+2017,import,chickpea,Kazakhstan,3584130.0,4246874.0
+2017,import,chickpea,Mexico,35651917.0,70063794.0
+2017,import,chickpea,Other,10663030.0,14874182.0
+2017,import,chickpea,Russian Federation,74290060.0,80836984.0
+2017,import,chickpea,Sudan,5695250.0,6692024.0
+2017,import,chickpea,USA,11951375.0,15064970.0
+2017,import,chickpea,World,202266929.0,273864057.0
+2018,export,chickpea,Algeria,12595400.0,10159531.0
+2018,export,chickpea,Iran,8429830.0,7099977.0
+2018,export,chickpea,Iraq,44693300.0,49531436.0
+2018,export,chickpea,Israel,7687860.0,5747991.0
+2018,export,chickpea,Jordan,9513158.0,6700385.0
+2018,export,chickpea,Lebanon,7228750.0,6548758.0
+2018,export,chickpea,Libya,7230393.0,9607181.0
+2018,export,chickpea,Other,38176432.0,36653802.0
+2018,export,chickpea,Pakistan,16647540.0,10666856.0
+2018,export,chickpea,Syria,7306790.0,6450299.0
+2018,export,chickpea,United Kingdom,4582966.0,5158302.0
+2018,export,chickpea,World,164092419.0,154324518.0
+2018,import,chickpea,Argentina,22248940.0,26962846.0
+2018,import,chickpea,Australia,1680159.0,1733735.0
+2018,import,chickpea,Canada,6402740.0,8255984.0
+2018,import,chickpea,Ethiopia,6546000.0,6520690.0
+2018,import,chickpea,India,15590573.0,18389394.0
+2018,import,chickpea,Italy,931682.0,1297671.0
+2018,import,chickpea,Kazakhstan,3308700.0,1597020.0
+2018,import,chickpea,Mexico,23317000.0,31232253.0
+2018,import,chickpea,Other,4297178.0,3309141.0
+2018,import,chickpea,Russian Federation,25423321.0,15956318.0
+2018,import,chickpea,USA,11234752.0,14851042.0
+2018,import,chickpea,World,120981045.0,130106094.0
+2019,export,chickpea,Algeria,14252315.0,7478481.0
+2019,export,chickpea,Germany,4736850.0,4218238.0
+2019,export,chickpea,Iran,13963410.0,11098001.0
+2019,export,chickpea,Iraq,57857785.0,40751545.0
+2019,export,chickpea,Israel,7347710.0,4129807.0
+2019,export,chickpea,Lebanon,6057190.0,3639098.0
+2019,export,chickpea,Other,37772070.0,24589127.0
+2019,export,chickpea,Pakistan,38915441.0,20618423.0
+2019,export,chickpea,Saudi Arabia,9142747.0,4751159.0
+2019,export,chickpea,Syria,16702021.0,10005295.0
+2019,export,chickpea,United Kingdom,5897529.0,4040752.0
+2019,export,chickpea,World,212645068.0,135319926.0
+2019,import,chickpea,Azerbaijan,1611720.0,1147495.0
+2019,import,chickpea,Bulgaria,4401130.0,1656872.0
+2019,import,chickpea,Canada,2308029.0,1803911.0
+2019,import,chickpea,Ethiopia,3744500.0,2495034.0
+2019,import,chickpea,India,3293250.0,2937921.0
+2019,import,chickpea,Italy,1214939.0,927430.0
+2019,import,chickpea,Kazakhstan,7167092.0,2637102.0
+2019,import,chickpea,Mexico,34400280.0,35325086.0
+2019,import,chickpea,Other,1895060.0,1229736.0
+2019,import,chickpea,Russian Federation,53346710.0,21937848.0
+2019,import,chickpea,Uzbekistan,1386841.0,776923.0
+2019,import,chickpea,World,114769551.0,72875358.0
+2020,export,chickpea,Algeria,10540400.0,4755090.0
+2020,export,chickpea,China,7920810.0,4382299.0
+2020,export,chickpea,Germany,7670769.0,6666497.0
+2020,export,chickpea,Iraq,57993763.0,43665895.0
+2020,export,chickpea,Israel,11528470.0,6445668.0
+2020,export,chickpea,Italy,11870970.0,7397832.0
+2020,export,chickpea,Lebanon,12363288.0,7404485.0
+2020,export,chickpea,Other,55152682.0,35130766.0
+2020,export,chickpea,Pakistan,38221630.0,18707451.0
+2020,export,chickpea,Syria,21684148.0,10246646.0
+2020,export,chickpea,United Kingdom,6334848.0,4054640.0
+2020,export,chickpea,World,241281778.0,148857269.0
+2020,import,chickpea,Canada,1434510.0,901002.0
+2020,import,chickpea,Ethiopia,1388856.0,1411572.0
+2020,import,chickpea,India,10385616.0,10335462.0
+2020,import,chickpea,Kazakhstan,10240040.0,4153738.0
+2020,import,chickpea,Mexico,41619800.0,44778401.0
+2020,import,chickpea,Other,5306808.0,3681167.0
+2020,import,chickpea,Russian Federation,41842100.0,16775140.0
+2020,import,chickpea,Spain,803865.0,836882.0
+2020,import,chickpea,Syria,4387650.0,4538495.0
+2020,import,chickpea,USA,3607429.0,2828887.0
+2020,import,chickpea,Uzbekistan,2254350.0,1463354.0
+2020,import,chickpea,World,123271024.0,91704100.0
+2021,export,chickpea,Algeria,15207700.0,11427533.0
+2021,export,chickpea,Germany,7399901.0,6978673.0
+2021,export,chickpea,Iran,27709725.0,20887222.0
+2021,export,chickpea,Iraq,58121676.0,51893671.0
+2021,export,chickpea,Israel,7812856.0,6881075.0
+2021,export,chickpea,Italy,12476680.0,11247446.0
+2021,export,chickpea,Lebanon,14675644.0,11815011.0
+2021,export,chickpea,Libya,6658651.0,6483700.0
+2021,export,chickpea,Other,55859242.0,47533352.0
+2021,export,chickpea,Pakistan,15060755.0,10018253.0
+2021,export,chickpea,Syria,22039393.0,15261747.0
+2021,export,chickpea,World,243022223.0,200427683.0
+2021,import,chickpea,Argentina,1720590.0,1319987.0
+2021,import,chickpea,Australia,6659130.0,5554824.0
+2021,import,chickpea,Canada,8998547.0,7250854.0
+2021,import,chickpea,Ethiopia,1773000.0,1861755.0
+2021,import,chickpea,Kazakhstan,7128160.0,5516018.0
+2021,import,chickpea,Mexico,35746025.0,45758371.0
+2021,import,chickpea,Morocco,1110000.0,1158013.0
+2021,import,chickpea,Other,2047804.0,1867161.0
+2021,import,chickpea,Russian Federation,58902595.0,41286533.0
+2021,import,chickpea,Spain,678565.0,833900.0
+2021,import,chickpea,USA,4733089.0,4340402.0
+2021,import,chickpea,World,129497505.0,116747818.0
+2022,export,chickpea,Algeria,12428455.0,11471632.0
+2022,export,chickpea,Germany,5881652.0,6975780.0
+2022,export,chickpea,Iran,16629220.0,15779498.0
+2022,export,chickpea,Iraq,39482839.0,46616220.0
+2022,export,chickpea,Israel,10105420.0,10416120.0
+2022,export,chickpea,Italy,15268667.0,15784631.0
+2022,export,chickpea,Lebanon,10407690.0,10508668.0
+2022,export,chickpea,Libya,4779388.0,5489114.0
+2022,export,chickpea,Other,41230397.0,42825405.0
+2022,export,chickpea,Syria,18046962.0,16438380.0
+2022,export,chickpea,United Kingdom,4931681.0,5126044.0
+2022,export,chickpea,World,179192371.0,187431492.0
+2022,import,chickpea,Argentina,1965540.0,2246627.0
+2022,import,chickpea,Australia,6169980.0,5548184.0
+2022,import,chickpea,Bulgaria,2650730.0,2623729.0
+2022,import,chickpea,Canada,10889135.0,11667322.0
+2022,import,chickpea,Ethiopia,1392000.0,1576010.0
+2022,import,chickpea,India,3861438.0,5576548.0
+2022,import,chickpea,Kazakhstan,8755660.0,6895580.0
+2022,import,chickpea,Mexico,20785200.0,31224760.0
+2022,import,chickpea,Other,1794941.0,1919386.0
+2022,import,chickpea,Russian Federation,44867720.0,35866761.0
+2022,import,chickpea,USA,3115029.0,3937137.0
+2022,import,chickpea,World,106247373.0,109082044.0
+2023,export,chickpea,Algeria,45545848.0,51962736.0
+2023,export,chickpea,China,10467072.0,9978080.0
+2023,export,chickpea,Egypt,7804099.0,8190644.0
+2023,export,chickpea,Germany,6159554.0,8099311.0
+2023,export,chickpea,Iraq,86288150.0,86710934.0
+2023,export,chickpea,Israel,9060107.0,8824971.0
+2023,export,chickpea,Italy,18718666.0,18017693.0
+2023,export,chickpea,Jordan,10758873.0,9301978.0
+2023,export,chickpea,Morocco,9701805.0,10760217.0
+2023,export,chickpea,Other,69763597.0,70796927.0
+2023,export,chickpea,Saudi Arabia,12906444.0,11522815.0
+2023,export,chickpea,World,287174215.0,294166306.0
+2023,import,chickpea,Argentina,5812330.0,7319574.0
+2023,import,chickpea,Australia,2651835.0,2358871.0
+2023,import,chickpea,Bulgaria,1286809.0,1376101.0
+2023,import,chickpea,Canada,31357489.0,36634935.0
+2023,import,chickpea,Ethiopia,1981000.0,2315016.0
+2023,import,chickpea,India,16876990.0,23494055.0
+2023,import,chickpea,Kazakhstan,12711850.0,9899118.0
+2023,import,chickpea,Mexico,30746863.0,52174147.0
+2023,import,chickpea,Other,2857606.0,2789912.0
+2023,import,chickpea,Russian Federation,199836780.0,147842296.0
+2023,import,chickpea,USA,7862958.0,10281121.0
+2023,import,chickpea,World,313982510.0,296485146.0
+2024,export,chickpea,Algeria,100900356.0,127753314.0
+2024,export,chickpea,China,13640340.0,12283863.0
+2024,export,chickpea,Egypt,8526257.0,11088148.0
+2024,export,chickpea,Germany,7398840.0,9678308.0
+2024,export,chickpea,Iraq,75836884.0,73042975.0
+2024,export,chickpea,Italy,15925894.0,14473287.0
+2024,export,chickpea,Jordan,15479180.0,12134693.0
+2024,export,chickpea,Lebanon,14393160.0,11700247.0
+2024,export,chickpea,Other,75875439.0,73086639.0
+2024,export,chickpea,Saudi Arabia,13748374.0,11386977.0
+2024,export,chickpea,Syria,15718060.0,10756189.0
+2024,export,chickpea,World,357442784.0,367384640.0
+2024,import,chickpea,Argentina,11516491.0,13596425.0
+2024,import,chickpea,Bulgaria,1769578.0,1706332.0
+2024,import,chickpea,Canada,31984111.0,39425863.0
+2024,import,chickpea,Ethiopia,2322000.0,2893332.0
+2024,import,chickpea,India,10923465.0,17166857.0
+2024,import,chickpea,Kazakhstan,11528005.0,8513057.0
+2024,import,chickpea,Mexico,35815315.0,58514559.0
+2024,import,chickpea,Other,3262569.0,3805309.0
+2024,import,chickpea,Russian Federation,157155396.0,106378328.0
+2024,import,chickpea,USA,10854826.0,13670020.0
+2024,import,chickpea,Ukraine,2432320.0,2209570.0
+2024,import,chickpea,World,279564076.0,267879652.0
+2025,export,chickpea,Algeria,36205860.0,59084631.0
+2025,export,chickpea,China,8783574.0,6722497.0
+2025,export,chickpea,Germany,7709740.0,9597060.0
+2025,export,chickpea,Iran,8977840.0,7957783.0
+2025,export,chickpea,Iraq,120136180.0,88031599.0
+2025,export,chickpea,Italy,9712192.0,7833850.0
+2025,export,chickpea,Jordan,17725122.0,12296289.0
+2025,export,chickpea,Other,56352267.0,46579365.0
+2025,export,chickpea,Saudi Arabia,13840211.0,9248784.0
+2025,export,chickpea,Syria,26276094.0,17988003.0
+2025,export,chickpea,United Kingdom,7440752.0,6742000.0
+2025,export,chickpea,World,313159832.0,272081861.0
+2025,import,chickpea,Argentina,9211590.0,8954498.0
+2025,import,chickpea,Bulgaria,1655327.0,1294931.0
+2025,import,chickpea,Canada,16546176.0,15360600.0
+2025,import,chickpea,Ethiopia,3936000.0,4472209.0
+2025,import,chickpea,India,13997142.0,18900541.0
+2025,import,chickpea,Kazakhstan,6296720.0,3244452.0
+2025,import,chickpea,Mexico,48669125.0,76401401.0
+2025,import,chickpea,Other,874777.0,929377.0
+2025,import,chickpea,Russian Federation,222195336.0,123916669.0
+2025,import,chickpea,Spain,238211.0,397646.0
+2025,import,chickpea,USA,7116755.0,8251076.0
+2025,import,chickpea,World,330737159.0,262123400.0
