@@ -1,0 +1,27 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Olive oil: Turkey vs Spain
+Is Turkish extra virgin cheaper than Spain’s?
+[aria-label] Olive oil
+Olive oilOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Olive oil
+Excel
+Crops / Olive oil / Analyses / Turkey vs Spain
+Is Turkish extra virgin cheaper than Spain's?
+Data as of November 2026 · refreshed weekly
+What we found
+Not in November 2026: it was 24% dearer in euros. Over 188 months it was dearer 70% of the time, and the middle month's gap was +15%.
+The two prices, in euros
+Extra virgin at the Aegean exchanges and in Jaén, Spain's largest olive oil region.
+The gap
+Above zero, Turkey is dearer.
+What this cannot show: The Turkish exchanges trade small amounts, so single months can be uneven. Oils of the same grade still differ in taste and packing, and transport is not included.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

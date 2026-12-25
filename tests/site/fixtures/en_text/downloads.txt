@@ -73,4 +73,201 @@ OECD
 Consumer price index
 CC BY 4.0
 Where the terms say to see the provider's terms, check them before republishing.
+Wheat + flour · Turkey
+Wheat + flour market data workbook
+The site's main tables, formatted, with a README and the source credits; the sheets are listed below.
+Download the workbook (.xlsx, 908 KB)Filter the monthly records Data as of November 2026 · refreshed weekly
+[data-scroll-hint] Scroll for more →
+Sheets in the workbook
+Sheet
+What it holds
+README
+What each sheet holds, the as-of date and any stale sources
+Prices
+Monthly price: the median of the Turkish exchanges
+World prices
+Monthly world prices
+Turkey vs world
+The Turkish price as a multiple of the world price
+Trade
+Monthly imports and exports by country
+Top buyers
+Largest export destinations, last 12 months
+Top sellers
+Largest import origins, last 12 months
+Unit values
+Trade value divided by weight. Not a market price
+Production
+Production in Turkey by year, and the season average price
+Edirne
+Monthly price at the Edirne exchange
+Bandırma
+Monthly price at the Bandırma exchange
+Uzunköprü
+Monthly price at the Uzunköprü exchange
+Sungurlu
+Monthly price at the Sungurlu exchange
+Eskişehir
+Monthly price at the Eskişehir exchange
+Sources
+Data providers, what we use and credit
+Coming later
+Power BI template
+A Power BI template built on the same tables. Not available yet.
+Sources and credits
+The wheat + flour data comes from these public providers. If you reuse it, credit them as listed.
+[data-scroll-hint] Scroll for more →
+Data sources and their terms
+Provider
+What we use
+Credit and terms
+TOBB exchanges
+Daily prices at the Turkish commodity exchanges
+Public price bulletins; source credited
+UN Comtrade
+Monthly imports and exports by country
+Free preview data; source credited
+FAO food price monitor (FPMA)
+Monthly world and retail prices
+FAO terms of use; source credited
+FAOSTAT
+Yearly production by country
+CC BY 4.0
+Turkey's agriculture ministry and TurkStat
+Production in the newest years
+Public statistics; source credited
+Open-Meteo
+Daily rain at six points in the wheat areas
+CC BY 4.0
+European Central Bank
+Daily exchange rates
+Free reuse with credit
+Where the terms say to see the provider's terms, check them before republishing.
+Olive oil · Turkey
+Olive oil market data workbook
+The site's main tables, formatted, with a README and the source credits; the sheets are listed below.
+Download the workbook (.xlsx, 589 KB)Filter the monthly records Data as of November 2026 · refreshed weekly
+[data-scroll-hint] Scroll for more →
+Sheets in the workbook
+Sheet
+What it holds
+README
+What each sheet holds, the as-of date and any stale sources
+Prices
+Monthly price: the median of the Turkish exchanges
+World prices
+Monthly world prices
+Turkey vs world
+The Turkish price as a multiple of the world price
+Trade
+Monthly imports and exports by country
+Top buyers
+Largest export destinations, last 12 months
+Top sellers
+Largest import origins, last 12 months
+Unit values
+Trade value divided by weight. Not a market price
+Production
+Production in Turkey by year, and the season average price
+Edremit
+Monthly price at the Edremit exchange
+Aydın
+Monthly price at the Aydın exchange
+Sources
+Data providers, what we use and credit
+Coming later
+Power BI template
+A Power BI template built on the same tables. Not available yet.
+Sources and credits
+The olive oil data comes from these public providers. If you reuse it, credit them as listed.
+[data-scroll-hint] Scroll for more →
+Data sources and their terms
+Provider
+What we use
+Credit and terms
+TOBB exchanges
+Daily prices at the Turkish commodity exchanges
+Public price bulletins; source credited
+UN Comtrade
+Monthly imports and exports by country
+Free preview data; source credited
+European Commission olive oil prices
+Weekly extra virgin price in Jaén, Spain
+Reuse allowed with credit
+IMF commodity prices
+Monthly world olive oil price
+IMF terms of use; source credited
+FAOSTAT
+Yearly production by country
+CC BY 4.0
+International Olive Council
+Olive oil production in the newest years
+Public statistics; source credited
+European Central Bank
+Daily exchange rates
+Free reuse with credit
+Where the terms say to see the provider's terms, check them before republishing.
+Sunflower · Turkey
+Sunflower market data workbook
+The site's main tables, formatted, with a README and the source credits; the sheets are listed below.
+Download the workbook (.xlsx, 1.0 MB)Filter the monthly records Data as of November 2026 · refreshed weekly
+[data-scroll-hint] Scroll for more →
+Sheets in the workbook
+Sheet
+What it holds
+README
+What each sheet holds, the as-of date and any stale sources
+Prices
+Monthly price: the median of the Turkish exchanges
+World prices
+Monthly world prices
+Turkey vs world
+The Turkish price as a multiple of the world price
+Trade
+Monthly imports and exports by country
+Top buyers
+Largest export destinations, last 12 months
+Top sellers
+Largest import origins, last 12 months
+Unit values
+Trade value divided by weight. Not a market price
+Production
+Production in Turkey by year, and the season average price
+Uzunköprü
+Monthly price at the Uzunköprü exchange
+Edirne
+Monthly price at the Edirne exchange
+Bandırma
+Monthly price at the Bandırma exchange
+Sources
+Data providers, what we use and credit
+Coming later
+Power BI template
+A Power BI template built on the same tables. Not available yet.
+Sources and credits
+The sunflower data comes from these public providers. If you reuse it, credit them as listed.
+[data-scroll-hint] Scroll for more →
+Data sources and their terms
+Provider
+What we use
+Credit and terms
+TOBB exchanges
+Daily prices at the Turkish commodity exchanges
+Public price bulletins; source credited
+UN Comtrade
+Monthly imports and exports by country
+Free preview data; source credited
+FAO food price monitor (FPMA)
+Monthly world and retail prices
+FAO terms of use; source credited
+FAOSTAT
+Yearly production by country
+CC BY 4.0
+Turkey's agriculture ministry and TurkStat
+Production in the newest years
+Public statistics; source credited
+European Central Bank
+Daily exchange rates
+Free reuse with credit
+Where the terms say to see the provider's terms, check them before republishing.
 Crop Markets · data refreshed weekly from public sources · Sources and credits

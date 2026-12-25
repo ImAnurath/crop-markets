@@ -1,0 +1,31 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Olive oil analyses
+What the data says about the Turkish olive oil market, one question per page.
+[aria-label] Olive oil
+Olive oilOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Olive oil
+Excel
+Crops / Olive oil / Analyses
+What the data says, and how sure we are
+Data as of November 2026 · refreshed weekly
+Each analysis opens with what we found in plain words, then shows the charts and tables behind it. Every number on these pages is computed from the same data the dashboard uses.
+[aria-label] Analyses
+Seasonality
+Does the price follow the harvest calendar?
+Trade
+Who buys, who sells, and at what price?
+Turkey vs Spain
+Is Turkish extra virgin cheaper than Spain's?
+The two-year cycle
+How strong is the swing between good and bad years, and does the price follow?
+The export limits
+What happened when bulk exports were stopped in 2023?
+Crop Markets · data refreshed weekly from public sources · Sources and credits

@@ -743,9 +743,12 @@ def monthly_bars(x, tonnes, events: Sequence = ()) -> go.Figure:
     fig = go.Figure(go.Bar(x=_dates(x), y=[None if pd.isna(v) else float(v) for v in tonnes], meta="fg",
                            marker=dict(color=FG, opacity=0.7, line=dict(width=0)),
                            hovertemplate=f"%{{x|%b %Y}}<br>%{{y:,.0f}} {t('unit.tonnes')}<extra></extra>"))
-    fig.update_layout(layout(height=300, bargap=0.2, xaxis=dict(type="date"),
-                             yaxis=dict(tickformat=t("chart.tonnes_tickformat"), ticksuffix=" " + t("unit.tonnes")),
-                             **_event_marks(events)))
+    marks = _event_marks(events)
+    yaxis = dict(tickformat=t("chart.tonnes_tickformat"), ticksuffix=" " + t("unit.tonnes"))
+    if events and pd.Series(tonnes).max() > 0:  # room above the bars for the labels
+        lowest = min(a["y"] for a in marks["annotations"])
+        yaxis["range"] = [0, float(pd.Series(tonnes).max()) / (lowest - 0.08)]
+    fig.update_layout(layout(height=300, bargap=0.2, xaxis=dict(type="date"), yaxis=yaxis, **marks))
     return fig
 
 

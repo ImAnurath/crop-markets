@@ -1,0 +1,37 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Sunflower: The 2022 war shock
+What happened to prices and suppliers after February 2022?
+[aria-label] Sunflower
+SunflowerOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Sunflower
+Excel
+Crops / Sunflower / Analyses / The 2022 war shock
+What happened after Russia invaded Ukraine?
+Data as of November 2026 · refreshed weekly
+What we found
+The Turkish seed price rose 44%, from $0.689 per kg in January 2022 to $0.995 in March 2022. By August 2022 it was back at or below where it started.
+The price since 2020
+Sunflower seed at the Turkish exchanges and imported into the EU.
+Marked dates:
+24 February 2022: Russia invades Ukraine (source)
+9 March 2022 to 8 March 2023: Oil exports banned (source)
+1 July 2022 to 14 September 2022: Crude oil duty set at 0% (source)
+15 September 2022: Crude oil duty raised to 10% (source)
+27 October 2022: Seed duty set at 5% (source)
+Who supplied the oil
+Share of each quarter's import weight, for the five largest suppliers since 2020. The largest is in amber.
+Share of import weight. Source: UN Comtrade.
+Who supplied the seed
+Share of each quarter's import weight, for the five largest suppliers since 2020. The largest is in amber.
+Share of import weight. Source: UN Comtrade.
+What this cannot show: World prices were already rising before February 2022, and duties changed in the same months. The charts show what happened together, not how much each one did.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

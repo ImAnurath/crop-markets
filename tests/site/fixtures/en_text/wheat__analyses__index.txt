@@ -1,0 +1,31 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Wheat and flour analyses
+What the data says about the Turkish wheat and flour market, one question per page.
+[aria-label] Wheat + flour
+Wheat + flourOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Wheat + flour
+Excel
+Crops / Wheat + flour / Analyses
+What the data says, and how sure we are
+Data as of November 2026 · refreshed weekly
+Each analysis opens with what we found in plain words, then shows the charts and tables behind it. Every number on these pages is computed from the same data the dashboard uses.
+[aria-label] Analyses
+Seasonality
+Does the price follow the harvest calendar?
+Trade
+Who buys, who sells, and at what price?
+Turkey vs the Black Sea
+How much more does wheat cost in Turkey, and when did that change?
+Imported wheat, exported flour
+How does Turkey import wheat and lead the world in flour?
+Rain and the harvest
+How much of a good or bad harvest is October to May rain?
+Crop Markets · data refreshed weekly from public sources · Sources and credits

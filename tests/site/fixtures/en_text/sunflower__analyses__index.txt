@@ -1,0 +1,31 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Sunflower analyses
+What the data says about the Turkish sunflower seed and oil market, one question per page.
+[aria-label] Sunflower
+SunflowerOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Sunflower
+Excel
+Crops / Sunflower / Analyses
+What the data says, and how sure we are
+Data as of November 2026 · refreshed weekly
+Each analysis opens with what we found in plain words, then shows the charts and tables behind it. Every number on these pages is computed from the same data the dashboard uses.
+[aria-label] Analyses
+Seasonality
+Does the price follow the harvest calendar?
+Trade
+Who buys, who sells, and at what price?
+Turkey vs Europe
+Does the Turkish seed price follow Europe's?
+Oil in, oil out
+How much sunflower oil does Turkey buy, and how much does it sell on?
+The 2022 war shock
+What happened to prices and suppliers after February 2022?
+Crop Markets · data refreshed weekly from public sources · Sources and credits

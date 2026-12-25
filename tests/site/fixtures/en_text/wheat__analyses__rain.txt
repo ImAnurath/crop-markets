@@ -1,0 +1,25 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Wheat and flour: Rain and the harvest
+How much of a good or bad harvest is October to May rain?
+[aria-label] Wheat + flour
+Wheat + flourOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Wheat + flour
+Excel
+Crops / Wheat + flour / Analyses / Rain and the harvest
+How much of the harvest is rain?
+Data as of November 2026 · refreshed weekly
+What we found
+About 41% of the ups and downs of the wheat yield go together with the rain from October to May (correlation 0.64 over 24 harvests).
+Rain against yield
+Each dot is one harvest. The yield is shown as its distance from the long-run trend; the best and worst years are named.
+What this cannot show: Rain is the average of six points in the wheat areas, not every field. Frost, heat, seed and fertiliser also matter, and moving together does not prove a cause.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

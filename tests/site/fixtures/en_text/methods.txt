@@ -73,6 +73,75 @@ Development period, walk-forward in USD, 231 to 236 forecasts per horizon: None 
 Holdout, October 2024 to September 2026: 24 forecasts per horizon, scored once, never tuned on. No method beat naive at every horizon; 5 of 18 scores came in under 1, each from a method that lost at another horizon.
 The 80% range from past price moves held 82% to 84% of the time in the backtest, at 1, 3 and 6 months ahead.
 Hazelnut forecasting analysis: every table behind these lines.
+From source to page
+How the data is made
+Six steps, every week
+Wheat, olive oil and sunflower. The history is kept, so only new data is fetched.
+FetchNew prices, trade and weather from the public sources
+StoreAdded to the history; a revised figure replaces the old one
+CleanUnit mistakes fixed, impossible prices dropped
+TablesMonthly prices, trade and production per crop
+ChecksA crop that fails keeps its last good data
+PagesThe site and the Excel files are rebuilt
+The cleaning rules
+Applied to the daily exchange prices, before anything is drawn.
+Some rows give the price per tonne instead of per kg. They are about 1,000 times too high, so they are divided by 1,000.
+A sale below 60% or above 167% of its month's middle price is dropped. In a month with fewer than 3 sales, the months around it are used instead.
+Each exchange gets one price a month, weighted by the quantity sold. The crop's price is the middle one of the exchanges, so one odd exchange cannot move it far.
+A month without sales stays empty and is drawn as a gap. Filling it would invent a price nobody paid.
+Dollar and euro prices use the European Central Bank's average rate of the same month.
+What cleaning did
+Daily price rows since 2005.
+[data-scroll-hint] Scroll for more →
+Rows collected, fixed and dropped per product
+Product
+Rows collected
+Units fixed
+Dropped
+Dropped, by weight
+Empty months
+Bread wheat
+99,656
+320
+55
+0.07%
+0
+Durum wheat
+4,040
+0
+1
+0.01%
+18
+Edible olive oil
+1,016
+0
+11
+0.18%
+13
+Crude olive oil
+4,120
+1
+18
+0.42%
+4
+Extra virgin olive oil
+1,912
+0
+5
+0.06%
+17
+Oilseed sunflower
+8,287
+77
+21
+0.04%
+40
+Unit value
+The value of a shipment divided by its weight. It is the closest thing to a price for flour and sunflower oil, which the Turkish exchanges hardly trade. It mixes qualities and contracts, so it is not a market price.
+Import price (c.i.f.)
+C.i.f. includes freight and insurance to the port of arrival. It is normally higher than the f.o.b. export price of the same goods.
+Median price
+Put the exchanges' prices in order and take the middle one. Unlike an average, it barely moves when a single exchange reports something odd.
 Weekly refresh
 How the data stays current
 Every week, in four steps

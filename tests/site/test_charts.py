@@ -628,3 +628,13 @@ def test_a_tiny_share_is_not_shown_as_zero():
     top = pd.DataFrame({"partner": ["Italy", "France"], "net_kg": [999.0, 1.0], "usd": [9.0, 1.0], "share": [0.999, 0.001]})
     bar = charts.bar_top(top).data[0]
     assert list(bar.text) == ["<1%", "100%"]
+
+
+def test_bars_stay_below_the_event_labels():
+    from hazelnut.site.page_helpers import Event
+    events = [Event("k", f"2023-0{m}-01", "", "https://x.example", f"E{m}") for m in (1, 2, 3)]
+    fig = charts.monthly_bars(["2023-01", "2023-02", "2023-03"], [10.0, 25.0, None], events)
+    lowest = min(a.y for a in fig.layout.annotations)
+    label = 16 / (fig.layout.height - 60)  # one line of text as a share of the plot
+    assert 25.0 / fig.layout.yaxis.range[1] <= lowest - label
+    assert charts.monthly_bars(["2023-01"], [10.0]).layout.yaxis.range is None
