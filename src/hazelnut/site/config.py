@@ -1,15 +1,15 @@
-"""Crop configuration for the portfolio site (read from site/crops.yml)."""
+"""Crop configuration for the portfolio site (read from every ``hazelnut/crops/<crop>/crop.yml``)."""
 from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
 
 import pandas as pd
-import yaml
+
+from hazelnut import crops as crop_folders
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 SITE_DIR = REPO_ROOT / "site"
-CROPS_FILE = SITE_DIR / "crops.yml"
 SITE_URL = "https://imanurath.github.io/crop-markets/"
 
 _STR_KEYS = ("slug", "name", "country")
@@ -32,6 +32,26 @@ class LocalCurrency:
 
 
 @dataclass(frozen=True)
+class Photo:
+    """The overview's photo (``site/assets/<slug>.jpg``) and its credit."""
+
+    author: str
+    licence: str
+    licence_url: str
+    page: str
+    change: str = "photo_cropped"  # core.overview.<change>: what was done to it
+
+
+@dataclass(frozen=True)
+class OutlookWords:
+    """Text keys of the outlook pages: the main export (``core.outlook.product.<export>``) and what the
+    harvest estimate uses (``<slug>.outlook.<clue>`` if the crop has it, else ``core.outlook.<clue>``)."""
+
+    export: str
+    clue: str
+
+
+@dataclass(frozen=True)
 class CropConfig:
     slug: str
     name: str
@@ -47,62 +67,74 @@ class CropConfig:
     gap_months: tuple[int, ...] = ()
     gaps_before: str | None = None
     max_lag_months: int = MAX_LAG_MONTHS
+    order: int = 0  # place on the site
+    photo: Photo | None = None
+    outlook: OutlookWords | None = None
 
     def may_be_unpriced(self, month: pd.Period) -> bool:
         return month.month in self.gap_months or (
             self.gaps_before is not None and month < pd.Period(self.gaps_before, "M"))
 
 
-def live_crops(path: Path = CROPS_FILE) -> dict[str, CropConfig]:
+def live_crops() -> dict[str, CropConfig]:
     """The crops that have pages: those with an overview section."""
-    return {slug: crop for slug, crop in load_crops(path).items() if "overview" in crop.sections}
+    return {slug: crop for slug, crop in load_crops().items() if "overview" in crop.sections}
 
 
-def load_crops(path: Path = CROPS_FILE) -> dict[str, CropConfig]:
-    raw = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
-    if not isinstance(raw, dict):
-        raise ValueError(f"{path}: expected a mapping of crop slug to settings")
-    crops: dict[str, CropConfig] = {}
-    for key, entry in raw.items():
-        if not isinstance(entry, dict):
-            raise ValueError(f"crop '{key}': expected a mapping")
-        for k in _STR_KEYS + _LIST_KEYS + ("local_currency",):
-            if k not in entry:
-                raise ValueError(f"crop '{key}': missing key '{k}'")
-        for k in _STR_KEYS:
-            if not isinstance(entry[k], str):
-                raise ValueError(f"crop '{key}': '{k}' must be a string")
-        for k in _LIST_KEYS:
-            if not isinstance(entry[k], list):
-                raise ValueError(f"crop '{key}': '{k}' must be a list")
-        local = entry["local_currency"]
-        if not (
-            isinstance(local, dict)
-            and set(local) == {"label", "column"}
-            and all(isinstance(v, str) and v for v in local.values())
-        ):
-            raise ValueError(
-                f"crop '{key}': 'local_currency' must be a mapping with non-empty "
-                "string 'label' and 'column'"
-            )
-        if entry.get("group", "nuts") not in GROUPS:
-            raise ValueError(f"crop '{key}': 'group' must be one of {', '.join(GROUPS)}")
-        if entry.get("season_start", 9) not in range(1, 13):
-            raise ValueError(f"crop '{key}': 'season_start' must be a month number")
-        if entry["slug"] != key:
-            raise ValueError(
-                f"crop '{key}': slug '{entry['slug']}' does not match its key"
-            )
-        crops[key] = CropConfig(
-            slug=entry["slug"],
-            name=entry["name"],
-            country=entry["country"],
-            **{k: tuple(str(v) for v in entry[k]) for k in _LIST_KEYS},
-            local_currency=LocalCurrency(label=local["label"], column=local["column"]),
-            group=entry.get("group", "nuts"),
-            season_start=entry.get("season_start", 9),
-            gap_months=tuple(entry.get("gap_months", ())),
-            gaps_before=entry.get("gaps_before"),
-            max_lag_months=entry.get("max_lag_months", MAX_LAG_MONTHS),
+def load_crops() -> dict[str, CropConfig]:
+    """Every crop's configuration by slug, in the order of the site."""
+    return {slug: _crop(slug, entry) for slug, entry in crop_folders.all_settings().items()}
+
+
+def _words(cls, slug: str, name: str, entry: dict):
+    """An optional block of text settings (``photo``, ``outlook``) as its class."""
+    if name not in entry:
+        return None
+    try:
+        made = cls(**entry[name])
+    except TypeError as exc:
+        raise ValueError(f"crop '{slug}' (crop.yml): '{name}': {exc}") from None
+    if not all(isinstance(v, str) and v for v in vars(made).values()):
+        raise ValueError(f"crop '{slug}' (crop.yml): every '{name}' value must be text")
+    return made
+
+
+def _crop(key: str, entry: dict) -> CropConfig:
+    for k in _STR_KEYS + _LIST_KEYS + ("local_currency",):
+        if k not in entry:
+            raise ValueError(f"crop '{key}' (crop.yml): missing key '{k}'")
+    for k in _STR_KEYS:
+        if not isinstance(entry[k], str):
+            raise ValueError(f"crop '{key}' (crop.yml): '{k}' must be a string")
+    for k in _LIST_KEYS:
+        if not isinstance(entry[k], list):
+            raise ValueError(f"crop '{key}' (crop.yml): '{k}' must be a list")
+    local = entry["local_currency"]
+    if not (
+        isinstance(local, dict)
+        and set(local) == {"label", "column"}
+        and all(isinstance(v, str) and v for v in local.values())
+    ):
+        raise ValueError(
+            f"crop '{key}' (crop.yml): 'local_currency' must be a mapping with non-empty "
+            "string 'label' and 'column'"
         )
-    return crops
+    if entry.get("group", "nuts") not in GROUPS:
+        raise ValueError(f"crop '{key}' (crop.yml): 'group' must be one of {', '.join(GROUPS)}")
+    if entry.get("season_start", 9) not in range(1, 13):
+        raise ValueError(f"crop '{key}' (crop.yml): 'season_start' must be a month number")
+    return CropConfig(
+        slug=entry["slug"],
+        name=entry["name"],
+        country=entry["country"],
+        **{k: tuple(str(v) for v in entry[k]) for k in _LIST_KEYS},
+        local_currency=LocalCurrency(label=local["label"], column=local["column"]),
+        group=entry.get("group", "nuts"),
+        season_start=entry.get("season_start", 9),
+        gap_months=tuple(entry.get("gap_months", ())),
+        gaps_before=entry.get("gaps_before"),
+        max_lag_months=entry.get("max_lag_months", MAX_LAG_MONTHS),
+        order=entry["order"],
+        photo=_words(Photo, key, "photo", entry),
+        outlook=_words(OutlookWords, key, "outlook", entry),
+    )

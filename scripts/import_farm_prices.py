@@ -12,18 +12,19 @@ import argparse
 import sys
 from pathlib import Path
 
+from hazelnut.crops import fetch_specs
 from hazelnut.ingest import farm, store
-from hazelnut.ingest.specs import SPECS
 
 
 def main(argv: list[str] | None = None) -> int:
+    products = {slug: spec.farm for slug, spec in fetch_specs().items() if spec.farm}
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("file", type=Path)
-    parser.add_argument("--crop", choices=[slug for slug, crop in SPECS.items() if crop.farm])
+    parser.add_argument("--crop", choices=list(products))
     args = parser.parse_args(argv)
     rows = farm.parse(args.file.read_text(encoding="utf-8-sig"))
-    for slug in [args.crop] if args.crop else [slug for slug, crop in SPECS.items() if crop.farm]:
-        fresh = farm.pick(rows, SPECS[slug].farm)
+    for slug in [args.crop] if args.crop else list(products):
+        fresh = farm.pick(rows, products[slug])
         result = store.upsert("farm", slug, fresh, farm.KEYS, by=["product"])
         print(f"farm/{slug}: {len(result.added)} months added, {len(result.replaced)} replaced, "
               f"{fresh['date'].min()} to {fresh['date'].max()}")

@@ -7,10 +7,10 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from hazelnut.ingest.specs import SPECS
+from hazelnut.crops import fetch_specs
 
 SCRIPT = Path(__file__).resolve().parents[2] / "scripts" / "fetch_crops.py"
-WHEAT = SPECS["wheat"]
+WHEAT = fetch_specs()["wheat"]
 NAMES = pd.DataFrame({"partner": range(20), "name": ["World"] + [f"P{i}" for i in range(1, 20)]})
 
 
@@ -93,7 +93,7 @@ def tomato(script, monkeypatch):
         def today(cls):
             return cls(2026, 12, 26)
     monkeypatch.setattr(script.dt, "date", Today)
-    crop = script.CropSpec(slug="tomato", tobb={}, comtrade=(), fpma={}, weather={},
+    crop = script.CropSpec(slug="tomato",
                            izmir={"tomato": ["DOMATES SERA"]})
     script.store.upsert("izmir", "tomato", script.izmir.pick(
         market(*(f"2026-12-0{d}" for d in range(1, 5))), crop.izmir), script.izmir.KEYS)
@@ -118,7 +118,7 @@ def test_the_crops_of_one_run_share_the_market_days(script, monkeypatch, tomato)
 
 def test_a_wrong_market_name_fails_loudly(script, monkeypatch, tomato):
     monkeypatch.setattr(script.izmir, "fetch_days", lambda days, session: market("2026-12-07"))
-    wrong = script.CropSpec(slug="tomato", tobb={}, comtrade=(), fpma={}, weather={},
+    wrong = script.CropSpec(slug="tomato",
                             izmir={"tomato": ["DOMATES SERA", "DOMATEZ"]})
     with pytest.raises(ValueError, match="DOMATEZ"):
         script.fetch_izmir(wrong, None)

@@ -12,7 +12,8 @@ from hazelnut.site import page_helpers as ph
 from hazelnut.site.config import SITE_DIR, load_crops
 from hazelnut.site.crops import crop_module
 
-NEW = ["wheat", "olive-oil", "sunflower"]
+# The crops whose pages are the shared ones and whose tables come from the store.
+NEW = [slug for slug in load_crops() if hasattr(crop_module(slug), "SPEC")]
 CORE_PAGES = ["index.qmd", "dashboard.qmd", "explorer.qmd", "analyses/index.qmd",
               "analyses/seasonality.qmd", "analyses/trade.qmd"]
 
@@ -40,32 +41,9 @@ def test_a_season_missing_a_month_outside_the_gap_months_does_not_count():
     assert ph.seasonal_profile(df, start=9, gap_months=(4, 5, 6, 7))["seasons"].max() == 2
 
 
-def test_hazelnut_profile_is_unchanged():
-    prices = pd.read_csv(SITE_DIR / "data" / "hazelnut" / "prices_monthly.csv")
-    df = prices[["month", "season", "usd_kg"]].dropna()
-    full = df.groupby("season")["usd_kg"].transform("count") == 12
-    df = df[full].sort_values("month")
-    dev = df["usd_kg"] / df.groupby("season")["usd_kg"].transform("mean") - 1
-    expected = dev.groupby(df.groupby("season").cumcount()).mean()
-    got = ph.seasonal_profile(prices)
-    assert got["mean"].tolist() == pytest.approx(expected.tolist())
-    assert got["month"].tolist() == [9, 10, 11, 12, 1, 2, 3, 4, 5, 6, 7, 8]
-
-
 def test_small_prices_show_three_decimals():
     assert ph.fmt_price(0.332) == "$0.332" and ph.fmt_price(4.275) == "$4.28"
     assert ph.fmt_price(None) == "N/A"
-
-
-def test_events_are_read_per_crop_with_a_source(tmp_path):
-    f = tmp_path / "policy_events.csv"
-    f.write_text("crop,start,end,event_key,source_url\nwheat,2024-06-21,2024-10-15,import_stop,https://x\n"
-                 "sunflower,2022-02-24,,war_start,https://y\nwheat,2025-01-01,,no_source,\n", encoding="utf-8")
-    events = ph.events_for("wheat", f)
-    assert [(e.key, e.start, e.end, e.url) for e in events] == [
-        ("import_stop", "2024-06-21", "2024-10-15", "https://x")]
-    assert ph.events_for("sunflower", f)[0].end is None
-    assert ph.events_for("wheat", tmp_path / "missing.csv") == []
 
 
 @pytest.mark.parametrize("slug", NEW)

@@ -1,0 +1,30 @@
+slug: olive-oil
+name: Olive oil
+order: 3
+country: Turkey
+group: oils
+season_start: 11
+gaps_before: "2014-07"
+exchanges: [Edremit, Aydın]
+sections: [overview, dashboard, analyses, explorer]
+analyses: [seasonality, trade, spain, two-year-cycle, export-limits, unusual-months, outlook]
+range_currencies: []
+local_currency: {label: TL, column: try_kg}
+photo:
+  author: Ahmet Ali Arslan
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0/
+  page: https://commons.wikimedia.org/wiki/File:Olives_Of_Cunda.jpg
+  change: photo_cropped
+outlook: {export: olive_oil, clue: clue_cycle}
+fetch:
+  tobb:
+    extra_virgin: {group: 6, codes: [603]}
+    crude: {group: 6, codes: [501]}
+    edible: {group: 6, codes: [502]}
+  trade: {codes: ["1509"]}
+  world:
+    jaen_ev: {source: ec_olive, id: "Jaén (ES616)|Extra virgin olive oil (up to 0.8%)", currency: EUR}
+    imf_olive: {source: imf, id: POLVOIL, per_kg: 1000}
+  ranks:
+    olive_oil_exporter: {flow: X, codes: ["1509"]}

@@ -87,25 +87,6 @@ stamp:
   stale_from_some_unavailable: "Data as of {month} · refreshed weekly (some sources from {oldest}, some unavailable)"
   stale_unavailable: "Data as of {month} · refreshed weekly (some sources unavailable)"
 
-crop:
-  hazelnut:
-    name: "Hazelnut"
-    country: "Turkey"
-    # The local currency's label in the overview's price tile ("Price, TL").
-    local_name: "TL"
-  wheat:
-    name: "Wheat + flour"
-    country: "Turkey"
-    local_name: "TL"
-  olive-oil:
-    name: "Olive oil"
-    country: "Turkey"
-    local_name: "TL"
-  sunflower:
-    name: "Sunflower"
-    country: "Turkey"
-    local_name: "TL"
-
 # Each crop's own navigation bar, under the site's top bar.
 crop_nav:
   overview: "Overview"
@@ -171,11 +152,6 @@ catalogue:
     th: "{n}th"
   role:
     producer: "{rank} producer, {year}"
-    flour_exporter: "{rank} flour exporter, {year}"
-    wheat_importer: "{rank} wheat importer, {year}"
-    olive_oil_exporter: "{rank} olive oil exporter, {year}"
-    oil_importer: "{rank} sunflower oil importer, {year}"
-    oil_exporter: "{rank} sunflower oil exporter, {year}"
   buyer: "{name} ({share})"
   production: "{tonnes} t ({year})"
   production_estimate: "{tonnes} t ({year}, estimate)"
@@ -583,252 +559,6 @@ workbook:
   no_data: "no data"
   sources_url: "URL"
 
-# --- Hazelnut -----------------------------------------------------------------------------
-hazelnut:
-  # The workbook's Product values (UN Comtrade's product codes). English keeps the codes
-  # its workbook has always shown.
-  product:
-    in_shell: "in_shell"
-    shelled: "shelled"
-  sheet:
-    prices:
-      name: "Prices"
-      note: "Monthly Giresun price, USD/kg and TL/kg"
-    ordu:
-      name: "Ordu"
-      note: "Monthly Ordu exchange price"
-    exports:
-      name: "Exports"
-      note: "Monthly exports by destination"
-    top:
-      name: "Top destinations"
-      note: "Largest export destinations"
-    crop:
-      name: "Crop"
-      note: "The Giresun exchange's crop estimate by year, and the season average price"
-    range:
-      name: "Forecast range"
-      note: "Empirical price range by horizon, in USD/kg"
-  column:
-    month: "Month"
-    season: "Season"
-    usd_kg: "USD/kg"
-    try_kg: "TL/kg"
-    usd_try: "TL per USD"
-    trade_days: "Trading days"
-    product: "Product"
-    partner: "Destination"
-    net_kg: "Net weight (kg)"
-    fob_usd: "FOB value (USD)"
-    share: "Share of exports"
-    year: "Year"
-    giresun_estimate_t: "Giresun estimate (t)"
-    giresun_registered_t: "Giresun registered (t)"
-    national_estimate_t: "National estimate (t)"
-    season_avg_usd: "Season average (USD/kg)"
-    horizon: "Horizon (months)"
-    target_month: "Target month"
-    q05: "5th percentile (USD/kg)"
-    q10: "10th percentile (USD/kg)"
-    q50: "Median (USD/kg)"
-    q90: "90th percentile (USD/kg)"
-    q95: "95th percentile (USD/kg)"
-    from_month: "Forecast from month"
-    from_usd: "Price at forecast origin (USD/kg)"
-  source:
-    comtrade:
-      name: "UN Comtrade"
-      what: "Monthly export volumes and values by destination (HS 080221, 080222)"
-      terms: "Credit the source; see provider terms"
-    faostat:
-      name: "FAOSTAT"
-      what: "Annual national production statistics"
-      terms: "CC BY 4.0"
-    tobb:
-      name: "TOBB"
-      what: "Commodity exchange price records (TOBB exchange price query)"
-      terms: "Credit the source; see provider terms"
-    giresun:
-      name: "Giresun Commodity Exchange"
-      what: "Monthly prices, crop estimates and trade volumes"
-      terms: "Credit the source; see provider terms"
-    ordu:
-      name: "Ordu Commodity Exchange"
-      what: "Daily prices, published by the exchange as a public Google Sheet"
-      terms: "Credit the source; see provider terms"
-    open_meteo:
-      name: "Open-Meteo"
-      what: "Historical daily weather (frost days)"
-      terms: "CC BY 4.0"
-    ecb:
-      name: "ECB"
-      what: "Daily euro foreign-exchange reference rates"
-      terms: "Free reuse with the source acknowledged"
-    oecd:
-      name: "OECD"
-      what: "Consumer price index"
-      terms: "CC BY 4.0"
-  # Labels the hazelnut analysis pages pass to their charts (legends, axis titles).
-  chart:
-    frost_days: "Frost days"
-    shelled_exports: "Shelled exports"
-    giresun_in_shell: "Giresun in-shell"
-    calm_months: "Calm months"
-    lira_crises: "Lira crises"
-  # The hazelnut dashboard's price panel: its title, and the shocks its subtitle names
-  # (keyed by the first year of a SHOCK_PERIODS entry).
-  dashboard:
-    price_title: "Giresun in-shell price"
-    shock:
-      y2014: "the 2014 frost"
-      y2025: "the 2025 short crop"
-    # Why each shaded period's price jumped; the source links are in dashboard.qmd.
-    why:
-      y2005:
-        text: "Most of the rise came before the shaded year. Two poor harvests in a row pushed prices up, and speculators added to it."
-        source: "Confectionery News, August 2005"
-      y2014:
-        text: "A spring frost destroyed flower buds. An executive at the trading company Olam said the expected crop had fallen from 800,000 to 520,000 tonnes."
-        source: "PBS News, August 2014"
-      y2025:
-        text: "An April frost cut the expected harvest, and prices began rising before it started."
-        source: "Daily Sabah, August 2025"
-  timing_note: "A harvest's crop estimate is used only from August of that year, when it is normally out; moving every estimate a month later changed the error ratios by at most 0.03, so the rule shows no sign of a leak."
-  # The hazelnut analysis pages' own prose (site/hazelnut/analyses/*.qmd). Each page's
-  # key is its slug with "_" for "-"; title and summary are its card on the analyses list.
-  # Fields in {} are filled by the page; {fob}, {skill}, {pinball}, {mape}, {dm} and
-  # {csv} are links.
-  analyses:
-    seasonality:
-      title: "Seasonality"
-      summary: "Does the price follow the harvest calendar? A little, and less than you might think."
-      h1: "Does the price follow the harvest calendar?"
-      found: "The price does follow the season, but only just. Averaged over {seasons} seasons it is lowest in {low_month} ({low} from the season's mean) and highest in {high_month} ({high}). One season's own ups and downs are far bigger: in a typical month the middle half of seasons spans {spread} points, so the calendar alone is a weak guide to next month's price."
-      found_fallback: "The price follows the harvest calendar only weakly; the chart below shows the average month against its season's mean."
-      panel_title: "Average price by month of the season"
-      panel_fallback: "Each month's price as a change from its season's mean."
-      foot: "Giresun exchange monthly average, USD per kg. Seasons run September to August; only complete seasons are counted. Bars: the average across seasons; whiskers: the middle half of seasons."
-      local_note: "In {local} the averages run from {low} to {high}, because the currency's slide lifts prices through every season."
-    exports:
-      title: "Exports"
-      summary: "Where the shelled nuts go, how that has shifted, and what a kilo of kernels earns."
-      h1: "Where the hazelnuts go"
-      found_top: "{who} took {share} of shelled export volume in {year}."
-      found_lead: "{lead}'s share has gone from {lead_first} in {first} to {lead_last}."
-      found_lead_second: "{lead}'s share has gone from {lead_first} in {first} to {lead_last}, while {second}'s went from {second_first} to {second_last}."
-      found_ratio: "A kilo of shelled nuts has sold abroad for about {ratio} times the exchange's in-shell price, roughly the two kilos of nuts in shell it takes to make one."
-      found_fallback: "Export destinations and unit values, from UN Comtrade."
-      destinations_title: "Destinations over time"
-      destinations_fallback: "Each destination's share of shelled export volume, by year."
-      share_what: "shelled export volume"
-      destinations_foot: "Share of shelled export volume (net weight) by calendar year, for the {n} largest destinations of {year}; complete years only, the rest went elsewhere. Source: UN Comtrade."
-      unit_value_title: "What a kilo of kernels earns"
-      unit_value_fallback: "Export value per kilo against the exchange price."
-      ratio_a: "A kilo of shelled exports"
-      ratio_b: "the exchange's in-shell price"
-      unit_value_foot: "Shelled exports: {fob} value divided by net weight, all destinations (UN Comtrade). Giresun in-shell: the exchange's monthly average. Shelling roughly halves the weight, which accounts for most of the gap; in-shell exports are too small to compare."
-    crop_and_frost:
-      title: "Crop and frost"
-      summary: "Bigger crops, lower prices, and how much a count of spring frost days explains."
-      h1: "Bigger crop, lower price? And what frost does"
-      found_frost_years: "Two frost years carry much of that: {note}"
-      found_frost_count: "A plain count of spring frost days says less: {note}"
-      found_fallback: "Crop size against price, and spring frost against crop size."
-      crop_title: "Crop size against the season's price"
-      frost_years_note: "The {first} and {second} frost years carry much of this link: {note}"
-      frost_title: "Spring frost days against the crop"
-      frost_fallback: "March-April frost days against the crop estimate."
-      frost_caveat: "A count of cold days does not say how hard or when the frost hit; one bad night at flowering can do the damage."
-      frost_days_note: "Frost days: March-April days below 0 °C, averaged over the growing-area weather points (Open-Meteo)."
-      left_out: "{note} It is left out here."
-    exchanges:
-      title: "Giresun and Ordu"
-      summary: "Two exchanges, one market: how far apart their prices run."
-      h1: "Two exchanges, one market: {ref} against {other}"
-      found: "{other}'s price has run below {ref}'s in most months: a median {pct} lower over {n} months, and higher in only {higher}. Over the years the two lines rise and fall together, so either exchange tells the same story about the market, at a different level."
-      found_fallback: "The {ref} and {other} exchanges' prices, side by side."
-      both_title: "{ref} and {other} prices"
-      both_fallback: "Monthly prices on the two exchanges."
-      both_foot: "USD per kg, in-shell. {ref}: the exchange's monthly average. {other}: the monthly average of the exchange's daily price sheet, converted at {ref}'s monthly rate, so it has no USD value past {ref}'s latest month. The gap is measured in {local}, which both exchanges quote."
-      gap_title: "How far {other} sits from {ref}"
-      gap_fallback: "{other}'s price as a change from {ref}'s."
-      gap_foot: "{other}'s monthly price divided by {ref}'s, minus one, in {local}. {other}'s sheet agrees closely with TOBB's {other} Levant series on the days both report a price. {ref}-quality nuts usually fetch a premium over Levant, which may explain much of the gap."
-    forecasting:
-      title: "Forecasting"
-      summary: "Every method we tried against \"the price stays where it is\", and an honest range."
-      h1: "Can anything beat \"the price stays where it is\"?"
-      found_none_beat: "Nothing we tried beat naive, the forecast that next month's price is this month's, at 1, 3 or 6 months ahead in the development period."
-      found_holdout_none: "On the holdout (scored once, never tuned on) no method beat it at every horizon."
-      found_shocks: "In supply shocks the errors grew {low} to {high} times, naive's included."
-      found_band: "What can honestly be offered is a range: the spread of past moves gave an 80% range that held {pct} of the time {horizon} months ahead."
-      found_fallback: "How the forecasting methods scored against naive."
-      ratio_head: "Error ÷ naive's"
-      dev_title: "Development period: error against naive"
-      dev_fallback: "Each method's error divided by naive's."
-      dev_caption: "Development-period error divided by naive's, by months ahead"
-      dev_foot: "Mean absolute error divided by naive's on the same forecasts; above 1 is worse. {count} monthly forecasts per horizon. Naive's own error: {errors} per kg at {horizons} months."
-      shocks_title: "Calm months against shock months"
-      shocks_fallback: "Error divided by naive's, in calm and shock months."
-      calm_head: "Calm months"
-      shock_head: "Shock months"
-      shocks_caption: "Error divided by naive's in calm and shock months, by months ahead"
-      shocks_foot: "Shock periods by target month: {years}. Each period is scored against naive on its own months. The season regression is left out of the error multiple above: its errors are already large in calm months."
-      f3_title: "{horizon} months ahead: forecasts against the price"
-      f3_fallback: "Naive and the closest challenger against the actual price."
-      f3_foot: "Development period, target months {first} to {last}, USD per kg. {other} is the method other than naive with the lowest {horizon}-month error. Both forecasts trail the turns. Shaded: supply shocks."
-      holdout_title: "Holdout: scored once, never tuned on"
-      holdout_fallback: "The final holdout, scored once."
-      holdout_caption: "Holdout error divided by naive's, scored once, never tuned on"
-      holdout_spike: "Many of these months fall in the 2025 price spike, so one or two big misses move every number: read it as a sanity check, not a new ranking."
-      check_title: "Crop estimates: national instead of Giresun, and a month later"
-      check_fallback: "Error divided by naive's with other crop inputs."
-      check_rule: "the August rule"
-      check_caption: "Error divided by naive's with the crop estimate on time and a month late"
-      check_row_head: "Method and crop input"
-      check_foot: "Development period. \"On time\" is the standard rule: a year's crop estimate is used from August of that year. \"A month late\" uses every estimate one month later (the 2018 Giresun estimate from November), to test that rule for a leak; the national rows use that late timing too, so they are not the report's main comparison. At the standard timing, the crop-estimate report found the national estimate worse than Giresun's at every method and horizon."
-      band_title: "The 80% range, {horizon} months ahead"
-      band_fallback: "The backtest's 80% range against the actual price."
-      band_foot: "{method}: the price {horizon} months earlier times the 10th and 90th percentiles of all earlier {horizon}-month moves. Development period, USD per kg; marked months fell outside the range."
-      ranges_title: "Range methods compared"
-      ranges_fallback: "Coverage, width and skill of each range method."
-      held80_head: "80% range held"
-      held90_head: "90% range held"
-      width_head: "80% range width"
-      skill_head: "Skill"
-      ranges_caption: "Range forecasts: coverage, width and skill by months ahead"
-      skill_link: "Skill"
-      pinball_link: "pinball loss"
-      ranges_foot: "Held: share of months the actual price fell inside the range. Width: the average 80% range, USD per kg. {skill}: 1 minus the method's {pinball} (averaged over five quantiles) divided by the first row's; above 0 would beat it. Development period."
-      lira_split_title: "Last USD price × the lira's depreciation trend"
-      lira_split_fallback: "Error divided by TL naive's, crisis and calm months."
-      lira_split_foot: "{mape} divided by TL naive's, development period (36-month trend). Lira crises: {periods}. This is the lira's own depreciation trend, in the 2018-24 crisis years, suggestive (6 variants tried); it is no hazelnut-market signal."
-      lira_title: "TL forecasts against TL naive"
-      lira_fallback: "Error divided by TL naive's, all months."
-      # lira.tail_* {trend} and {caveat}.
-      lira_trend_words: "the depreciation-trend forecasts"
-      lira_caveat: "suggestive ({n} variants tried)"
-      mape_head: "MAPE ÷ naive's"
-      mae_head: "MAE ÷ naive's"
-      lira_caption: "TL forecasts: error divided by TL naive's, all months"
-      dm_link: "Diebold-Mariano test"
-      lira_foot: "Development period, all months. MAPE is the fair measure here; MAE is dominated by the high-inflation years. {dm} on |log error| against TL naive, all months: {p_note} Six FX variants were tried, so treat p = 0.01 as suggestive, not conclusive; p-values for the calm or crisis months alone would be approximate (their months are not consecutive) and are not shown. The sixth variant, spot plus 12-month drift, is in {csv}."
-      # The lira methods whose p-values the foot gives (lira.p_part {name}).
-      lira_trend:
-        composed_fx_drift_36: "FX drift, 36 m"
-        composed_fx_infl: "inflation rule"
-      # The rows of the lira table.
-      lira_method:
-        naive: "TL naive"
-        try_drift_36: "TL drift, 36 m"
-        try_drift_12: "TL drift, 12 m"
-        composed_fx_drift_36: "USD naive × FX drift, 36 m"
-        composed_fx_drift_12: "USD naive × FX drift, 12 m"
-        composed_fx_infl: "USD naive × inflation gap"
-        composed_fx_spot: "USD naive × FX spot"
-        composed_fx_spot_drift_36: "USD naive × spot + drift, 36 m"
-        try_sarima: "SARIMA on TL"
-        try_lightgbm: "LightGBM on TL"
-
 # --- Countries ---------------------------------------------------------------------------
 # Export destinations as UN Comtrade names them, keyed by i18n.country_key (the name
 # folded to ASCII, lower case, runs of other characters as "_"). i18n.country_name
@@ -1178,16 +908,6 @@ core:
     ours: "This outlook"
     last_year: "Repeating last year"
     months_ahead: "Months ahead"
-    product:
-      hazelnut: "Hazelnut"
-      flour: "Flour"
-      olive_oil: "Olive oil"
-      oil: "Sunflower oil"
-    harvest:
-      hazelnut: "Hazelnuts"
-      wheat: "Wheat"
-      olive-oil: "Olives"
-      sunflower: "Sunflower seed"
   effect:
     title_export: "{product} exports without the event"
     title_import: "{product} imports without the event"
@@ -1201,12 +921,6 @@ core:
     clear_never: "None of {n} ordinary periods had a gap this large, so normal swings are an unlikely explanation."
     unclear: "But {share} of ordinary periods had a gap at least this large, so the data cannot tell it apart from normal swings."
     foot: "The dotted line is what the months before the event pointed to. This is an estimate, not proof: other things changed at the same time."
-    product:
-      wheat: "Wheat"
-      flour: "Flour"
-      olive_oil: "Olive oil"
-      oil: "Sunflower oil"
-      seed: "Sunflower seed"
   explorer_lede: "Monthly exchange prices. Whatever you filter is what you download. The full workbook, with trade, production and world prices, is on the {link} page."
   downloads_link: "Downloads"
 
@@ -1263,13 +977,6 @@ data_made:
     dropped: "Dropped"
     dropped_share: "Dropped, by weight"
     months_missing: "Empty months"
-  product:
-    bread: "Bread wheat"
-    durum: "Durum wheat"
-    extra_virgin: "Extra virgin olive oil"
-    edible: "Edible olive oil"
-    crude: "Crude olive oil"
-    oilseed: "Oilseed sunflower"
 
 # Their workbook, data explorer and sources.
 crop_data:
@@ -1330,20 +1037,6 @@ crop_data:
   flow:
     export: "export"
     import: "import"
-  product:
-    wheat: "wheat"
-    flour: "flour"
-    olive_oil: "olive oil"
-    seed: "sunflower seed"
-    oil: "sunflower oil"
-  series:
-    russia_fob: "Russian wheat (export price)"
-    flour_retail_tr: "Flour in Turkish shops"
-    jaen_ev: "Spanish extra virgin (Jaén)"
-    imf_olive: "World olive oil price (IMF)"
-    eu_seed: "EU sunflower seed (import price)"
-    nwe_oil: "Sunflower oil, north-west Europe (export price)"
-    oil_retail_tr: "Sunflower oil in Turkish shops"
   source:
     tobb:
       name: "TOBB exchanges"
@@ -1386,170 +1079,6 @@ crop_data:
       what: "Daily exchange rates"
       terms: "Free reuse with credit"
 
-# Dated events with a source (data/manual/policy_events.csv).
+# Dated events with a source (events.csv).
 event:
-  bulk_export_ban: "Bulk exports stopped"
-  bulk_export_ban_extended: "Stop extended"
-  bulk_export_levy_lifted: "Export levy lifted"
-  processing_import_suspension: "Imports for flour exports stopped"
-  domestic_share_85_percent: "85% Turkish wheat required"
-  domestic_share_75_percent: "75% Turkish wheat required"
   war_start: "Russia invades Ukraine"
-  sunflower_oil_export_ban: "Oil exports banned"
-  crude_oil_import_duty_zero: "Crude oil duty set at 0%"
-  crude_oil_import_duty_raised_to_10_percent: "Crude oil duty raised to 10%"
-  seed_import_duty_set_to_5_percent: "Seed duty set at 5%"
-
-wheat:
-  analyses:
-    import_stop:
-      title: "The import stop"
-      summary: "What happened when wheat imports for flour were stopped in 2024?"
-      h1: "What did the 2024 import stop change?"
-      limits: "Turkey stopped wheat imports for processing in June 2024 and allowed part of them again from October, so the year after the stop includes both. The harvest and world prices also changed."
-    price_gap:
-      title: "Turkey vs the Black Sea"
-      summary: "How much more does wheat cost in Turkey, and when did that change?"
-      h1: "How much more does wheat cost in Turkey?"
-      found_more: "In {month} bread wheat cost {gap} more in Turkey than Russian wheat at the port. Taking whole years, the Turkish price ranged from {low} in {low_year} to {high} in {high_year}."
-      found_less: "In {month} bread wheat cost {gap} less in Turkey than Russian wheat at the port. Taking whole years, the Turkish price ranged from {low} in {low_year} to {high} in {high_year}."
-      price_title: "The two prices"
-      price_sub: "Bread wheat at the Turkish exchanges and Russian wheat for export."
-      ratio_title: "The Turkish price as a multiple of the Russian one"
-      ratio_sub: "At 1× both cost the same in US dollars."
-      limits: "The Russian price is at the port, before freight, import duty and trade costs, so some gap is normal. The dates show when rules changed, not that a rule moved the price."
-    grain_to_flour:
-      title: "Imported wheat, exported flour"
-      summary: "How does Turkey import wheat and lead the world in flour?"
-      h1: "How much of the imported wheat leaves again as flour?"
-      found: "In {year} Turkey imported {imported} t of wheat and exported flour that takes about {equivalent} t of wheat to make: {share} of the imported weight."
-      flow_title: "Wheat in, flour out"
-      flow_sub: "Yearly weight. Flour is counted as the wheat needed to make it (1.33 kg of wheat per kg of flour)."
-      wheat_name: "Wheat imported"
-      flour_name: "Flour exported, as wheat"
-      value_title: "What a kilogram is worth"
-      value_sub: "Yearly trade value divided by weight, in US dollars."
-      wheat_value: "Wheat, import"
-      flour_value: "Flour, export"
-      limits: "Flour can also be made from Turkish wheat; trade data cannot tell which wheat went into it. Years in which part of the import weight was not reported are left empty."
-    rain:
-      title: "Rain and the harvest"
-      summary: "How much of a good or bad harvest is October to May rain?"
-      h1: "How much of the harvest is rain?"
-      found: "About {part} of the ups and downs of the wheat yield go together with the rain from October to May (correlation {r} over {n} harvests)."
-      found_not: "Wetter seasons have not come with better wheat yields (correlation {r} over {n} harvests)."
-      panel_title: "Rain against yield"
-      panel_sub: "Each dot is one harvest. The yield is shown as its distance from the long-run trend; the best and worst years are named."
-      x: "Rain, October to May"
-      y: "Yield against its trend"
-      limits: "Rain is the average of six points in the wheat areas, not every field. Frost, heat, seed and fertiliser also matter, and moving together does not prove a cause."
-  overview:
-    h1: "Turkey buys wheat and sells flour."
-    h1_em: "This is the market in between."
-    lede: "Bread wheat prices from the Turkish exchanges since 2005, set beside the Russian export price, the trade in wheat and flour, the harvest and the rain."
-    analyses_text: "The gap to the Black Sea price, wheat into flour, rain and the harvest."
-    photo_alt: "Ripe golden wheat field under a cloudy blue sky in Suşehri, Sivas Province, Turkey"
-    photo_caption: "Wheat field, Suşehri, Sivas."
-    exchanges: "Turkish exchanges"
-    world: "the Russian export price"
-
-"olive-oil":
-  production_break: "Figures from {year} on come from the International Olive Council, which counts higher than FAOSTAT, the source for earlier years (for 2022: 451,000 t against 302,400 t). They cannot be compared directly with earlier years."
-  analyses:
-    spain:
-      title: "Turkey vs Spain"
-      summary: "Is Turkish extra virgin cheaper than Spain's?"
-      h1: "Is Turkish extra virgin cheaper than Spain's?"
-      found_dearer: "Not in {month}: it was {gap} dearer in euros. Over {n} months it was dearer {share} of the time, and the middle month's gap was {median}."
-      found_cheaper: "Yes in {month}: it was {gap} cheaper in euros. Over {n} months, though, it was dearer {share} of the time, and the middle month's gap was {median}."
-      price_title: "The two prices, in euros"
-      price_sub: "Extra virgin at the Aegean exchanges and in Jaén, Spain's largest olive oil region."
-      tr: "Turkey"
-      es: "Spain (Jaén)"
-      gap_title: "The gap"
-      gap_sub: "Above zero, Turkey is dearer."
-      limits: "The Turkish exchanges trade small amounts, so single months can be uneven. Oils of the same grade still differ in taste and packing, and transport is not included."
-    two_year_cycle:
-      title: "The two-year cycle"
-      summary: "How strong is the swing between good and bad years, and does the price follow?"
-      h1: "Does a bad olive year follow a good one?"
-      found_cycle: "Yes: a rise in the harvest is usually followed by a fall, and a fall by a rise (correlation {r} between one year's change and the next)."
-      found_no_cycle: "Not reliably: one year's change says little about the next (correlation {r})."
-      price_strong: "The price usually moves the other way (correlation {r} over {n} seasons)."
-      price_loose: "The price loosely moves the other way (correlation {r} over {n} seasons)."
-      price_none: "The price does not follow it clearly (correlation {r} over {n} seasons)."
-      harvest_title: "Turkey's olive harvest"
-      harvest_sub: "All olives, for oil and for the table, in tonnes."
-      harvest_name: "Olives"
-      price_title: "Harvest change against price change"
-      price_sub: "Each dot is one season against the season before. The newest is named."
-      x: "Change in the harvest"
-      y: "Change in the price"
-      limits: "The harvest counts table olives too. Turkish prices also follow Spain and the lira, so a harvest alone does not set them."
-    export_limits:
-      title: "The export limits"
-      summary: "What happened when bulk exports were stopped in 2023?"
-      h1: "What happened when bulk exports were stopped?"
-      found: "In the 12 months from {month} Turkey exported {after} t of olive oil, against {before} t in the 12 months before ({change}). The average gap to Spain's price went from {gap_before} to {gap_after}."
-      export_title: "Olive oil exports by month"
-      export_sub: "All olive oil, bulk and bottled, in tonnes."
-      gap_title: "Turkey's price against Spain's"
-      gap_sub: "Below zero, Turkey is cheaper."
-      limits: "The 2023 harvest was also a small one, and trade figures here do not separate bulk from bottled oil. So the change cannot be put down to the limits alone."
-  overview:
-    h1: "A big harvest one year, a small one the next."
-    h1_em: "This is Turkey's olive oil market."
-    lede: "Extra virgin prices from the Aegean exchanges since 2005, set beside Spain's price, the exports, the harvest and the export limits."
-    analyses_text: "Turkey against Spain, the two-year harvest cycle, the export limits."
-    photo_alt: "Olive trees on a green hillside above the sea on Cunda Island, Ayvalık, Turkey"
-    photo_caption: "Olive trees, Cunda, Ayvalık."
-    exchanges: "Aegean exchanges"
-    world: "the Spanish price (Jaén)"
-
-sunflower:
-  analyses:
-    europe:
-      title: "Turkey vs Europe"
-      summary: "Does the Turkish seed price follow Europe's?"
-      h1: "Does the Turkish price follow Europe's?"
-      found_strong: "Yes: from month to month the two prices move together closely (correlation {r} over {n} months). The middle month's Turkish price was {median} times Europe's."
-      found_loose: "Loosely: the levels stay close, but from month to month the two prices only partly move together (correlation {r} over {n} months). The middle month's Turkish price was {median} times Europe's."
-      found_none: "Not from month to month: the changes show no clear link (correlation {r} over {n} months). The middle month's Turkish price was {median} times Europe's."
-      price_title: "The two prices"
-      price_sub: "Sunflower seed at the Turkish exchanges and imported into the EU."
-      ratio_title: "The Turkish price as a multiple of Europe's"
-      ratio_sub: "At 1× both cost the same in US dollars."
-      limits: "There are few Turkish trades between April and July, so those months are often empty. Import duty is not included in the comparison."
-    oil_in_oil_out:
-      title: "Oil in, oil out"
-      summary: "How much sunflower oil does Turkey buy, and how much does it sell on?"
-      h1: "How much oil comes in, and how much goes out?"
-      found: "In {year} exports equalled {ratio} of imports: {exported} t of sunflower oil sold abroad, {imported} t bought. Over the latest 12 months of data, the largest supplier: {supplier}; the largest buyer: {buyer}."
-      flow_title: "Bought and sold by year"
-      flow_sub: "Sunflower oil in tonnes, crude and refined together."
-      in_name: "Imported"
-      out_name: "Exported"
-      from_title: "Where it comes from"
-      to_title: "Where it goes"
-      limits: "Trade data counts weights, it does not follow the oil. Exported oil can also be pressed in Turkey, from Turkish or imported seed. The codes include a little safflower oil."
-    war_shock:
-      title: "The 2022 war shock"
-      summary: "What happened to prices and suppliers after February 2022?"
-      h1: "What happened after Russia invaded Ukraine?"
-      found: "The Turkish seed price rose {rise}, from {base} per kg in {base_month} to {peak} in {peak_month}. By {back_month} it was back at or below where it started."
-      found_not_back: "The Turkish seed price rose {rise}, from {base} per kg in {base_month} to {peak} in {peak_month}, and has not been back to that level since."
-      price_title: "The price since 2020"
-      price_sub: "Sunflower seed at the Turkish exchanges and imported into the EU."
-      oil_title: "Who supplied the oil"
-      seed_title: "Who supplied the seed"
-      share_sub: "Share of each quarter's import weight, for the five largest suppliers since 2020. The largest is in amber."
-      limits: "World prices were already rising before February 2022, and duties changed in the same months. The charts show what happened together, not how much each one did."
-  overview:
-    h1: "Seed from Thrace, oil from across the Black Sea."
-    h1_em: "This is where they meet."
-    lede: "Sunflower seed prices from the Turkish exchanges since 2005, set beside Europe's price, the trade in seed and oil, and the harvest."
-    analyses_text: "Turkey against Europe, oil in and oil out, the 2022 war shock."
-    photo_alt: "Sunflower field in bloom under a blue sky in Bafra, Turkey, with bees on the nearest flower"
-    photo_caption: "Sunflower field, Bafra, Samsun."
-    exchanges: "Turkish exchanges"
-    world: "the EU import price"

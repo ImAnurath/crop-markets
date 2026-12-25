@@ -158,7 +158,7 @@ def giresun_tables() -> None:
 
 def comtrade_monthly() -> None:
     names = comtrade.partner_names(store.STORE / "comtrade" / "partners.csv")
-    save(comtrade.hazelnut_monthly(store.read("comtrade", "hazelnut"), names), "comtrade_monthly")
+    save(comtrade.hazelnut_monthly(comtrade.read_corrected("hazelnut"), names), "comtrade_monthly")
 
 
 def faostat_tables() -> None:

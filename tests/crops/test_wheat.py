@@ -2,9 +2,11 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from hazelnut.crops.wheat import analyses as own
+from hazelnut.crops.wheat import data as wheat_data
 from hazelnut.forecast.dataset import DATA_DIR
 from hazelnut.ingest import store
-from hazelnut.site import wheat_data
+from hazelnut.site import i18n
 
 PLACES = ("konya", "polatli", "eskisehir", "sanliurfa", "edirne", "corum")
 PARTNERS = pd.DataFrame({"partner": [0, 643], "name": ["World", "Russian Federation"]})
@@ -94,6 +96,7 @@ def test_weather_is_loaded_for_wheat(tmp_path):
     assert len(wheat_data.load_store("wheat", tmp_path)["weather"]) == 12
 
 
+@pytest.mark.committed_data
 def test_correlation_matches_research():
     path = DATA_DIR / "faostat_crops.csv"
     if not path.exists():
@@ -102,3 +105,43 @@ def test_correlation_matches_research():
     r = r[r["year"].between(2001, 2024)]
     assert len(r) == 24
     assert r["rain_mm"].corr(r["yield_vs_trend"]) == pytest.approx(0.63, abs=0.05)
+
+
+# --- what the analysis pages say ---
+
+def month_names(start, n):
+    return pd.period_range(start, periods=n, freq="M").astype(str)
+
+
+def test_price_gap_names_the_extreme_years():
+    premium = pd.DataFrame({"month": month_names("2020-01", 36), "ratio": [1.2] * 12 + [0.9] * 12 + [1.5] * 12})
+    text = own.price_gap_found(premium)
+    assert "December 2022" in text and "50% more" in text
+    assert "10% below in 2021" in text and "50% above in 2022" in text
+
+
+def test_price_gap_in_turkish_says_higher_and_lower(monkeypatch):
+    monkeypatch.setattr(i18n, "LANG", "tr")
+    premium = pd.DataFrame({"month": month_names("2020-01", 36), "ratio": [1.2] * 12 + [0.9] * 12 + [1.5] * 12})
+    text = own.price_gap_found(premium)
+    assert "2021 yılında %10 daha düşüktü, 2022 yılında %50 daha yüksekti." in text
+
+
+def test_grain_to_flour_uses_the_last_year_with_both_numbers():
+    milling = pd.DataFrame({"year": [2023, 2024], "wheat_import_t": [10e6, np.nan],
+                            "flour_wheat_equiv_t": [4e6, 5e6]})
+    text = own.grain_to_flour_found(milling)
+    assert "2023" in text and "40%" in text and "2024" not in text
+
+
+def test_rain_states_the_shared_part_of_the_variation():
+    d = pd.DataFrame({"year": range(2001, 2007), "rain_mm": [300, 320, 340, 360, 380, 400],
+                      "yield_vs_trend": [-.1, -.05, -.02, .02, .05, .1]})
+    text = own.rain_found(d)
+    r = d["rain_mm"].corr(d["yield_vs_trend"])
+    assert f"{r * r:.0%}" in text and "6 harvests" in text
+
+
+def test_every_provider_is_named():
+    names = " | ".join(row[0] for row in wheat_data.workbook_sources())
+    assert all(p in names for p in ("TOBB", "Comtrade", "FPMA", "FAOSTAT", "Open-Meteo", "Central Bank"))

@@ -12,11 +12,9 @@ from hazelnut.site import core_pages as cp
 from hazelnut.site import i18n
 from hazelnut.site import outlook as ol
 from hazelnut.site import page_helpers as ph
-from hazelnut.site.config import SITE_DIR
+from hazelnut.site.config import SITE_DIR, load_crops
 from hazelnut.site.i18n import fmt_pct, month_label, t
 
-EXPORT = {"hazelnut": "hazelnut", "wheat": "flour", "olive-oil": "olive_oil", "sunflower": "oil"}
-CLUE = {"hazelnut": "clue_frost", "wheat": "clue_rain", "olive-oil": "clue_cycle", "sunflower": "clue_past"}
 LISTED = 6  # unusual months in each list
 CLEAR = 0.05  # an effect is told apart when at most this share of ordinary gaps is as big
 HISTORY = 48  # real months drawn before the outlook
@@ -29,8 +27,14 @@ def table(slug: str, name: str, *columns: str) -> pd.DataFrame | None:
 
 def product(slug: str, start: bool = True) -> str:
     """The crop's main export; ``start`` is for the start of a sentence or title."""
-    name = t(f"{O}.product.{EXPORT[slug]}")
+    name = t(f"{O}.product.{load_crops()[slug].outlook.export}")
     return name if start else name.lower()
+
+
+def clue_key(slug: str) -> str:
+    """The sentence on what the harvest estimate uses: the crop's own, else a shared one."""
+    clue = load_crops()[slug].outlook.clue
+    return own if i18n.has(own := f"{slug}.outlook.{clue}") else f"{O}.{clue}"
 
 
 def about(tonnes: float, digits_kept: int = 2) -> str:
@@ -102,7 +106,7 @@ def outlook_band(normal: pd.DataFrame, outlook: pd.DataFrame) -> pd.DataFrame:
 def harvest_text(slug: str, estimates: pd.DataFrame) -> str:
     score = ol.harvest_score(estimates)
     tested = t(f"{O}.harvest_test", years=score["years"], error=miss(score["error"]), simple=miss(score["simple_error"]))
-    clue = t(f"{O}.{CLUE[slug]}")
+    clue = t(clue_key(slug))
     if not score["passes"]:
         return " ".join([t(f"{O}.harvest_none"), clue, tested])
     last = estimates.iloc[-1]

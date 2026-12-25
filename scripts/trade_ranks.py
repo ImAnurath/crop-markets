@@ -1,7 +1,7 @@
 """Print Turkey's world rank as a trader (UN Comtrade, by value) and producer (FAOSTAT, by weight).
 
-The figures behind data/manual/turkey_roles.csv. Run by hand about once a year, then copy the
-rows that changed. Countries that do not report to Comtrade are missing from its ranking:
+The figures behind the crops' roles.csv. What is asked for is `ranks` in each crop.yml (trade) and the
+crop's `fao_item` (production). Run by hand about once a year, then copy the rows that changed. Countries that do not report to Comtrade are missing from its ranking:
 Russia has not reported since 2022, which matters for sunflower oil and wheat exports.
 
 Usage:
@@ -15,20 +15,14 @@ import time
 import pandas as pd
 import requests
 
+from hazelnut.crops import fetch_specs
 from hazelnut.ingest.comtrade import ROW_CAP, TURKEY
 from hazelnut.ingest.http import send_json
 from hazelnut.ingest.store import REPO_ROOT
+from hazelnut.site.crops import crop_module
 
 URL = "https://comtradeapi.un.org/public/v1/preview/C/A/HS"
-TRADE_ROLES = [  # crop, role, flow, HS codes
-    ("wheat", "flour_exporter", "X", ("1101",)),
-    ("wheat", "wheat_importer", "M", ("1001",)),
-    ("olive-oil", "olive_oil_exporter", "X", ("1509",)),
-    ("sunflower", "oil_exporter", "X", ("151211", "151219")),
-    ("sunflower", "oil_importer", "M", ("151211", "151219")),
-]
 FAO_TURKEY = 223
-FAO_ITEMS = {"wheat": "Wheat", "olive-oil": "Olive oil", "sunflower": "Sunflower seed"}
 
 
 def place(values: pd.Series, name) -> tuple[int, float]:
@@ -65,14 +59,17 @@ def main(argv: list[str]) -> int:
     session = requests.Session()
     session.headers["User-Agent"] = "crop-market-data/0.1 (research project)"
     print("crop,role,year,rank,share,reporters")
-    for crop, role, flow, codes in TRADE_ROLES:
+    specs = fetch_specs()
+    asked = [(slug, role, *rank) for slug, s in specs.items() for role, rank in s.ranks.items()]
+    for crop, role, flow, codes in asked:
         for year in years:
             values = by_reporter(fetch(session, codes, flow, year))
             if TURKEY in values:
                 rank, share = place(values, TURKEY)
                 print(f"{crop},{role},{year},{rank},{share:.4f},{len(values)}", flush=True)
     fao = pd.read_csv(REPO_ROOT / "data" / "interim" / "faostat_crops.csv")
-    for crop, item in FAO_ITEMS.items():
+    fao_specs = {slug: getattr(crop_module(slug), "SPEC", None) for slug in specs}  # hazelnut: none
+    for crop, item in [(slug, s.fao_item) for slug, s in fao_specs.items() if s]:
         rows = fao[(fao["item"] == item) & (fao["element"] == "Production")].dropna(subset=["value"])
         year = rows.loc[rows["area_code"] == FAO_TURKEY, "year"].max()
         values = rows[rows["year"] == year].set_index("area_code")["value"]

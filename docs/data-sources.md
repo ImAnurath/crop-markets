@@ -53,7 +53,7 @@ Added in December 2026. All of these were pulled and stored; `src/hazelnut/inges
 | European Commission olive oil prices | Weekly extra virgin price in Jaén, EUR | June 2010 to today | JSON, no key, at `api.tech.ec.europa.eu` (the old `ec.europa.eu` address only forwards there, seen 2026-12-26) |
 | IMF commodity prices | Monthly world olive oil price, USD | 1992 to today | SDMX API, no key |
 | FAOSTAT | Yearly production, area and yield by country: wheat, sunflower seed, olives, olive oil | 1961 to 2024 | Bulk zip download |
-| Turkey's agriculture ministry and TÜİK | Production in 2025 and 2026 | Yearly | Copied by hand into `data/manual/recent_production.csv` |
+| Turkey's agriculture ministry and TÜİK | Production in 2025 and 2026 | Yearly | Copied by hand into each crop's `production.csv` (`src/hazelnut/crops/`) |
 | International Olive Council | Olive oil production in 2024 and 2025 | Yearly | Copied by hand; its series is not the same as FAOSTAT's (451,000 t against 302,400 t for 2022) |
 | Open-Meteo archive | Daily rain at six points in the wheat areas | 2000 to today | Free API, no key |
 | European Central Bank | Daily exchange rates | 2005 to today | CSV, no key |
@@ -62,7 +62,7 @@ Known limits:
 - Flour and sunflower oil have almost no Turkish exchange price. They are shown as trade value divided by weight.
 - Turkey's wheat import weights are missing for some months of 2006-2009 and 2013. They stay empty.
 - Russia has not reported to Comtrade since 2022, so ranks of exporters leave it out.
-- `scripts/trade_ranks.py` prints the figures behind `data/manual/turkey_roles.csv`.
+- `scripts/trade_ranks.py` prints the figures behind each crop's `roles.csv`.
 
 ## Price sources for the next crops
 

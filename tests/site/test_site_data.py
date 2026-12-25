@@ -4,9 +4,9 @@ from datetime import datetime, timezone
 import pandas as pd
 import pytest
 
-from hazelnut.site import olive_oil_data
+from hazelnut.crops.hazelnut.data import BUILDERS, CORE_OUTPUTS, crop_by_year, prices_monthly
+from hazelnut.crops.olive_oil import data as olive_oil_data
 from hazelnut.site.config import CropConfig, LocalCurrency
-from hazelnut.site.hazelnut_data import BUILDERS, CORE_OUTPUTS, crop_by_year, prices_monthly
 from hazelnut.site.site_data import (
     SiteDataError,
     load_interim_tables,

@@ -286,7 +286,7 @@ def test_strip_and_meta_row_in_turkish(turkish):
 def test_sources_summary_and_exchanges_in_turkish(turkish):
     import importlib
 
-    from hazelnut.site import hazelnut_data
+    from hazelnut.crops.hazelnut import data as hazelnut_data
 
     # The crop module reads its words when it is imported; reload it in Turkish.
     sources = importlib.reload(hazelnut_data).workbook_sources()

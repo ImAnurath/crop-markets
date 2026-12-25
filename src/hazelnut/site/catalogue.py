@@ -106,7 +106,7 @@ def build_catalogue(crops: Mapping[str, CropConfig], data_dir: Path, fx: pd.Data
                     roles: pd.DataFrame | None) -> dict:
     """``{"crops": [...]}``: one entry per crop with prices, in the order of ``crops``.
 
-    ``fx`` is ``world.fx_monthly``; ``roles`` is data/manual/turkey_roles.csv."""
+    ``fx`` is ``world.fx_monthly``; ``roles`` is ``crops.table("roles")``."""
     entries = []
     for crop in crops.values():
         prices = _prices(crop, data_dir, fx)

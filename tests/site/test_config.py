@@ -1,8 +1,9 @@
 import pytest
 
-from hazelnut.site.config import LocalCurrency, load_crops
+from hazelnut.site.config import CropConfig, LocalCurrency, _crop, load_crops
 
-_LOCAL = "  local_currency: {label: TL, column: try_kg}\n"
+ENTRY = {"slug": "fig", "name": "Fig", "order": 10, "country": "Turkey", "exchanges": [], "sections": [],
+         "analyses": [], "range_currencies": [], "local_currency": {"label": "TL", "column": "try_kg"}}
 
 
 def test_load_crops_reads_hazelnut():
@@ -10,63 +11,39 @@ def test_load_crops_reads_hazelnut():
     assert crop.country == "Turkey"
     assert crop.range_currencies == ("usd",)
     assert crop.local_currency == LocalCurrency(label="TL", column="try_kg")
+    assert crop.order == 1 and crop.outlook.export == "hazelnut"
 
 
-def test_load_crops_rejects_missing_key(tmp_path):
-    p = tmp_path / "crops.yml"
-    p.write_text(
-        "hazelnut:\n  slug: hazelnut\n  name: Hazelnut\n  exchanges: []\n"
-        "  sections: []\n  analyses: []\n  range_currencies: []\n" + _LOCAL
-    )
-    with pytest.raises(ValueError, match="country"):
-        load_crops(p)
+def test_optional_settings_have_defaults():
+    crop = _crop("fig", ENTRY)
+    assert isinstance(crop, CropConfig) and (crop.max_lag_months, crop.gap_months) == (3, ())
+    assert crop.photo is None and crop.outlook is None
 
 
-def test_load_crops_rejects_slug_mismatch(tmp_path):
-    p = tmp_path / "crops.yml"
-    p.write_text(
-        "fig:\n  slug: hazelnut\n  name: Fig\n  country: Turkey\n  exchanges: []\n"
-        "  sections: []\n  analyses: []\n  range_currencies: []\n" + _LOCAL
-    )
-    with pytest.raises(ValueError, match="slug 'hazelnut' does not match"):
-        load_crops(p)
+@pytest.mark.parametrize("key", ["country", "name", "exchanges", "local_currency"])
+def test_a_missing_setting_names_the_crop_and_the_key(key):
+    with pytest.raises(ValueError, match=f"crop 'fig'.*{key}"):
+        _crop("fig", {k: v for k, v in ENTRY.items() if k != key})
 
 
-_BASE = (
-    "hazelnut:\n  slug: hazelnut\n  name: Hazelnut\n  country: Turkey\n  exchanges: []\n"
-    "  sections: []\n  analyses: []\n  range_currencies: []\n"
-)
-
-
-def test_load_crops_rejects_missing_local_currency(tmp_path):
-    p = tmp_path / "crops.yml"
-    p.write_text(_BASE)
+@pytest.mark.parametrize("value", ["TL", {"label": "TL"}, {"column": "try_kg"}, {"label": "TL", "column": 3},
+                                   {"label": "", "column": "try_kg"}])
+def test_a_malformed_local_currency_is_an_error(value):
     with pytest.raises(ValueError, match="local_currency"):
-        load_crops(p)
+        _crop("fig", ENTRY | {"local_currency": value})
 
 
-@pytest.mark.parametrize(
-    "value",
-    ["TL", "{label: TL}", "{column: try_kg}", "{label: TL, column: 3}", "{label: '', column: try_kg}"],
-)
-def test_load_crops_rejects_malformed_local_currency(tmp_path, value):
-    p = tmp_path / "crops.yml"
-    p.write_text(_BASE + f"  local_currency: {value}\n")
-    with pytest.raises(ValueError, match="local_currency"):
-        load_crops(p)
+@pytest.mark.parametrize("change", [{"photo": {"author": "A"}}, {"outlook": {"export": "fig", "clue": "x", "y": "z"}},
+                                    {"outlook": {"export": "fig", "clue": 3}}, {"group": "stones"},
+                                    {"season_start": 13}])
+def test_a_malformed_setting_is_an_error(change):
+    with pytest.raises(ValueError, match=f"crop 'fig'.*{next(iter(change))}"):
+        _crop("fig", ENTRY | change)
 
 
 def test_local_currency_mom_key_follows_the_column():
     assert LocalCurrency("TL", "try_kg").mom_key == "try_mom"
     assert LocalCurrency("Rs", "inr_kg").mom_key == "inr_mom"
-
-
-def test_new_crops_have_their_season_and_gap_rules():
-    crops = load_crops()
-    assert [c.season_start for c in crops.values()] == [9, 6, 11, 9]
-    assert [c.group for c in crops.values()] == ["nuts", "cereals", "oils", "oils"]
-    assert crops["sunflower"].gap_months == (4, 5, 6, 7) and crops["sunflower"].max_lag_months == 5
-    assert crops["olive-oil"].gaps_before == "2014-07" and crops["wheat"].gap_months == ()
 
 
 def test_crops_without_an_overview_page_are_not_listed_yet():

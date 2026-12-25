@@ -2,7 +2,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from hazelnut.site import olive_oil_data
+from hazelnut.crops.olive_oil import analyses as own
+from hazelnut.crops.olive_oil import data as olive_oil_data
+from hazelnut.site import core_pages as cp
+from hazelnut.site import i18n
 
 
 def build(name, tables):
@@ -81,3 +84,65 @@ def test_bearing_has_yearly_changes_and_the_season_price(tables):
 def test_cycle_is_measured_on_alternating_years(tables):
     tables["faostat_crops"] = olives({2000 + i: 20.0 if i % 2 else 10.0 for i in range(8)})
     assert olive_oil_data.cycle_correlation(build("bearing", tables)) < -0.9
+
+
+# --- what the analysis pages say ---
+
+def month_names(start, n):
+    return pd.period_range(start, periods=n, freq="M").astype(str)
+
+
+@pytest.mark.parametrize("last, word", [(0.236, "dearer"), (-0.2, "cheaper")])
+def test_spain_sentence_follows_the_sign(last, word):
+    gap = pd.DataFrame({"month": month_names("2024-01", 4), "gap_pct": [0.1, np.nan, -0.1, last]})
+    text = own.spain_found(gap)
+    assert f"{abs(last):.0%} {word}" in text and "3 months" in text
+
+
+def test_cycle_sentence_depends_on_the_strength():
+    even = pd.DataFrame({"year": range(2000, 2012), "olives_t": [10, 20] * 6, "season_avg_usd": [4.0, 3.0] * 6})
+    even["change_pct"] = even["olives_t"].pct_change()
+    assert "usually followed by" in own.cycle_found(even)
+    flat = even.assign(olives_t=range(10, 22))
+    flat["change_pct"] = [0.1, 0.1, -0.2, -0.2, 0.1, 0.1, -0.2, -0.2, 0.1, 0.1, -0.2, -0.2]
+    assert "usually followed by" not in own.cycle_found(flat)
+
+
+def test_export_limits_compare_twelve_months_each_side():
+    t = pd.DataFrame({"month": month_names("2022-08", 24), "export_t": [100.0] * 12 + [50.0] * 12,
+                      "gap_pct": [0.1] * 12 + [-0.3] * 12})
+    text = own.export_limits_found(t, "2023-08-01")
+    assert "600 t" in text and "1,200 t" in text and "−50%" in text and "+10%" in text and "−30%" in text
+    assert own.export_limits_found(t.iloc[:20], "2023-08-01") is None  # not twelve months yet
+
+
+def _made(ranks):
+    return pd.DataFrame({"year": range(2022, 2022 + len(ranks)), "rank": ranks})
+
+
+@pytest.mark.parametrize("lang, name", [("en", "International Olive Council"), ("tr", "Uluslararası Zeytin Konseyi")])
+def test_the_olive_oil_production_note_says_where_the_source_changes(monkeypatch, lang, name):
+    monkeypatch.setattr(i18n, "LANG", lang)
+    note = cp.production_foot("olive-oil", _made([3.0, 3.0, None, None]))
+    assert name in note and "2024" in note
+
+
+def test_the_production_note_is_silent_when_one_source_gives_every_year():
+    plain = cp.production_foot("wheat", _made([3.0, None]))
+    assert cp.production_foot("olive-oil", _made([3.0, 3.0])) == plain
+    assert "Olive" not in plain
+
+
+def test_production_note_holds_when_the_first_newer_figure_is_a_fall():
+    note = cp.production_foot("olive-oil", _made([3.0, 3.0, 3.0, None]))
+    assert "2025" in note and "jump" not in note
+
+
+def test_every_provider_is_named():
+    names = " | ".join(row[0] for row in olive_oil_data.workbook_sources())
+    expected = ("TOBB", "Comtrade", "European Commission", "IMF", "FAOSTAT", "Olive Council", "Central Bank")
+    assert all(p in names for p in expected)
+
+
+def test_early_months_may_have_no_price():
+    assert olive_oil_data.CROP.gaps_before == "2014-07" and olive_oil_data.CROP.season_start == 11

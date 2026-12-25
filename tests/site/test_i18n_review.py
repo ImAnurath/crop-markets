@@ -59,6 +59,8 @@ def test_key_groups_follow_the_prefix(review):
     assert review.key_group("hazelnut.column.usd_try") == "workbook"
     assert review.key_group("chart.window.y5") == "charts"
     assert review.key_group("something.new") == "shared"
+    assert review.key_group("wheat.analyses.price_gap.h1") == "wheat/analyses/price-gap"
+    assert review.key_group("wheat.page.name") == "wheat/index"
 
 
 def test_placeholders_are_marked_after_escaping(review):

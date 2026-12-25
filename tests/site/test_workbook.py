@@ -141,7 +141,7 @@ def test_english_workbook_is_unchanged(data_dir, tmp_path):
 @pytest.fixture
 def turkish_crop(turkish):
     """Turkish, with the crop module re-read in Turkish (it reads its words on import)."""
-    from hazelnut.site import hazelnut_data
+    from hazelnut.crops.hazelnut import data as hazelnut_data
 
     importlib.reload(hazelnut_data)
     yield
@@ -177,7 +177,7 @@ def test_turkish_workbook_has_turkish_headers_and_readme(turkish_crop, data_dir,
 
 
 def test_turkish_workbook_holds_the_same_rows_as_the_english_one(data_dir, tmp_path, turkish):
-    from hazelnut.site import hazelnut_data
+    from hazelnut.crops.hazelnut import data as hazelnut_data
 
     i18n.LANG = "en"
     en = load_workbook(build_workbook(data_dir, tmp_path / "en.xlsx", CROP, URL))
@@ -218,7 +218,7 @@ def test_turkish_workbook_translates_destinations_and_products(data_dir, tmp_pat
     # T7a: the Turkish workbook's Exports and Top destinations values are Turkish too:
     # destinations by i18n.country_name ("Other" by exports.other), products by the
     # crop's hazelnut.product.* labels. Checked row by row against the English build.
-    from hazelnut.site import hazelnut_data
+    from hazelnut.crops.hazelnut import data as hazelnut_data
 
     i18n.LANG = "en"
     en = load_workbook(build_workbook(data_dir, tmp_path / "en.xlsx", CROP, URL))

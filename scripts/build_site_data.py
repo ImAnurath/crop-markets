@@ -28,6 +28,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from hazelnut import crops
 from hazelnut.forecast.dataset import MANUAL_DIR
 from hazelnut.ingest.store import STORE
 from hazelnut.ingest.world import fx_monthly
@@ -109,11 +110,11 @@ def _write_held(held: list[str]) -> None:
 
 
 def build_catalogue_files(args) -> None:
-    """The catalogue of every published crop; without rates or roles those fields are empty."""
+    """The catalogue of every published crop; without rates or a role those fields are empty."""
     read = lambda path: pd.read_csv(path) if path.is_file() else None  # noqa: E731
     fx = read(args.interim / "fx_daily.csv")
     write_catalogue(live_crops(), args.out, None if fx is None else fx_monthly(fx),
-                    read(args.manual / "turkey_roles.csv"))
+                    crops.table("roles"))
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -129,12 +130,12 @@ def main(argv: list[str] | None = None) -> int:
                    help="override today's date (tests)")
     args = p.parse_args(argv)
 
-    crops = load_crops()
-    if args.crop and args.crop not in crops:
+    known = load_crops()
+    if args.crop and args.crop not in known:
         print(f"unknown crop: {args.crop}")
         return 1
     held, failed = [], False
-    for crop in [crops[args.crop]] if args.crop else crops.values():
+    for crop in [known[args.crop]] if args.crop else known.values():
         print(f"== {crop.slug}")
         rows, problems, notes = publish_if_good(crop, args, args.out / crop.slug)
         for name, st, as_of in rows:

@@ -6,6 +6,7 @@ description-tr: "Türkiye nasıl hem buğday ithal edip hem un ihracatında dün
 ---
 
 ```{python}
+from hazelnut.crops.wheat import analyses as own
 from hazelnut.site import analyses as an
 from hazelnut.site import charts
 from hazelnut.site import core_pages as cp
@@ -15,7 +16,7 @@ from hazelnut.site.i18n import t
 page = an.open_page("wheat", "grain-to-flour")
 w = page.words
 milling = page.table("milling_yearly", "year", "wheat_import_t", "flour_wheat_equiv_t", "wheat_usd_kg", "flour_usd_kg")
-page.head(None if milling is None else an.grain_to_flour_found(milling))
+page.head(None if milling is None else own.grain_to_flour_found(milling))
 ```
 
 ::: {.dash}

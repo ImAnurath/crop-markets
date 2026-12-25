@@ -1,7 +1,10 @@
 import pandas as pd
+import pytest
 
+from hazelnut.crops.hazelnut import data as hd
 from hazelnut.forecast import dataset
-from hazelnut.site import hazelnut_data as hd
+from hazelnut.site import page_helpers as ph
+from hazelnut.site.config import SITE_DIR
 from tests.site.conftest import MONTHS, PLANTED_FROST, usd_price
 
 
@@ -86,3 +89,15 @@ def test_crop_by_year_works_without_national_crop(tiny_tables):
     c = hd.crop_by_year(t)
     assert c["national_estimate_t"].isna().all()
     assert len(c) == 3
+
+
+def test_the_seasonal_profile_is_unchanged():
+    prices = pd.read_csv(SITE_DIR / "data" / "hazelnut" / "prices_monthly.csv")
+    df = prices[["month", "season", "usd_kg"]].dropna()
+    full = df.groupby("season")["usd_kg"].transform("count") == 12
+    df = df[full].sort_values("month")
+    dev = df["usd_kg"] / df.groupby("season")["usd_kg"].transform("mean") - 1
+    expected = dev.groupby(df.groupby("season").cumcount()).mean()
+    got = ph.seasonal_profile(prices)
+    assert got["mean"].tolist() == pytest.approx(expected.tolist())
+    assert got["month"].tolist() == [9, 10, 11, 12, 1, 2, 3, 4, 5, 6, 7, 8]

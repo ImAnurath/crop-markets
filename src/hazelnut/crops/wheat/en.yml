@@ -1,0 +1,100 @@
+crop:
+  wheat:
+    name: "Wheat + flour"
+    country: "Turkey"
+    local_name: "TL"
+
+catalogue:
+  role:
+    flour_exporter: "{rank} flour exporter, {year}"
+    wheat_importer: "{rank} wheat importer, {year}"
+
+# Shared pages of the crops fed from the store (site/_shared).
+core:
+  outlook:
+    product:
+      flour: "Flour"
+    harvest:
+      wheat: "Wheat"
+  effect:
+    product:
+      wheat: "Wheat"
+      flour: "Flour"
+
+# Methods page: how the data is made.
+data_made:
+  product:
+    bread: "Bread wheat"
+    durum: "Durum wheat"
+
+# Their workbook, data explorer and sources.
+crop_data:
+  product:
+    wheat: "wheat"
+    flour: "flour"
+  series:
+    russia_fob: "Russian wheat (export price)"
+    flour_retail_tr: "Flour in Turkish shops"
+
+# Dated events with a source (events.csv).
+event:
+  processing_import_suspension: "Imports for flour exports stopped"
+  domestic_share_85_percent: "85% Turkish wheat required"
+  domestic_share_75_percent: "75% Turkish wheat required"
+
+wheat:
+  # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
+  page:
+    name: "Wheat and flour"
+    thing: "wheat and flour"
+  analyses:
+    import_stop:
+      title: "The import stop"
+      summary: "What happened when wheat imports for flour were stopped in 2024?"
+      h1: "What did the 2024 import stop change?"
+      limits: "Turkey stopped wheat imports for processing in June 2024 and allowed part of them again from October, so the year after the stop includes both. The harvest and world prices also changed."
+    price_gap:
+      title: "Turkey vs the Black Sea"
+      summary: "How much more does wheat cost in Turkey, and when did that change?"
+      h1: "How much more does wheat cost in Turkey?"
+      found_more: "In {month} bread wheat cost {gap} more in Turkey than Russian wheat at the port. Taking whole years, the Turkish price ranged from {low} in {low_year} to {high} in {high_year}."
+      found_less: "In {month} bread wheat cost {gap} less in Turkey than Russian wheat at the port. Taking whole years, the Turkish price ranged from {low} in {low_year} to {high} in {high_year}."
+      price_title: "The two prices"
+      price_sub: "Bread wheat at the Turkish exchanges and Russian wheat for export."
+      ratio_title: "The Turkish price as a multiple of the Russian one"
+      ratio_sub: "At 1× both cost the same in US dollars."
+      limits: "The Russian price is at the port, before freight, import duty and trade costs, so some gap is normal. The dates show when rules changed, not that a rule moved the price."
+    grain_to_flour:
+      title: "Imported wheat, exported flour"
+      summary: "How does Turkey import wheat and lead the world in flour?"
+      h1: "How much of the imported wheat leaves again as flour?"
+      found: "In {year} Turkey imported {imported} t of wheat and exported flour that takes about {equivalent} t of wheat to make: {share} of the imported weight."
+      flow_title: "Wheat in, flour out"
+      flow_sub: "Yearly weight. Flour is counted as the wheat needed to make it (1.33 kg of wheat per kg of flour)."
+      wheat_name: "Wheat imported"
+      flour_name: "Flour exported, as wheat"
+      value_title: "What a kilogram is worth"
+      value_sub: "Yearly trade value divided by weight, in US dollars."
+      wheat_value: "Wheat, import"
+      flour_value: "Flour, export"
+      limits: "Flour can also be made from Turkish wheat; trade data cannot tell which wheat went into it. Years in which part of the import weight was not reported are left empty."
+    rain:
+      title: "Rain and the harvest"
+      summary: "How much of a good or bad harvest is October to May rain?"
+      h1: "How much of the harvest is rain?"
+      found: "About {part} of the ups and downs of the wheat yield go together with the rain from October to May (correlation {r} over {n} harvests)."
+      found_not: "Wetter seasons have not come with better wheat yields (correlation {r} over {n} harvests)."
+      panel_title: "Rain against yield"
+      panel_sub: "Each dot is one harvest. The yield is shown as its distance from the long-run trend; the best and worst years are named."
+      x: "Rain, October to May"
+      y: "Yield against its trend"
+      limits: "Rain is the average of six points in the wheat areas, not every field. Frost, heat, seed and fertiliser also matter, and moving together does not prove a cause."
+  overview:
+    h1: "Turkey buys wheat and sells flour."
+    h1_em: "This is the market in between."
+    lede: "Bread wheat prices from the Turkish exchanges since 2005, set beside the Russian export price, the trade in wheat and flour, the harvest and the rain."
+    analyses_text: "The gap to the Black Sea price, wheat into flour, rain and the harvest."
+    photo_alt: "Ripe golden wheat field under a cloudy blue sky in Suşehri, Sivas Province, Turkey"
+    photo_caption: "Wheat field, Suşehri, Sivas."
+    exchanges: "Turkish exchanges"
+    world: "the Russian export price"

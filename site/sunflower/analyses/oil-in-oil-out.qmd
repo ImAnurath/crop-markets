@@ -6,6 +6,7 @@ description-tr: "Türkiye ne kadar ayçiçek yağı alıyor, ne kadarını satı
 ---
 
 ```{python}
+from hazelnut.crops.sunflower import analyses as own
 from hazelnut.site import analyses as an
 from hazelnut.site import charts
 from hazelnut.site import core_pages as cp
@@ -16,7 +17,7 @@ page = an.open_page("sunflower", "oil-in-oil-out")
 w = page.words
 flows = page.table("oil_flows", "year", "imported_t", "exported_t", "export_import_ratio")
 partners = page.table("oil_partners", "flow", "partner", "net_kg", "usd", "share")
-page.head(None if flows is None or partners is None else an.oil_found(flows, partners))
+page.head(None if flows is None or partners is None else own.oil_found(flows, partners))
 ```
 
 ::: {.dash}

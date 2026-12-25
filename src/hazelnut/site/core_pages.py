@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from dataclasses import dataclass
 from html import escape
 
 import pandas as pd
@@ -16,26 +15,6 @@ from hazelnut.site.i18n import has, month_label, t
 from hazelnut.site.labels import OTHER_PARTNER
 
 TINY_IMPORTS = 0.01  # imports below this share of the exports get a sentence, not a chart
-CC = "https://creativecommons.org/licenses"
-
-
-@dataclass(frozen=True)
-class Photo:
-    author: str
-    licence: str
-    licence_url: str
-    page: str
-    change: str = "photo_cropped"
-
-
-PHOTOS = {
-    "wheat": Photo("Maurice Flesier", "CC BY-SA 4.0", f"{CC}/by-sa/4.0/",
-                   "https://commons.wikimedia.org/wiki/File:A_wheat_field_in_Sivas_Province.jpg", "photo_resized"),
-    "olive-oil": Photo("Ahmet Ali Arslan", "CC BY-SA 4.0", f"{CC}/by-sa/4.0/",
-                       "https://commons.wikimedia.org/wiki/File:Olives_Of_Cunda.jpg"),
-    "sunflower": Photo("sami yılmaz", "CC BY 3.0", f"{CC}/by/3.0/",
-                       "https://commons.wikimedia.org/wiki/File:Bafra_Sunflower_-_panoramio.jpg"),
-}
 
 
 def _link(href: str, text: str) -> str:
@@ -78,7 +57,7 @@ def hero_text_html(crop: CropConfig) -> str:
 
 
 def hero_photo_html(crop: CropConfig) -> str:
-    photo = PHOTOS[crop.slug]
+    photo = crop.photo
     credit = t("core.overview.photo", author=_link(photo.page, photo.author),
                licence=_link(photo.licence_url, photo.licence), changes=escape(t(f"core.overview.{photo.change}")))
     return (f'<figure class="photo"><img src="../assets/{crop.slug}.jpg" width="1200" height="900" '

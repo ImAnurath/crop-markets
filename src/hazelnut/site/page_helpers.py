@@ -18,14 +18,14 @@ from typing import Mapping
 
 import pandas as pd
 
+from hazelnut import crops
 from hazelnut.site import i18n
-from hazelnut.site.config import REPO_ROOT, CropConfig, LocalCurrency
+from hazelnut.site.config import CropConfig, LocalCurrency
 from hazelnut.site.i18n import MINUS, join_names, month_label, month_name, plural, t
 from hazelnut.site.workbook import workbook_filename
 from hazelnut.site.labels import (OTHER_PARTNER, METHOD_ANCHORS, crop_estimate_label,
                                   method_name, scroll_hint, shock_span)
 
-POLICY_EVENTS = REPO_ROOT / "data" / "manual" / "policy_events.csv"
 ARROW = '<svg class="ico" aria-hidden="true"><use href="#arrow-right"/></svg>'
 
 
@@ -356,7 +356,7 @@ def range_coverage_note(ranges: pd.DataFrame | None, method: str, horizon: int) 
 
 
 def range_currencies_label(currencies: Sequence[str]) -> str:
-    """crops.yml ``range_currencies`` as shown on the page: ("usd",) -> "USD"."""
+    """crop.yml ``range_currencies`` as shown on the page: ("usd",) -> "USD"."""
     return ", ".join(c.upper() for c in currencies)
 
 
@@ -541,7 +541,7 @@ def count_text(n: pd.Series) -> str:
 
 
 def analyses_list_html(slugs: Sequence[str], entries: Mapping[str, tuple[str, str]]) -> str:
-    """One card per analysis, in ``slugs`` order (crops.yml ``analyses``), each linking
+    """One card per analysis, in ``slugs`` order (crop.yml ``analyses``), each linking
     ``<slug>.qmd``. ``entries`` maps a slug to (title, one-line summary); a slug without an
     entry still gets a card, titled from the slug."""
     cards = []
@@ -741,13 +741,11 @@ class Event:
     label: str = ""
 
 
-def events_for(crop_slug: str, path: Path = POLICY_EVENTS) -> list[Event]:
-    """The crop's events in date order, from ``data/manual/policy_events.csv``. An event
+def events_for(crop_slug: str) -> list[Event]:
+    """The crop's events in date order, from its ``events.csv``. An event
     without a source link is never shown."""
-    df = read_csv_or_none(path, required=("crop", "start", "end", "event_key", "source_url"))
-    if df is None:
-        return []
-    df = df[(df["crop"] == crop_slug) & df["source_url"].astype(str).str.startswith("https://")]
+    df = crops.table("events", crop_slug)
+    df = df[df["source_url"].astype(str).str.startswith("https://")]
     return [Event(r.event_key, r.start, None if pd.isna(r.end) else r.end, r.source_url,
                   t(f"event.{r.event_key}") if i18n.has(f"event.{r.event_key}") else "")
             for r in df.sort_values("start").itertuples()]

@@ -6,7 +6,11 @@ import pandas as pd
 import pytest
 import requests
 
+from hazelnut.crops import WorldSeries
 from hazelnut.ingest import world
+
+JAEN, EXTRA_VIRGIN = "Jaén (ES616)", "Extra virgin olive oil (up to 0.8%)"
+CENTS_PER_LB = 45.359237
 
 
 def week(price, begin, market="Jaén (ES616)", product="Extra virgin olive oil (up to 0.8%)"):
@@ -14,7 +18,7 @@ def week(price, begin, market="Jaén (ES616)", product="Extra virgin olive oil (
 
 
 def olive(*weeks):
-    return world.parse_ec_olive(list(weeks), world.JAEN, world.EXTRA_VIRGIN)
+    return world.parse_ec_olive(list(weeks), JAEN, EXTRA_VIRGIN)
 
 
 def point(value, date, factor=0.001):
@@ -145,7 +149,7 @@ def test_barley_from_the_commission():
 def test_a_series_without_prices_is_an_error(monkeypatch):
     monkeypatch.setattr(world, "_get_json", lambda *args: saved("ec_cereal.json"))
     with pytest.raises(ValueError, match="Ruen"):
-        world.fetch_series({"b": world.WorldSeries("ec_cereal", "FR|Ruen|Feed barley|x")}, session=None)
+        world.fetch_series({"b": WorldSeries("ec_cereal", "FR|Ruen|Feed barley|x")}, session=None)
 
 
 def test_barley_from_the_fao():
@@ -154,7 +158,7 @@ def test_barley_from_the_fao():
 
 
 def test_imf_cents_per_pound():
-    df = world.parse_imf(saved("imf_cotton.json"), per_kg=world.CENTS_PER_LB)
+    df = world.parse_imf(saved("imf_cotton.json"), per_kg=CENTS_PER_LB)
     assert df.iloc[-1].to_dict() == {"date": "2026-11", "value": pytest.approx(1.983, abs=0.001)}
 
 
@@ -169,12 +173,12 @@ def test_series_from_every_source(monkeypatch):
             "Rice, Thai 5%": pd.DataFrame({"date": ["2026-11"], "value": [0.512]})}
     monkeypatch.setattr(world.worldbank, "fetch", lambda ids, session: asked.append(ids) or book)
     out = world.fetch_series({
-        "barley": world.WorldSeries("fpma", "abc"),
-        "cotton_imf": world.WorldSeries("imf", "PCOTTIND", per_kg=world.CENTS_PER_LB),
-        "jaen": world.WorldSeries("ec_olive", f"{world.JAEN}|{world.EXTRA_VIRGIN}", currency="EUR"),
-        "rouen": world.WorldSeries("ec_cereal", f"FR|{ROUEN}", currency="EUR"),
-        "maize": world.WorldSeries("worldbank", "Maize"),
-        "rice": world.WorldSeries("worldbank", "Rice, Thai 5%")}, session=None)
+        "barley": WorldSeries("fpma", "abc"),
+        "cotton_imf": WorldSeries("imf", "PCOTTIND", per_kg=CENTS_PER_LB),
+        "jaen": WorldSeries("ec_olive", f"{JAEN}|{EXTRA_VIRGIN}", currency="EUR"),
+        "rouen": WorldSeries("ec_cereal", f"FR|{ROUEN}", currency="EUR"),
+        "maize": WorldSeries("worldbank", "Maize"),
+        "rice": WorldSeries("worldbank", "Rice, Thai 5%")}, session=None)
     last = out.groupby("series").tail(1).set_index("series")
     assert list(out.columns) == ["date", "series", "currency", "value", "unit"]
     assert last["value"].round(3).to_dict() == {
@@ -184,4 +188,4 @@ def test_series_from_every_source(monkeypatch):
 
 def test_an_unknown_source_is_named():
     with pytest.raises(ValueError, match="cotton.*usda"):
-        world.fetch_series({"cotton": world.WorldSeries("usda", "x")}, session=None)
+        world.fetch_series({"cotton": WorldSeries("usda", "x")}, session=None)

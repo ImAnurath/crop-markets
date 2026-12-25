@@ -42,3 +42,4 @@ Each photo's credit line is in its caption on the crop's overview page.
 ## favicon.svg, icons.svg
 
 Drawn for this site (hexagon mark; Lucide-style line icons). No third-party assets.
+Crops added later are credited in their `src/hazelnut/crops/<crop>/crop.yml` (`photo`), not here.

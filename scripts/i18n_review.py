@@ -5,7 +5,7 @@ The pack shows, side by side and grouped by page:
      row changed since the owner's review (a diff against BASE_REV, old → new);
   2. every page's title and description (front matter) and every prose block
      (``when-profile="en"`` / ``"tr"`` pairs, and the 404 page's ``lang`` blocks);
-  3. every ``t()`` string of site/i18n/en.yml and tr.yml, numbered in en.yml order,
+  3. every ``t()`` string (site/i18n and each crop's own files), numbered in file order,
      with one example as rendered on the site where one is found;
   4. the navbar, footer and site strings of the two profiles;
   5. the workbooks' sheet names, headers and text cells;
@@ -34,6 +34,7 @@ from pathlib import Path
 
 import yaml
 
+from hazelnut import crops
 from hazelnut.site import i18n
 
 HERE = Path(__file__).resolve().parent
@@ -41,6 +42,17 @@ SITE = HERE.parent / "site"
 REVIEW_PAGE = "i18n-review.html"
 QUESTIONS = HERE / "i18n_review_questions.yml"
 
+
+
+def _crop_pages(slug: str) -> list[dict]:
+    """The pages of a crop other than hazelnut, the overview first."""
+    folder = SITE / slug
+    pages = sorted((p.relative_to(folder).with_suffix("").as_posix() for p in folder.rglob("*.qmd")),
+                   key=lambda name: (name != "index", name.count("/"), name))
+    return [{"id": f"{slug}/{name}", "title": f"{slug}: {name}", "qmd": f"{slug}/{name}.qmd"} for name in pages]
+
+
+OTHER_CROPS = [slug for slug in crops.folders() if slug != "hazelnut"]
 # Pages in site order: (group id, heading, source, rendered page).
 PAGES = [
     {"id": "home", "title": "Home", "qmd": "index.qmd"},
@@ -55,6 +67,7 @@ PAGES = [
     {"id": "exchanges", "title": "Exchanges", "qmd": "hazelnut/analyses/exchanges.qmd"},
     {"id": "forecasting", "title": "Forecasting", "qmd": "hazelnut/analyses/forecasting.qmd"},
     {"id": "explorer", "title": "Data explorer", "qmd": "hazelnut/explorer.qmd"},
+    *(page for slug in OTHER_CROPS for page in _crop_pages(slug)),
     {"id": "methods", "title": "Methods", "qmd": "methods.qmd"},
     {"id": "downloads", "title": "Downloads", "qmd": "downloads.qmd"},
     {"id": "404", "title": "404 page (one page, both languages)", "qmd": "404.qmd"},
@@ -108,6 +121,11 @@ def key_group(key: str) -> str:
         slug = parts[2].replace("_", "-")
         if slug in PAGE_IDS:
             return slug
+    own = f"{parts[0]}/{'/'.join(parts[1:3]).replace('_', '-')}"  # wheat.analyses.price_gap.h1
+    if own in PAGE_IDS:
+        return own
+    if f"{parts[0]}/index" in PAGE_IDS:
+        return f"{parts[0]}/index"
     best = ""
     for prefix in PREFIXES:
         if (key == prefix or key.startswith(prefix + ".")) and len(prefix) > len(best):
@@ -374,16 +392,27 @@ def _git_show(rev: str, rel: str) -> str | None:
     return out.stdout.decode("utf-8")
 
 
+def _strings_at(rev: str, lang: str) -> dict[str, str] | None:
+    """Every text of one language at ``rev``: the shared file and each crop's own."""
+    shared = _git_show(rev, f"site/i18n/{lang}.yml")
+    if shared is None:
+        return None
+    own = [_git_show(rev, f"src/hazelnut/crops/{folder.name}/{lang}.yml") for folder in crops.folders().values()]
+    out = {}
+    for text in (shared, *own):
+        out |= _flat(yaml.safe_load(text or "") or {})
+    return out
+
+
 def load_base(rev: str = BASE_REV) -> dict | None:
     """The reviewed sources at ``rev``: {"en", "tr" (flat strings), "pages" ({qmd: text}),
     "profiles" ({name: text})}; None if git or the commit is not there."""
-    en, tr = _git_show(rev, "site/i18n/en.yml"), _git_show(rev, "site/i18n/tr.yml")
+    en, tr = _strings_at(rev, "en"), _strings_at(rev, "tr")
     if en is None or tr is None:
         return None
     pages = {p["qmd"]: _git_show(rev, f"site/{p['qmd']}") or "" for p in PAGES}
     profiles = {name: _git_show(rev, f"site/{name}") or "" for name in PROFILES}
-    return {"en": _flat(yaml.safe_load(en) or {}), "tr": _flat(yaml.safe_load(tr) or {}),
-            "pages": pages, "profiles": profiles}
+    return {"en": en, "tr": tr, "pages": pages, "profiles": profiles}
 
 
 def current_sources(src_dir: Path = SITE) -> dict:

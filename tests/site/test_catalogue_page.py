@@ -108,13 +108,12 @@ def test_english_ordinals(n, text_):
 
 
 def test_every_group_and_role_has_a_name():
-    import pandas as pd
-
-    from hazelnut.site.config import GROUPS, REPO_ROOT
+    from hazelnut import crops
+    from hazelnut.site.config import GROUPS
 
     for group in GROUPS:
         assert i18n.t(f"catalogue.group.{group}")
-    for role in pd.read_csv(REPO_ROOT / "data" / "manual" / "turkey_roles.csv")["role"].unique():
+    for role in crops.table("roles")["role"].unique():
         assert "{rank}" in i18n.t(f"catalogue.role.{role}")
 
 

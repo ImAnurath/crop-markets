@@ -4,7 +4,8 @@ from types import SimpleNamespace
 import pytest
 import yaml
 
-from hazelnut.site import hazelnut_data, i18n
+from hazelnut.crops.hazelnut import data as hazelnut_data
+from hazelnut.site import i18n
 from hazelnut.site import page_helpers as ph
 from hazelnut.site.config import SITE_DIR, load_crops
 
