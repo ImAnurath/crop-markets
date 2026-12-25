@@ -11,6 +11,8 @@ import pandas as pd
 from hazelnut.ingest import store
 from hazelnut.ingest.specs import SPECS
 from hazelnut.site import crop_tables as ct
+from hazelnut.site import outlook as ol
+from hazelnut.site import outlook_tables as ot
 from hazelnut.site.config import load_crops
 
 CROP = load_crops()["wheat"]
@@ -85,6 +87,24 @@ BUILDERS = ct.core_builders(CROP, SPEC) | {
     "rain_yield": (rain_yield, ("weather", "faostat_crops")),
 }
 AS_OF = ct.as_of_overrides(SPEC)
+
+
+EFFECTS = (
+    ot.Effect("processing_import_suspension", "import", "wheat", "2024-07"),
+    ot.Effect("processing_import_suspension", "export", "flour", "2024-07"),
+)
+
+
+def harvest_estimate(tables: ct.Tables) -> pd.DataFrame:
+    """The wheat harvest from the last harvests and the October-May rain before it."""
+    harvest = ct.production_by_year(tables, CROP, SPEC).set_index("year")["production_t"]
+    return ol.harvest_estimate(harvest, season_rain(tables["weather"]).rename("rain_mm").to_frame())
+
+
+OUTLOOK_BUILDERS = ot.builders(
+    lambda tables: ct.prices_monthly(tables, SPEC.headline, CROP.season_start),
+    lambda tables: ct.trade_monthly(tables, SPEC.products),
+    ("tobb", "fx_daily"), ("comtrade", "partners"), ("export", "flour"), (harvest_estimate, ("weather", "faostat_crops", "tobb", "fx_daily")), EFFECTS)
 
 SOURCES = ("tobb", "comtrade", "fpma", "faostat", "tuik", "open_meteo", "ecb")
 # The trade page's unit values: (flow, product), at most two lines. With one, the Turkish

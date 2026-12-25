@@ -1,0 +1,12 @@
+---
+title: "Wheat and flour: outlook"
+title-tr: "Buğday ve un: beklentiler"
+description: "Wheat and flour. What may come next for exports and the harvest?"
+description-tr: "Buğday ve un. İhracatta ve hasatta sırada ne olabilir?"
+---
+
+```{python}
+SLUG = "wheat"
+```
+
+{{< include ../../_shared/outlook.qmd >}}

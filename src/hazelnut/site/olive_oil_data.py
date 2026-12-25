@@ -7,6 +7,8 @@ from dataclasses import replace
 import pandas as pd
 
 from hazelnut.site import crop_tables as ct
+from hazelnut.site import outlook as ol
+from hazelnut.site import outlook_tables as ot
 from hazelnut.site.config import load_crops
 
 CROP = load_crops()["olive-oil"]
@@ -78,6 +80,22 @@ BUILDERS = ct.core_builders(CROP, SPEC) | {
     "export_events": (export_events, ("comtrade", "partners", *PRICED, "world")),
 }
 AS_OF = ct.as_of_overrides(SPEC)
+
+
+EFFECTS = (
+    ot.Effect("bulk_export_ban", "export", "olive_oil", "2023-08"),
+)
+
+
+def harvest_estimate(tables: ct.Tables) -> pd.DataFrame:
+    """The olive harvest from the two-year cycle."""
+    return ol.harvest_estimate(bearing(tables).set_index("year")["olives_t"])
+
+
+OUTLOOK_BUILDERS = ot.builders(
+    lambda tables: ct.prices_monthly(tables, SPEC.headline, CROP.season_start),
+    lambda tables: ct.trade_monthly(tables, SPEC.products),
+    ("tobb", "fx_daily"), ("comtrade", "partners"), ("export", "olive_oil"), (harvest_estimate, ("faostat_crops", "tobb", "fx_daily")), EFFECTS)
 
 SOURCES = ("tobb", "comtrade", "ec_olive", "imf", "faostat", "ioc", "ecb")
 # The trade page's unit values: (flow, product), at most two lines. With one, the Turkish

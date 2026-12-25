@@ -1,0 +1,59 @@
+```{python}
+from hazelnut.site import charts, i18n
+from hazelnut.site import core_pages as cp
+from hazelnut.site import outlook_pages as op
+from hazelnut.site import page_helpers as ph
+from hazelnut.site.config import SITE_DIR, load_crops
+from hazelnut.site.i18n import t
+
+crop = load_crops()[SLUG]
+manifest = ph.read_json_or_none(SITE_DIR / "data" / SLUG / "manifest.json")
+stamp = ph.as_of_stamp(manifest) if manifest is not None else None
+K = "core.outlook"
+ph.raw_html(ph.crop_nav_html(crop, "analyses", depth=2))
+
+normal = op.table(SLUG, "export_normal", "month", "export_t")
+ahead = op.table(SLUG, "export_outlook", "month", "expected_t", "low_t", "high_t", "last_year_t")
+test = op.table(SLUG, "export_test", "horizon", "error", "last_year_error", "covered")
+harvest = op.table(SLUG, "harvest_estimate", "year", "actual", "estimate", "low", "high", "average", "last")
+ready = normal is not None and ahead is not None and test is not None
+shown = ready and op.ol.passes(test)
+found = op.outlook_found(SLUG, ahead, test) if ready else t("core.no_answer")
+ph.raw_html(ph.analysis_head_html(i18n.crop_name(crop), t(f"{K}.title"), t(f"{K}.h1"), found, stamp))
+```
+
+::: {.dash}
+
+::: {#panel-outlook .panel .span-12}
+```{python}
+title = t(f"{K}.export_title", product=op.product(SLUG))
+if shown:
+    band = op.outlook_band(normal, ahead)
+    cp.panel(title, t(f"{K}.export_sub", month=i18n.month_label(normal["month"].iloc[-1])),
+             charts.normal_band(band["month"], band["actual"], band["low"], band["high"], band["expected"]),
+             t(f"{K}.export_foot", covered=i18n.fmt_pct(test["covered"].mean())))
+else:
+    ph.raw_html(ph.panel_head_html(title, found))
+```
+:::
+
+::: {#panel-test .panel .span-12}
+```{python}
+cp.panel(t(f"{K}.test_title"), t("core.no_answer") if test is None else op.test_text(test),
+         None if test is None else charts.error_lines(test), t(f"{K}.test_foot"))
+```
+:::
+
+::: {#panel-harvest .panel .span-12}
+```{python}
+op.harvest_panel(SLUG, harvest)
+```
+:::
+
+:::
+
+```{python}
+ph.raw_html(f'<p class="foot"><strong>{ph.escape(t("core.limits"))}</strong> {ph.escape(t(f"{K}.limits"), quote=False)}</p>')
+```
+
+{{< include ../../_shared/back.qmd >}}

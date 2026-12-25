@@ -1,0 +1,12 @@
+---
+title: "Hazelnut: unusual months"
+title-tr: "Fındık: olağan dışı aylar"
+description: "Hazelnut. Which months were far from normal for the season?"
+description-tr: "Fındık. Hangi aylar mevsim normallerinin çok dışında kaldı?"
+---
+
+```{python}
+SLUG = "hazelnut"
+```
+
+{{< include ../../_shared/unusual-months.qmd >}}

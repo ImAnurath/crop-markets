@@ -37,7 +37,7 @@ def test_failed_source_keeps_last_good_and_marks_stale(tiny_tables, tmp_path):
     assert json.loads((tmp_path / "manifest.json").read_text()) == manifest
     assert manifest["built_at"].startswith("2026-11-17T12:00:00")
     assert manifest["as_of"] == "2007-12"
-    assert set(BUILDERS) | {"price_range", "stats"} == set(manifest["outputs"])
+    assert set(BUILDERS) | {"price_range", "stats", "price_moves"} == set(manifest["outputs"])
 
 
 def test_no_previous_file_records_empty_stale_entry(tiny_tables, tmp_path):

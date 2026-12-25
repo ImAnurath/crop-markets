@@ -32,6 +32,15 @@ Share of import weight. Source: UN Comtrade.
 Who supplied the seed
 Share of each quarter's import weight, for the five largest suppliers since 2020. The largest is in amber.
 Share of import weight. Source: UN Comtrade.
+Sunflower oil exports without the event
+In the 12 months from March 2022 the total was 37% above the expected line. But 25% of ordinary periods had a gap at least this large, so the data cannot tell it apart from normal swings.
+The dotted line is what the months before the event pointed to. This is an estimate, not proof: other things changed at the same time.
+Sunflower oil imports without the event
+In the 12 months from March 2022 the total was 27% above the expected line. But 38% of ordinary periods had a gap at least this large, so the data cannot tell it apart from normal swings.
+The dotted line is what the months before the event pointed to. This is an estimate, not proof: other things changed at the same time.
+Sunflower seed imports without the event
+In the 12 months from March 2022 the total was 116% above the expected line. But 19% of ordinary periods had a gap at least this large, so the data cannot tell it apart from normal swings.
+The dotted line is what the months before the event pointed to. This is an estimate, not proof: other things changed at the same time.
 What this cannot show: World prices were already rising before February 2022, and duties changed in the same months. The charts show what happened together, not how much each one did.
 All analyses
 Crop Markets · data refreshed weekly from public sources · Sources and credits
