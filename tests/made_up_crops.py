@@ -1,7 +1,5 @@
 """Invented crops, one for each kind of price: a crop folder and its store, written for tests only."""
 
-import sys
-import types
 from pathlib import Path
 
 import numpy as np
@@ -192,19 +190,3 @@ def write_shared(store: Path, interim: Path) -> None:
                   "eur_usd": 1.1}).to_csv(Path(interim) / "fx_daily.csv", index=False)
     pd.DataFrame(columns=["area_code", "area", "item", "element", "year", "unit", "value"]).to_csv(
         Path(interim) / "faostat_crops.csv", index=False)
-
-
-def ensure_izmir() -> None:
-    """A stand-in for ``hazelnut.ingest.izmir`` where that module is not there."""
-    try:
-        import hazelnut.ingest.izmir  # noqa: F401
-    except ImportError:
-        import hazelnut.ingest
-
-        def monthly(rows):
-            d = rows.assign(month=rows["date"].str[:7], try_kg=(rows["low"] + rows["high"]) / 2)
-            return d.groupby(["month", "product"], as_index=False).agg(try_kg=("try_kg", "mean"), days=("date", "nunique"))
-
-        module = types.ModuleType("hazelnut.ingest.izmir")
-        module.monthly = monthly
-        sys.modules["hazelnut.ingest.izmir"] = hazelnut.ingest.izmir = module

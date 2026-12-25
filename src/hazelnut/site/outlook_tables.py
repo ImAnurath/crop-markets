@@ -9,7 +9,7 @@ from dataclasses import dataclass
 import pandas as pd
 
 from hazelnut.site import outlook as ol
-from hazelnut.site.crop_tables import COVERED
+from hazelnut.ingest.comtrade import COVERED
 
 Tables = dict[str, pd.DataFrame]
 

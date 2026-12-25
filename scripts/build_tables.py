@@ -18,6 +18,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from hazelnut.crops import fetch_specs
 from hazelnut.ingest import comtrade, store, world
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -177,8 +178,9 @@ def faostat_tables() -> None:
     def hazelnuts(c: pd.DataFrame) -> pd.DataFrame:
         return c[c["Item"].str.startswith("Hazelnuts")]
 
+    items = {item for spec in fetch_specs().values() for item in spec.faostat}
     prod, crops = read("Production_Crops_Livestock_E_All_Data_(Normalized).zip",
-                       hazelnuts, world.crop_production)
+                       hazelnuts, lambda c: world.crop_production(c, items))
     save(prod[["Area", "Element", "Year", "Unit", "Value", "Flag"]]
          .rename(columns=str.lower), "faostat_production")
     save(crops, "faostat_crops")

@@ -17,7 +17,7 @@ local = crop.local_currency
 # spec; the interface text, number locale and month names from site/i18n (cfg["ui"] etc.).
 cfg = ph.explorer_config(crop, mod.workbook_sheets(), mod.explorer_sheets(), mod.workbook_sources(),
                          f"../data/{crop.slug}", provider=mod.workbook_sources()[0],
-                         providers=cp.explorer_providers())
+                         providers=cp.explorer_providers(mod.SPEC))
 
 # The line under the table for each other exchange (a farm price is not one): months far from the first exchange's
 # price (most likely source entry errors), which the explorer still shows as published.

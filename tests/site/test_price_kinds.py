@@ -44,7 +44,6 @@ def built(tmp_path_factory):
     patch = pytest.MonkeyPatch()
     patch.setattr(crops, "__path__", [*crops.__path__, str(root / "crops")])
     i18n._load.cache_clear()
-    made_up.ensure_izmir()
     made_up.write_shared(root / "store", root / "interim")
     build = _script("build_site_data")
     for kind in KINDS:
@@ -162,6 +161,14 @@ def test_yearly_partners_of_a_crop_with_monthly_countries_are_whole_years():
                                      "net_kg": 12.0, "usd": 24.0}]
 
 
+def test_the_small_countries_of_monthly_trade_are_one_row_a_year():
+    rows = [{"date": f"2024-{m:02d}", "flow": "X", "hs_code": "990100", "partner": p, "net_kg": kg, "usd": 1.0}
+            for m in range(1, 13) for p, kg in ((9001, 2.0), (9002, np.nan))]
+    t = ct.trade_yearly({"comtrade": pd.DataFrame(rows), "partners": pd.DataFrame({"partner": [0], "name": ["World"]})},
+                        FIG.products)
+    assert t[["partner", "net_kg", "usd"]].to_numpy().tolist() == [["Other", 24.0, 24.0]]
+
+
 def test_other_countries_are_never_ranked():
     monthly = pd.DataFrame({"month": "2025-01", "flow": "export", "product": "flour", "partner": ["Other", "Iraq", "Syria"],
                             "net_kg": [50.0, 30.0, 20.0], "usd": 1.0})
@@ -263,6 +270,13 @@ def test_the_farm_price_is_a_named_second_line(built, monkeypatch, lang, words):
     monkeypatch.setattr(i18n, "LANG", lang)
     assert words in show_page(built, monkeypatch, "dashboard", "wholesale")[0]
     assert "TÜİK" not in show_page(built, monkeypatch, "dashboard", "export_value")[0]
+
+
+def test_a_crop_names_a_farm_price_of_another_product(monkeypatch):
+    spec = replace(FIG, farm="fresh")
+    i18n.strings("en")
+    monkeypatch.setitem(i18n._load("en"), "crop_data.series.farm_fresh", "TÜİK farm price of fresh figs")
+    assert "Dashed: TÜİK farm price of fresh figs, until December 2025." in price_words.chart_foot(spec, "2025-12")
 
 
 def test_a_panel_the_crop_does_not_have_is_marked_absent(built, monkeypatch):

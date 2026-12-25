@@ -5,7 +5,7 @@ import datetime as dt
 import pytest
 import requests
 
-from hazelnut.crops import fetch_specs
+from hazelnut.crops import WorldSeries, fetch_specs
 from hazelnut.ingest import comtrade, http, tobb, world
 
 
@@ -73,7 +73,7 @@ def test_every_fetcher_survives_a_dropped_connection():
     trade = Session(dropped, Reply(payload={"data": [], "count": 0}))
     assert comtrade.fetch_month(("1001",), "M", "2024-01", trade).empty and trade.calls == 2
     prices = Session(dropped, Reply(payload={"datapoints": []}))
-    assert world.fetch_world("wheat", {"x": "id"}, prices).empty and prices.calls == 2
+    assert world.fetch_series({"x": WorldSeries("fpma", "id")}, prices).empty and prices.calls == 2
     exchange = Session(dropped, Reply(text=""))
     tobb.fetch(fetch_specs()["sunflower"], dt.date(2026, 1, 1), exchange, today=dt.date(2026, 1, 2))
     assert exchange.calls >= 2
@@ -104,4 +104,4 @@ def test_every_json_source_survives_a_cut_off_reply():
     trade = Session(CutOff(), Reply(payload={"data": [], "count": 0}))
     assert comtrade.fetch_month(("1001",), "M", "2024-01", trade).empty and trade.calls == 2
     prices = Session(CutOff(), Reply(payload={"datapoints": []}))
-    assert world.fetch_world("wheat", {"x": "id"}, prices).empty and prices.calls == 2
+    assert world.fetch_series({"x": WorldSeries("fpma", "id")}, prices).empty and prices.calls == 2

@@ -1,10 +1,16 @@
 import datetime as dt
+import json
+from pathlib import Path
 
 import pandas as pd
 import pytest
 import requests
 
+from hazelnut.crops import WorldSeries
 from hazelnut.ingest import world
+
+JAEN, EXTRA_VIRGIN = "Jaén (ES616)", "Extra virgin olive oil (up to 0.8%)"
+CENTS_PER_LB = 45.359237
 
 
 def week(price, begin, market="Jaén (ES616)", product="Extra virgin olive oil (up to 0.8%)"):
@@ -12,7 +18,7 @@ def week(price, begin, market="Jaén (ES616)", product="Extra virgin olive oil (
 
 
 def olive(*weeks):
-    return world.parse_ec_olive(list(weeks), world.JAEN, world.EXTRA_VIRGIN)
+    return world.parse_ec_olive(list(weeks), JAEN, EXTRA_VIRGIN)
 
 
 def point(value, date, factor=0.001):
@@ -74,7 +80,7 @@ def test_china_aggregate_is_dropped():
     rows = pd.DataFrame({
         "Area Code": [351, 41, 223, 5000, 223], "Area": ["China", "China, mainland", "Türkiye", "World", "Türkiye"],
         "Item": ["Wheat"] * 4 + ["Rice"], "Element": "Production", "Year": 2024, "Unit": "t", "Value": 1.0})
-    df = world.crop_production(rows)
+    df = world.crop_production(rows, {"Wheat"})
     assert df["area_code"].tolist() == [41, 223]
     assert list(df.columns) == ["area_code", "area", "item", "element", "year", "unit", "value"]
 
@@ -116,3 +122,75 @@ def test_a_passing_server_error_is_retried(monkeypatch):
             return reply
 
     assert world._get_json(Session(), "https://x") == {"ok": 1} and codes == []
+
+
+FIXTURES = Path(__file__).parent / "fixtures"
+
+
+def saved(name):
+    return json.loads((FIXTURES / name).read_text(encoding="utf-8"))
+
+
+ROUEN = "Rouen|Feed barley|Rendu Port - Delivered"
+
+
+def test_barley_from_the_commission():
+    """One zero price is no price, and the week that is listed twice counts once."""
+    weeks = saved("ec_cereal.json")
+    rouen = [w for w in weeks if w["marketName"] == "Rouen" and w["productName"] == "Feed barley"]
+    zero = [w["beginDate"] for w in rouen if w["price"] == "€,00"]
+    june = {w["beginDate"]: float(w["price"][1:].replace(",", ".")) for w in rouen if w["beginDate"].endswith("06/2025")}
+    df = world.parse_ec_cereal(weeks, *ROUEN.split("|")).set_index("date")["value"]
+    assert len(zero) == 1 and df.min() > 0.1
+    assert sum(w["beginDate"] == "30/06/2025" for w in rouen) == 2
+    assert df["2025-06"] == pytest.approx(sum(june.values()) / len(june) / 1000)
+
+
+def test_a_series_without_prices_is_an_error(monkeypatch):
+    monkeypatch.setattr(world, "_get_json", lambda *args: saved("ec_cereal.json"))
+    with pytest.raises(ValueError, match="Ruen"):
+        world.fetch_series({"b": WorldSeries("ec_cereal", "FR|Ruen|Feed barley|x")}, session=None)
+
+
+def test_barley_from_the_fao():
+    df = world.parse_fpma(saved("fpma_barley.json"))
+    assert df.iloc[-1].to_dict() == {"date": "2026-11", "value": pytest.approx(0.19886)}
+
+
+def test_imf_cents_per_pound():
+    df = world.parse_imf(saved("imf_cotton.json"), per_kg=CENTS_PER_LB)
+    assert df.iloc[-1].to_dict() == {"date": "2026-11", "value": pytest.approx(1.983, abs=0.001)}
+
+
+def test_series_from_every_source(monkeypatch):
+    """Each entry names its source, and comes back in the store's layout."""
+    replies = {world.FPMA_URL.format("abc"): saved("fpma_barley.json"),
+               world.IMF_URL.format("PCOTTIND"): saved("imf_cotton.json"),
+               world.EC_URL: [week("€400.00", "02/12/2024")], world.CEREAL_URL: saved("ec_cereal.json")}
+    monkeypatch.setattr(world, "_get_json", lambda session, url, params=None: replies[url])
+    asked = []
+    book = (FIXTURES / "worldbank_monthly.xlsx").read_bytes()
+    monkeypatch.setattr(world.worldbank, "download", lambda session: asked.append(1) or book)
+    out = world.fetch_series({
+        "barley": WorldSeries("fpma", "abc"),
+        "cotton_imf": WorldSeries("imf", "PCOTTIND", per_kg=CENTS_PER_LB),
+        "jaen": WorldSeries("ec_olive", f"{JAEN}|{EXTRA_VIRGIN}", currency="EUR"),
+        "rouen": WorldSeries("ec_cereal", f"FR|{ROUEN}", currency="EUR"),
+        "maize": WorldSeries("worldbank", "Maize"),
+        "rice": WorldSeries("worldbank", "Rice, Thai 5%")}, session=None)
+    last = out.groupby("series").tail(1).set_index("series")
+    assert list(out.columns) == ["date", "series", "currency", "value", "unit"]
+    assert last["value"].round(3).to_dict() == {
+        "barley": 0.199, "cotton_imf": 1.983, "jaen": 4.0, "maize": 0.212, "rice": 0.512, "rouen": 0.221}
+    assert last["currency"].to_dict()["jaen"] == "EUR" and len(asked) == 1
+
+
+def test_an_unknown_source_is_named():
+    with pytest.raises(ValueError, match="cotton.*usda"):
+        world.fetch_series({"cotton": WorldSeries("usda", "x")}, session=None)
+
+
+def test_the_commissions_addresses():
+    """The olive oil address on ec.europa.eu is only a forward and will be switched off."""
+    assert world.EC_URL == "https://api.tech.ec.europa.eu/agrifood/api/oliveOil/prices"
+    assert world.CEREAL_URL == "https://api.tech.ec.europa.eu/agrifood/api/cereal/prices"

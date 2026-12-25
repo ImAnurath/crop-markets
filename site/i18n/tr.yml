@@ -963,7 +963,7 @@ core:
       explorer_lede: "Aylık dünya fiyatları. TL rakamları ayın ortalama kuruyla çevrilir."
     farm:
       local_name: "TÜİK çiftçi fiyatı"
-      foot: "Kesikli çizgi: TÜİK çiftçi fiyatı, son ay {month}."
+      foot: "Kesikli çizgi: {farm}, son ay {month}."
 
 # Methods page: how the data is made.
 data_made:

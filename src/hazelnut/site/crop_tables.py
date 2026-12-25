@@ -19,8 +19,8 @@ from hazelnut.ingest import prices as px
 from hazelnut.ingest import comtrade, store, world
 from hazelnut.site import sheets
 from hazelnut.site.config import CropConfig
-from hazelnut.site.labels import partner_label
-from hazelnut.site.price_words import VALUE_FLOWS, line_name
+from hazelnut.site.labels import OTHER_PARTNER, partner_label
+from hazelnut.site.price_words import VALUE_FLOWS, farm_name, line_name
 from hazelnut.site.seasons import label_of_start, season_labels, season_start
 
 FIRST_MONTH = "2005-01"  # the new lira
@@ -38,8 +38,6 @@ INPUT_FILES = {
 STORE_SOURCES = ("tobb", "comtrade", "world", "izmir", "farm", "trade_yearly")
 DAILY_SOURCES = ("tobb", "izmir")  # the running month is not full yet
 CORE_OUTPUTS = ("prices_monthly", "stats")
-WORLD_CODE = 0  # Comtrade's partner code for the world total
-COVERED = 0.99  # share of the value the weighed countries must cover to stand for the world
 PRICE_COLUMNS = ("usd_kg", "try_kg", "eur_kg")
 MONTHLY_COLUMNS = ["month", "season", "try_kg", "usd_kg", "eur_kg", "usd_try", "eur_try", "exchanges"]
 TRADED = ("comtrade", "partners")
@@ -51,9 +49,6 @@ PRICE_KINDS = {
     "import_value": (*TRADED, "fx_daily"),
     "world": ("world", "fx_daily"),
 }
-OTHER = "Other"
-UNWEIGHED = 9002  # the yearly trade's "other countries" whose weight was not reported
-GROUPED = {9001: OTHER, UNWEIGHED: OTHER}
 
 
 @dataclass(frozen=True)
@@ -115,12 +110,12 @@ def prices_monthly(tables: Tables, product: str, start: int) -> pd.DataFrame:
 
 
 def _every_month(df: pd.DataFrame, tables: Tables, start: int, price: str) -> pd.DataFrame:
-    """``df`` (month, ``price``) as a ``prices_monthly`` table: every month to the last one with a price.
+    """``df`` (month, ``price``) as a ``prices_monthly`` table: every month from the first to the last one with a price.
     A lira price is turned into dollars, a dollar price into lira, with the month's rate."""
     known = df[(df["month"] >= FIRST_MONTH) & df[price].notna()].set_index("month")[price]
     if known.empty:
         raise ValueError("no month has a price")
-    months = pd.period_range(FIRST_MONTH, known.index.max(), freq="M").astype(str)
+    months = pd.period_range(known.index.min(), known.index.max(), freq="M").astype(str)
     out = _with_rates(known.reindex(months).rename_axis("month").reset_index(), tables)
     if price == "try_kg":
         out["usd_kg"] = out["try_kg"] / out["usd_try"]
@@ -209,29 +204,24 @@ def premium_monthly(tables: Tables, crop: CropConfig, spec: TableSpec) -> pd.Dat
     return out.assign(ratio=out["local_usd"] / out["world_usd"]).reset_index(drop=True)
 
 
-def _with_world_weights(c: pd.DataFrame) -> pd.DataFrame:
-    """The trade rows with unreported weights empty (Comtrade writes 0 beside a value). A missing
-    world weight is the sum of the countries' when those with a weight cover the value."""
-    c = c.assign(net_kg=c["net_kg"].mask((c["net_kg"] == 0) & (c["usd"] > 0)))
-    keys = ["date", "flow", "hs_code"]
-    weighed = c[(c["partner"] != WORLD_CODE) & c["net_kg"].notna()].groupby(keys)[["net_kg", "usd"]].sum()
-    lost = c.index[(c["partner"] == WORLD_CODE) & c["net_kg"].isna()]
-    known = weighed.reindex(pd.MultiIndex.from_frame(c.loc[lost, keys]))
-    enough = known["usd"].to_numpy() >= COVERED * c.loc[lost, "usd"].to_numpy()
-    c.loc[lost, "net_kg"] = known["net_kg"].where(enough).to_numpy()
-    return c
-
-
 def trade_monthly(tables: Tables, products: dict[str, str]) -> pd.DataFrame:
-    """Trade by flow, product and partner. A total with an unknown part stays unknown."""
-    c = _with_world_weights(tables["comtrade"])
-    names = dict(tables["partners"].itertuples(index=False))
+    """Trade by flow, product and partner. A total with an unknown part stays unknown, so the grouped
+    small countries give two "Other" rows: one with a weight, one without."""
+    c = comtrade.with_world_weights(tables["comtrade"])
+    names = dict(tables["partners"].itertuples(index=False)) | comtrade.OTHER_NAMES
     df = pd.DataFrame({
         "month": c["date"], "flow": c["flow"].map(FLOWS), "product": c["hs_code"].map(products),
         "partner": [names.get(p, str(p)) for p in c["partner"]], "usd": c["usd"],
-        "net_kg": c["net_kg"]})
-    keys = ["month", "flow", "product", "partner"]
-    return df.groupby(keys)[["net_kg", "usd"]].sum(skipna=False).reset_index()
+        "net_kg": c["net_kg"], "unweighed": c["partner"] == comtrade.OTHER_UNWEIGHED})
+    keys = ["month", "flow", "product", "partner", "unweighed"]
+    return df.groupby(keys)[["net_kg", "usd"]].sum(skipna=False).reset_index().drop(columns="unweighed")
+
+
+def with_other(by_partner: pd.DataFrame, top: int) -> pd.DataFrame:
+    """The first ``top`` countries, then one row "Other" for the rest and the already grouped ones."""
+    named = by_partner.drop(index=OTHER_PARTNER, errors="ignore")
+    rest = by_partner.drop(index=named.index[:top])
+    return pd.concat([named.iloc[:top], rest.sum().to_frame(OTHER_PARTNER).T]) if len(rest) else named
 
 
 def top_partners(trade: pd.DataFrame, flow: str, product: str, months: int = 12, top: int = 10) -> pd.DataFrame:
@@ -240,33 +230,23 @@ def top_partners(trade: pd.DataFrame, flow: str, product: str, months: int = 12,
     recent = sorted(c["month"].unique())[-months:]
     by_partner = (c[c["month"].isin(recent)].groupby("partner")[["net_kg", "usd"]].sum()
                   .sort_values("net_kg", ascending=False))
-    named = by_partner[by_partner.index != OTHER]
-    head, rest = named.iloc[:top], pd.concat([named.iloc[top:], by_partner[by_partner.index == OTHER]])
-    if len(rest):
-        head = pd.concat([head, rest.sum().to_frame(OTHER).T])
+    head = with_other(by_partner, top)
     return head.assign(share=head["net_kg"] / head["net_kg"].sum()).rename_axis("partner").reset_index()
 
 
 def trade_yearly(tables: Tables, products: dict[str, str]) -> pd.DataFrame:
     """Trade by calendar year, flow, product and partner: the stored yearly rows, or for a crop that
     keeps monthly countries its monthly rows, only years with 12 months of data."""
-    keys = ["year", "flow", "product", "partner"]
-    if "trade_yearly" not in tables:
-        t = trade_monthly(tables, products)
-        t = t.assign(year=t["month"].str[:4].astype(int))
+    yearly = "trade_yearly" in tables
+    t = trade_monthly({**tables, "comtrade": tables["trade_yearly"].astype({"date": str})} if yearly else tables, products)
+    t["year"] = t["month"].str[:4].astype(int)
+    if not yearly:
         months = t.groupby("year")["month"].nunique()
         t = t[t["year"].isin(months[months == 12].index)]
-        return t.groupby(keys)[["net_kg", "usd"]].sum(skipna=False).reset_index()
-    c = tables["trade_yearly"]
-    names = dict(tables["partners"].itertuples(index=False)) | GROUPED
-    df = pd.DataFrame({
-        "year": c["date"].astype(str).str[:4].astype(int), "flow": c["flow"].map(FLOWS),
-        "product": c["hs_code"].map(products), "partner": [names.get(p, str(p)) for p in c["partner"]],
-        "net_kg": c["net_kg"].mask((c["net_kg"] == 0) & (c["usd"] > 0)), "usd": c["usd"]})
-    # An unknown weight makes a country's total unknown, but "other countries" is what is known of them.
-    grouped = c["partner"].isin(list(GROUPED)).to_numpy()
-    parts = [df[~grouped].groupby(keys)[["net_kg", "usd"]].sum(skipna=False),
-             df[grouped].groupby(keys)[["net_kg", "usd"]].sum(min_count=1)]
+    # An unknown weight makes a country's total unknown, but "Other" is what is known of the small ones.
+    keys, other = ["year", "flow", "product", "partner"], t["partner"] == OTHER_PARTNER
+    parts = [t[~other].groupby(keys)[["net_kg", "usd"]].sum(skipna=False),
+             t[other].groupby(keys)[["net_kg", "usd"]].sum(min_count=1)]
     return pd.concat(parts).sort_index().reset_index()
 
 
@@ -482,5 +462,5 @@ def explorer_sheets(crop: CropConfig, spec: TableSpec) -> dict[str, str]:
     named = {csv: name for name, (csv, _) in workbook_sheets(crop, spec).items()}
     choices = {ex: ex for ex in crop.exchanges} or {line_name(spec): named["prices_monthly.csv"]}
     if spec.farm:
-        choices[sheets.t("core.price.farm.local_name")] = named["farm_monthly.csv"]
+        choices[farm_name(spec.farm)] = named["farm_monthly.csv"]
     return choices

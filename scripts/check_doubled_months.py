@@ -26,7 +26,7 @@ def saved_reply(year: str, codes: list[str], folder: Path, session) -> list[dict
     if not path.exists():
         reply = session.get(comtrade.YEARLY_URL, timeout=60, params={
             "reporterCode": comtrade.TURKEY, "period": year, "cmdCode": ",".join(codes), "flowCode": "M,X",
-            "partnerCode": comtrade.WORLD, "partner2Code": 0, "motCode": 0, "customsCode": "C00"})
+            "partnerCode": comtrade.WORLD, **comtrade.TOTALS_ONLY})
         reply.raise_for_status()
         path.write_text(json.dumps(reply.json()), encoding="utf-8")
         time.sleep(6)  # faster than this was refused
@@ -49,7 +49,7 @@ def main(argv: list[str] | None = None) -> int:
               for folder in sorted((store.STORE / "comtrade").iterdir()) if folder.is_dir()}
     rows = pd.concat(stored.values())
     codes = sorted(set(rows["hs_code"]))
-    yearly = pd.concat([comtrade.yearly_rows(saved_reply(year, codes, args.replies, session))
+    yearly = pd.concat([comtrade.to_rows(saved_reply(year, codes, args.replies, session))
                         for year in sorted(set(rows["date"].str[:4]))])
     found = pd.concat([comtrade.find_doubled(df, yearly) for df in stored.values()])
     found = found.sort_values(["date", "flow", "hs_code"])

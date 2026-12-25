@@ -93,20 +93,31 @@ def table(name: str, slug: str | None = None) -> pd.DataFrame:
 # --- what the weekly job fetches (``fetch:`` in crop.yml) ------------------------------------
 
 @dataclass(frozen=True)
+class WorldSeries:
+    """One world price: where it comes from, and what it is quoted in once stored."""
+    source: str           # fpma, ec_olive, ec_cereal, imf or worldbank
+    id: str               # FPMA uuid, IMF indicator, World Bank column title, "market|product" (ec_olive)
+                          # or "country code|market|product|stage" (ec_cereal)
+    currency: str = "USD"
+    unit: str = "kg"
+    per_kg: float = 1     # imf only: the published figure is divided by this (1000 for a price per tonne,
+                          # 45.359237 for US cents per pound)
+
+
+@dataclass(frozen=True)
 class CropSpec:
     slug: str
     tobb: dict[str, tuple[int, tuple[int, ...]]] = field(default_factory=dict)  # product -> (ana_kod, alt_kod list)
     comtrade: tuple[str, ...] = ()                                              # HS codes
-    world: dict[str, dict] = field(default_factory=dict)                        # series -> {source, id, ...}
+    world: dict[str, WorldSeries] = field(default_factory=dict)                 # series -> source, id, ...
     weather: dict[str, tuple[float, float]] = field(default_factory=dict)       # place -> (latitude, longitude)
     flows: str = "M,X"                                                          # imports and exports
     trade_start: str = "2005-01"
+    detail: str = "totals"                                                      # stored months: "countries", or only the world's "totals"
+    izmir: dict[str, list[str]] = field(default_factory=dict)                   # product -> names on the İzmir market
+    farm: dict[str, str] = field(default_factory=dict)                          # product -> TÜİK name, imported by hand
+    faostat: tuple[str, ...] = ()                                               # FAOSTAT names whose harvests are kept
     ranks: dict[str, tuple[str, tuple[str, ...]]] = field(default_factory=dict)  # role -> (flow, HS codes)
-
-    @property
-    def fpma(self) -> dict[str, str]:
-        """The FAO FPMA series: name -> id."""
-        return {name: entry["id"] for name, entry in self.world.items() if entry["source"] == "fpma"}
 
 
 def _codes(slug: str, codes: list) -> tuple[str, ...]:
@@ -116,16 +127,33 @@ def _codes(slug: str, codes: list) -> tuple[str, ...]:
     return tuple(codes)
 
 
+def _detail(slug: str, detail: str) -> str:
+    if detail not in ("countries", "totals"):
+        raise ValueError(f"{folders()[slug] / SETTINGS}: trade detail {detail!r} is not countries or totals")
+    return detail
+
+
+def _world(slug: str, name: str, entry: dict) -> WorldSeries:
+    try:
+        return WorldSeries(**entry)
+    except TypeError as exc:
+        raise ValueError(f"{folders()[slug] / SETTINGS}: world series {name!r}: {exc}") from None
+
+
 def _spec(slug: str, fetch: dict) -> CropSpec:
     trade = fetch.get("trade", {})
     return CropSpec(
         slug=slug,
         tobb={product: (p["group"], tuple(p["codes"])) for product, p in fetch.get("tobb", {}).items()},
         comtrade=_codes(slug, trade.get("codes", [])),
-        world=fetch.get("world", {}),
+        world={name: _world(slug, name, entry) for name, entry in fetch.get("world", {}).items()},
         weather={place: (lat, lon) for place, (lat, lon) in fetch.get("weather", {}).items()},
         flows=trade.get("flows", CropSpec.flows),
         trade_start=trade.get("start", CropSpec.trade_start),
+        detail=_detail(slug, trade.get("detail", CropSpec.detail)),
+        izmir=fetch.get("izmir", {}),
+        farm=fetch.get("farm", {}),
+        faostat=tuple(fetch.get("faostat", [])),
         ranks={role: (r["flow"], _codes(slug, r["codes"])) for role, r in fetch.get("ranks", {}).items()},
     )
 

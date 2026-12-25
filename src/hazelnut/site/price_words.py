@@ -28,6 +28,13 @@ def line_name(spec) -> str:
     return t(f"crop_data.series.{spec.headline}" if spec.price == "world" else f"core.price.{spec.price}.local_name")
 
 
+def farm_name(product: str) -> str:
+    """The farm price's name. Where farmers sell something else than the headline price is for (fresh
+    apricots, seed cotton, paddy), the crop names it: ``crop_data.series.farm_<product>``."""
+    own = f"crop_data.series.farm_{product}"
+    return t(own) if has(own) else t("core.price.farm.local_name")
+
+
 def what_it_is(kind: str) -> str:
     """One or two plain sentences on what the price is; "" for an exchange price."""
     return t(f"core.price.{kind}.what") if kind != "exchange" else ""
@@ -39,7 +46,7 @@ def chart_foot(spec, farm_month: str | None = None) -> str:
     if spec.world_series:
         others.append(t("core.price.dotted", world=t(f"crop_data.series.{spec.world_series}")))
     if farm_month:
-        others.append(t("core.price.farm.foot", month=i18n.month_label(farm_month)))
+        others.append(t("core.price.farm.foot", farm=farm_name(spec.farm), month=i18n.month_label(farm_month)))
     text = t(f"core.price.{spec.price}.foot", series=line_name(spec), tonnes=i18n.fmt_number(spec.min_tonnes, 0),
              others=" ".join(others))
     return " ".join(text.split())

@@ -49,6 +49,14 @@ def _write(df: pd.DataFrame, path: Path) -> None:
     os.replace(tmp, path)
 
 
+def replace_all(source: str, crop: str, rows: pd.DataFrame, keys: list[str], root: Path = STORE) -> None:
+    """Rewrite a crop's stored years with ``rows``, without the checks for broken replies. Only for a
+    deliberate change of the whole history (scripts/trim_trade.py); fetched rows go through ``upsert``."""
+    text = _as_text(rows)
+    for year, part in text.groupby(text["date"].str[:4]):
+        _write(part.sort_values(keys, kind="stable"), root / source / crop / f"{year}.csv")
+
+
 def _groups(df: pd.DataFrame, by: list[str]) -> pd.Series:
     """Each row's month, followed by its values in the ``by`` columns: "2025-01 durum 821"."""
     out = df["date"].str[:7]

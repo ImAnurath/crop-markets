@@ -6,7 +6,7 @@ from hazelnut.site import page_helpers as ph
 from hazelnut.site.config import SITE_DIR, load_crops
 from hazelnut.site.crops import crop_module
 from hazelnut.site.i18n import t
-from hazelnut.site.price_words import chart_foot, line_name, words
+from hazelnut.site.price_words import chart_foot, farm_name, line_name, words
 
 crop = load_crops()[SLUG]
 spec = crop_module(crop.slug).SPEC
@@ -40,7 +40,7 @@ else:
     cp.panel(t(f"{P}.title"), cp.headline_subtitle(prices, spec.price),
              charts.price_lines(prices, world=world, name=line_name(spec),
                                 world_name=t(f"crop_data.series.{spec.world_series}") if spec.world_series else "",
-                                farm=farm, farm_name=t("core.price.farm.local_name")),
+                                farm=farm, farm_name="" if farm is None else farm_name(spec.farm)),
              chart_foot(spec, None if farm is None else farm["month"].max()))
 ```
 :::

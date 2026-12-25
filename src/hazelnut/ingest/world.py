@@ -1,27 +1,26 @@
 """World prices, exchange rates, rain and production: everything that is not Turkish trade."""
 
 import datetime as dt
+import re
 import time
+from collections.abc import Callable
 
 import pandas as pd
 
+from hazelnut.crops import WorldSeries
+from hazelnut.ingest import worldbank
 from hazelnut.ingest.http import send_json
 
 FPMA_URL = "https://fpma.fao.org/giews/v4/price_module/api/v1/FpmaSeriePrice/{}/"
-EC_URL = "https://ec.europa.eu/agrifood/api/oliveOil/prices"
-IMF_URL = "https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.RES/PCPS/+/G001.POLVOIL.USD.M"
+# The old address on ec.europa.eu only forwards here since December 2026.
+EC_URL = "https://api.tech.ec.europa.eu/agrifood/api/oliveOil/prices"
+CEREAL_URL = "https://api.tech.ec.europa.eu/agrifood/api/cereal/prices"
+IMF_URL = "https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.RES/PCPS/+/G001.{}.USD.M"
 METEO_URL = "https://archive-api.open-meteo.com/v1/archive"
-JAEN = "Jaén (ES616)"
-EXTRA_VIRGIN = "Extra virgin olive oil (up to 0.8%)"
 METEO_LAG = dt.timedelta(days=7)
 
 KEYS = ["date", "series"]
 WEATHER_KEYS = ["date", "location"]
-# Series quoted in lira; the rest of FPMA is in dollars.
-UNITS = {"flour_retail_tr": ("TRY", "kg"), "oil_retail_tr": ("TRY", "litre"),
-         "jaen_ev": ("EUR", "kg")}
-
-FAO_ITEMS = ["Wheat", "Sunflower seed", "Olives", "Olive oil", "Sunflower-seed oil, crude"]
 FAO_REGIONS_FROM = 5000  # codes from here on are regions, not countries
 FAO_CHINA = 351          # mainland + Taiwan + Hong Kong + Macao, which are also listed one by one
 
@@ -39,37 +38,69 @@ def parse_fpma(payload: dict) -> pd.DataFrame:
 
 def parse_ec_olive(payload: list, market: str, product: str) -> pd.DataFrame:
     """Monthly mean of the weekly prices, EUR per kg. A week counts in the month it begins in."""
+    return _ec_monthly([w for w in payload if w["market"] == market and w["product"] == product], per_kg=100)
+
+
+def parse_ec_cereal(payload: list, market: str, product: str, stage: str) -> pd.DataFrame:
+    """The same for grain, quoted per tonne. The week in which the marketing year changes is listed
+    twice and counts once."""
+    weeks = {w["beginDate"]: w for w in payload if w["marketName"] == market and w["productName"] == product
+             and w["stageName"] == stage}
+    return _ec_monthly(list(weeks.values()), per_kg=1000)
+
+
+def _ec_monthly(weeks: list[dict], per_kg: float) -> pd.DataFrame:
+    """The Commission writes €1,050.00 for olive oil, €217,15 for grain and €,00 where there is no price."""
     rows = []
-    for w in payload:
-        if w["market"] == market and w["product"] == product:
+    for w in weeks:
+        price = float(re.sub(r",(?=\d\d$)", ".", w["price"].lstrip("€")).replace(",", ""))
+        if price > 0:
             _, month, year = w["beginDate"].split("/")
-            rows.append((f"{year}-{month}", float(w["price"].lstrip("€").replace(",", "")) / 100))
+            rows.append((f"{year}-{month}", price / per_kg))
     return pd.DataFrame(rows, columns=["date", "value"]).groupby("date", as_index=False)["value"].mean()
 
 
-def parse_imf(payload: dict) -> pd.DataFrame:
-    """Monthly olive oil price, USD per kg."""
+def parse_imf(payload: dict, per_kg: float = 1000) -> pd.DataFrame:
+    """Monthly prices, USD per kg."""
     data = payload["data"]
     periods = data["structures"][0]["dimensions"]["observation"][0]["values"]
     (series,) = data["dataSets"][0]["series"].values()
-    rows = [(periods[int(i)]["value"].replace("-M", "-"), float(obs[0]) / 1000)
+    rows = [(periods[int(i)]["value"].replace("-M", "-"), float(obs[0]) / per_kg)
             for i, obs in series["observations"].items() if obs[0] is not None]
     return pd.DataFrame(rows, columns=["date", "value"]).sort_values("date", ignore_index=True)
 
 
-def fetch_world(crop: str, fpma: dict[str, str], session) -> pd.DataFrame:
-    """Every world price series of a crop, whole history (the files are small)."""
-    frames = {name: parse_fpma(_get_json(session, FPMA_URL.format(uuid), {"periodicity": "monthly"}))
-              for name, uuid in fpma.items()}
-    if crop == "olive-oil":
-        ec = _get_json(session, EC_URL, {"memberStateCodes": "ES", "beginDate": "01/01/2000",
-                                         "endDate": dt.date.today().strftime("%d/%m/%Y")})
-        frames["jaen_ev"] = parse_ec_olive(ec, JAEN, EXTRA_VIRGIN)
-        frames["imf_olive"] = parse_imf(_get_json(session, IMF_URL))
+def _ec_weeks(session, url: str, country: str) -> list:
+    return _get_json(session, url, {"memberStateCodes": country, "beginDate": "01/01/2000",
+                                    "endDate": dt.date.today().strftime("%d/%m/%Y")})
+
+
+def fetch_series(world: dict[str, WorldSeries], session,
+                 bank_book: Callable[[], bytes] | None = None) -> pd.DataFrame:
+    """These world price series, whole history (the files are small). `bank_book` gives the World
+    Bank's file when it is already there."""
+    bank_ids = [s.id for s in world.values() if s.source == "worldbank"]
+    bank = {}
+    if bank_ids:
+        bank = worldbank.parse(bank_book() if bank_book else worldbank.download(session), bank_ids)
     out = []
-    for name, df in frames.items():
-        currency, unit = UNITS.get(name, ("USD", "kg"))
-        out.append(df.assign(series=name, currency=currency, unit=unit))
+    for name, s in world.items():
+        if s.source == "fpma":
+            df = parse_fpma(_get_json(session, FPMA_URL.format(s.id), {"periodicity": "monthly"}))
+        elif s.source == "ec_olive":
+            df = parse_ec_olive(_ec_weeks(session, EC_URL, "ES"), *s.id.split("|"))
+        elif s.source == "ec_cereal":
+            country, market, product, stage = s.id.split("|")
+            df = parse_ec_cereal(_ec_weeks(session, CEREAL_URL, country), market, product, stage)
+        elif s.source == "imf":
+            df = parse_imf(_get_json(session, IMF_URL.format(s.id)), s.per_kg)
+        elif s.source == "worldbank":
+            df = bank[s.id]
+        else:
+            raise ValueError(f"world series {name!r}: unknown source {s.source!r}")
+        if df.empty and s.source == "ec_cereal":  # a mistyped market or stage looks like no prices
+            raise ValueError(f"world series {name!r}: {s.source} has no prices for {s.id!r}")
+        out.append(df.assign(series=name, currency=s.currency, unit=s.unit))
     return pd.concat(out, ignore_index=True)[["date", "series", "currency", "value", "unit"]].round({"value": 6})
 
 
@@ -98,9 +129,9 @@ def fx_monthly(fx_daily: pd.DataFrame) -> pd.DataFrame:
     return rates.groupby(fx_daily["date"].str[:7].rename("month")).mean().reset_index()
 
 
-def crop_production(rows: pd.DataFrame) -> pd.DataFrame:
-    """FAOSTAT rows of the catalogue's crops, countries only."""
+def crop_production(rows: pd.DataFrame, items: set[str]) -> pd.DataFrame:
+    """FAOSTAT rows of these items (``faostat:`` in the crop.yml files), countries only."""
     code = rows["Area Code"]
-    keep = rows["Item"].isin(FAO_ITEMS) & (code < FAO_REGIONS_FROM) & (code != FAO_CHINA)
+    keep = rows["Item"].isin(items) & (code < FAO_REGIONS_FROM) & (code != FAO_CHINA)
     out = rows.loc[keep, ["Area Code", "Area", "Item", "Element", "Year", "Unit", "Value"]]
     return out.rename(columns=lambda c: c.lower().replace(" ", "_")).reset_index(drop=True)

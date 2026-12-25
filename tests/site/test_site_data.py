@@ -13,6 +13,7 @@ from hazelnut.site.site_data import (
     price_range,
     stat_strip,
     write_site_data,
+    lost_rows,
 )
 
 NOW = datetime(2026, 11, 17, 12, 0, tzinfo=timezone.utc)
@@ -176,3 +177,19 @@ def test_no_yearly_change_across_a_change_of_source(rank_2024, change):
                          "rank": [3.0, rank_2024, None]})
     stats = {"crop_year": 2025, "crop_yoy": -0.2}
     assert olive_oil_data.adjust_stats(stats, made)["crop_yoy"] == change
+
+
+def _trade(months, countries):
+    return pd.DataFrame([(m, p, 1.0) for m in months for p in ["World", *countries]], columns=["month", "partner", "net_kg"])
+
+
+def test_fewer_countries_are_not_lost_data_but_fewer_months_are(tmp_path):
+    months = pd.period_range("2020-01", periods=40, freq="M").astype(str)
+    old = _trade(months, [f"P{i}" for i in range(50)])
+    old.to_csv(tmp_path / "trade_monthly.csv", index=False)
+    entry = {"rows": len(old)}
+    assert lost_rows(tmp_path, "trade_monthly", entry, _trade(months, ["P1", "Other"])) is None
+    assert "from 40 to 30" in lost_rows(tmp_path, "trade_monthly", entry, _trade(months[:30], ["P1", "Other"]))
+    # Without the old file the plain row count decides; other tables always use it.
+    assert lost_rows(tmp_path, "exports_monthly", entry, _trade(months, ["P1"])) is not None
+    assert lost_rows(tmp_path, "prices", {"rows": 100}, pd.DataFrame({"month": range(80)})) is not None

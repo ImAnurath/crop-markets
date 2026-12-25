@@ -189,6 +189,18 @@ def _kept_table(out_dir: Path, name: str) -> pd.DataFrame | None:
     return pd.read_csv(path) if path.exists() else None
 
 
+def _world_rows(df: pd.DataFrame) -> int:
+    return int((df["partner"] == "World").sum()) if "partner" in df else 0
+
+
+def lost_rows(out_dir: Path, name: str, prev_entry: dict | None, df: pd.DataFrame) -> str | None:
+    """Why the fresh output ``df`` is suspect, if it is. Trade by country is compared by its world
+    totals: how many countries are listed one by one can change without any trade being lost."""
+    if _world_rows(df) and (kept := _kept_table(out_dir, name)) is not None and _world_rows(kept):
+        return _row_drop({"rows": _world_rows(kept)}, _world_rows(df))
+    return _row_drop(prev_entry, len(df))
+
+
 def _stale_entry(prev: dict, name: str) -> dict:
     kept = prev.get(name)
     return {**kept, "stale": True} if kept else {"as_of": None, "rows": 0, "stale": True}
@@ -229,7 +241,7 @@ def write_site_data(
         try:
             name = getattr(mod, "STATS_CROP_TABLE", "crop_by_year")
             crop_table = frames.get(name)
-            if crop_table is None or _row_drop(prev.get(name), len(crop_table)):
+            if crop_table is None or lost_rows(out_dir, name, prev.get(name), crop_table):
                 crop_table = _kept_table(out_dir, name)
             stats = stat_strip(frames["prices_monthly"], crop_table,
                                local=crop.local_currency, crop_col=getattr(mod, "STATS_CROP_COL", None))
@@ -242,7 +254,7 @@ def write_site_data(
             errors.setdefault(name, "prices_monthly unavailable")
 
     for name in list(frames):
-        drop = _row_drop(prev.get(name), len(frames[name]))
+        drop = lost_rows(out_dir, name, prev.get(name), frames[name])
         if drop:
             errors[name] = drop
             del frames[name]

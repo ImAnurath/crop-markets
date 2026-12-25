@@ -52,7 +52,7 @@ def supplier_shares(tables: ct.Tables) -> pd.DataFrame:
     period are named in every quarter; the rest is "Other". Rows without a weight are not counted."""
     t = ct.trade_monthly(tables, SPEC.products)
     t = t[(t["flow"] == "import") & (t["partner"] != "World") & (t["month"] >= SHARES_FROM)]
-    rank = (t.groupby(["product", "partner"])["net_kg"].sum()
+    rank = (t[t["partner"] != "Other"].groupby(["product", "partner"])["net_kg"].sum()
             .groupby("product").rank(ascending=False, method="first").rename("rank"))
     t = t.join(rank, on=["product", "partner"])
     t = t.assign(quarter=pd.PeriodIndex(t["month"], freq="M").asfreq("Q").astype(str),

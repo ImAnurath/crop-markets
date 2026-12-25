@@ -1016,7 +1016,7 @@ core:
       explorer_lede: "Monthly world prices. The TL figures are converted at the month's average rate."
     farm:
       local_name: "TÜİK farm price"
-      foot: "Dashed: TÜİK farm price, until {month}."
+      foot: "Dashed: {farm}, until {month}."
 
 # Methods page: how the data is made.
 data_made:

@@ -17,8 +17,15 @@ TURKEY = 792
 ROW_CAP = 500  # the preview API silently cuts replies here
 COLUMNS = ["date", "flow", "hs_code", "partner", "net_kg", "usd"]
 KEYS = ["date", "flow", "hs_code", "partner"]
+GROUP = KEYS[:3]
+TOTALS_ONLY = {"partner2Code": 0, "motCode": 0, "customsCode": "C00"}
 CORRECTIONS = store.REPO_ROOT / "data" / "manual" / "trade_corrections.csv"
 WORLD = 0  # the partner code of the total
+OTHER_WEIGHED, OTHER_UNWEIGHED = 9001, 9002  # our codes: the countries not kept, with and without a weight
+OTHER_NAMES = {OTHER_WEIGHED: "Other", OTHER_UNWEIGHED: "Other"}
+KEPT = 25       # countries stored by month for each flow and code
+KEPT_YEARLY = 10
+COVERED = 0.99  # share of the value the countries must cover to stand for the world
 FIT = 0.02  # how far from half a month the surplus may be, as a share of that month
 
 
@@ -28,10 +35,13 @@ def _get(session, url: str, params: dict | None = None) -> dict:
     return payload
 
 
-def _rows(records: list[dict]) -> pd.DataFrame:
-    """Only the totals: every transport mode, customs procedure and second partner together."""
+def to_rows(records: list[dict]) -> pd.DataFrame:
+    """Only the totals: every transport mode, customs procedure and second partner together.
+    ``date`` is a month, or a year in a yearly reply."""
+    def date(period: str) -> str:
+        return f"{period[:4]}-{period[4:]}" if len(period) > 4 else period
     return pd.DataFrame([
-        [f"{r['period'][:4]}-{r['period'][4:]}", r["flowCode"], r["cmdCode"], r["partnerCode"],
+        [date(str(r["period"])), r["flowCode"], r["cmdCode"], r["partnerCode"],
          r["netWgt"], r["primaryValue"]]
         for r in records
         if r["motCode"] == 0 and r["partner2Code"] == 0 and r["customsCode"] == "C00"
@@ -39,12 +49,13 @@ def _rows(records: list[dict]) -> pd.DataFrame:
 
 
 def fetch_month(codes: tuple[str, ...], flows: str, period: str, session) -> pd.DataFrame:
-    """One month (YYYY-MM) of trade. A reply at the row cap is split and asked again."""
-    payload = _get(session, URL, {"reporterCode": TURKEY, "period": period.replace("-", ""),
-                                  "cmdCode": ",".join(codes), "flowCode": flows})
+    """One month (YYYY-MM) of trade by country, or one year (YYYY). A reply at the row cap is
+    split and asked again."""
+    params = {"reporterCode": TURKEY, "period": period.replace("-", ""), "cmdCode": ",".join(codes), "flowCode": flows}
+    payload = _get(session, URL, params) if "-" in period else _get(session, YEARLY_URL, params | TOTALS_ONLY)
     records = payload.get("data") or []
     if max(payload.get("count") or 0, len(records)) < ROW_CAP:
-        return _rows(records)
+        return to_rows(records)
     if len(codes) > 1:
         parts = [((code,), flows) for code in codes]
     elif "," in flows:
@@ -52,6 +63,96 @@ def fetch_month(codes: tuple[str, ...], flows: str, period: str, session) -> pd.
     else:
         raise RuntimeError(f"{period} {codes[0]} {flows}: reply is at the {ROW_CAP}-row cap")
     return pd.concat([fetch_month(c, f, period, session) for c, f in parts], ignore_index=True)
+
+
+def fetch_totals(codes: tuple[str, ...], month: str, session) -> pd.DataFrame:
+    """The world rows of many codes in one request, both flows. Weights are as the UN sent them:
+    use ``fill_world_weights`` before storing."""
+    payload = _get(session, URL, {"reporterCode": TURKEY, "period": month.replace("-", ""), "cmdCode": ",".join(codes),
+                                  "flowCode": "M,X", "partnerCode": WORLD, **TOTALS_ONLY})
+    records = payload.get("data") or []
+    if max(payload.get("count") or 0, len(records)) >= ROW_CAP:
+        raise RuntimeError(f"{month} totals: reply is at the {ROW_CAP}-row cap")
+    return to_rows(records)
+
+
+def fill_world_weights(totals: pd.DataFrame, session) -> pd.DataFrame:
+    """World rows without a weight get the countries' (one more request each) when those cover
+    the value, else an empty weight: an unknown weight is never zero."""
+    unknown = totals[_no_weight(totals)]
+    countries = [_all_there(fetch_month((r.hs_code,), r.flow, r.date, session)) for r in unknown.itertuples()]
+    filled = with_world_weights(pd.concat([totals, *[c[c["partner"] != WORLD] for c in countries]], ignore_index=True))
+    return filled[filled["partner"] == WORLD].reset_index(drop=True)
+
+
+def fetch_yearly(codes: tuple[str, ...], flows: str, year: str, session) -> pd.DataFrame:
+    """One year of trade: the world, the ten largest countries per flow and code, and the rest grouped."""
+    rows = with_world_weights(_all_there(fetch_month(codes, flows, year, session)))
+    return trim(rows, largest(rows, KEPT_YEARLY))
+
+
+def _no_weight(rows: pd.DataFrame) -> pd.Series:
+    """The UN writes 0 beside a value when no weight was reported."""
+    return rows["net_kg"].isna() | ((rows["net_kg"] == 0) & (rows["usd"] > 0))
+
+
+def with_world_weights(rows: pd.DataFrame) -> pd.DataFrame:
+    """The trade rows with unreported weights empty. A missing world weight is the sum of the
+    countries' when those with a weight cover the value."""
+    c = rows.assign(net_kg=rows["net_kg"].mask(_no_weight(rows)))
+    weighed = c[(c["partner"] != WORLD) & c["net_kg"].notna()].groupby(GROUP)[["net_kg", "usd"]].sum()
+    lost = c.index[(c["partner"] == WORLD) & c["net_kg"].isna()]
+    known = weighed.reindex(pd.MultiIndex.from_frame(c.loc[lost, GROUP]))
+    enough = known["usd"].to_numpy() >= COVERED * c.loc[lost, "usd"].to_numpy()
+    c.loc[lost, "net_kg"] = known["net_kg"].where(enough).to_numpy()
+    return c
+
+
+def largest(rows: pd.DataFrame, count: int) -> pd.DataFrame:
+    """The ``count`` countries with the largest total value per flow and code (flow, hs_code, partner)."""
+    keys = ["flow", "hs_code", "partner"]
+    named = rows[(rows["partner"] != WORLD) & ~rows["partner"].isin(OTHER_NAMES)]
+    value = named.groupby(keys, as_index=False)["usd"].sum()
+    value = value.sort_values(["flow", "hs_code", "usd", "partner"], ascending=[True, True, False, True])
+    return value.groupby(["flow", "hs_code"]).head(count)[keys].reset_index(drop=True)
+
+
+def complete(rows: pd.DataFrame) -> pd.DataFrame:
+    """Without the products whose countries do not add up to the world: a cut-off reply. In the
+    UN's figures they always do, so this still shows after the small countries are grouped."""
+    world = rows[rows["partner"] == WORLD].groupby(GROUP)["usd"].sum()
+    parts = rows[rows["partner"] != WORLD].groupby(GROUP)["usd"].sum().reindex(world.index).fillna(0)
+    whole = world.index[(parts >= COVERED * world) & (parts <= world / COVERED)]
+    return rows[pd.MultiIndex.from_frame(rows[GROUP]).isin(whole)]
+
+
+def _all_there(rows: pd.DataFrame) -> pd.DataFrame:
+    if len(complete(rows)) < len(rows):
+        raise RuntimeError(f"{rows['date'].iloc[0]}: the countries do not add up to the world")
+    return rows
+
+
+def trim(rows: pd.DataFrame, kept: pd.DataFrame) -> pd.DataFrame:
+    """The world, the ``kept`` countries, and the others added up in two rows: those with a weight
+    (9001) and those without (9002), so that the known weights stay known. Trimmed rows stay as they are."""
+    keys = ["flow", "hs_code"]
+    missing = set(rows[keys].itertuples(index=False, name=None)) - set(kept[keys].itertuples(index=False, name=None))
+    if missing:
+        raise ValueError(f"no kept countries for {sorted(missing)}")
+    listed = pd.MultiIndex.from_frame(rows[[*keys, "partner"]]).isin(pd.MultiIndex.from_frame(kept[[*keys, "partner"]]))
+    own = listed | (rows["partner"] == WORLD).to_numpy()
+    rest = rows[~own]
+    rest = rest.assign(partner=_no_weight(rest).map({False: OTHER_WEIGHED, True: OTHER_UNWEIGHED}).astype("int64"),
+                       net_kg=rest["net_kg"].mask(_no_weight(rest)))
+    grouped = rest.groupby(KEYS)[["net_kg", "usd"]].sum(min_count=1).reset_index()
+    return pd.concat([rows[own], grouped])[COLUMNS].sort_values(KEYS).reset_index(drop=True)
+
+
+def kept_partners(slug: str, root: Path = store.STORE) -> pd.DataFrame:
+    """The countries stored by month for one crop: a fixed list, so every refetch keeps the same ones."""
+    path = root / "comtrade" / "kept_partners.csv"
+    kept = pd.read_csv(path, dtype=store.TEXT_COLUMNS)
+    return kept[kept["crop"] == slug]
 
 
 def months_to_fetch(stored: pd.DataFrame, start: str, today: dt.date, refetch: int = 18) -> list[str]:
@@ -65,7 +166,7 @@ def import_raw(folder: Path) -> pd.DataFrame:
     """A folder of saved replies (YYYYMM.json) in the store's layout."""
     records = [r for path in sorted(folder.glob("[0-9]*.json"))
                for r in json.loads(path.read_text(encoding="utf-8")).get("data", [])]
-    return _rows(records)
+    return to_rows(records)
 
 
 def fetch_partners(session) -> pd.DataFrame:
@@ -87,12 +188,6 @@ def save_partners(names: pd.DataFrame, path: Path) -> bool:
 
 def partner_names(path: Path) -> dict[int, str]:
     return dict(pd.read_csv(path, keep_default_na=False).itertuples(index=False))
-
-
-def yearly_rows(records: list[dict]) -> pd.DataFrame:
-    """A yearly reply in the store's layout; ``date`` is the year."""
-    return _rows([r | {"period": str(r["period"]) + "00"} for r in records]).assign(
-        date=lambda df: df["date"].str[:4])
 
 
 def find_doubled(monthly: pd.DataFrame, yearly: pd.DataFrame) -> pd.DataFrame:
@@ -143,6 +238,7 @@ def read_corrected(slug: str, root: Path = store.STORE, fixes: pd.DataFrame | No
 def hazelnut_monthly(stored: pd.DataFrame, names: dict[int, str]) -> pd.DataFrame:
     """The hazelnut interim table, exactly as it was built from the raw replies."""
     df = stored[stored["flow"] == "X"]
+    names = names | OTHER_NAMES
     return pd.DataFrame({
         "month": df["date"], "hs_code": df["hs_code"],
         "product": df["hs_code"].replace({"080221": "in_shell", "080222": "shelled"}),
