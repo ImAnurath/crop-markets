@@ -5,6 +5,8 @@ from __future__ import annotations
 import pandas as pd
 
 from hazelnut.site import crop_tables as ct
+from hazelnut.site import outlook as ol
+from hazelnut.site import outlook_tables as ot
 from hazelnut.site.config import load_crops
 
 CROP = load_crops()["sunflower"]
@@ -66,6 +68,24 @@ BUILDERS = ct.core_builders(CROP, SPEC) | {
     "oil_partners": (oil_partners, TRADED),
     "supplier_shares": (supplier_shares, TRADED),
 }
+
+
+EFFECTS = (
+    ot.Effect("war_start", "export", "oil", "2022-03"),
+    ot.Effect("war_start", "import", "oil", "2022-03"),
+    ot.Effect("war_start", "import", "seed", "2022-03"),
+)
+
+
+def harvest_estimate(tables: ct.Tables) -> pd.DataFrame:
+    """The sunflower harvest from the last harvests only."""
+    return ol.harvest_estimate(ct.production_by_year(tables, CROP, SPEC).set_index("year")["production_t"])
+
+
+OUTLOOK_BUILDERS = ot.builders(
+    lambda tables: ct.prices_monthly(tables, SPEC.headline, CROP.season_start),
+    lambda tables: ct.trade_monthly(tables, SPEC.products),
+    ("tobb", "fx_daily"), ("comtrade", "partners"), ("export", "oil"), (harvest_estimate, ("faostat_crops", "tobb", "fx_daily")), EFFECTS)
 
 
 def _last_import(tables: ct.Tables) -> str:

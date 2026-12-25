@@ -21,6 +21,8 @@ from hazelnut.forecast.dataset import (
     target_series,
     target_series_try,
 )
+from hazelnut.site import outlook as ol
+from hazelnut.site import outlook_tables as ot
 from hazelnut.site import seasons, sheets
 from hazelnut.site.config import REPO_ROOT
 from hazelnut.site.i18n import t
@@ -187,6 +189,17 @@ BUILDERS: dict[str, tuple[Callable[[dict[str, pd.DataFrame]], pd.DataFrame], tup
 }
 # Outputs whose manifest "as of" is not their latest month/year column: {output: fn(tables)}.
 AS_OF = {"exports_top": exports_top_as_of}
+
+
+def harvest_estimate(tables: dict[str, pd.DataFrame]) -> pd.DataFrame:
+    """Turkey's hazelnut harvest from the last harvests and the spring frost."""
+    harvest = crop_by_year(tables).set_index("year")["national_estimate_t"]
+    return ol.harvest_estimate(harvest, frost_by_year(tables).set_index("year")[["frost_days"]])
+
+
+OUTLOOK_BUILDERS = ot.builders(
+    prices_monthly, exports_monthly, ("giresun_price",), ("comtrade",), (None, None),
+    (harvest_estimate, ("giresun_crop", "giresun_price", "national_crop", "weather")))
 
 
 # --- Excel workbook content for this crop ---------------------------------------------

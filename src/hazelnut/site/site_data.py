@@ -152,6 +152,10 @@ def _as_of(name: str, df: pd.DataFrame, tables: dict, overrides: dict) -> str | 
         return overrides[name](tables)
     if name == "price_range":
         return str(df["from_month"].iloc[0]) if len(df) else None
+    if name == "export_outlook":  # its months are still to come
+        return str(pd.Period(df["month"].iloc[0], "M") - 1)
+    if name == "harvest_estimate":
+        return str(int(df.loc[df["actual"].notna(), "year"].max()))
     if "month" in df.columns and len(df):
         return str(df["month"].dropna().astype(str).max())
     if "year" in df.columns and len(df):
@@ -194,7 +198,7 @@ def write_site_data(
     """
     out_dir = Path(out_dir)
     mod = crop_module(crop.slug)
-    builders = mod.BUILDERS
+    builders = {**mod.BUILDERS, **getattr(mod, "OUTLOOK_BUILDERS", {})}
     prev = _previous_entries(out_dir)
     frames: dict[str, pd.DataFrame] = {}
     errors: dict[str, str] = {}
