@@ -53,6 +53,16 @@ def event_tables(series: Callable[[str, str], pd.Series], effects: Sequence[Effe
     return pd.DataFrame(rows), pd.concat(paths, ignore_index=True)
 
 
+def _filled(name: str, build: Callable[[Tables], pd.DataFrame]) -> Callable[[Tables], pd.DataFrame]:
+    """An empty table is a failure of that table, so its last good file stays."""
+    def checked(tables: Tables) -> pd.DataFrame:
+        out = build(tables)
+        if out.empty:
+            raise ValueError(f"{name}: not enough history")
+        return out
+    return checked
+
+
 def builders(prices: Callable[[Tables], pd.DataFrame], trade: Callable[[Tables], pd.DataFrame],
              needs_prices: Sequence[str], needs_trade: Sequence[str], export: tuple[str | None, str | None],
              harvest: tuple[Callable[[Tables], pd.DataFrame], Sequence[str]], effects: Sequence[Effect] = ()) -> dict:
@@ -73,4 +83,4 @@ def builders(prices: Callable[[Tables], pd.DataFrame], trade: Callable[[Tables],
     if effects:
         out["event_effects"] = (lambda tables: events(tables)[0], tuple(needs_trade))
         out["event_paths"] = (lambda tables: events(tables)[1], tuple(needs_trade))
-    return out
+    return {name: (_filled(name, build), needs) for name, (build, needs) in out.items()}

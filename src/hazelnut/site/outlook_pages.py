@@ -1,0 +1,180 @@
+"""The words and panels of the "Unusual months" and "Outlook" pages and of the "without the event"
+panels. Every sentence is chosen by the tables, so it stays right when the data moves."""
+
+from __future__ import annotations
+
+from html import escape
+
+import numpy as np
+import pandas as pd
+
+from hazelnut.site import core_pages as cp
+from hazelnut.site import i18n
+from hazelnut.site import outlook as ol
+from hazelnut.site import page_helpers as ph
+from hazelnut.site.config import SITE_DIR
+from hazelnut.site.i18n import fmt_pct, month_label, t
+
+EXPORT = {"hazelnut": "hazelnut", "wheat": "flour", "olive-oil": "olive_oil", "sunflower": "oil"}
+CLUE = {"hazelnut": "clue_frost", "wheat": "clue_rain", "olive-oil": "clue_cycle", "sunflower": "clue_past"}
+LISTED = 6  # unusual months in each list
+CLEAR = 0.05  # an effect is told apart when at most this share of ordinary gaps is as big
+HISTORY = 48  # real months drawn before the outlook
+U, O, E = "core.unusual_months", "core.outlook", "core.effect"
+
+
+def table(slug: str, name: str, *columns: str) -> pd.DataFrame | None:
+    return ph.read_csv_or_none(SITE_DIR / "data" / slug / f"{name}.csv", required=columns)
+
+
+def product(slug: str, start: bool = True) -> str:
+    """The crop's main export; ``start`` is for the start of a sentence or title."""
+    name = t(f"{O}.product.{EXPORT[slug]}")
+    return name if start else name.lower()
+
+
+def about(tonnes: float, digits_kept: int = 2) -> str:
+    """A tonnage rounded to two digits (three from 1), so an estimate does not look exact."""
+    digits = int(np.floor(np.log10(abs(tonnes))))
+    step = 10.0 ** (digits - (digits_kept if tonnes / 10 ** digits < 2 else digits_kept - 1))
+    return f"{i18n.fmt_tonnes(round(tonnes / step) * step)} {t('unit.tonnes')}"
+
+
+def miss(log_error: float) -> str:
+    return fmt_pct(np.expm1(log_error))
+
+
+def _flagged(df: pd.DataFrame) -> pd.Series:
+    return df["flag"].isin(["low", "high"])
+
+
+# --- unusual months ---------------------------------------------------------------------------
+
+def unusual_found(slug: str, normal: pd.DataFrame) -> str:
+    d = normal.dropna(subset=["export_t"])
+    last = d.iloc[-1]
+    kind = last["flag"] if last["flag"] in ("low", "high") else "normal"
+    gap = fmt_pct(abs(last["export_t"] / last["expected_t"] - 1))
+    return (t(f"{U}.found_{kind}", month=month_label(last["month"]), product=product(slug, False), gap=gap) + " "
+            + t(f"{U}.found_count", first=month_label(d["month"].iloc[0]), n=int(_flagged(d).sum()), total=len(d)))
+
+
+def unusual_list_html(normal: pd.DataFrame | None, moves: pd.DataFrame | None) -> str:
+    """The newest unusual months of exports and of prices, side by side."""
+    def rows(df: pd.DataFrame | None, change) -> str:
+        found = pd.DataFrame() if df is None else df[_flagged(df)].iloc[::-1].head(LISTED)
+        if found.empty:
+            return f"<p>{escape(t(f'{U}.none'))}</p>"
+        return "<ul>" + "".join(f"<li>{escape(month_label(r.month))}: {escape(fmt_pct(change(r), signed=True))}</li>"
+                                for r in found.itertuples()) + "</ul>"
+    exports = rows(normal, lambda r: r.export_t / r.expected_t - 1)
+    prices = rows(moves, lambda r: r.change)
+    return (f'<div class="foot"><p><strong>{escape(t(f"{U}.list_exports"))}</strong></p>{exports}'
+            f'<p><strong>{escape(t(f"{U}.list_prices"))}</strong></p>{prices}</div>')
+
+
+# --- outlook ----------------------------------------------------------------------------------
+
+def outlook_found(slug: str, outlook: pd.DataFrame, test: pd.DataFrame) -> str:
+    if not ol.passes(test):
+        return t(f"{O}.found_none")
+    d = outlook.head(ol.PASS_HORIZONS)
+    total, before = d["expected_t"].sum(), d["last_year_t"].sum()
+    gap = total / before - 1
+    key = "found_same" if not abs(gap) >= 0.02 else "found_more" if gap > 0 else "found_less"
+    return t(f"{O}.{key}", product=product(slug, i18n.LANG == "en"), first=month_label(d["month"].iloc[0]),
+             last=month_label(d["month"].iloc[-1]), total=about(total), gap=fmt_pct(abs(gap)))
+
+
+def test_text(test: pd.DataFrame) -> str:
+    d = test[test["horizon"] <= ol.PASS_HORIZONS]
+    return t(f"{O}.test_yes" if ol.passes(test) else f"{O}.test_no",
+             error=miss(d["error"].mean()), last_year=miss(d["last_year_error"].mean()))
+
+
+def outlook_band(normal: pd.DataFrame, outlook: pd.DataFrame) -> pd.DataFrame:
+    """The last real months, then the outlook: month, actual, expected, low, high."""
+    past = normal.tail(HISTORY)[["month", "export_t"]].rename(columns={"export_t": "actual"})
+    ahead = outlook.rename(columns={"expected_t": "expected", "low_t": "low", "high_t": "high"})
+    return pd.concat([past, ahead[["month", "expected", "low", "high"]]], ignore_index=True)
+
+
+def harvest_text(slug: str, estimates: pd.DataFrame) -> str:
+    score = ol.harvest_score(estimates)
+    tested = t(f"{O}.harvest_test", years=score["years"], error=miss(score["error"]), simple=miss(score["simple_error"]))
+    clue = t(f"{O}.{CLUE[slug]}")
+    if not score["passes"]:
+        return " ".join([t(f"{O}.harvest_none"), clue, tested])
+    last = estimates.iloc[-1]
+    year = int(last["year"])
+    if pd.isna(last["actual"]):
+        first = t(f"{O}.harvest_next", year=year, estimate=about(last["estimate"]), low=about(last["low"]),
+                  high=about(last["high"]))
+    else:
+        first = t(f"{O}.harvest_last", year=year, estimate=about(last["estimate"]), actual=about(last["actual"], 3))
+    return " ".join([first, clue, tested])
+
+
+def harvest_panel(slug: str, estimates: pd.DataFrame | None) -> None:
+    from hazelnut.site import charts
+
+    title = t(f"{O}.harvest_title", crop=t(f"{O}.harvest.{slug}"))
+    if estimates is None or estimates.empty:
+        cp.panel(title, t("core.no_answer"))
+        return
+    text = harvest_text(slug, estimates)
+    if not ol.harvest_score(estimates)["passes"]:
+        ph.raw_html(ph.panel_head_html(title, text))
+        return
+    d = estimates.tail(25)
+    cp.panel(title, text, charts.normal_band(d["year"], d["actual"], d["low"], d["high"], d["estimate"], yearly=True))
+
+
+# --- without the event ------------------------------------------------------------------------
+
+def effect_text(effect: pd.Series) -> str:
+    share = float(effect["share_as_big"])
+    key = "unclear" if share > CLEAR else "clear" if share > 0 else "clear_never"
+    return (t(f"{E}.sub_{'below' if effect['gap'] < 0 else 'above'}", months=int(effect["months"]),
+              month=month_label(effect["first_month"]), gap=fmt_pct(abs(effect["gap"])))
+            + " " + t(f"{E}.{key}", share=fmt_pct(share), n=int(effect["ordinary"])))
+
+
+def effect_band(paths: pd.DataFrame, trade: pd.DataFrame, effect: pd.Series) -> pd.DataFrame:
+    """Two real years before the event, then the year after it beside the expected range."""
+    from hazelnut.site.outlook_tables import world_tonnes
+
+    p = paths[(paths["event_key"] == effect["event_key"]) & (paths["flow"] == effect["flow"])
+              & (paths["product"] == effect["product"])]
+    before = world_tonnes(trade, effect["flow"], effect["product"])
+    before = before[before.index < pd.Period(effect["first_month"], "M")].tail(24)
+    past = pd.DataFrame({"month": before.index.astype(str), "actual_t": before.to_numpy()})
+    return pd.concat([past, p[["month", "actual_t", "expected_t", "low_t", "high_t"]]], ignore_index=True)
+
+
+def effect_panel(slug: str, flow: str, product_key: str) -> None:
+    from hazelnut.site import charts
+
+    title = t(f"{E}.title_{flow}", product=t(f"{E}.product.{product_key}"))
+    effects = table(slug, "event_effects", "event_key", "flow", "product", "gap", "share_as_big")
+    paths = table(slug, "event_paths", "month", "actual_t", "expected_t")
+    trade = table(slug, "trade_monthly", "month", "flow", "product", "partner", "net_kg")
+    found = None if effects is None else effects[(effects["flow"] == flow) & (effects["product"] == product_key)]
+    if found is None or found.empty or paths is None or trade is None:
+        cp.panel(title, t("core.no_answer"))
+        return
+    d = effect_band(paths, trade, found.iloc[0])
+    cp.panel(title, effect_text(found.iloc[0]),
+             charts.normal_band(d["month"], d["actual_t"], d["low_t"], d["high_t"], d["expected_t"]), t(f"{E}.foot"))
+
+
+def effects_found(slug: str) -> str | None:
+    """Every effect of the crop's event in one line, for the head of its page."""
+    effects = table(slug, "event_effects", "event_key", "flow", "product", "gap", "share_as_big")
+    if effects is None:
+        return None
+    gaps = ", ".join(t(f"{E}.short_{e['flow']}", product=t(f"{E}.product.{e['product']}").lower(),
+                       gap=fmt_pct(e["gap"], signed=True)) for _, e in effects.iterrows())
+    first = effects.iloc[0]
+    found = t(f"{E}.found", months=int(first["months"]), month=month_label(first["first_month"]), gaps=gaps)
+    return found + (" " + t(f"{E}.found_clear") if (effects["share_as_big"] <= CLEAR).all() else "")

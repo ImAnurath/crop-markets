@@ -1,0 +1,12 @@
+---
+title: "Sunflower: unusual months"
+title-tr: "Ayçiçeği: olağan dışı aylar"
+description: "Sunflower. Which months were far from normal for the season?"
+description-tr: "Ayçiçeği. Hangi aylar mevsim normallerinin çok dışında kaldı?"
+---
+
+```{python}
+SLUG = "sunflower"
+```
+
+{{< include ../../_shared/unusual-months.qmd >}}

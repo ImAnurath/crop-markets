@@ -1,0 +1,38 @@
+---
+title: "Wheat: The import stop"
+title-tr: "Buğday: İthalat durdurması"
+description: "What happened when wheat imports for flour were stopped in 2024?"
+description-tr: "2024'te un için buğday ithalatı durdurulunca ne oldu?"
+---
+
+```{python}
+from hazelnut.site import analyses as an
+from hazelnut.site import outlook_pages as op
+from hazelnut.site import page_helpers as ph
+
+page = an.open_page("wheat", "import-stop")
+page.head(op.effects_found("wheat"))
+```
+
+::: {.dash}
+
+::: {#panel-wheat .panel .span-12}
+```{python}
+op.effect_panel("wheat", "import", "wheat")
+```
+:::
+
+::: {#panel-flour .panel .span-12}
+```{python}
+op.effect_panel("wheat", "export", "flour")
+```
+:::
+
+:::
+
+```{python}
+ph.raw_html(an.events_html(page.events))
+page.limits()
+```
+
+{{< include ../../_shared/back.qmd >}}

@@ -1,0 +1,12 @@
+---
+title: "Hazelnut: outlook"
+title-tr: "Fındık: beklentiler"
+description: "Hazelnut. What may come next for exports and the harvest?"
+description-tr: "Fındık. İhracatta ve hasatta sırada ne olabilir?"
+---
+
+```{python}
+SLUG = "hazelnut"
+```
+
+{{< include ../../_shared/outlook.qmd >}}

@@ -1,0 +1,12 @@
+---
+title: "Olive oil: unusual months"
+title-tr: "Zeytinyağı: olağan dışı aylar"
+description: "Olive oil. Which months were far from normal for the season?"
+description-tr: "Zeytinyağı. Hangi aylar mevsim normallerinin çok dışında kaldı?"
+---
+
+```{python}
+SLUG = "olive-oil"
+```
+
+{{< include ../../_shared/unusual-months.qmd >}}

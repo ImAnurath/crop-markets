@@ -1,0 +1,12 @@
+---
+title: "Olive oil: outlook"
+title-tr: "Zeytinyağı: beklentiler"
+description: "Olive oil. What may come next for exports and the harvest?"
+description-tr: "Zeytinyağı. İhracatta ve hasatta sırada ne olabilir?"
+---
+
+```{python}
+SLUG = "olive-oil"
+```
+
+{{< include ../../_shared/outlook.qmd >}}

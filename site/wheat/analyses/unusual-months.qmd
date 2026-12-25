@@ -1,0 +1,12 @@
+---
+title: "Wheat and flour: unusual months"
+title-tr: "Buğday ve un: olağan dışı aylar"
+description: "Wheat and flour. Which months were far from normal for the season?"
+description-tr: "Buğday ve un. Hangi aylar mevsim normallerinin çok dışında kaldı?"
+---
+
+```{python}
+SLUG = "wheat"
+```
+
+{{< include ../../_shared/unusual-months.qmd >}}

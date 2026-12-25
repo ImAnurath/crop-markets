@@ -9,6 +9,7 @@ description-tr: "Şubat 2022'den sonra fiyatlara ve satıcılara ne oldu?"
 from hazelnut.site import analyses as an
 from hazelnut.site import charts
 from hazelnut.site import core_pages as cp
+from hazelnut.site import outlook_pages as op
 from hazelnut.site import page_helpers as ph
 from hazelnut.site.i18n import t
 
@@ -48,6 +49,24 @@ if shares is not None and (shares["product"] == "seed").any():
     wide = an.quarter_shares(shares, "seed")
     fig = charts.share_lines(wide, highlight=wide.columns[0], spread_labels=True)
 cp.panel(w("seed_title"), w("share_sub"), fig, t("core.dashboard.imports_foot"))
+```
+:::
+
+::: {#panel-effect-oil .panel .span-12}
+```{python}
+op.effect_panel("sunflower", "export", "oil")
+```
+:::
+
+::: {#panel-effect-oil-in .panel .span-12}
+```{python}
+op.effect_panel("sunflower", "import", "oil")
+```
+:::
+
+::: {#panel-effect-seed .panel .span-12}
+```{python}
+op.effect_panel("sunflower", "import", "seed")
 ```
 :::
 

@@ -1,13 +1,16 @@
 """Each crop's outlook tables: the right series, its own events, and never a reason to hold the crop."""
 
+from datetime import datetime, timezone
+
 import numpy as np
 import pandas as pd
 import pytest
 
 from hazelnut.site import outlook_tables as ot
+from hazelnut.site.config import load_crops
 from hazelnut.site.crops import crop_module
 from hazelnut.site.page_helpers import events_for
-from hazelnut.site.site_data import _as_of
+from hazelnut.site.site_data import _as_of, write_site_data
 
 COMMON = {"price_moves", "export_normal", "export_outlook", "export_test", "harvest_estimate"}
 
@@ -34,6 +37,23 @@ def test_world_tonnes_uses_the_world_row_only():
                           "partner": ["World", "Iraq", "World", "World"], "net_kg": [5000.0, 4000.0, 9000.0, np.nan]})
     s = ot.world_tonnes(trade, "export", "oil")
     assert s.iloc[0] == 5.0 and np.isnan(s.iloc[1])
+
+
+def test_too_little_history_fails_only_its_own_table():
+    prices = pd.DataFrame({"month": ["2020-01", "2020-02"], "usd_kg": [1.0, 1.1]})
+    trade = pd.DataFrame({"month": ["2020-01", "2020-02"], "partner": "World", "net_kg": [1e6, 2e6]})
+    empty = pd.DataFrame({"year": [], "actual": []})
+    built = ot.builders(lambda t: prices, lambda t: trade, (), (), (None, None), (lambda t: empty, ()))
+    for name in ("export_normal", "export_outlook", "export_test", "harvest_estimate"):
+        with pytest.raises(Exception):
+            built[name][0]({})
+
+
+def test_a_table_that_never_had_enough_history_is_not_listed_as_out_of_date(tiny_tables, tmp_path):
+    crop = load_crops()["hazelnut"]
+    manifest = write_site_data(crop, tiny_tables, tmp_path / "hazelnut", datetime(2008, 1, 10, tzinfo=timezone.utc))
+    assert "harvest_estimate" not in manifest["outputs"]
+    assert not any(entry["stale"] for entry in manifest["outputs"].values())
 
 
 def test_the_outlook_is_dated_by_its_last_real_month():

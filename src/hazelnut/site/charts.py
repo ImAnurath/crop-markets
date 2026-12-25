@@ -26,6 +26,7 @@ import math
 from collections.abc import Sequence
 from functools import lru_cache
 
+import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 import plotly.io as pio
@@ -868,6 +869,53 @@ def range_band(band: pd.DataFrame) -> go.Figure:
         xaxis=dict(type="date", hoverformat="%b %Y"),
         yaxis=dict(**_usd_axis(), tickformat=".2f"),
     ))
+    return fig
+
+
+def normal_band(x, actual, low, high, expected=None, flagged=None, *, share: bool = False,
+                yearly: bool = False) -> go.Figure:
+    """Real figures against the range to expect (amber band), the expected line dotted and the
+    ``flagged`` rows marked. Tonnes, or shares of change with ``share``; ``x`` is months, or years
+    with ``yearly``. Missing figures stay gaps."""
+    clean = lambda values: [None if pd.isna(v) else float(v) for v in values]  # noqa: E731
+    xs = list(x) if yearly else _dates(x)
+    y, lo, hi = clean(actual), clean(low), clean(high)
+    number = "%{y:.0%}" if share else f"%{{y:,.0f}} {t('unit.tonnes')}"
+    fig = go.Figure([
+        go.Scatter(x=xs, y=lo, mode="lines", line=dict(width=0), meta="accent-fill", showlegend=False,
+                   hoverinfo="skip", name=t("chart.band.low")),
+        go.Scatter(x=xs, y=hi, mode="lines", line=dict(width=0), meta="accent-fill", fill="tonexty",
+                   fillcolor=ACCENT_SOFT, name=t("core.outlook.range"), hoverinfo="skip"),
+    ])
+    if expected is not None:
+        fig.add_trace(go.Scatter(x=xs, y=clean(expected), mode="lines", name=t("core.outlook.expected"), meta="accent",
+                                 line=dict(color=ACCENT, width=1.5, dash="dot"), hovertemplate=number))
+    fig.add_trace(go.Scatter(x=xs, y=y, name=t("core.outlook.actual"), meta="fg", line=dict(color=FG, width=1.5),
+                             hovertemplate=number, **_line_mode(y)))
+    if flagged is not None and any(flagged):
+        marked = [i for i, f in enumerate(flagged) if f]
+        fig.add_trace(go.Scatter(x=[list(xs)[i] for i in marked], y=[y[i] for i in marked], mode="markers",
+                                 name=t("core.outlook.unusual"), meta="accent", marker=dict(color=ACCENT, size=6),
+                                 hoverinfo="skip"))
+    axis = (dict(tickformat=".0%") if share else
+            dict(tickformat=t("chart.tonnes_tickformat"), ticksuffix=" " + t("unit.tonnes"), rangemode="tozero"))
+    fig.update_layout(layout(height=340, showlegend=True, hovermode="x unified", margin=dict(t=40), yaxis=axis,
+                             xaxis=dict(tickformat="d") if yearly else dict(type="date", hoverformat="%b %Y")))
+    return fig
+
+
+def error_lines(test: pd.DataFrame) -> go.Figure:
+    """The typical miss by months ahead: the outlook's, and that of repeating last year (dotted)."""
+    miss = lambda column: [float(v) for v in np.expm1(test[column])]  # noqa: E731
+    fig = go.Figure([
+        go.Scatter(x=list(test["horizon"]), y=miss("last_year_error"), mode="lines", name=t("core.outlook.last_year"),
+                   meta="fg", line=dict(color=FG, width=1.5, dash="dot"), hovertemplate="%{y:.0%}"),
+        go.Scatter(x=list(test["horizon"]), y=miss("error"), mode="lines", name=t("core.outlook.ours"),
+                   meta="accent", line=dict(color=ACCENT, width=2), hovertemplate="%{y:.0%}"),
+    ])
+    fig.update_layout(layout(height=300, showlegend=True, hovermode="x unified", margin=dict(t=40),
+                             xaxis=dict(dtick=1, title=dict(text=t("core.outlook.months_ahead"))),
+                             yaxis=dict(tickformat=".0%", rangemode="tozero")))
     return fig
 
 

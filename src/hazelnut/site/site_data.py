@@ -198,7 +198,8 @@ def write_site_data(
     """
     out_dir = Path(out_dir)
     mod = crop_module(crop.slug)
-    builders = {**mod.BUILDERS, **getattr(mod, "OUTLOOK_BUILDERS", {})}
+    extra = getattr(mod, "OUTLOOK_BUILDERS", {})
+    builders = {**mod.BUILDERS, **extra}
     prev = _previous_entries(out_dir)
     frames: dict[str, pd.DataFrame] = {}
     errors: dict[str, str] = {}
@@ -265,6 +266,8 @@ def write_site_data(
             written.append("quality.json")
         entries["stats"] = {"as_of": stats["as_of"], "rows": 1, "stale": False}
         for name in builders:
+            if name in extra and name not in entries and name not in prev:
+                continue  # never had enough history: its page says so, nothing is out of date
             if name not in entries:
                 entries[name] = _stale_entry(prev, name)
                 if notes is not None:

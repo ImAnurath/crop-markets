@@ -1,0 +1,12 @@
+---
+title: "Sunflower: outlook"
+title-tr: "Ayçiçeği: beklentiler"
+description: "Sunflower. What may come next for exports and the harvest?"
+description-tr: "Ayçiçeği. İhracatta ve hasatta sırada ne olabilir?"
+---
+
+```{python}
+SLUG = "sunflower"
+```
+
+{{< include ../../_shared/outlook.qmd >}}

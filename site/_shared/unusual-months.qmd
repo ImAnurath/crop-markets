@@ -1,0 +1,51 @@
+```{python}
+from hazelnut.site import charts, i18n
+from hazelnut.site import core_pages as cp
+from hazelnut.site import outlook_pages as op
+from hazelnut.site import page_helpers as ph
+from hazelnut.site.config import SITE_DIR, load_crops
+from hazelnut.site.i18n import t
+
+crop = load_crops()[SLUG]
+manifest = ph.read_json_or_none(SITE_DIR / "data" / SLUG / "manifest.json")
+stamp = ph.as_of_stamp(manifest) if manifest is not None else None
+K = "core.unusual_months"
+ph.raw_html(ph.crop_nav_html(crop, "analyses", depth=2))
+
+normal = op.table(SLUG, "export_normal", "month", "export_t", "expected_t", "low_t", "high_t", "flag")
+moves = op.table(SLUG, "price_moves", "month", "change", "low", "high", "flag")
+found = t("core.no_answer") if normal is None else op.unusual_found(SLUG, normal)
+ph.raw_html(ph.analysis_head_html(i18n.crop_name(crop), t(f"{K}.title"), t(f"{K}.h1"), found, stamp))
+```
+
+::: {.dash}
+
+::: {#panel-exports .panel .span-12}
+```{python}
+cp.panel(t(f"{K}.export_title", product=op.product(SLUG)), t(f"{K}.export_sub"), None if normal is None else
+         charts.normal_band(normal["month"], normal["export_t"], normal["low_t"], normal["high_t"],
+                            flagged=op._flagged(normal)))
+```
+:::
+
+::: {#panel-prices .panel .span-8}
+```{python}
+cp.panel(t(f"{K}.price_title"), t(f"{K}.price_sub"), None if moves is None else
+         charts.normal_band(moves["month"], moves["change"], moves["low"], moves["high"],
+                            flagged=op._flagged(moves), share=True))
+```
+:::
+
+::: {#panel-list .panel .span-4}
+```{python}
+ph.raw_html(ph.panel_head_html(t(f"{K}.list_title"), t(f"{K}.list_sub")) + op.unusual_list_html(normal, moves))
+```
+:::
+
+:::
+
+```{python}
+ph.raw_html(f'<p class="foot"><strong>{ph.escape(t("core.limits"))}</strong> {ph.escape(t(f"{K}.limits"), quote=False)}</p>')
+```
+
+{{< include ../../_shared/back.qmd >}}

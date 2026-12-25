@@ -17,11 +17,11 @@ manifest = ph.read_json_or_none(SITE_DIR / "data" / crop.slug / "manifest.json")
 # Title and one-line summary per analysis (hazelnut copy, hazelnut.analyses.<slug> in
 # site/i18n); the list and its order come from crops.yml `analyses`.
 def entry(slug):
-    key = f"{crop.slug}.analyses.{slug.replace('-', '_')}"
+    own = f"{crop.slug}.analyses.{slug.replace('-', '_')}"
+    key = own if i18n.has(f"{own}.title") else f"core.{slug.replace('-', '_')}"
     return (t(f"{key}.title"), t(f"{key}.summary"))
 
-ENTRIES = {slug: entry(slug) for slug in crop.analyses
-           if i18n.has(f"{crop.slug}.analyses.{slug.replace('-', '_')}.title")}
+ENTRIES = {slug: entry(slug) for slug in crop.analyses}
 
 stamp = ""
 if manifest is not None:
