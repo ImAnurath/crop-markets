@@ -79,3 +79,64 @@ def test_an_exchange_code_with_no_rows_warns(script, monkeypatch, capsys):
         monkeypatch.setattr(script.tobb, "fetch", lambda *a, reply=reply: reply)
         script.fetch_tobb(WHEAT, None)
     assert "durum" in capsys.readouterr().out and len(script.store.read("tobb", "wheat")) == 2
+
+
+def market(*days, name="DOMATES SERA", price=10.0):
+    return pd.DataFrame({"date": days, "name": name, "unit": "KG", "low": price, "high": price})
+
+
+@pytest.fixture
+def tomato(script, monkeypatch):
+    """The İzmir fetch on 26 December 2026, with 1 to 4 December already stored."""
+    class Today(dt.date):
+        @classmethod
+        def today(cls):
+            return cls(2026, 12, 26)
+    monkeypatch.setattr(script.dt, "date", Today)
+    crop = script.CropSpec(slug="tomato", tobb={}, comtrade=(), fpma={}, weather={},
+                           izmir={"tomato": ["DOMATES SERA"]})
+    script.store.upsert("izmir", "tomato", script.izmir.pick(
+        market(*(f"2026-12-0{d}" for d in range(1, 5))), crop.izmir), script.izmir.KEYS)
+    return crop
+
+
+def test_three_weeks_of_market_days_do_not_drop_the_start_of_the_month(script, monkeypatch, tomato, capsys):
+    monkeypatch.setattr(script.izmir, "fetch_days", lambda days, session: market("2026-12-07", "2026-12-08", price=20.0))
+    script.fetch_izmir(tomato, None)
+    stored = script.store.read("izmir", "tomato")
+    assert stored["date"].str[-2:].tolist() == ["01", "02", "03", "04", "07", "08"]
+    assert stored["low"].tolist() == [10.0] * 4 + [20.0] * 2 and "warning" not in capsys.readouterr().out
+
+
+def test_the_crops_of_one_run_share_the_market_days(script, monkeypatch, tomato):
+    calls = []
+    monkeypatch.setattr(script.izmir, "fetch_days", lambda days, session: calls.append(days) or market("2026-12-07"))
+    script.fetch_izmir(tomato, None)
+    script.fetch_izmir(tomato, None)
+    assert len(calls) == 1 and len(calls[0]) == 22
+
+
+def test_a_wrong_market_name_fails_loudly(script, monkeypatch, tomato):
+    monkeypatch.setattr(script.izmir, "fetch_days", lambda days, session: market("2026-12-07"))
+    wrong = script.CropSpec(slug="tomato", tobb={}, comtrade=(), fpma={}, weather={},
+                            izmir={"tomato": ["DOMATES SERA", "DOMATEZ"]})
+    with pytest.raises(ValueError, match="DOMATEZ"):
+        script.fetch_izmir(wrong, None)
+
+
+def test_a_first_load_keeps_the_years_before_a_failure(script, monkeypatch, tomato):
+    def year(y, *args):
+        if y == 2007:
+            raise RuntimeError("down")
+        return market(f"{y}-05-02")
+    monkeypatch.setattr(script.izmir, "year_files", lambda session: {})
+    monkeypatch.setattr(script.izmir, "fetch_year", year)
+    with pytest.raises(RuntimeError, match="down"):
+        script.fetch_izmir(tomato, dt.date(2005, 1, 1))
+    assert script.store.read("izmir", "tomato")["date"].tolist()[:2] == ["2005-05-02", "2006-05-02"]
+
+
+def test_crops_without_a_source_are_skipped(script, tomato):
+    script.fetch_comtrade(tomato, None)
+    script.fetch_world(tomato, None)
+    script.fetch_izmir(WHEAT, None)

@@ -1,4 +1,6 @@
 import datetime as dt
+import json
+from pathlib import Path
 
 import pandas as pd
 import pytest
@@ -116,3 +118,48 @@ def test_a_passing_server_error_is_retried(monkeypatch):
             return reply
 
     assert world._get_json(Session(), "https://x") == {"ok": 1} and codes == []
+
+
+FIXTURES = Path(__file__).parent / "fixtures"
+
+
+def saved(name):
+    return json.loads((FIXTURES / name).read_text(encoding="utf-8"))
+
+
+def test_barley_from_the_fao():
+    df = world.parse_fpma(saved("fpma_barley.json"))
+    assert df.iloc[-1].to_dict() == {"date": "2026-11", "value": pytest.approx(0.19886)}
+
+
+def test_imf_cents_per_pound():
+    df = world.parse_imf(saved("imf_cotton.json"), per_kg=world.CENTS_PER_LB)
+    assert df.iloc[-1].to_dict() == {"date": "2026-11", "value": pytest.approx(1.983, abs=0.001)}
+
+
+def test_series_from_every_source(monkeypatch):
+    """Each entry names its source, and comes back in the store's layout."""
+    replies = {world.FPMA_URL.format("abc"): saved("fpma_barley.json"),
+               world.IMF_URL.format("PCOTTIND"): saved("imf_cotton.json"),
+               world.EC_URL: [week("€400.00", "02/12/2024")]}
+    monkeypatch.setattr(world, "_get_json", lambda session, url, params=None: replies[url])
+    asked = []
+    book = {"Maize": pd.DataFrame({"date": ["2026-11"], "value": [0.2118]}),
+            "Rice, Thai 5%": pd.DataFrame({"date": ["2026-11"], "value": [0.512]})}
+    monkeypatch.setattr(world.worldbank, "fetch", lambda ids, session: asked.append(ids) or book)
+    out = world.fetch_series({
+        "barley": world.WorldSeries("fpma", "abc"),
+        "cotton_imf": world.WorldSeries("imf", "PCOTTIND", per_kg=world.CENTS_PER_LB),
+        "jaen": world.WorldSeries("ec_olive", f"{world.JAEN}|{world.EXTRA_VIRGIN}", currency="EUR"),
+        "maize": world.WorldSeries("worldbank", "Maize"),
+        "rice": world.WorldSeries("worldbank", "Rice, Thai 5%")}, session=None)
+    last = out.groupby("series").tail(1).set_index("series")
+    assert list(out.columns) == ["date", "series", "currency", "value", "unit"]
+    assert last["value"].round(3).to_dict() == {
+        "barley": 0.199, "cotton_imf": 1.983, "jaen": 4.0, "maize": 0.212, "rice": 0.512}
+    assert last["currency"].to_dict()["jaen"] == "EUR" and len(asked) == 1
+
+
+def test_an_unknown_source_is_named():
+    with pytest.raises(ValueError, match="cotton.*usda"):
+        world.fetch_series({"cotton": world.WorldSeries("usda", "x")}, session=None)

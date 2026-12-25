@@ -1,6 +1,8 @@
 """What to fetch for each crop: exchange codes, trade codes, world price series, weather points."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+
+from hazelnut.ingest.world import WorldSeries
 
 
 @dataclass(frozen=True)
@@ -12,6 +14,9 @@ class CropSpec:
     weather: dict[str, tuple[float, float]]       # place -> (latitude, longitude)
     flows: str = "M,X"                            # imports and exports
     trade_start: str = "2005-01"
+    izmir: dict[str, list[str]] = field(default_factory=dict)    # product -> names on the İzmir market
+    farm: dict[str, str] = field(default_factory=dict)           # product -> TÜİK name, imported by hand
+    world: dict[str, WorldSeries] = field(default_factory=dict)  # series -> source, id and units
 
 
 SPECS = {
@@ -44,4 +49,14 @@ SPECS = {
               "oil_retail_tr": "cd59d5eb-61ad-43dc-8113-34b79149f518"},
         weather={},
     ),
+    # Not on the site yet: only the sources loaded so far.
+    "tomato": CropSpec(
+        slug="tomato", tobb={}, comtrade=(), fpma={}, weather={},
+        # Cluster, greenhouse and field tomatoes. The market calls greenhouse ones DIGER in some years,
+        # and from August 2025 lists cluster ones only as good practice (IYI TARIM).
+        izmir={"tomato": ["DOMATES SALKIM", "DOMATES SALKIM (IYI TARIM)", "DOMATES SERA", "DOMATES (DIGER)",
+                          "DOMATES TARLA"]},
+    ),
+    "pistachio": CropSpec(slug="pistachio", tobb={}, comtrade=(), fpma={}, weather={},
+                          farm={"pistachio": "Şam Fıstığı (Antep Fıstığı)"}),
 }
