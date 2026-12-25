@@ -73,7 +73,7 @@ Added on 2026-12-26. All were pulled except where it says otherwise.
 | İzmir wholesale market halls | Lowest and highest price per kind and market day, TL per kg | 2005 to today (the service answers from 1999) | One CSV a year for 2006-2025, JSON a day for the rest, no key | `ingest/izmir.py` |
 | TÜİK farm prices | Monthly price the farmer gets, TL per kg, Turkey | 2005 to 2025-12, 164 crops | **By hand**: browser download at https://biruni.tuik.gov.tr/medas/?kn=92&locale=tr, then `scripts/import_farm_prices.py`. The site refuses scripts | `ingest/farm.py` |
 | World Bank "Pink Sheet" | Monthly world prices, USD: `Cotton, A Index`, `Maize`, `Rice, Thai 5%` | 1960 to last month | Excel file; its address changes, so it is read from https://www.worldbank.org/en/research/commodity-markets | `ingest/worldbank.py` |
-| FAO price monitor (FPMA) | Feed barley export price, USD: Black Sea `1d723a09-4225-49ee-b629-2f23a7ce7fc4`, France `aa0ee75e-441a-4a04-b762-24b2c2dccaaf` | June 2000 to last month. Black Sea lacks 12 months between 2003 and April 2013, France only July and August 2000 | JSON, no key | `ingest/world.py` |
+| European Commission cereal prices | Weekly feed barley price delivered to the port of Rouen, EUR per tonne: `FR\|Rouen\|Feed barley\|Rendu Port - Delivered` | November 2015 to today | JSON, no key | `ingest/world.py`, source `ec_cereal` |
 
 What to know about them:
 - **İzmir names change.** Greenhouse tomatoes were `DOMATES SERA`, then `DOMATES (DIGER)`, then `SERA` again, and the daily service
@@ -82,8 +82,14 @@ What to know about them:
   marked KG but ran about 1.7 times loose lemons; it ended in 2019 and should not be joined with them.
 - **İzmir errors.** `izmir.monthly` leaves out rows whose low is above their high and rows more than five times off the month's
   usual price. The store keeps them as published. The daily service gives new lira for every year, also before 2005.
+- **Field tomatoes are left out.** They are cheaper and only on sale in summer. In August and September 2008 no other kind was
+  listed, and the average fell to half of the farm price. Without them 4 of 264 months have no price.
+- **İzmir renames.** The weekly run prints a warning when a name disappears that was there just before and a year earlier.
+- **Barley is the Commission's Rouen price.** FAO's French barley price was a median 2.6% above it over 133 months (2015-2026,
+  in USD) and moved with it. FAO's barley prices are longer but belong to the International Grains Council, whose terms
+  for reuse are not confirmed, so they are not used.
 - **World Bank barley stopped in August 2020** and had repeated the same figure for months before. The IMF still updates a barley
-  price, but at about half of what the Black Sea and France ask, so it is not used.
+  price, but at about half of the French price, so it is not used.
 - IMF has cotton, maize and rice as well. The World Bank is used because its history is longer (IMF rice starts in 2010) and
   its file states the units. IMF cotton is in US cents per pound.
 
@@ -94,7 +100,7 @@ Licences and the credit to show:
 | İzmir | CC BY 4.0, commercial use too (https://acikveri.bizizmir.com/tr/license) | Source: İzmir Büyükşehir Belediyesi Açık Veri Portalı, CC BY 4.0. Monthly averages are our own. |
 | TÜİK | Reuse without permission if the source is named (https://www.tuik.gov.tr/Kurumsal/Yasal_Uyari) | Source: TÜİK, Bitkisel Ürün Fiyatları |
 | World Bank | CC BY 4.0 for the bank's own datasets (https://datacatalog.worldbank.org/public-licenses) | Source: World Bank, Commodity Price Data (The Pink Sheet), CC BY 4.0 |
-| FAO FPMA | FAO databases: CC BY 4.0, not to promote a company (https://www.fao.org/contact-us/terms/db-terms-of-use/en/). Data from third parties can have other terms, and the barley price comes from the International Grains Council | Source: International Grains Council, via FAO GIEWS FPMA Tool |
+| FAO FPMA | FAO databases: CC BY 4.0, not to promote a company (https://www.fao.org/contact-us/terms/db-terms-of-use/en/). Data from third parties can have other terms | Source: FAO GIEWS FPMA Tool |
 | European Commission | CC BY 4.0 unless marked otherwise (https://commission.europa.eu/legal-notice_en) | Source: European Commission, Agri-food Data Portal, CC BY 4.0 |
 | IMF | Not checked: its terms page refuses scripts | Source: IMF, Primary Commodity Prices |
 

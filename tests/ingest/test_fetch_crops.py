@@ -140,3 +140,10 @@ def test_crops_without_a_source_are_skipped(script, tomato):
     script.fetch_comtrade(tomato, None)
     script.fetch_world(tomato, None)
     script.fetch_izmir(WHEAT, None)
+
+
+def test_a_renamed_market_name_prints_a_warning(script, monkeypatch, tomato, capsys):
+    script.store.upsert("izmir", "tomato", script.izmir.pick(market("2025-12-10"), tomato.izmir), script.izmir.KEYS)
+    monkeypatch.setattr(script.izmir, "fetch_days", lambda days, session: market("2026-12-07", name="DOMATES (DIGER)"))
+    script.fetch_izmir(tomato, None)
+    assert "\nwarning: izmir/tomato: DOMATES SERA is no longer listed" in "\n" + capsys.readouterr().out

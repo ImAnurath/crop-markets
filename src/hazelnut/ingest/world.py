@@ -1,6 +1,7 @@
 """World prices, exchange rates, rain and production: everything that is not Turkish trade."""
 
 import datetime as dt
+import re
 import time
 from dataclasses import dataclass
 
@@ -12,6 +13,7 @@ from hazelnut.ingest.http import send_json
 FPMA_URL = "https://fpma.fao.org/giews/v4/price_module/api/v1/FpmaSeriePrice/{}/"
 # The old address on ec.europa.eu only forwards here since December 2026.
 EC_URL = "https://api.tech.ec.europa.eu/agrifood/api/oliveOil/prices"
+CEREAL_URL = "https://api.tech.ec.europa.eu/agrifood/api/cereal/prices"
 IMF_URL = "https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.RES/PCPS/+/G001.{}.USD.M"
 METEO_URL = "https://archive-api.open-meteo.com/v1/archive"
 JAEN = "Jaén (ES616)"
@@ -33,8 +35,9 @@ FAO_CHINA = 351          # mainland + Taiwan + Hong Kong + Macao, which are also
 @dataclass(frozen=True)
 class WorldSeries:
     """One world price: where it comes from and what it is quoted in once stored."""
-    source: str           # fpma, ec_olive, imf or worldbank
-    id: str               # FPMA uuid, "market|product", IMF indicator, or World Bank column title
+    source: str           # fpma, ec_olive, ec_cereal, imf or worldbank
+    id: str               # FPMA uuid, IMF indicator, World Bank column title, "market|product" (ec_olive)
+                          # or "country code|market|product|stage" (ec_cereal)
     currency: str = "USD"
     unit: str = "kg"
     per_kg: float = 1     # imf only: the published figure is divided by this (1000 for a price per tonne)
@@ -53,11 +56,25 @@ def parse_fpma(payload: dict) -> pd.DataFrame:
 
 def parse_ec_olive(payload: list, market: str, product: str) -> pd.DataFrame:
     """Monthly mean of the weekly prices, EUR per kg. A week counts in the month it begins in."""
+    return _ec_monthly([w for w in payload if w["market"] == market and w["product"] == product], per_kg=100)
+
+
+def parse_ec_cereal(payload: list, market: str, product: str, stage: str) -> pd.DataFrame:
+    """The same for grain, quoted per tonne. The week in which the marketing year changes is listed
+    twice and counts once."""
+    weeks = {w["beginDate"]: w for w in payload if w["marketName"] == market and w["productName"] == product
+             and w["stageName"] == stage}
+    return _ec_monthly(list(weeks.values()), per_kg=1000)
+
+
+def _ec_monthly(weeks: list[dict], per_kg: float) -> pd.DataFrame:
+    """The Commission writes €1,050.00 for olive oil, €217,15 for grain and €,00 where there is no price."""
     rows = []
-    for w in payload:
-        if w["market"] == market and w["product"] == product:
+    for w in weeks:
+        price = float(re.sub(r",(?=\d\d$)", ".", w["price"].lstrip("€")).replace(",", ""))
+        if price > 0:
             _, month, year = w["beginDate"].split("/")
-            rows.append((f"{year}-{month}", float(w["price"].lstrip("€").replace(",", "")) / 100))
+            rows.append((f"{year}-{month}", price / per_kg))
     return pd.DataFrame(rows, columns=["date", "value"]).groupby("date", as_index=False)["value"].mean()
 
 
@@ -71,6 +88,11 @@ def parse_imf(payload: dict, per_kg: float = 1000) -> pd.DataFrame:
     return pd.DataFrame(rows, columns=["date", "value"]).sort_values("date", ignore_index=True)
 
 
+def _ec_weeks(session, url: str, country: str) -> list:
+    return _get_json(session, url, {"memberStateCodes": country, "beginDate": "01/01/2000",
+                                    "endDate": dt.date.today().strftime("%d/%m/%Y")})
+
+
 def fetch_series(world: dict[str, WorldSeries], session) -> pd.DataFrame:
     """Every world price series of a crop, whole history (the files are small)."""
     bank_ids = [s.id for s in world.values() if s.source == "worldbank"]
@@ -80,15 +102,18 @@ def fetch_series(world: dict[str, WorldSeries], session) -> pd.DataFrame:
         if s.source == "fpma":
             df = parse_fpma(_get_json(session, FPMA_URL.format(s.id), {"periodicity": "monthly"}))
         elif s.source == "ec_olive":
-            weeks = _get_json(session, EC_URL, {"memberStateCodes": "ES", "beginDate": "01/01/2000",
-                                                "endDate": dt.date.today().strftime("%d/%m/%Y")})
-            df = parse_ec_olive(weeks, *s.id.split("|"))
+            df = parse_ec_olive(_ec_weeks(session, EC_URL, "ES"), *s.id.split("|"))
+        elif s.source == "ec_cereal":
+            country, market, product, stage = s.id.split("|")
+            df = parse_ec_cereal(_ec_weeks(session, CEREAL_URL, country), market, product, stage)
         elif s.source == "imf":
             df = parse_imf(_get_json(session, IMF_URL.format(s.id)), s.per_kg)
         elif s.source == "worldbank":
             df = bank[s.id]
         else:
             raise ValueError(f"world series {name!r}: unknown source {s.source!r}")
+        if df.empty and s.source == "ec_cereal":  # a mistyped market or stage looks like no prices
+            raise ValueError(f"world series {name!r}: {s.source} has no prices for {s.id!r}")
         out.append(df.assign(series=name, currency=s.currency, unit=s.unit))
     return pd.concat(out, ignore_index=True)[["date", "series", "currency", "value", "unit"]].round({"value": 6})
 

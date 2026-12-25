@@ -52,10 +52,10 @@ SPECS = {
     # Not on the site yet: only the sources loaded so far.
     "tomato": CropSpec(
         slug="tomato", tobb={}, comtrade=(), fpma={}, weather={},
-        # Cluster, greenhouse and field tomatoes. The market calls greenhouse ones DIGER in some years,
-        # and from August 2025 lists cluster ones only as good practice (IYI TARIM).
-        izmir={"tomato": ["DOMATES SALKIM", "DOMATES SALKIM (IYI TARIM)", "DOMATES SERA", "DOMATES (DIGER)",
-                          "DOMATES TARLA"]},
+        # Cluster and greenhouse tomatoes. The market calls greenhouse ones DIGER in some years, and from
+        # August 2025 to January 2026 listed cluster ones only as good practice (IYI TARIM). Field tomatoes
+        # (TARLA) are left out: see docs/data-sources.md.
+        izmir={"tomato": ["DOMATES SALKIM", "DOMATES SALKIM (IYI TARIM)", "DOMATES SERA", "DOMATES (DIGER)"]},
     ),
     "pistachio": CropSpec(slug="pistachio", tobb={}, comtrade=(), fpma={}, weather={},
                           farm={"pistachio": "Şam Fıstığı (Antep Fıstığı)"}),

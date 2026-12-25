@@ -145,6 +145,28 @@ def check_names(products: dict[str, list[str]], seen) -> None:
                                  f"closest names: {', '.join(close) or 'none'}")
 
 
+def gone_names(market: pd.DataFrame, stored: pd.DataFrame, products: dict[str, list[str]],
+               start: dt.date) -> list[str]:
+    """Names that may have been renamed: not on the market since `start`, but there in the three weeks
+    before and in the same weeks a year earlier, while other names of the crop are still listed. A kind
+    whose season ends as usual was not there a year earlier either."""
+    now = set(market["name"])
+
+    def listed(name: str, first: dt.date) -> bool:
+        days = stored.loc[stored["name"] == name, "date"]
+        return days.between(first.isoformat(), (first + RECENT).isoformat(), inclusive="left").any()
+
+    out = []
+    for names in products.values():
+        ours = {market_name(name) for name in names}
+        for name in sorted(ours - now):
+            others = sorted(n for n in now if n.split()[0] == name.split()[0])
+            if others and listed(name, start - RECENT) and listed(name, start - dt.timedelta(days=364)):
+                unused = [n for n in others if n not in ours]
+                out.append(f"{name} is no longer listed; renamed? Names not in use: {', '.join(unused) or 'none'}")
+    return out
+
+
 def monthly(rows: pd.DataFrame) -> pd.DataFrame:
     """Mean of the days' midpoints, TL per kg (new lira). Every day counts once, however many kinds
     were on sale. Pieces, bunches and boxes are left out, as are months with under five market days."""

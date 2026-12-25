@@ -178,3 +178,28 @@ def test_a_year_without_a_file_is_asked_day_by_day_without_sundays(market, tmp_p
     assert len(asked) == 10 and "2026-01-04" not in asked and "2026-01-11" not in asked
     # A bulletin can still change or appear late, so the newest days are never kept as raw copies.
     assert not (tmp_path / "2026-01-12.json").exists()
+
+
+START = dt.date(2025, 9, 1)
+CLUSTER = {"tomato": ["DOMATES SALKIM", "DOMATES SERA"]}
+
+
+def listed(name, *days):
+    return pd.DataFrame([row(date=d, name=name) for d in days])
+
+
+def test_a_renamed_kind_is_reported_with_the_new_names():
+    stored = pd.concat([listed("DOMATES SALKIM", "2024-09-05", "2025-08-20"), listed("DOMATES SERA", "2025-08-20")])
+    market = pd.concat([listed("DOMATES SERA", "2025-09-02"), listed("DOMATES SALKIM (IYI TARIM)", "2025-09-02"),
+                        listed("ELMA GOLDEN", "2025-09-02")])
+    (line,) = izmir.gone_names(market, stored, CLUSTER, START)
+    assert "DOMATES SALKIM is no longer listed" in line and line.endswith("in use: DOMATES SALKIM (IYI TARIM)")
+
+
+@pytest.mark.parametrize("days, on_sale", [
+    (["2025-08-20"], "DOMATES SERA"),                  # not there a year ago: the season ended
+    (["2024-09-05"], "DOMATES SERA"),                  # gone for longer: already reported, or out of season
+    (["2024-09-05", "2025-08-20"], "ELMA GOLDEN"),     # no tomatoes at all
+    (["2024-09-05", "2025-08-20"], "DOMATES SALKIM")])
+def test_the_end_of_a_season_is_not_reported(days, on_sale):
+    assert izmir.gone_names(listed(on_sale, "2025-09-02"), listed("DOMATES SALKIM", *days), CLUSTER, START) == []

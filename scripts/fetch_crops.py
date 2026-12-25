@@ -129,6 +129,9 @@ def fetch_izmir(crop: CropSpec, since: dt.date | None) -> None:
         market = IZMIR_RECENT[start]
         if market.empty:
             raise RuntimeError("no rows came back")
+        stored = store.read("izmir", crop.slug)
+        for line in izmir.gone_names(market, stored, crop.izmir, start) if len(stored) else []:
+            print(f"warning: izmir/{crop.slug}: {line}")
         report("izmir", crop.slug, _izmir_upsert(crop, market, start, today))
         seen = set(market["name"])
     stored = store.read("izmir", crop.slug)
