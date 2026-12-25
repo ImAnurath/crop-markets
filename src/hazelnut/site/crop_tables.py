@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 
 from hazelnut.ingest import prices as px
-from hazelnut.ingest import store, world
+from hazelnut.ingest import comtrade, store, world
 from hazelnut.site import sheets
 from hazelnut.site.config import CropConfig
 from hazelnut.site.labels import partner_label
@@ -57,7 +57,9 @@ def exchange_slug(name: str) -> str:
 
 def load_store(slug: str, root: Path = store.STORE, today: dt.date | None = None) -> Tables:
     """The crop's stored tables. Prices stop at the last full month."""
-    tables = {source: df for source in STORE_SOURCES if len(df := store.read(source, slug, root))}
+    tables = {source: store.read(source, slug, root) for source in STORE_SOURCES if source != "comtrade"}
+    tables["comtrade"] = comtrade.read_corrected(slug, root)
+    tables = {source: df for source, df in tables.items() if len(df)}
     if "tobb" in tables:
         this_month = (today or dt.date.today()).strftime("%Y-%m")
         tables["tobb"] = tables["tobb"][tables["tobb"]["date"] < this_month]
