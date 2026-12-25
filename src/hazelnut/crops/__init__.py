@@ -101,6 +101,7 @@ class CropSpec:
     weather: dict[str, tuple[float, float]] = field(default_factory=dict)       # place -> (latitude, longitude)
     flows: str = "M,X"                                                          # imports and exports
     trade_start: str = "2005-01"
+    detail: str = "totals"                                                      # stored months: "countries", or only the world's "totals"
     ranks: dict[str, tuple[str, tuple[str, ...]]] = field(default_factory=dict)  # role -> (flow, HS codes)
 
     @property
@@ -116,6 +117,12 @@ def _codes(slug: str, codes: list) -> tuple[str, ...]:
     return tuple(codes)
 
 
+def _detail(slug: str, detail: str) -> str:
+    if detail not in ("countries", "totals"):
+        raise ValueError(f"{folders()[slug] / SETTINGS}: trade detail {detail!r} is not countries or totals")
+    return detail
+
+
 def _spec(slug: str, fetch: dict) -> CropSpec:
     trade = fetch.get("trade", {})
     return CropSpec(
@@ -126,6 +133,7 @@ def _spec(slug: str, fetch: dict) -> CropSpec:
         weather={place: (lat, lon) for place, (lat, lon) in fetch.get("weather", {}).items()},
         flows=trade.get("flows", CropSpec.flows),
         trade_start=trade.get("start", CropSpec.trade_start),
+        detail=_detail(slug, trade.get("detail", CropSpec.detail)),
         ranks={role: (r["flow"], _codes(slug, r["codes"])) for role, r in fetch.get("ranks", {}).items()},
     )
 

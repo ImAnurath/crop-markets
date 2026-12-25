@@ -21,7 +21,7 @@ outlook: {export: oil, clue: clue_past}
 fetch:
   tobb:
     oilseed: {group: 4, codes: [602]}
-  trade: {codes: ["1206", "151211", "151219"]}
+  trade: {codes: ["1206", "151211", "151219"], detail: countries}
   world:
     eu_seed: {source: fpma, id: 35c70575-f1e9-4859-adec-31c39548447f}
     nwe_oil: {source: fpma, id: a8138ffa-bda2-4503-9d83-dbc4d3b998ad}

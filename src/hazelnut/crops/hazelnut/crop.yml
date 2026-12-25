@@ -11,4 +11,4 @@ range_currencies: [usd]
 local_currency: {label: TL, column: try_kg}
 outlook: {export: hazelnut, clue: clue_frost}
 fetch:  # its other sources are fetched by scripts/fetch_raw.py
-  trade: {codes: ["080221", "080222"], flows: "X", start: "2000-01"}
+  trade: {codes: ["080221", "080222"], flows: "X", start: "2000-01", detail: countries}

@@ -22,7 +22,7 @@ fetch:
     extra_virgin: {group: 6, codes: [603]}
     crude: {group: 6, codes: [501]}
     edible: {group: 6, codes: [502]}
-  trade: {codes: ["1509"]}
+  trade: {codes: ["1509"], detail: countries}
   world:
     jaen_ev: {source: ec_olive}
     imf_olive: {source: imf}

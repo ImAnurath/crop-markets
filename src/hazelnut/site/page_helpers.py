@@ -622,7 +622,8 @@ def yearly_shares(exports: pd.DataFrame, product: str, top: int = 5,
                   exclude: Sequence[str] = ("World",), col: str = "net_kg") -> pd.DataFrame:
     """Each partner's share of ``product`` export volume by calendar year (complete years
     only), for the ``top`` partners of the latest year. Index year, one column per partner,
-    largest first. The share is of the partners' total of ``col`` (``exclude`` rows left out)."""
+    largest first. The share is of the partners' total of ``col`` (``exclude`` rows left out).
+    The "Other" bucket counts in that total but is never one of the columns."""
     e = exports[(exports["product"] == product) & ~exports["partner"].isin(list(exclude))].copy()
     e["year"] = e["month"].astype(str).str[:4].astype(int)
     months = e.groupby("year")["month"].nunique()
@@ -631,7 +632,7 @@ def yearly_shares(exports: pd.DataFrame, product: str, top: int = 5,
         return pd.DataFrame()
     kg = e.groupby(["year", "partner"])[col].sum().unstack(fill_value=0.0)
     shares = kg.div(kg.sum(axis=1), axis=0)
-    order = shares.iloc[-1].sort_values(ascending=False).index[:top]
+    order = shares.drop(columns=OTHER_PARTNER, errors="ignore").iloc[-1].sort_values(ascending=False).index[:top]
     return shares[list(order)]
 
 

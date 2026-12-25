@@ -25,6 +25,7 @@ from hazelnut.site import outlook as ol
 from hazelnut.site import outlook_tables as ot
 from hazelnut.site import seasons, sheets
 from hazelnut.site.config import REPO_ROOT
+from hazelnut.site.crop_tables import with_other
 from hazelnut.site.i18n import t
 from hazelnut.site.labels import partner_label
 
@@ -125,9 +126,7 @@ def exports_top(tables: dict[str, pd.DataFrame], months: int = 12, top: int = 10
         .sum()
         .sort_values("net_kg", ascending=False)
     )
-    head, rest = by_partner.iloc[:top], by_partner.iloc[top:]
-    if len(rest):
-        head = pd.concat([head, rest.sum().to_frame("Other").T])
+    head = with_other(by_partner, top)
     head = head.assign(share=head["net_kg"] / head["net_kg"].sum())
     return head.rename_axis("partner").reset_index()
 
