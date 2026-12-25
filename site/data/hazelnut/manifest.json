@@ -1,6 +1,6 @@
 {
   "crop": "hazelnut",
-  "built_at": "2026-12-25T16:12:37.997005+00:00",
+  "built_at": "2026-12-25T16:48:04.028573+00:00",
   "as_of": "2026-11",
   "outputs": {
     "prices_monthly": {
@@ -36,6 +36,31 @@
     "frost_by_year": {
       "as_of": "2026",
       "rows": 47,
+      "stale": false
+    },
+    "price_moves": {
+      "as_of": "2026-11",
+      "rows": 382,
+      "stale": false
+    },
+    "export_normal": {
+      "as_of": "2026-08",
+      "rows": 236,
+      "stale": false
+    },
+    "export_outlook": {
+      "as_of": "2026-08",
+      "rows": 12,
+      "stale": false
+    },
+    "export_test": {
+      "as_of": null,
+      "rows": 12,
+      "stale": false
+    },
+    "harvest_estimate": {
+      "as_of": "2026",
+      "rows": 14,
       "stale": false
     },
     "price_range": {

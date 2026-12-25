@@ -1,6 +1,6 @@
 {
   "crop": "wheat",
-  "built_at": "2026-12-25T16:12:38.989165+00:00",
+  "built_at": "2026-12-25T16:48:19.861440+00:00",
   "as_of": "2026-11",
   "outputs": {
     "prices_monthly": {
@@ -75,6 +75,41 @@
     },
     "rain_yield": {
       "as_of": "2024",
+      "rows": 24,
+      "stale": false
+    },
+    "price_moves": {
+      "as_of": "2026-11",
+      "rows": 262,
+      "stale": false
+    },
+    "export_normal": {
+      "as_of": "2026-08",
+      "rows": 176,
+      "stale": false
+    },
+    "export_outlook": {
+      "as_of": "2026-08",
+      "rows": 12,
+      "stale": false
+    },
+    "export_test": {
+      "as_of": null,
+      "rows": 12,
+      "stale": false
+    },
+    "harvest_estimate": {
+      "as_of": "2026",
+      "rows": 14,
+      "stale": false
+    },
+    "event_effects": {
+      "as_of": null,
+      "rows": 2,
+      "stale": false
+    },
+    "event_paths": {
+      "as_of": "2025-06",
       "rows": 24,
       "stale": false
     },

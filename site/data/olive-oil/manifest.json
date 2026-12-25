@@ -1,6 +1,6 @@
 {
   "crop": "olive-oil",
-  "built_at": "2026-12-25T16:12:42.629399+00:00",
+  "built_at": "2026-12-25T16:49:16.859967+00:00",
   "as_of": "2026-11",
   "outputs": {
     "prices_monthly": {
@@ -66,6 +66,41 @@
     "export_events": {
       "as_of": "2026-08",
       "rows": 260,
+      "stale": false
+    },
+    "price_moves": {
+      "as_of": "2026-11",
+      "rows": 259,
+      "stale": false
+    },
+    "export_normal": {
+      "as_of": "2026-08",
+      "rows": 176,
+      "stale": false
+    },
+    "export_outlook": {
+      "as_of": "2026-08",
+      "rows": 12,
+      "stale": false
+    },
+    "export_test": {
+      "as_of": null,
+      "rows": 12,
+      "stale": false
+    },
+    "harvest_estimate": {
+      "as_of": "2024",
+      "rows": 48,
+      "stale": false
+    },
+    "event_effects": {
+      "as_of": null,
+      "rows": 1,
+      "stale": false
+    },
+    "event_paths": {
+      "as_of": "2024-07",
+      "rows": 12,
       "stale": false
     },
     "stats": {

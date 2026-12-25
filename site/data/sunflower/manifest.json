@@ -1,6 +1,6 @@
 {
   "crop": "sunflower",
-  "built_at": "2026-12-25T16:12:45.009098+00:00",
+  "built_at": "2026-12-25T16:49:29.445152+00:00",
   "as_of": "2026-11",
   "outputs": {
     "prices_monthly": {
@@ -71,6 +71,41 @@
     "supplier_shares": {
       "as_of": "2026-08",
       "rows": 301,
+      "stale": false
+    },
+    "price_moves": {
+      "as_of": "2026-11",
+      "rows": 262,
+      "stale": false
+    },
+    "export_normal": {
+      "as_of": "2026-08",
+      "rows": 176,
+      "stale": false
+    },
+    "export_outlook": {
+      "as_of": "2026-08",
+      "rows": 12,
+      "stale": false
+    },
+    "export_test": {
+      "as_of": null,
+      "rows": 12,
+      "stale": false
+    },
+    "harvest_estimate": {
+      "as_of": "2026",
+      "rows": 50,
+      "stale": false
+    },
+    "event_effects": {
+      "as_of": null,
+      "rows": 3,
+      "stale": false
+    },
+    "event_paths": {
+      "as_of": "2023-02",
+      "rows": 36,
       "stale": false
     },
     "stats": {
