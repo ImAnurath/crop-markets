@@ -1,0 +1,30 @@
+slug: chickpea
+name: Chickpeas
+order: 7
+country: Turkey
+group: pulses
+season_start: 7
+gap_months: [5, 6, 7]  # before the harvest some years have no sales
+gaps_before: "2017-02"
+max_lag_months: 4
+exchanges: [Çorum, Sungurlu, Alaca, Gaziantep]
+sections: [overview, dashboard, analyses, explorer]
+analyses: [seasonality, trade, three-prices, in-and-out, unusual-months, outlook]
+range_currencies: []
+local_currency: {label: TL, column: try_kg}
+photo:
+  author: Dosseman
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0/
+  page: https://commons.wikimedia.org/wiki/File:Çorum_chickpea_production_3220.jpg
+  change: photo_cropped
+outlook: {export: chickpea, clue: clue_past}
+fetch:
+  faostat: ["Chick peas, dry"]
+  tobb:
+    natural: {group: 3, codes: [701]}   # data.py joins natural and standard
+    standard: {group: 3, codes: [704]}
+    row: {group: 3, codes: [705]}
+    siftings: {group: 3, codes: [706]}
+  trade: {codes: ["071320"]}
+  farm: {chickpea: "Nohut, Kuru"}

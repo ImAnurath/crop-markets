@@ -1,0 +1,68 @@
+crop:
+  chickpea:
+    name: "Nohut"
+    country: "Türkiye"
+    local_name: "TL"
+
+core:
+  outlook:
+    product:
+      chickpea: "Nohut"
+    harvest:
+      chickpea: "Nohut"
+  effect:
+    product:
+      chickpea: "Nohut"
+
+data_made:
+  product:
+    chickpea: "Nohut"
+
+crop_data:
+  product:
+    chickpea: "nohut"
+
+event:
+  chickpea_export_register: "İhracat kayda bağlandı"
+  chickpea_import_check_lifted: "İthalatta fiyat gözetimi kalktı"
+  chickpea_export_limited: "Bakanlık: ihracat sınırlandırıldı"
+
+chickpea:
+  # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
+  page:
+    name: "Nohut"
+    thing: "nohut"
+  source:
+    tobb: "Türkiye ticaret borsalarının günlük fiyatları. Natürel ve standart nohut birleştirildi; daha pahalı bir kalite satan Denizli ve Bandırma dışarıda bırakıldı"
+  analyses:
+    three_prices:
+      title: "Tarla, borsa, ihracat"
+      summary: "Bir kilo nohut tarlada, borsada ve sınırda ne ediyor?"
+      h1: "Bir kilo nohut yol boyunca ne ediyor?"
+      found: "{first} yılından bu yana ortanca ayda borsa fiyatı çiftçi fiyatının {exchange} kadarı, ihracat değeri {export} kadarıydı. {year} yılında bu oranlar {exchange_last} ve {export_last} oldu."
+      price_title: "Üçü yan yana"
+      price_foot: "Düz çizgi: borsalar. Kesikli çizgi: çiftçi fiyatı, son ay {month}. Noktalı çizgi: ihracat değeri, yani doların kiloya bölümü."
+      export_name: "İhracat değeri"
+      ratio_title: "Çiftçi fiyatına göre"
+      ratio_sub: "1× çizgisinde çiftçi fiyatına eşittir."
+      exchange_name: "Borsa fiyatı"
+      limits: "Her biri farklı boy ve kalitelerin karışımıdır; ihracata ithal nohut da karışabilir. Aradaki fark kimsenin kârı değildir."
+    in_and_out:
+      title: "İthalat ve ihracat"
+      summary: "Türkiye hâlâ aldığından çok nohut satıyor mu?"
+      h1: "Türkiye aldığından çok nohut satıyor mu?"
+      found: "{year} yılında Türkiye {imported} t nohut aldı, {exported} t sattı: ithalat, ihracatın {ratio} kadarıydı. {first_year} yılında bu oran {first_ratio} idi."
+      flow_title: "Yıllara göre alınan ve satılan"
+      in_name: "İthal edilen"
+      out_name: "İhraç edilen"
+      rule_export: "Kayıt şartından sonra ihracat, Ekim 2021"
+      rule_import: "Fiyat gözetimi kalkınca ithalat, Kasım 2025"
+      limits: "Ticaret verisi ağırlığı sayar. İhraç edilen nohudun Türkiye'de yetişip yetişmediğini gösteremez."
+  overview:
+    h1: "Türkiye nohudu hem yetiştiriyor hem alıp satıyor."
+    h1_em: "En işlek borsa Çorum'da."
+    lede: "2005'ten bu yana borsa ve çiftçi fiyatları, dış ticaret ve hasatla yan yana."
+    analyses_text: "Tarladan sınıra fiyatlar, ithalat ve ihracat, olağan dışı aylar."
+    photo_alt: "Çorum'da lastik çizmeli bir adam, yol kenarına kurumaya serilmiş nohutların üzerinde yürüyor"
+    photo_caption: "Çorum'da kurutulan nohut, 2004."
+    exchanges: "Türkiye borsaları"
