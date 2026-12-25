@@ -16,6 +16,7 @@ from openpyxl import load_workbook
 from hazelnut import crops
 from hazelnut.crops.wheat import data as wheat_data
 from hazelnut.site import catalogue, catalogue_page, charts, config, data_made, i18n, price_words, workbook
+from hazelnut.site import core_pages as cp
 from hazelnut.site import crop_tables as ct
 from hazelnut.site import page_helpers as ph
 from hazelnut.site.config import GROUPS, REPO_ROOT, SITE_DIR, load_crops
@@ -228,8 +229,6 @@ def show_page(built, monkeypatch, page, kind):
     for cell in re.findall(r"```\{python\}\n(.*?)```", text, re.S):
         exec(cell, scope)
     if page == "explorer-setup":
-        from hazelnut.site import core_pages as cp
-
         shown.append(cp.explorer_lede_html(scope["crop"]))
     labels = " ".join(re.findall(r'(?:alt|aria-label|title)="([^"]*)"', " ".join(shown)))
     visible = html.unescape(re.sub(r"<[^>]+>", " ", " ".join(shown)) + " " + labels)
@@ -271,6 +270,10 @@ def test_the_farm_price_is_a_named_second_line(built, monkeypatch, lang, words):
     monkeypatch.setattr(i18n, "LANG", lang)
     assert words in show_page(built, monkeypatch, "dashboard", "wholesale")[0]
     assert "TÜİK" not in show_page(built, monkeypatch, "dashboard", "export_value")[0]
+
+
+def test_live_crops_have_one_source_in_the_explorer():
+    assert all(cp.explorer_providers(slug) == {} for slug in ("hazelnut", "wheat"))
 
 
 def test_a_crop_names_a_farm_price_of_another_product(monkeypatch):

@@ -11,6 +11,7 @@ from hazelnut.site import i18n
 from hazelnut.site import page_helpers as ph
 from hazelnut.site.config import CropConfig
 from hazelnut.site.crop_tables import source_change_year, workbook_sources
+from hazelnut.site.crops import crop_module
 from hazelnut.site.i18n import has, month_label, t
 from hazelnut.site.labels import OTHER_PARTNER
 from hazelnut.site.price_words import VALUE_FLOWS, farm_name, line_name, price_kind, what_it_is, words
@@ -210,6 +211,7 @@ def explorer_lede_html(crop: CropConfig) -> str:
     return f'<div class="lede explorer-lede"><p>{text}</p></div>'
 
 
-def explorer_providers(spec) -> dict[str, tuple[str, str, str, str]]:
+def explorer_providers(slug: str) -> dict[str, tuple[str, str, str, str]]:
     """The source of the explorer's farm price; every other choice has the crop's first source."""
-    return {farm_name(spec.farm): workbook_sources(("farm",))[0]} if spec.farm else {}
+    farm = getattr(getattr(crop_module(slug), "SPEC", None), "farm", None)  # hazelnut has no spec
+    return {farm_name(farm): workbook_sources(("farm",))[0]} if farm else {}
