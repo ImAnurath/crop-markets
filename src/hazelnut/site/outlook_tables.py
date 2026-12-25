@@ -9,6 +9,7 @@ from dataclasses import dataclass
 import pandas as pd
 
 from hazelnut.site import outlook as ol
+from hazelnut.site.crop_tables import COVERED
 
 Tables = dict[str, pd.DataFrame]
 
@@ -24,14 +25,23 @@ class Effect:
 
 
 def world_tonnes(trade: pd.DataFrame, flow: str | None = None, product: str | None = None) -> pd.Series:
-    """Monthly tonnes to or from the world; a month without a weight is missing."""
-    d = trade[trade["partner"] == "World"]
+    """Monthly tonnes to or from the world. A world weight of 0 beside a value was not reported: the
+    countries' weights stand in when they cover 99% of the value, else the whole month is missing."""
+    value = "usd" if "usd" in trade else "fob_usd" if "fob_usd" in trade else None
+    d = trade
     if flow:
         d = d[d["flow"] == flow]
     if product:
         d = d[d["product"] == product]
-    kg = d.groupby("month")["net_kg"].sum(min_count=1)
-    return pd.Series(kg.to_numpy() / 1000, index=pd.PeriodIndex(kg.index, freq="M"))
+    keys = ["month", *(c for c in ("product",) if c in d)]
+    world = d[d["partner"] == "World"].groupby(keys)[["net_kg", *([value] if value else [])]].sum(min_count=1)
+    kg = world["net_kg"].where(world["net_kg"] > 0)
+    if value:
+        weighed = d[(d["partner"] != "World") & (d["net_kg"] > 0)].groupby(keys)[["net_kg", value]].sum()
+        weighed = weighed.reindex(world.index)
+        kg = kg.fillna(weighed["net_kg"].where(weighed[value] >= COVERED * world[value]))
+    total = kg.groupby("month").sum(min_count=1).where(~kg.isna().groupby("month").any())
+    return pd.Series(total.to_numpy() / 1000, index=pd.PeriodIndex(total.index, freq="M"))
 
 
 def price_series(prices: pd.DataFrame) -> pd.Series:
