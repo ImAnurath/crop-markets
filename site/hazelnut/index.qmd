@@ -24,7 +24,7 @@ ph.raw_html(ph.crop_nav_html(crop, "overview", depth=1))
 [`{python} eyebrow`]{.eyebrow}
 
 ::: {.content-visible when-profile="en"}
-# Two thirds of the world's hazelnuts grow in Turkey. *This is their market.*
+# About 60% of the world's hazelnuts grow in Turkey. *This is their market.*
 
 ::: {.lede}
 Thirty years of exchange prices, where the exports go, how big the crop is, and what the weather did to it. Collected automatically every week, cleaned, and tested without hindsight.
@@ -37,7 +37,7 @@ Thirty years of exchange prices, where the exports go, how big the crop is, and 
 :::
 
 ::: {.content-visible when-profile="tr"}
-# Dünyadaki fındığın üçte ikisi Türkiye'de yetişiyor. *İşte o fındığın piyasası.*
+# Dünyadaki fındığın yaklaşık %60'ı Türkiye'de yetişiyor. *İşte o fındığın piyasası.*
 
 ::: {.lede}
 Otuz yıllık borsa fiyatları, ihracatın nereye gittiği, hasat miktarı ve havanın hasadı nasıl etkilediği. Hepsi her hafta otomatik olarak toplanır, temizlenir ve sonradan öğrenilen hiçbir bilgi kullanılmadan test edilir.

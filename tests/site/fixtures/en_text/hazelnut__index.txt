@@ -14,7 +14,7 @@ HazelnutOverviewDashboardAnalysesData explorer
 [aria-label] Download the full Excel workbook: Hazelnut
 Excel
 Crops / Hazelnut / Giresun & Ordu exchanges
-Two thirds of the world’s hazelnuts grow in Turkey. This is their market.
+About 60% of the world’s hazelnuts grow in Turkey. This is their market.
 Thirty years of exchange prices, where the exports go, how big the crop is, and what the weather did to it. Collected automatically every week, cleaned, and tested without hindsight.
 Open the dashboard What we found
 Built by Ozan Berk Gultegin Data analysis of Turkish crop markets. · GitHub · LinkedIn

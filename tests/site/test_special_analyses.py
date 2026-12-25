@@ -38,6 +38,13 @@ def test_price_gap_names_the_extreme_years():
     assert "10% below in 2021" in text and "50% above in 2022" in text
 
 
+def test_price_gap_in_turkish_says_higher_and_lower(monkeypatch):
+    monkeypatch.setattr(i18n, "LANG", "tr")
+    premium = pd.DataFrame({"month": months("2020-01", 36), "ratio": [1.2] * 12 + [0.9] * 12 + [1.5] * 12})
+    text = an.price_gap_found(premium)
+    assert "2021 yılında %10 daha düşüktü, 2022 yılında %50 daha yüksekti." in text
+
+
 def test_grain_to_flour_uses_the_last_year_with_both_numbers():
     milling = pd.DataFrame({"year": [2023, 2024], "wheat_import_t": [10e6, np.nan],
                             "flour_wheat_equiv_t": [4e6, 5e6]})
