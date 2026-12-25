@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from hazelnut.ingest.http import send
+from hazelnut.ingest.http import send_json
 
 URL = "https://comtradeapi.un.org/public/v1/preview/C/M/HS"
 PARTNERS_URL = "https://comtradeapi.un.org/files/v1/app/reference/partnerAreas.json"
@@ -18,9 +18,9 @@ KEYS = ["date", "flow", "hs_code", "partner"]
 
 
 def _get(session, url: str, params: dict | None = None) -> dict:
-    reply = send(lambda: session.get(url, params=params, timeout=60), waits=(3, 6, 9, 30))
+    payload = send_json(lambda: session.get(url, params=params, timeout=60), waits=(3, 6, 9, 30))
     time.sleep(1.2)
-    return reply.json()
+    return payload
 
 
 def _rows(records: list[dict]) -> pd.DataFrame:

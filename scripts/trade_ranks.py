@@ -16,7 +16,7 @@ import pandas as pd
 import requests
 
 from hazelnut.ingest.comtrade import ROW_CAP, TURKEY
-from hazelnut.ingest.http import send
+from hazelnut.ingest.http import send_json
 from hazelnut.ingest.store import REPO_ROOT
 
 URL = "https://comtradeapi.un.org/public/v1/preview/C/A/HS"
@@ -50,7 +50,7 @@ def fetch(session, codes: tuple[str, ...], flow: str, year: int) -> list[dict]:
     for code in codes:  # one code per call keeps every reply under the row cap
         params = {"period": year, "cmdCode": code, "flowCode": flow, "partnerCode": 0, "partner2Code": 0,
                   "motCode": 0, "customsCode": "C00"}
-        payload = send(lambda: session.get(URL, params=params, timeout=60), waits=(5, 10, 20, 40)).json()
+        payload = send_json(lambda: session.get(URL, params=params, timeout=60), waits=(5, 10, 20, 40))
         data = payload.get("data") or []
         if len(data) >= ROW_CAP:
             raise RuntimeError(f"{year} {code} {flow}: reply is at the {ROW_CAP}-row cap")

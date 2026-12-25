@@ -77,3 +77,31 @@ def test_every_fetcher_survives_a_dropped_connection():
     exchange = Session(dropped, Reply(text=""))
     tobb.fetch(SPECS["sunflower"], dt.date(2026, 1, 1), exchange, today=dt.date(2026, 1, 2))
     assert exchange.calls >= 2
+
+
+class CutOff(Reply):
+    """A reply that ended halfway: status 200, but not whole JSON."""
+
+    def json(self):
+        raise requests.exceptions.JSONDecodeError("Unterminated string", "{", 1)
+
+
+@pytest.mark.parametrize("failure", [CutOff(), requests.exceptions.ChunkedEncodingError("ended early")])
+def test_a_reply_cut_off_halfway_is_tried_again(failure, waits):
+    session = Session(failure, Reply(payload={"ok": 1}))
+    assert http.send_json(lambda: session.get("u"), waits=(3, 6)) == {"ok": 1}
+    assert waits == [3]
+
+
+def test_a_reply_that_is_never_whole_is_an_error():
+    session = Session(CutOff())
+    with pytest.raises(requests.exceptions.JSONDecodeError):
+        http.send_json(lambda: session.get("u"), waits=(3, 6))
+    assert session.calls == 3
+
+
+def test_every_json_source_survives_a_cut_off_reply():
+    trade = Session(CutOff(), Reply(payload={"data": [], "count": 0}))
+    assert comtrade.fetch_month(("1001",), "M", "2024-01", trade).empty and trade.calls == 2
+    prices = Session(CutOff(), Reply(payload={"datapoints": []}))
+    assert world.fetch_world("wheat", {"x": "id"}, prices).empty and prices.calls == 2

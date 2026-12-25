@@ -5,7 +5,7 @@ import time
 
 import pandas as pd
 
-from hazelnut.ingest.http import send
+from hazelnut.ingest.http import send_json
 
 FPMA_URL = "https://fpma.fao.org/giews/v4/price_module/api/v1/FpmaSeriePrice/{}/"
 EC_URL = "https://ec.europa.eu/agrifood/api/oliveOil/prices"
@@ -27,7 +27,7 @@ FAO_CHINA = 351          # mainland + Taiwan + Hong Kong + Macao, which are also
 
 
 def _get_json(session, url: str, params: dict | None = None):
-    return send(lambda: session.get(url, params=params, timeout=120), waits=(20, 40, 60)).json()
+    return send_json(lambda: session.get(url, params=params, timeout=120), waits=(20, 40, 60))
 
 
 def parse_fpma(payload: dict) -> pd.DataFrame:
