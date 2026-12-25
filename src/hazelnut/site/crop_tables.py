@@ -58,9 +58,9 @@ def exchange_slug(name: str) -> str:
 
 def load_store(slug: str, root: Path = store.STORE, today: dt.date | None = None) -> Tables:
     """The crop's stored tables. Prices stop at the last full month."""
-    read = {"comtrade": comtrade.read_corrected}
-    tables = {source: df for source in STORE_SOURCES
-              if len(df := read[source](slug, root) if source in read else store.read(source, slug, root))}
+    tables = {source: store.read(source, slug, root) for source in STORE_SOURCES if source != "comtrade"}
+    tables["comtrade"] = comtrade.read_corrected(slug, root)
+    tables = {source: df for source, df in tables.items() if len(df)}
     if "tobb" in tables:
         this_month = (today or dt.date.today()).strftime("%Y-%m")
         tables["tobb"] = tables["tobb"][tables["tobb"]["date"] < this_month]
