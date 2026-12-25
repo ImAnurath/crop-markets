@@ -40,3 +40,9 @@ def test_a_file_that_is_not_the_price_table_is_refused(text):
 def test_other_units_and_old_lira_are_refused(old, new):
     with pytest.raises(ValueError):
         farm.parse(TEXT.replace(old, new))
+
+
+@pytest.mark.parametrize("region", ["Adana-1", "TR62 (Adana, Mersin)"])
+def test_a_single_province_is_refused(region):
+    with pytest.raises(ValueError, match=f"whole of Turkey.*{region[:5]}"):
+        farm.parse(TEXT.replace("Türkiye-TR", region))

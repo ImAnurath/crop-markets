@@ -4,6 +4,7 @@ from pathlib import Path
 
 import pandas as pd
 import pytest
+import requests
 
 from hazelnut.ingest import izmir
 
@@ -29,10 +30,23 @@ def test_a_days_reply():
     assert rows.loc[rows["name"] == "ANANAS", "unit"].tolist() == ["ADET"]
 
 
-@pytest.mark.parametrize("payload", [None, {}, {"HalFiyatListesi": []}, {"BultenTarihi": None, "HalFiyatListesi": None}])
-def test_a_day_without_a_market_is_empty(payload):
-    rows = izmir.parse_day(payload)
+def test_a_day_without_a_market_is_empty():
+    rows = izmir.parse_day(None)
     assert rows.empty and list(rows.columns) == ["date", "name", "unit", "low", "high"]
+
+
+@pytest.mark.parametrize("payload", [{}, {"message": "error"}, {"BultenTarihi": None, "HalFiyatListesi": []}])
+def test_a_reply_without_its_date_is_refused(payload):
+    with pytest.raises(ValueError, match="BultenTarihi"):
+        izmir.parse_day(payload)
+
+
+def test_units_in_small_letters():
+    payload = {"BultenTarihi": "2022-01-03T00:00:00", "HalFiyatListesi": [
+        {"MalAdi": "DOMATES SERA", "Birim": "kg", "AsgariUcret": 5, "AzamiUcret": 9}]}
+    assert izmir.parse_day(payload)["unit"].tolist() == ["KG"]
+    file = b"TARIH;MAL_TURU;MAL_ADI;BIRIM;ASGARI_UCRET;AZAMI_UCRET;ORTALAMA_UCRET\r\n2022-01-03;MEYVE;AYVA;kg;2;7;4.5\r\n"
+    assert izmir.parse_year(file)["unit"].tolist() == ["KG"]
 
 
 def test_a_yearly_file():
@@ -49,11 +63,14 @@ def test_the_2025_file_is_a_printed_report():
     assert day.loc["BAKLA", ["low", "high"]].tolist() == [30, 60]            # left half of the page
     assert day.loc["DOMATES SALKIM", ["low", "high"]].tolist() == [35, 65]   # right half
     assert day.loc["ANANAS", "unit"] == "ADET"
+    assert {"BIBER CARLISTON", "HAVUC BEYPAZARI", "KAVUN KIRKAGAC"} <= set(day.index)  # Çarliston, Kırkağaç
 
 
 def test_an_unknown_file_layout_is_refused():
     with pytest.raises(ValueError, match="layout"):
         izmir.parse_year(b"<html>moved</html>")
+    with pytest.raises(ValueError, match="layout"):  # the two price columns the other way round
+        izmir.parse_year(b"TARIH;MAL_TURU;MAL_ADI;BIRIM;AZAMI_UCRET;ASGARI_UCRET\r\n2022-01-03;MEYVE;AYVA;kg;7;2\r\n")
 
 
 @pytest.mark.parametrize("spelling", ["DOMATES  SALKIM  (İYİ TARIM)", "DOMATES SALKIM (İYİ TARIM)",
@@ -102,18 +119,49 @@ def test_four_market_days_are_too_few():
     assert izmir.monthly(pd.DataFrame(month(10, 10, 10, 10))).empty
 
 
-def test_impossible_rows_do_not_count():
+def test_rows_with_a_low_above_the_high_or_no_price_do_not_count():
     good = month(2, 2, 2, 2, 2)
-    bad = [row(date="2024-05-10", low=0.6, high=30.0),   # 0.6-3.0 typed without the point
-           row(date="2024-05-11", low=10.0, high=1.7), row(date="2024-05-12", low=0.0, high=2.0)]
+    bad = [row(date="2024-05-11", low=10.0, high=1.7), row(date="2024-05-12", low=0.0, high=2.0)]
     assert izmir.monthly(pd.DataFrame(good + bad)).to_dict("records") == [
         {"month": "2024-05", "product": "tomato", "try_kg": 2.0, "days": 5}]
 
 
-def test_old_lira():
-    old = [row(date=f"2003-05-0{d}", low=300_000, high=500_000) for d in range(1, 6)]
-    already_new = [row(date=f"2004-05-0{d}", low=0.3, high=0.5) for d in range(1, 6)]
-    assert izmir.monthly(pd.DataFrame(old + already_new))["try_kg"].tolist() == [0.4, 0.4]
+def kept_days(rows):
+    return izmir.monthly(pd.DataFrame(rows))["days"].sum()
+
+
+def test_a_typing_error_goes():
+    """Carrots, May 2020: 30.0 typed for 3.0 on two days running."""
+    prices = [("15", 0.6, 3.8), ("20", 0.6, 3.8), ("21", 0.6, 30.0), ("22", 0.6, 30.0), ("23", 0.7, 2.2),
+              ("27", 0.6, 3.0), ("28", 0.6, 3.0), ("29", 0.6, 3.0)]
+    rows = [row(date=f"2020-05-{d}", name="HAVUC", low=low, high=high) for d, low, high in prices]
+    out = izmir.monthly(pd.DataFrame(rows))
+    assert out["days"].tolist() == [6] and out["try_kg"].iloc[0] == pytest.approx(1.875)
+
+
+def test_the_first_dear_days_of_a_season_stay():
+    """Green plums, April 2014: 30 TL on the first day, 2.25 at the end of the month."""
+    prices = [("02", 25, 35), ("03", 20, 30), ("04", 15, 25), ("07", 7.5, 15), ("08", 5, 12), ("09", 4, 8),
+              ("10", 4, 8), ("11", 4, 8), ("14", 4, 7), ("15", 2.5, 6), ("16", 2.5, 6), ("17", 2.5, 5),
+              ("18", 2.5, 5), ("21", 2, 4), ("22", 2, 5), ("24", 2, 4), ("25", 2, 4), ("28", 1.5, 3)]
+    assert kept_days([row(date=f"2014-04-{d}", name="ERIK CAN", low=a, high=b) for d, a, b in prices]) == len(prices)
+
+
+@pytest.mark.parametrize("price, days", [(50, 9), (51, 8), (2, 9), (1.9, 8)])
+def test_the_limit_is_five_times_the_days_around(price, days):
+    assert kept_days(month(10, 10, 10, 10, price, 10, 10, 10, 10)) == days
+
+
+def test_each_kind_is_compared_with_itself():
+    """Cluster tomatoes at six times the others are dear, not wrong."""
+    assert izmir.monthly(pd.DataFrame(month(*[10] * 7) + month(*[60] * 7, name="DOMATES SALKIM")))[
+        ["try_kg", "days"]].values.tolist() == [[35.0, 7]]
+
+
+def test_too_few_days_around_means_no_check():
+    thin = [row(date=f"2024-05-{d}", low=p, high=p) for d, p in (("02", 100), ("03", 10), ("06", 10), ("07", 10),
+                                                                 ("08", 10))]
+    assert kept_days(thin) == 5  # nothing before the first day to compare it with
 
 
 def test_nothing_stored_gives_an_empty_table():
@@ -124,6 +172,7 @@ class Reply:
     def __init__(self, status, payload=None, content=b""):
         self.status_code, self.payload = status, payload
         self.content = content or (json.dumps(payload).encode() if payload else b"")
+        self.text = self.content.decode("utf-8", "replace")
 
     def raise_for_status(self):
         assert self.status_code < 400
@@ -203,3 +252,72 @@ def test_a_renamed_kind_is_reported_with_the_new_names():
     (["2024-09-05", "2025-08-20"], "DOMATES SALKIM")])
 def test_the_end_of_a_season_is_not_reported(days, on_sale):
     assert izmir.gone_names(listed(on_sale, "2025-09-02"), listed("DOMATES SALKIM", *days), CLUSTER, START) == []
+
+
+class Broken:
+    """Answers 200 with a web page `times` times before the real reply."""
+    def __init__(self, times, reply):
+        self.replies = [Reply(200, content=b"<html>maintenance</html>")] * times + [reply]
+
+    def get(self, url, **kwargs):
+        return self.replies.pop(0)
+
+
+DAY = {"BultenTarihi": "2005-01-03T00:00:00", "HalFiyatListesi": [
+    {"MalAdi": "DOMATES SERA", "Birim": "KG", "AsgariUcret": 1, "AzamiUcret": 2}]}
+
+
+@pytest.fixture
+def no_waits(monkeypatch):
+    monkeypatch.setattr(izmir, "PAUSE", 0)
+    monkeypatch.setattr(izmir, "WAITS", (0, 0))
+
+
+def test_a_web_page_instead_of_prices_is_asked_again(no_waits, tmp_path):
+    rows = izmir.fetch_days([dt.date(2005, 1, 3)], Broken(1, Reply(200, DAY)), tmp_path)
+    assert len(rows) == 1 and json.loads((tmp_path / "2005-01-03.json").read_bytes()) == DAY
+
+
+def test_a_broken_reply_is_never_saved(no_waits, tmp_path):
+    with pytest.raises(ValueError):
+        izmir.fetch_days([dt.date(2005, 1, 3)], Broken(3, None), tmp_path)
+    with pytest.raises(ValueError, match="layout"):
+        izmir.fetch_year(2006, {2006: "u"}, Broken(3, None), tmp_path)
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_a_dead_server_is_not_asked_for_every_day(no_waits):
+    class Dead:
+        asked = 0
+
+        def get(self, url, **kwargs):
+            Dead.asked += 1
+            raise requests.ConnectionError
+    with pytest.raises(requests.ConnectionError):
+        izmir.fetch_days([dt.date(2026, 1, 1) + dt.timedelta(days=d) for d in range(100)], Dead())
+    assert Dead.asked < 30
+
+
+TODAY = dt.date(2026, 12, 26)
+
+
+def daily(first, last, name="DOMATES SERA"):
+    return pd.DataFrame([row(date=str(d.date()), name=name) for d in pd.date_range(first, last)])
+
+
+@pytest.mark.parametrize("last, start, cut", [
+    ("2026-12-25", "2026-12-05", False),
+    ("2026-11-10", "2026-11-10", False),   # six weeks without a run
+    ("2026-03-01", "2026-08-28", True)])   # more than the limit
+def test_the_weekly_run_starts_where_the_store_ends(last, start, cut):
+    assert izmir.weekly_start(daily("2024-01-01", last), TODAY) == (dt.date.fromisoformat(start), cut)
+
+
+def test_a_crop_out_of_season_asks_for_three_weeks():
+    cherries = pd.concat([daily("2025-05-05", "2025-07-25"), daily("2026-05-05", "2026-09-10")])
+    assert izmir.weekly_start(cherries, TODAY) == (dt.date(2026, 12, 5), False)
+
+
+def test_a_season_missed_since_the_last_one_is_seen():
+    cherries = pd.concat([daily("2025-05-05", "2025-07-25")])
+    assert izmir.weekly_start(cherries, dt.date(2026, 6, 20)) == (dt.date(2026, 2, 20), True)

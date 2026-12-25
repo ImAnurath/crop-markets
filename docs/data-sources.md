@@ -80,8 +80,8 @@ What to know about them:
   shows old days under today's names. A crop therefore lists every name it had. Names are stored without Turkish letters.
 - **İzmir units.** Low and high are per unit: KG, ADET (piece), BAĞ (bunch) or KOLİ (box). Only KG is used. `LIMON KASA` is
   marked KG but ran about 1.7 times loose lemons; it ended in 2019 and should not be joined with them.
-- **İzmir errors.** `izmir.monthly` leaves out rows whose low is above their high and rows more than five times off the month's
-  usual price. The store keeps them as published. The daily service gives new lira for every year, also before 2005.
+- **İzmir errors.** `izmir.monthly` leaves out rows whose low is above their high and prices more than five
+  times off the same kind's market days around them. The store keeps them as published. The daily service gives new lira for every year, also before 2005.
 - **Field tomatoes are left out.** They are cheaper and only on sale in summer. In August and September 2008 no other kind was
   listed, and the average fell to half of the farm price. Without them 4 of 264 months have no price.
 - **İzmir renames.** The weekly run prints a warning when a name disappears that was there just before and a year earlier.

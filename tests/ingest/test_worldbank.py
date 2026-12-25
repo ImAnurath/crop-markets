@@ -50,4 +50,4 @@ def test_fetch_follows_the_page_to_the_file():
     class Session:
         def get(self, url, **kwargs):
             return Reply(PAGE.encode() if url == worldbank.PAGE_URL else BOOK)
-    assert worldbank.fetch(["Maize"], Session())["Maize"]["value"].iloc[-1] == pytest.approx(0.2118)
+    assert worldbank.parse(worldbank.download(Session()), ["Maize"])["Maize"]["value"].iloc[-1] == pytest.approx(0.2118)

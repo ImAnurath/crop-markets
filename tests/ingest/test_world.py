@@ -169,9 +169,8 @@ def test_series_from_every_source(monkeypatch):
                world.EC_URL: [week("€400.00", "02/12/2024")], world.CEREAL_URL: saved("ec_cereal.json")}
     monkeypatch.setattr(world, "_get_json", lambda session, url, params=None: replies[url])
     asked = []
-    book = {"Maize": pd.DataFrame({"date": ["2026-11"], "value": [0.2118]}),
-            "Rice, Thai 5%": pd.DataFrame({"date": ["2026-11"], "value": [0.512]})}
-    monkeypatch.setattr(world.worldbank, "fetch", lambda ids, session: asked.append(ids) or book)
+    book = (FIXTURES / "worldbank_monthly.xlsx").read_bytes()
+    monkeypatch.setattr(world.worldbank, "download", lambda session: asked.append(1) or book)
     out = world.fetch_series({
         "barley": WorldSeries("fpma", "abc"),
         "cotton_imf": WorldSeries("imf", "PCOTTIND", per_kg=CENTS_PER_LB),
@@ -189,3 +188,9 @@ def test_series_from_every_source(monkeypatch):
 def test_an_unknown_source_is_named():
     with pytest.raises(ValueError, match="cotton.*usda"):
         world.fetch_series({"cotton": WorldSeries("usda", "x")}, session=None)
+
+
+def test_the_commissions_addresses():
+    """The olive oil address on ec.europa.eu is only a forward and will be switched off."""
+    assert world.EC_URL == "https://api.tech.ec.europa.eu/agrifood/api/oliveOil/prices"
+    assert world.CEREAL_URL == "https://api.tech.ec.europa.eu/agrifood/api/cereal/prices"

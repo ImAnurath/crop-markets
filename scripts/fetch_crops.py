@@ -13,18 +13,33 @@ the next crop needs no new downloads.
 import argparse
 import datetime as dt
 import sys
+from collections.abc import Callable
 
 import pandas as pd
 import requests
 
 from hazelnut.crops import CropSpec, fetch_specs
-from hazelnut.ingest import comtrade, izmir, store, tobb, world
+from hazelnut.ingest import comtrade, izmir, store, tobb, world, worldbank
 
 SHOWN = 12  # kept months listed in one warning
 SESSION = requests.Session()
 SESSION.headers["User-Agent"] = "hazelnut-market-data/0.1 (research project)"
 IZMIR_RAW = store.REPO_ROOT / "data" / "raw" / "izmir"
-IZMIR_RECENT: dict[dt.date, pd.DataFrame] = {}  # first day -> the whole market since, shared by the crops of one run
+DONE: dict[str, object] = {}  # what the crops of one run share: a result, or the error it ended in
+IZMIR_DAYS: dict[dt.date, pd.DataFrame] = {}  # the market days this run has asked for
+
+
+def once(key: str, get: Callable):
+    """`get()` the first time in a run. A failure is raised again at once for the next crops: a dead
+    server takes minutes to give up on."""
+    if key not in DONE:
+        try:
+            DONE[key] = get()
+        except Exception as exc:
+            DONE[key] = exc
+    if isinstance(DONE[key], Exception):
+        raise DONE[key]
+    return DONE[key]
 
 
 def report(source: str, crop: str, result: store.UpsertResult) -> None:
@@ -73,12 +88,22 @@ def fetch_comtrade(crop: CropSpec, since: dt.date | None) -> None:
 
 
 def fetch_world(crop: CropSpec, since: dt.date | None) -> None:
+    """Each source on its own, so one that is down does not stop the crop's other series."""
     if not crop.world:
         return
-    fresh = world.fetch_series(crop.world, SESSION)
-    report("world", crop.slug, store.upsert(
-        "world", crop.slug, fresh, world.KEYS, by=["series"],
-        asked=(f"{dt.date.today().year - 1}-01", _this_month())))
+    frames, failed = [], []
+    for source in dict.fromkeys(series.source for series in crop.world.values()):
+        try:
+            frames.append(world.fetch_series({n: s for n, s in crop.world.items() if s.source == source}, SESSION,
+                                             lambda: once("worldbank", lambda: worldbank.download(SESSION))))
+        except Exception as exc:
+            failed.append(f"{source}: {type(exc).__name__}: {exc}")
+    if frames:
+        report("world", crop.slug, store.upsert(
+            "world", crop.slug, pd.concat(frames, ignore_index=True), world.KEYS, by=["series"],
+            asked=(f"{dt.date.today().year - 1}-01", _this_month())))
+    if failed:
+        raise RuntimeError("; ".join(failed))
 
 
 def fetch_weather(crop: CropSpec, since: dt.date | None) -> None:
@@ -103,17 +128,38 @@ def _izmir_upsert(crop: CropSpec, market: pd.DataFrame, start: dt.date, end: dt.
                         asked=(f"{start:%Y-%m}", f"{end:%Y-%m}"))
 
 
+def _izmir_market(get: Callable[[], pd.DataFrame]) -> pd.DataFrame:
+    """`get()`, unless the market's site already failed in this run."""
+    if "izmir" in DONE:
+        raise DONE["izmir"]
+    try:
+        return get()
+    except Exception as exc:
+        DONE["izmir"] = exc
+        raise
+
+
+def _izmir_since(start: dt.date, today: dt.date) -> pd.DataFrame:
+    """The whole market from `start`; only days no crop of this run has asked for are fetched."""
+    days = [d.date() for d in pd.date_range(start, today)]
+    if missing := [d for d in days if d not in IZMIR_DAYS]:
+        fresh = _izmir_market(lambda: izmir.fetch_days(missing, SESSION))
+        IZMIR_DAYS.update({d: fresh[fresh["date"] == d.isoformat()] for d in missing})
+    return pd.concat([IZMIR_DAYS[d] for d in days], ignore_index=True)
+
+
 def fetch_izmir(crop: CropSpec, since: dt.date | None) -> None:
-    """The last three weeks, or with `since` the whole history, saved after every year."""
+    """The last three weeks (more after a pause), or with `since` the whole history, saved after every year."""
     if not crop.izmir:
         return
     today = dt.date.today()
-    seen = set()
+    stored = store.read("izmir", crop.slug)
+    seen = set(stored["name"]) if len(stored) else set()
     if since:
-        files, total = izmir.year_files(SESSION), store.UpsertResult()
+        files, total = _izmir_market(lambda: izmir.year_files(SESSION)), store.UpsertResult()
         try:
             for year in range(since.year, today.year + 1):
-                market = izmir.fetch_year(year, files, SESSION, IZMIR_RAW)
+                market = _izmir_market(lambda year=year: izmir.fetch_year(year, files, SESSION, IZMIR_RAW))
                 seen |= set(market["name"])
                 got = _izmir_upsert(crop, market, max(since, dt.date(year, 1, 1)), min(today, dt.date(year, 12, 31)))
                 total.added += got.added
@@ -121,21 +167,21 @@ def fetch_izmir(crop: CropSpec, since: dt.date | None) -> None:
                 total.kept += got.kept
         finally:
             report("izmir", crop.slug, total)
+    elif stored.empty:
+        raise RuntimeError("nothing stored yet; load the history first with --since 2005-01-01")
     else:
-        start = today - izmir.RECENT
-        if start not in IZMIR_RECENT:
-            days = [d.date() for d in pd.date_range(start, today)]
-            IZMIR_RECENT[start] = izmir.fetch_days(days, SESSION)
-        market = IZMIR_RECENT[start]
+        start, cut = izmir.weekly_start(stored, today)
+        if cut:
+            print(f"warning: izmir/{crop.slug}: stored prices end on {stored['date'].max()}, this run starts on "
+                  f"{start}; fill the gap with --since")
+        market = _izmir_since(start, today)
         if market.empty:
             raise RuntimeError("no rows came back")
-        stored = store.read("izmir", crop.slug)
-        for line in izmir.gone_names(market, stored, crop.izmir, start) if len(stored) else []:
+        for line in izmir.gone_names(market, stored, crop.izmir, start):
             print(f"warning: izmir/{crop.slug}: {line}")
         report("izmir", crop.slug, _izmir_upsert(crop, market, start, today))
-        seen = set(market["name"])
-    stored = store.read("izmir", crop.slug)
-    izmir.check_names(crop.izmir, seen | (set(stored["name"]) if len(stored) else set()))
+        seen |= set(market["name"])
+    izmir.check_names(crop.izmir, seen)
 
 
 # TÜİK farm prices are not here: its site refuses scripts. See scripts/import_farm_prices.py.

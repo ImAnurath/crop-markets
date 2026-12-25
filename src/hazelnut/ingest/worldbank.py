@@ -43,7 +43,8 @@ def parse(book: bytes, ids: list[str]) -> dict[str, pd.DataFrame]:
     return out
 
 
-def fetch(ids: list[str], session) -> dict[str, pd.DataFrame]:
+def download(session) -> bytes:
+    """The newest file."""
     page = send(lambda: session.get(PAGE_URL, timeout=60), WAITS).text
     url = file_url(page)
-    return parse(send(lambda: session.get(url, timeout=120), WAITS).content, ids)
+    return send(lambda: session.get(url, timeout=120), WAITS).content

@@ -3,6 +3,7 @@
 import datetime as dt
 import re
 import time
+from collections.abc import Callable
 
 import pandas as pd
 
@@ -75,10 +76,14 @@ def _ec_weeks(session, url: str, country: str) -> list:
                                     "endDate": dt.date.today().strftime("%d/%m/%Y")})
 
 
-def fetch_series(world: dict[str, WorldSeries], session) -> pd.DataFrame:
-    """Every world price series of a crop, whole history (the files are small)."""
+def fetch_series(world: dict[str, WorldSeries], session,
+                 bank_book: Callable[[], bytes] | None = None) -> pd.DataFrame:
+    """These world price series, whole history (the files are small). `bank_book` gives the World
+    Bank's file when it is already there."""
     bank_ids = [s.id for s in world.values() if s.source == "worldbank"]
-    bank = worldbank.fetch(bank_ids, session) if bank_ids else {}
+    bank = {}
+    if bank_ids:
+        bank = worldbank.parse(bank_book() if bank_book else worldbank.download(session), bank_ids)
     out = []
     for name, s in world.items():
         if s.source == "fpma":

@@ -6,8 +6,13 @@ from typing import Any
 
 import requests
 
-# Ended before the whole reply arrived; the status can still say 200.
-CUT_OFF = (requests.exceptions.ChunkedEncodingError, requests.exceptions.JSONDecodeError)
+
+class BrokenReply(ValueError):
+    """Raised by a `read` that finds something else than the data it asked for, e.g. a web page."""
+
+
+# Ended before the whole reply arrived, or something else came; the status can still say 200.
+CUT_OFF = (requests.exceptions.ChunkedEncodingError, requests.exceptions.JSONDecodeError, BrokenReply)
 
 
 def send(request: Callable[[], requests.Response], waits: Sequence[float],

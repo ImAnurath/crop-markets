@@ -19,9 +19,12 @@ def parse(text: str) -> pd.DataFrame:
     """`date, name, try_kg` for every crop in the file; months without a price are absent."""
     if TITLE not in text:
         raise ValueError(f"not a TÜİK farm price download in lira: no {TITLE!r} in it")
+    lines = [line.split("|") for line in text.lstrip("\ufeff").splitlines()]
+    region = next(("".join(cells[1:]) for cells in lines if cells[0] == "Satırlar"), "")
+    if region != "Türkiye-TR":
+        raise ValueError(f"farm: expected prices for the whole of Turkey, the file is for {region or 'no named area'}")
     rows, name = [], None
-    for line in text.lstrip("\ufeff").splitlines():
-        cells = line.split("|")
+    for cells in lines:
         if len(cells) < 15 or not cells[2].isdigit():
             continue
         if cells[1]:
