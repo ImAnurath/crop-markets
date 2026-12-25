@@ -1,11 +1,13 @@
 ```{python}
 from hazelnut.site import core_pages as cp
+from hazelnut.site import crop_tables as ct
 from hazelnut.site import i18n
 from hazelnut.site import page_helpers as ph
 from hazelnut.site.config import SITE_DIR, load_crops
 from hazelnut.site.crops import crop_module
 
 crop = load_crops()[SLUG]
+spec = crop_module(crop.slug).SPEC
 data_dir = SITE_DIR / "data" / crop.slug
 stats, manifest = ph.load_page_data(data_dir)
 production = ph.read_csv_or_none(data_dir / "production_by_year.csv", required=("year", "estimate"))
@@ -49,7 +51,9 @@ ph.raw_html(cp.hero_photo_html(crop))
 ph.raw_html(
     ph.market_meta_html(manifest)
     + ph.market_strip_html(stats, local_name=i18n.t(f"crop.{crop.slug}.local_name"), local=crop.local_currency,
-                           crop_label=cp.production_label(stats, production))
+                           crop_label=cp.production_label(stats, production), kind=spec.price,
+                           with_crop=ct.has_production(crop, spec))
+    + cp.what_it_is_html(crop)
 )
 ph.raw_html(cp.explore_html(crop))
 ```

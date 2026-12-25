@@ -12,8 +12,7 @@ SLUG = "wheat"
 {{< include ../_shared/explorer-setup.qmd >}}
 
 ```{python}
-link = f'<a href="../downloads.qmd">{ph.escape(t("core.downloads_link"))}</a>'
-ph.raw_html(f'<div class="lede explorer-lede"><p>{t("core.explorer_lede", link=link)}</p></div>')
+ph.raw_html(cp.explorer_lede_html(crop))
 ```
 
 ```{ojs}

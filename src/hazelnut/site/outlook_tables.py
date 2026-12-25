@@ -75,8 +75,9 @@ def _filled(name: str, build: Callable[[Tables], pd.DataFrame]) -> Callable[[Tab
 
 def builders(prices: Callable[[Tables], pd.DataFrame], trade: Callable[[Tables], pd.DataFrame],
              needs_prices: Sequence[str], needs_trade: Sequence[str], export: tuple[str | None, str | None],
-             harvest: tuple[Callable[[Tables], pd.DataFrame], Sequence[str]], effects: Sequence[Effect] = ()) -> dict:
-    """OUTLOOK_BUILDERS entries. ``harvest`` builds the estimates: (builder, tables it needs). ``export`` is the (flow, product) of the crop's main export."""
+             harvest: tuple[Callable[[Tables], pd.DataFrame], Sequence[str]] | None, effects: Sequence[Effect] = ()) -> dict:
+    """OUTLOOK_BUILDERS entries. ``harvest`` builds the estimates: (builder, tables it needs), or None for a crop without
+    harvest figures. ``export`` is the (flow, product) of the crop's main export."""
     exports = lambda tables: world_tonnes(trade(tables), *export)  # noqa: E731
 
     def events(tables: Tables) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -88,8 +89,9 @@ def builders(prices: Callable[[Tables], pd.DataFrame], trade: Callable[[Tables],
         "export_normal": (lambda tables: ol.unusual_exports(exports(tables)), tuple(needs_trade)),
         "export_outlook": (lambda tables: ol.outlook(exports(tables)), tuple(needs_trade)),
         "export_test": (lambda tables: ol.outlook_test(exports(tables)), tuple(needs_trade)),
-        "harvest_estimate": (harvest[0], tuple(harvest[1])),
     }
+    if harvest:
+        out["harvest_estimate"] = (harvest[0], tuple(harvest[1]))
     if effects:
         out["event_effects"] = (lambda tables: events(tables)[0], tuple(needs_trade))
         out["event_paths"] = (lambda tables: events(tables)[1], tuple(needs_trade))

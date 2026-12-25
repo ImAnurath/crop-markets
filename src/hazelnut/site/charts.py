@@ -350,8 +350,10 @@ def _event_marks(events: Sequence) -> dict:
 
 
 def price_lines(prices: pd.DataFrame, currencies: Sequence[str] = ("try", "usd", "eur"),
-                world: pd.DataFrame | None = None, world_name: str = "", events: Sequence = ()) -> go.Figure:
-    """Monthly price in each currency behind a button, beside the world price (dotted).
+                world: pd.DataFrame | None = None, world_name: str = "", events: Sequence = (),
+                name: str | None = None, farm: pd.DataFrame | None = None, farm_name: str = "") -> go.Figure:
+    """Monthly price in each currency behind a button, beside the world price (dotted) and the farm
+    price (dashed). ``name`` is the headline price's in the legend.
 
     ``prices`` needs ``month``, ``<currency>_kg`` and ``usd_try``; ``world`` has ``month``,
     ``usd_kg`` and ``eur_kg``. Months without a price are gaps in the line. Each currency has its
@@ -361,21 +363,26 @@ def price_lines(prices: pd.DataFrame, currencies: Sequence[str] = ("try", "usd",
         w = world.rename(columns={"usd_kg": "world_usd", "eur_kg": "world_eur"})[["month", "world_usd", "world_eur"]]
         df = df.merge(w, on="month", how="left")
         df["world_try"] = df["world_usd"] * df["usd_try"]
+    if farm is not None:
+        f = farm.rename(columns={f"{cur}_kg": f"farm_{cur}" for cur in currencies})
+        df = df.merge(f[["month", *(f"farm_{cur}" for cur in currencies)]], on="month", how="left")
     x = _dates(df["month"])
     traces, axes, ranges = [], {}, {}
-    per_currency = 1 if world is None else 2
+    per_currency = 1 + (world is not None) + (farm is not None)
     for i, cur in enumerate(currencies):
         n = "" if i == 0 else str(i + 1)
-        columns = [(t("chart.price.turkey"), f"{cur}_kg", dict(color=FG, width=2), 1)]
+        columns = [(name or t("chart.price.turkey"), f"{cur}_kg", dict(color=FG, width=2), 1)]
         if world is not None:
             columns.append((world_name, f"world_{cur}", dict(color=FG, width=1.5, dash="dot"), 0.75))
+        if farm is not None:
+            columns.append((farm_name, f"farm_{cur}", dict(color=FG, width=1.5, dash="dash"), 0.6))
         dp = _price_decimals(df[f"{cur}_kg"])
-        for name, col, line, opacity in columns:
+        for label, col, line, opacity in columns:
             ys = [None if pd.isna(v) else float(v) for v in df[col]]
             traces.append(go.Scatter(
-                x=x, y=ys, name=name, **_line_mode(ys), meta="fg",
+                x=x, y=ys, name=label, **_line_mode(ys), meta="fg",
                 line=line, opacity=opacity, visible=i == 0, connectgaps=False, yaxis=f"y{n}",
-                hovertemplate=f"{html.escape(name)} {t(f'chart.price.{cur}_value', value=f'%{{y:.{dp}f}}')}<extra></extra>"))
+                hovertemplate=f"{html.escape(label)} {t(f'chart.price.{cur}_value', value=f'%{{y:.{dp}f}}')}<extra></extra>"))
         marks = {"tickprefix": t(f"chart.price.{cur}_prefix"), "ticksuffix": t(f"chart.price.{cur}_suffix")}
         extra = {} if i == 0 else dict(overlaying="y", side="left", visible=False)
         # Lira prices are nominal: on a log scale the old ones stay readable.
@@ -391,12 +398,12 @@ def price_lines(prices: pd.DataFrame, currencies: Sequence[str] = ("try", "usd",
     for key, years in PRICE_WINDOWS:
         start = first if years is None else max(first, last - pd.DateOffset(years=years))
         setting = {"xaxis.range": [start.strftime("%Y-%m-%d"), last.strftime("%Y-%m-%d")]}
-        for name, (xs, values, log) in ranges.items():
-            setting[name] = _y_range(values[(xs >= start).to_numpy()], log=log)
+        for axis, (xs, values, log) in ranges.items():
+            setting[axis] = _y_range(values[(xs >= start).to_numpy()], log=log)
         windows.append((t(f"chart.window.{key}"), setting))
     everything = windows[-1][1]
-    for name in axes:
-        axes[name]["range"] = everything[f"{name}.range"]
+    for axis in axes:
+        axes[axis]["range"] = everything[f"{axis}.range"]
 
     style = dict(bgcolor=TRANSPARENT, bordercolor=LINE, borderwidth=1, font=dict(family=FONT, size=12, color=MUTED))
     menu = dict(type="buttons", direction="right", showactive=True, y=1.02, yanchor="bottom",
@@ -649,6 +656,10 @@ def share_lines(shares: pd.DataFrame, highlight: str | None = None, spread_label
     fig = go.Figure(traces)
     if spread_labels:
         fig.update_traces(mode="lines")
+        for trace, col in zip(fig.data, shares.columns):
+            if shares[col].isna().any():  # a year on its own between two gaps gets a dot
+                trace.update(_line_mode(shares[col].tolist()))
+                trace.marker.color = trace.line.color
         ends = _spread([float(shares[c].iloc[-1]) for c in shares.columns], 0.06 * float(shares.max().max()))
         for col, y in zip(shares.columns, ends):
             fig.add_annotation(x=x[-1], y=y, text=html.escape(i18n.country_name(str(col))), showarrow=False,
@@ -662,11 +673,11 @@ def share_lines(shares: pd.DataFrame, highlight: str | None = None, spread_label
     return fig
 
 
-def compare_lines(x, a, b, a_name: str, b_name: str, *, prefix: str | None = None,
+def compare_lines(x, a, b, a_name: str, b_name: str = "", *, prefix: str | None = None,
                   suffix: str | None = None,
                   shocks: Sequence[tuple[str, str]] = ()) -> go.Figure:
-    """Two monthly series on one axis: ``a`` solid, ``b`` dotted and fainter. Gaps (NaN)
-    stay gaps. ``x`` is YYYY-MM months; ``shocks`` are shaded amber. The values are USD per
+    """Two monthly series on one axis: ``a`` solid, ``b`` dotted and fainter (None: only ``a``).
+    Gaps (NaN) stay gaps. ``x`` is YYYY-MM months; ``shocks`` are shaded amber. The values are USD per
     kg unless ``prefix`` / ``suffix`` give another unit."""
     xs = _dates(x)
     usd = prefix is None and suffix is None
@@ -680,9 +691,10 @@ def compare_lines(x, a, b, a_name: str, b_name: str, *, prefix: str | None = Non
     fig = go.Figure([
         go.Scatter(x=xs, y=list(a), name=a_name, mode="lines", meta="fg",
                    line=dict(color=FG, width=2), connectgaps=False, hovertemplate=hover(a_name)),
-        go.Scatter(x=xs, y=list(b), name=b_name, mode="lines", meta="fg", opacity=0.75,
-                   line=dict(color=FG, width=1.5, dash="dot"), connectgaps=False,
-                   hovertemplate=hover(b_name)),
+        *([] if b is None else [
+            go.Scatter(x=xs, y=list(b), name=b_name, mode="lines", meta="fg", opacity=0.75,
+                       line=dict(color=FG, width=1.5, dash="dot"), connectgaps=False,
+                       hovertemplate=hover(b_name))]),
     ])
     fig.update_layout(layout(
         height=340, showlegend=True, hovermode="x unified", margin=dict(t=40),

@@ -115,16 +115,16 @@ workbook_values = ct.workbook_values
 
 
 def workbook_sheets() -> dict[str, tuple[str, dict]]:
-    return ct.workbook_sheets(CROP)
+    return ct.workbook_sheets(CROP, SPEC)
 
 
 def workbook_sheet_notes() -> dict[str, str]:
-    return ct.workbook_sheet_notes(CROP)
+    return ct.workbook_sheet_notes(CROP, SPEC)
 
 
 def workbook_sources() -> list[tuple[str, str, str, str]]:
-    return ct.workbook_sources(SOURCES)
+    return ct.workbook_sources(SOURCES, CROP.slug)
 
 
 def explorer_sheets() -> dict[str, str]:
-    return {exchange: exchange for exchange in CROP.exchanges}
+    return ct.explorer_sheets(CROP, SPEC)

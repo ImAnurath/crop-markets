@@ -21,7 +21,11 @@ exports_top = ph.read_csv_or_none(data_dir / "exports_top.csv", required=("partn
 imports_top = ph.read_csv_or_none(data_dir / "imports_top.csv", required=("partner", "net_kg", "share"))
 units = ph.read_csv_or_none(data_dir / "unit_values.csv", required=("month", "flow", "product", "usd_per_kg"))
 prices = ph.read_csv_or_none(data_dir / "prices_monthly.csv", required=("month", "usd_kg"))
-period = ph.output_month_label(manifest, "exports_top")
+period, ending = cp.trade_period(manifest, crop)
+if ending:  # this crop's countries are kept by year
+    trade = ph.read_csv_or_none(data_dir / "trade_yearly.csv",
+                                required=("year", "flow", "product", "partner", "net_kg", "usd"))
+shares_foot = f" {t(f'{K}.shares_gap_year')}" if ending else ""
 tiny = cp.tiny_imports(exports_top, imports_top)
 ph.raw_html(ph.crop_nav_html(crop, "analyses", depth=2))
 ```
@@ -36,10 +40,10 @@ if exports_top is None or imports_top is None or not period:
 else:
     (buyer, buyer_share), (seller, seller_share) = biggest(exports_top), biggest(imports_top)
     if tiny:
-        found = t(f"{K}.found_exports", buyer=buyer, buyer_share=buyer_share, period=period,
+        found = t(f"{K}.found_exports{ending}", buyer=buyer, buyer_share=buyer_share, period=period,
                   export_product=product(spec.top_export))
     else:
-        found = t(f"{K}.found", buyer=buyer, buyer_share=buyer_share, seller=seller, seller_share=seller_share,
+        found = t(f"{K}.found{ending}", buyer=buyer, buyer_share=buyer_share, seller=seller, seller_share=seller_share,
                   export_product=product(spec.top_export), import_product=product(spec.top_import), period=period)
 ph.raw_html(ph.analysis_head_html(i18n.crop_name(crop), t(f"{K}.title"), t(f"{K}.h1"), found, stamp))
 ```
@@ -48,16 +52,10 @@ ph.raw_html(ph.analysis_head_html(i18n.crop_name(crop), t(f"{K}.title"), t(f"{K}
 
 ::: {#panel-exports .panel .span-12}
 ```{python}
-def shares_of(flow, code):
-    if trade is None:
-        return None
-    shares = ph.yearly_shares(trade[trade["flow"] == flow], code)
-    return None if shares.empty else shares
-
-shares = shares_of("export", spec.top_export)
+shares = cp.partner_shares(trade, "export", spec.top_export)
 cp.panel(t(f"{K}.exports_title", product=product(spec.top_export)), t(f"{K}.shares_subtitle"),
          None if shares is None else charts.share_lines(shares, highlight=shares.columns[0], spread_labels=True),
-         t("core.dashboard.exports_foot"))
+         t("core.dashboard.exports_foot") + shares_foot)
 ```
 :::
 
@@ -65,28 +63,24 @@ cp.panel(t(f"{K}.exports_title", product=product(spec.top_export)), t(f"{K}.shar
 ```{python}
 title = t(f"{K}.imports_title", product=product(spec.top_import))
 if tiny and period:
-    ph.raw_html(ph.panel_head_html(title, cp.tiny_imports_text(exports_top, imports_top, product(spec.top_import), period)))
+    ph.raw_html(ph.panel_head_html(title, cp.tiny_imports_text(
+        exports_top, imports_top, product(spec.top_import), period, ending)))
 else:
-    shares = shares_of("import", spec.top_import)
+    shares = cp.partner_shares(trade, "import", spec.top_import)
     cp.panel(title, t(f"{K}.shares_subtitle"),
              None if shares is None else charts.share_lines(shares, highlight=shares.columns[0], spread_labels=True),
-             t("core.dashboard.imports_foot"))
+             t("core.dashboard.imports_foot") + shares_foot)
 ```
 :::
 
 ::: {#panel-units .panel .span-12}
 ```{python}
-lines = []
-if units is not None:
-    for flow, code in mod.UNIT_VALUE_LINES:
-        rows = units[(units["flow"] == flow) & (units["product"] == code)]
-        if len(rows):
-            lines.append((t(f"{K}.unit_name", product=product(code), flow=t(f"crop_data.flow.{flow}")),
-                          cp.monthly_series(rows, "usd_per_kg")))
-if len(lines) == 1 and prices is not None:
-    lines.append((t(f"{K}.exchange_name"), cp.monthly_series(prices, "usd_kg")))
+lines = cp.unit_value_lines(units, prices, spec, mod.UNIT_VALUE_LINES)
 fig = None
-if len(lines) == 2:
+if len(lines) == 1:
+    name, only = lines[0]
+    fig = charts.compare_lines(list(only.index), only, None, i18n.upper_first(name))
+elif lines:
     (a_name, a), (b_name, b) = lines
     months = sorted(set(a.index) | set(b.index))
     fig = charts.compare_lines(months, a.reindex(months), b.reindex(months),

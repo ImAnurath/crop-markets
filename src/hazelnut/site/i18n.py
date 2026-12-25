@@ -162,7 +162,8 @@ def missing_countries(data_dir=None) -> list[str]:
     (English) name on every page."""
     names = set()
     folder = Path(data_dir or SITE_DIR / "data")
-    for path in sorted([*folder.glob("*/exports_monthly.csv"), *folder.glob("*/trade_monthly.csv")]):
+    for path in sorted([*folder.glob("*/exports_monthly.csv"), *folder.glob("*/trade_monthly.csv"),
+                        *folder.glob("*/trade_yearly.csv")]):
         with path.open(encoding="utf-8", newline="") as f:
             names.update(row["partner"] for row in csv.DictReader(f))
     names -= {"World", "Other"}  # the total and the grouped small countries
