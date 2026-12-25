@@ -57,7 +57,7 @@ the navbar, and a Turkish-first browser is sent there once), with a Turkish work
 
 `.github/workflows/refresh-site.yml` runs every Monday 05:00 UTC (and on demand):
 `check_site_vars.py` (owner details filled in, `author_bio_tr` included; no `TODO` left in
-`site/i18n/tr.yml`, since the workflow sets `SITE_DEPLOY=en,tr`) → fetch → `build_tables.py` →
+any Turkish text file, since the workflow sets `SITE_DEPLOY=en,tr`) → fetch → `build_tables.py` →
 `build_site_data.py` → `check_countries.py` (warns, never fails, about an export destination
 without a Turkish name) → `build_workbook.py` (both workbooks) → `pytest tests/site
 tests/test_fetch_raw.py` → `render_site.py` (English, then Turkish) → rendered-site tests
@@ -102,38 +102,32 @@ site` renders English only and empties `site/_site/tr`. To look at the result, s
 
 ## Adding a crop
 
-Only the site layer takes the crop as a parameter; the fetch, table and forecast pipeline is
-still hazelnut-only and gets refactored when a second crop is added.
+A crop is a folder. The site, the weekly fetch, the texts and the tests find it by themselves; no
+shared file lists the crops. For the slug `black-fig` (the Python folder name has `_` for `-`):
 
-1. **`site/crops.yml`**: an entry keyed by the slug, with every key set: `slug` (same as the
-   key), `name`, `country`, `exchanges`, `sections`, `analyses`, `range_currencies` (currencies
-   the range panel may show) and `local_currency: {label, column}`.
-2. **Builders module** `src/hazelnut/site/<slug>_data.py`, defining:
-   - `BUILDERS`: `{output name: (function(tables) -> DataFrame, needed table keys)}`.
-     `prices_monthly` is core (`month`, `usd_kg` and the `local_currency.column`; the price
-     range and stat strip read these, and the stat strip's local keys follow that column, e.g.
-     `try_kg`/`try_mom`). An output whose tables are missing keeps its last good file, marked
-     stale.
-   - `INPUT_FILES`: `{table key: ("interim" or "manual", file name)}`, the tables the
-     builders read; and `PRICE_COLUMNS`, the `prices_monthly` columns validation checks.
-   - Optional: `STATS_CROP_COL` (the `crop_by_year` column shown as the crop estimate),
-     `AS_OF` (`{output: function(tables) -> "as of"}` for outputs without a month or year
-     column), `BACKTEST_DIR` (the crop's committed backtest results; without it the crop gets
-     no forecasting tables and those panels show as unavailable) and `CROP_CHECK_METHODS`
-     (`{backtest method: (method shown, crop-estimate source)}` for the crop-estimate check).
-   - `WORKBOOK_SHEETS`, `WORKBOOK_SHEET_NOTES`, `WORKBOOK_SOURCES` (workbook, Downloads page,
-     source count on the overview) and `EXPLORER_SHEETS` (which sheet each exchange shows).
-     Their words (sheet names, headers, notes, source credits) are `<slug>.*` entries in
-     `site/i18n/en.yml` and `tr.yml`, read through `hazelnut.site.i18n.t`.
-   - Optional `HOLDOUT_PERIOD` and `TIMING_NOTE` for the Methods page.
-   - In both `site/i18n/*.yml` files, `crop.<slug>.name` and `crop.<slug>.country` (the
-     English ones match `crops.yml`; a test checks).
-3. **Register it** in `CROP_MODULES` in `src/hazelnut/site/crops.py`.
-4. **Pages**: copy `site/hazelnut/` to `site/<slug>/`, change each page's
-   `load_crops()["hazelnut"]` and the explorer's two `FileAttachment` paths, and rewrite the
-   crop-specific copy. Home, Methods and Downloads pick the crop up from `crops.yml`; the navbar
-   in `site/_quarto.yml` is hazelnut-only for now.
-5. **Data**: run `build_site_data.py --crop <slug>` and `build_workbook.py --crop <slug>`, and
-   add the same two calls to the workflow (it runs the default crop only). The results tables
-   come from the crop's own `BACKTEST_DIR` (hazelnut: `reports/backtest`); `--backtest <dir>`
-   overrides it for one run.
+1. **`src/hazelnut/crops/black_fig/`**, with an empty `__init__.py` and:
+   - `crop.yml`: `slug`, `order` (place in every list; new crops 10 and up), `name`, `country`, `group`,
+     `exchanges`, `sections`, `analyses`, the season and gap rules, `photo` (credit line), `outlook`
+     (which export product and clue its outlook names) and `fetch` (TOBB, trade, world price and rain
+     codes; trade codes in quotes, they start with 0). `wheat/crop.yml` shows every key.
+   - `en.yml` and `tr.yml`: the crop's texts. Every key has the slug in it, or belongs to one of the
+     families `event.*`, `crop_data.product.*`, `crop_data.series.*`, `data_made.product.*`,
+     `core.outlook.product.*`, `core.effect.product.*` and `catalogue.role.*`. These families are shared
+     by all crops, so give products and events distinctive names: a key defined twice is an error.
+   - `data.py`: the tables behind the pages, built by `crop_tables` from a `SPEC` (see
+     `wheat/data.py`): `BUILDERS`, `INPUT_FILES`, `PRICE_COLUMNS`, workbook and explorer sheets.
+   - `events.csv`, `production.csv`, `roles.csv`: facts copied by hand, each row with its source link.
+     Leave a file out if the crop has none.
+   - `analyses.py`: only for analyses no other crop has; what their pages say about the data.
+2. **Photos**: `site/assets/black-fig.jpg` and `site/assets/thumb-black-fig.jpg`.
+3. **Pages**: `python scripts/new_crop.py black-fig` writes the standard ones into `site/black-fig/`,
+   from `crop.yml` and the texts `black-fig.page.name` and `black-fig.page.thing`. It never overwrites
+   a page. Write the pages of the crop's own analyses by hand.
+4. **Test**: `tests/crops/test_black_fig.py`, for what is special about this crop. The shared tests
+   already run over every crop. Mark a test that checks a figure in the committed data
+   `committed_data`: the weekly job skips it, so a source that revises its past cannot stop the site.
+5. **Data**: `fetch_crops.py`, `build_site_data.py --crop black-fig`, `build_workbook.py --crop black-fig`.
+   The weekly job does the same for every crop.
+
+Shared code changes only for something new to the whole site: a data source, a crop group, or a
+country without a Turkish name.
