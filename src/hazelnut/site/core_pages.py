@@ -11,7 +11,7 @@ import pandas as pd
 from hazelnut.site import i18n
 from hazelnut.site import page_helpers as ph
 from hazelnut.site.config import CropConfig
-from hazelnut.site.i18n import month_label, t
+from hazelnut.site.i18n import has, month_label, t
 from hazelnut.site.labels import OTHER_PARTNER
 
 TINY_IMPORTS = 0.01  # imports below this share of the exports get a sentence, not a chart
@@ -91,6 +91,18 @@ def production_label(stats: Mapping, production: pd.DataFrame | None) -> str:
     newest = production[production["year"] == year] if production is not None else pd.DataFrame()
     estimate = len(newest) > 0 and bool(newest["estimate"].iloc[0])
     return t("core.overview.production_estimate" if estimate else "core.overview.production", year=year)
+
+
+def production_foot(slug: str, production: pd.DataFrame) -> str:
+    """The production chart's note, naming the year its source changes if the two sources differ.
+
+    Only FAOSTAT years carry a world rank, so the first later year without one starts the newer source."""
+    foot = t("core.dashboard.production_foot")
+    ranked = production.loc[production["rank"].notna(), "year"]
+    newer = production.loc[production["year"] > ranked.max(), "year"]
+    if newer.empty or not has(f"{slug}.production_break"):
+        return foot
+    return f'{foot} {t(f"{slug}.production_break", year=int(newer.min()))}'
 
 
 def explore_html(crop: CropConfig) -> str:

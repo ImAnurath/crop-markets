@@ -50,3 +50,20 @@ def test_unit_values_keep_missing_months_open():
                           "usd_per_kg": [0.3, 0.31]})
     s = cp.monthly_series(units[units["product"] == "wheat"], "usd_per_kg")
     assert list(s.index) == ["2024-01", "2024-02", "2024-03"] and pd.isna(s["2024-02"])
+
+
+def _made(ranks):
+    return pd.DataFrame({"year": range(2022, 2022 + len(ranks)), "rank": ranks})
+
+
+@pytest.mark.parametrize("lang, name", [("en", "International Olive Council"), ("tr", "Uluslararası Zeytin Konseyi")])
+def test_the_olive_oil_production_note_says_where_the_source_changes(monkeypatch, lang, name):
+    monkeypatch.setenv("QUARTO_PROFILE", lang)
+    note = cp.production_foot("olive-oil", _made([3.0, 3.0, None, None]))
+    assert name in note and "2024" in note
+
+
+def test_the_production_note_is_silent_when_one_source_gives_every_year():
+    plain = cp.production_foot("wheat", _made([3.0, None]))
+    assert cp.production_foot("olive-oil", _made([3.0, 3.0])) == plain
+    assert "Olive" not in plain

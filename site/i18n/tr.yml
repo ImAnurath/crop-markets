@@ -975,6 +975,11 @@ country:
   saint_kitts_and_nevis: "Saint Kitts ve Nevis"
   saint_lucia: "Saint Lucia"
   samoa: "Samoa"
+  fr_south_antarctic_terr: "Fransız Güney Toprakları"
+  n_mariana_isds: "Kuzey Mariana Adaları"
+  naoero: "Nauru"
+  new_caledonia: "Yeni Kaledonya"
+  san_marino: "San Marino"
   sao_tome_and_principe: "São Tomé ve Príncipe"
   solomon_isds: "Solomon Adaları"
   south_sudan: "Güney Sudan"
@@ -1302,6 +1307,7 @@ wheat:
     world: "Rusya ihracat fiyatı"
 
 "olive-oil":
+  production_break: "{year} ve sonrasının rakamları Uluslararası Zeytin Konseyi'nden. Konsey, önceki yılların kaynağı olan FAOSTAT'tan daha yüksek rakamlar veriyor (2022 için 302.400 tona karşı 451.000 ton). {year} yılındaki sıçramanın bir kısmı bu kaynak değişikliğinden geliyor."
   analyses:
     spain:
       title: "Türkiye ve İspanya"

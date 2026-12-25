@@ -17,7 +17,7 @@ premium = ph.read_csv_or_none(data_dir / "premium_monthly.csv", required=("month
 exports_top = ph.read_csv_or_none(data_dir / "exports_top.csv", required=("partner", "net_kg", "usd", "share"))
 imports_top = ph.read_csv_or_none(data_dir / "imports_top.csv", required=("partner", "net_kg", "usd", "share"))
 production = ph.read_csv_or_none(data_dir / "production_by_year.csv",
-                                 required=("year", "season", "production_t", "season_avg_usd"))
+                                 required=("year", "season", "production_t", "rank", "season_avg_usd"))
 W = "core.dashboard"
 WORLD = t(f"{crop.slug}.overview.world")
 product = lambda code: t(f"crop_data.product.{code}")
@@ -82,7 +82,7 @@ else:
     crop_df, crop_sub, crop_note = ph.crop_panel(production, "production_t", prices)
     cp.panel(t(f"{W}.production_title"), crop_sub,
              charts.crop_vs_price(crop_df, "production_t", t(f"{W}.production_axis")),
-             t(f"{W}.production_foot") + (f" {crop_note}" if crop_note else ""))
+             cp.production_foot(crop.slug, production) + (f" {crop_note}" if crop_note else ""))
 ```
 :::
 

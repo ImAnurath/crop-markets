@@ -1037,6 +1037,11 @@ country:
   saint_kitts_and_nevis: "Saint Kitts and Nevis"
   saint_lucia: "Saint Lucia"
   samoa: "Samoa"
+  fr_south_antarctic_terr: "French Southern Territories"
+  n_mariana_isds: "Northern Mariana Islands"
+  naoero: "Nauru"
+  new_caledonia: "New Caledonia"
+  san_marino: "San Marino"
   sao_tome_and_principe: "Sao Tome and Principe"
   solomon_isds: "Solomon Isds"
   south_sudan: "South Sudan"
@@ -1364,6 +1369,7 @@ wheat:
     world: "the Russian export price"
 
 "olive-oil":
+  production_break: "Figures from {year} on come from the International Olive Council, which counts higher than FAOSTAT, the source for earlier years (for 2022: 451,000 t against 302,400 t). Part of the jump in {year} is this change of source."
   analyses:
     spain:
       title: "Turkey vs Spain"
