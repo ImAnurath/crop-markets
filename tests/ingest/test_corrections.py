@@ -4,9 +4,11 @@ import pandas as pd
 import pytest
 from pandas.testing import assert_frame_equal
 
+from hazelnut import crops
 from hazelnut.ingest import comtrade, store
 
-SLUGS = sorted(p.name for p in (store.STORE / "comtrade").iterdir() if p.is_dir())
+# Every crop on the site; data still being loaded for a crop without a folder does not count.
+SLUGS = sorted(slug for slug, spec in crops.fetch_specs().items() if spec.comtrade)
 
 
 def year_of(values, code="1001", flow="X", year=2016, kg=2.0):
