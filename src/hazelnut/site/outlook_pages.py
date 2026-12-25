@@ -85,7 +85,7 @@ def unusual_list_html(normal: pd.DataFrame | None, moves: pd.DataFrame | None, k
     exports = (rows(normal, lambda r: r.export_t / r.expected_t - 1) if seasons is None else
                rows(seasons, lambda r: r.change))
     prices = rows(moves, lambda r: r.change)
-    return (f'<div class="foot"><p><strong>{escape(t(f"{U}.list_exports"))}</strong></p>{exports}'
+    return (f'<div class="foot"><p><strong>{escape(t(f"{U if seasons is None else US}.list_exports"))}</strong></p>{exports}'
             f'<p><strong>{escape(words(f"{U}.list_prices", kind))}</strong></p>{prices}</div>')
 
 
@@ -102,7 +102,7 @@ def season_found(slug: str, seasons: pd.DataFrame) -> str:
     last = seasons.iloc[-1]
     key = ("found_only" if pd.isna(last["change"]) else "found_same" if abs(last["change"]) < 0.02
            else "found_above" if last["change"] > 0 else "found_below")
-    return t(f"{SO}.{key}", year=int(last["year"]), product=product(slug, False), gap=fmt_pct(abs(last["change"])),
+    return t(f"{SO}.{key}", year=int(last["year"]), product=product(slug, i18n.LANG == "en"), gap=fmt_pct(abs(last["change"])),
              total=f"{i18n.fmt_tonnes(last['export_t'])} {t('unit.tonnes')}")
 
 
@@ -157,7 +157,9 @@ def harvest_text(slug: str, estimates: pd.DataFrame) -> str:
     return " ".join([first, clue, tested])
 
 
-def harvest_panel(slug: str, estimates: pd.DataFrame | None) -> None:
+def harvest_panel(slug: str, estimates: pd.DataFrame | None, seasons: pd.DataFrame | None = None) -> None:
+    """The harvest estimate. Once the exports of a season are in (``seasons``), an estimate for that year is
+    no longer shown as what may come."""
     from hazelnut.site import charts
 
     if "harvest_estimate" not in crop_module(slug).OUTLOOK_BUILDERS:
@@ -167,6 +169,8 @@ def harvest_panel(slug: str, estimates: pd.DataFrame | None) -> None:
     if estimates is None or estimates.empty:
         cp.panel(title, t("core.no_answer"))
         return
+    if seasons is not None:
+        estimates = estimates[estimates["actual"].notna() | (estimates["year"] > seasons["year"].max())]
     text = harvest_text(slug, estimates)
     if not ol.harvest_score(estimates)["passes"]:
         ph.raw_html(ph.panel_head_html(title, text))

@@ -54,7 +54,7 @@ else:
 
 ::: {#panel-harvest .panel .span-12}
 ```{python}
-op.harvest_panel(SLUG, harvest)
+op.harvest_panel(SLUG, harvest, seasons if BY_SEASON else None)
 ```
 :::
 

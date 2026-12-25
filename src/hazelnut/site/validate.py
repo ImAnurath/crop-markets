@@ -73,7 +73,9 @@ def _check_prices(
         return
     span = df[(df["_m"] >= FIRST_CONTIGUOUS) & (df["_m"] <= as_of)]
     expected = pd.period_range(FIRST_CONTIGUOUS, as_of, freq="M")
-    absent = [str(m) for m in expected.difference(pd.PeriodIndex(span["_m"]))]
+    # The table starts at its first price: earlier months may be left out if they may have no price.
+    absent = [str(m) for m in expected.difference(pd.PeriodIndex(span["_m"]))
+              if span.empty or m > span["_m"].min() or not (gaps_allowed or crop.may_be_unpriced(m))]
     if absent:
         problems.append(f"prices_monthly.csv: missing months {', '.join(absent[:6])}")
     if span["_m"].duplicated().any():

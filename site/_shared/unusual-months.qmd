@@ -48,7 +48,7 @@ cp.panel(words(f"{K}.price_title", KIND), words(f"{K}.price_sub", KIND), None if
 
 ::: {#panel-list .panel .span-4}
 ```{python}
-ph.raw_html(ph.panel_head_html(t(f"{P}.list_title"), t(f"{K}.list_sub")) + op.unusual_list_html(normal, moves, KIND, seasons=seasons))
+ph.raw_html(ph.panel_head_html(t(f"{P}.list_title"), t(f"{P}.list_sub")) + op.unusual_list_html(normal, moves, KIND, seasons=seasons))
 ```
 :::
 

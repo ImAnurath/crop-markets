@@ -169,6 +169,18 @@ def test_a_season_month_that_may_have_no_price_is_not_waited_for(out):
     assert not too_old(out, date(2008, 12, 1), **settings) and too_old(out, date(2009, 1, 1), **settings)
 
 
+def test_a_price_history_may_start_in_the_first_season_but_not_have_a_hole(out):
+    path = out / "prices_monthly.csv"
+    prices = pd.read_csv(path)
+    prices[prices["month"] >= "2005-05"].to_csv(path, index=False)
+    missing = lambda **settings: [p for p in validate_site_data(  # noqa: E731
+        _crop("hazelnut", ENTRY | settings), out, date(2008, 2, 1)) if "missing months" in p]
+    assert missing(gap_months=[1, 2, 3, 4]) == []
+    assert "2005-01, 2005-02" in missing()[0]
+    prices[prices["month"] != "2006-02"].to_csv(path, index=False)
+    assert "2006-02" in missing(gap_months=[1, 2, 3, 4])[0]
+
+
 def test_a_monthly_crop_is_still_too_old_after_its_usual_lag(out):
     monthly = {k: v for k, v in ENTRY.items() if k not in ("export_view", "season_months")}
     assert any("older than 3 months" in p for p in validate_site_data(_crop("hazelnut", monthly), out, date(2008, 4, 1)))
@@ -186,7 +198,7 @@ def seasons(last=100.0, flag=""):
 @pytest.mark.parametrize("last, words", [(125.0, "25% above"), (60.0, "40% below"), (100.5, "about the same as")])
 def test_the_last_season_is_compared_with_the_average(last, words):
     text = op.season_found("wheat", seasons(last))
-    assert "2026 season" in text and "of flour" in text and words in text
+    assert "2026 season" in text and text.startswith("Flour exports") and words in text
 
 
 def test_a_season_without_an_average_gives_only_its_total():
@@ -198,7 +210,7 @@ def test_a_season_without_an_average_gives_only_its_total():
                                                (100.0, "", "normal range")])
 def test_unusual_seasons_follow_the_last_flag(last, flag, words):
     text = op.unusual_seasons_found(seasons(last, flag))
-    assert words in text and f"Since 2018, {1 if flag else 0} of 9 seasons were unusual." in text
+    assert words in text and f"Unusual seasons since 2018: {1 if flag else 0} of 9." in text
 
 
 def test_the_list_names_the_season_by_its_year():
@@ -253,6 +265,16 @@ def test_a_season_crop_s_pages_show_seasons_and_no_forecast(lang, monkeypatch):
     html = shown("unusual-months", monkeypatch, lang, {"season_exports": seasons(10.0, "low")})
     assert html.count("CHART") == 1 and text["core.unusual_seasons.h1"] in html
     assert text["core.unusual_months.h1"] not in html
+
+
+def test_no_estimate_for_a_harvest_whose_season_is_over(monkeypatch):
+    estimates = pd.DataFrame({"year": range(2010, 2027), "actual": 100000.0, "estimate": 102000.0, "low": 90000.0,
+                              "high": 112000.0, "average": 130000.0, "last": 80000.0})
+    estimates.loc[estimates.index[-1], "actual"] = np.nan
+    over = shown("outlook", monkeypatch, "en", {"season_exports": seasons(), "harvest_estimate": estimates})
+    assert "The estimate for 2025 was" in over and "2026 harvest: about" not in over
+    ahead = shown("outlook", monkeypatch, "en", {"season_exports": seasons().iloc[:-1], "harvest_estimate": estimates})
+    assert "2026 harvest: about 102,000 t" in ahead
 
 
 def new_crop_script():
