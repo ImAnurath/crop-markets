@@ -7,14 +7,19 @@ from pathlib import Path
 
 import pandas as pd
 
+from hazelnut.ingest import store
 from hazelnut.ingest.http import send_json
 
 URL = "https://comtradeapi.un.org/public/v1/preview/C/M/HS"
+YEARLY_URL = "https://comtradeapi.un.org/public/v1/preview/C/A/HS"
 PARTNERS_URL = "https://comtradeapi.un.org/files/v1/app/reference/partnerAreas.json"
 TURKEY = 792
 ROW_CAP = 500  # the preview API silently cuts replies here
 COLUMNS = ["date", "flow", "hs_code", "partner", "net_kg", "usd"]
 KEYS = ["date", "flow", "hs_code", "partner"]
+CORRECTIONS = store.REPO_ROOT / "data" / "manual" / "trade_corrections.csv"
+WORLD = 0  # the partner code of the total
+FIT = 0.02  # how far from half a month the surplus may be, as a share of that month
 
 
 def _get(session, url: str, params: dict | None = None) -> dict:
@@ -82,6 +87,57 @@ def save_partners(names: pd.DataFrame, path: Path) -> bool:
 
 def partner_names(path: Path) -> dict[int, str]:
     return dict(pd.read_csv(path, keep_default_na=False).itertuples(index=False))
+
+
+def yearly_rows(records: list[dict]) -> pd.DataFrame:
+    """A yearly reply in the store's layout; ``date`` is the year."""
+    return _rows([r | {"period": str(r["period"]) + "00"} for r in records]).assign(
+        date=lambda df: df["date"].str[:4])
+
+
+def find_doubled(monthly: pd.DataFrame, yearly: pd.DataFrame) -> pd.DataFrame:
+    """The months of one crop that the UN's monthly figures count twice.
+
+    A month is doubled when the year's months add up to more than the UN's own yearly total and the
+    surplus is half of that month. Two months that fit equally well prove nothing. A month without
+    trade has no row, so a year is complete when the crop has any row in each of its 12 months.
+    The kg columns show whether the weights were doubled too."""
+    world = monthly[monthly["partner"] == WORLD].assign(year=lambda df: df["date"].str[:4])
+    fetched = monthly["date"].drop_duplicates().str[:4].value_counts()
+    totals = yearly[yearly["partner"] == WORLD].set_index(["date", "flow", "hs_code"])[["usd", "net_kg"]]
+    found = []
+    for key, months in world.groupby(["year", "flow", "hs_code"]):
+        if fetched[key[0]] < 12 or key not in totals.index:
+            continue
+        year_usd, year_kg = totals.loc[key]
+        surplus = months["usd"].sum() - year_usd
+        miss = (surplus - months["usd"] / 2).abs() / months["usd"]
+        if surplus <= 0 or not miss.min() <= FIT or (miss == miss.min()).sum() > 1:
+            continue
+        month = months.loc[miss.idxmin()]
+        found.append([month["date"], *key[1:], 0.5, month["usd"], months["usd"].sum(), year_usd,
+                      month["net_kg"], months["net_kg"].sum(), year_kg])
+    return pd.DataFrame(found, columns=["date", "flow", "hs_code", "factor", "month_usd", "monthly_sum", "yearly_total",
+                                        "month_kg", "monthly_sum_kg", "yearly_total_kg"])
+
+
+def corrected(stored: pd.DataFrame, corrections: pd.DataFrame) -> pd.DataFrame:
+    """The stored rows with value and weight of every partner corrected in the listed months."""
+    if stored.empty:
+        return stored
+    keys = ["date", "flow", "hs_code"]
+    factors = corrections.set_index(keys)["factor"]
+    factor = factors.reindex(pd.MultiIndex.from_frame(stored[keys])).fillna(1.0).to_numpy()
+    return stored.assign(net_kg=stored["net_kg"] * factor, usd=stored["usd"] * factor)
+
+
+def corrections(path: Path = CORRECTIONS) -> pd.DataFrame:
+    return pd.read_csv(path, dtype=store.TEXT_COLUMNS)
+
+
+def read_corrected(slug: str, root: Path = store.STORE, fixes: pd.DataFrame | None = None) -> pd.DataFrame:
+    """A crop's stored trade, corrected. Read trade with this one; the store itself keeps what the UN sent."""
+    return corrected(store.read("comtrade", slug, root), corrections() if fixes is None else fixes)
 
 
 def hazelnut_monthly(stored: pd.DataFrame, names: dict[int, str]) -> pd.DataFrame:
