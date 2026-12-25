@@ -13,7 +13,9 @@ from hazelnut.site import i18n
 from hazelnut.site import outlook as ol
 from hazelnut.site import page_helpers as ph
 from hazelnut.site.config import SITE_DIR, CropConfig, load_crops
+from hazelnut.site.crops import crop_module
 from hazelnut.site.i18n import fmt_pct, month_label, t
+from hazelnut.site.price_words import words
 
 LISTED = 6  # unusual months in each list
 CLEAR = 0.05  # an effect is told apart when at most this share of ordinary gaps is as big
@@ -70,7 +72,7 @@ def unusual_found(slug: str, normal: pd.DataFrame) -> str:
             + t(f"{U}.found_count", first=month_label(d["month"].iloc[0]), n=int(_flagged(d).sum()), total=len(d)))
 
 
-def unusual_list_html(normal: pd.DataFrame | None, moves: pd.DataFrame | None, *,
+def unusual_list_html(normal: pd.DataFrame | None, moves: pd.DataFrame | None, kind: str = "exchange", *,
                       seasons: pd.DataFrame | None = None) -> str:
     """The newest unusual months of exports (or ``seasons``) and of prices, side by side."""
     def rows(df: pd.DataFrame | None, change) -> str:
@@ -84,7 +86,7 @@ def unusual_list_html(normal: pd.DataFrame | None, moves: pd.DataFrame | None, *
                rows(seasons, lambda r: r.change))
     prices = rows(moves, lambda r: r.change)
     return (f'<div class="foot"><p><strong>{escape(t(f"{U}.list_exports"))}</strong></p>{exports}'
-            f'<p><strong>{escape(t(f"{U}.list_prices"))}</strong></p>{prices}</div>')
+            f'<p><strong>{escape(words(f"{U}.list_prices", kind))}</strong></p>{prices}</div>')
 
 
 # --- seasons ----------------------------------------------------------------------------------
@@ -158,6 +160,9 @@ def harvest_text(slug: str, estimates: pd.DataFrame) -> str:
 def harvest_panel(slug: str, estimates: pd.DataFrame | None) -> None:
     from hazelnut.site import charts
 
+    if "harvest_estimate" not in crop_module(slug).OUTLOOK_BUILDERS:
+        cp.absent()
+        return
     title = t(f"{O}.harvest_title", crop=t(f"{O}.harvest.{slug}"))
     if estimates is None or estimates.empty:
         cp.panel(title, t("core.no_answer"))

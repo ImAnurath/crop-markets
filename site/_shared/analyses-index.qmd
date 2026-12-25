@@ -5,6 +5,7 @@ from hazelnut.site import outlook_pages as op
 from hazelnut.site import page_helpers as ph
 from hazelnut.site.config import SITE_DIR, load_crops
 from hazelnut.site.i18n import t
+from hazelnut.site.price_words import price_kind, words
 
 crop = load_crops()[SLUG]
 manifest = ph.read_json_or_none(SITE_DIR / "data" / crop.slug / "manifest.json")
@@ -14,7 +15,7 @@ manifest = ph.read_json_or_none(SITE_DIR / "data" / crop.slug / "manifest.json")
 def entry(slug):
     own = f"{crop.slug}.analyses.{slug.replace('-', '_')}"
     key = own if i18n.has(f"{own}.title") else op.page_words(crop, slug)
-    return (t(f"{key}.title"), t(f"{key}.summary"))
+    return (t(f"{key}.title"), words(f"{key}.summary", price_kind(crop.slug)))
 
 ph.raw_html(ph.crop_nav_html(crop, "analyses", depth=2))
 ph.raw_html(cp.page_head_html(t("analyses.index_eyebrow", crop=i18n.crop_name(crop)), t("analyses.h1"), manifest)

@@ -255,15 +255,31 @@ def test_a_season_crop_s_pages_show_seasons_and_no_forecast(lang, monkeypatch):
     assert text["core.unusual_months.h1"] not in html
 
 
-def test_new_pages_of_a_season_crop_are_titled_by_season():
+def new_crop_script():
     path = SITE_DIR.parent / "scripts" / "new_crop.py"
     spec = importlib.util.spec_from_file_location("new_crop", path)
     new_crop = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(new_crop)
+    return new_crop
+
+
+def test_new_pages_of_a_season_crop_are_titled_by_season():
+    new_crop = new_crop_script()
     words = {lang: {"name": "Fig", "thing": "fig"} for lang in i18n.LANGS}
-    text = new_crop.page_text("analyses/outlook", "fig", words, (), by_season=True)
+    text = new_crop.page_text("analyses/outlook", "fig", words, [], "exchange", by_season=True)
     assert 'title: "Fig: seasons and harvest"' in text and "_shared/outlook.qmd" in text
-    assert 'title: "Fig: outlook"' in new_crop.page_text("analyses/outlook", "fig", words, ())
+    assert 'title: "Fig: outlook"' in new_crop.page_text("analyses/outlook", "fig", words, [], "exchange")
+
+
+def test_a_page_left_out_of_the_analyses_is_not_written(tmp_path, monkeypatch):
+    new_crop = new_crop_script()
+    wheat = new_crop.load_crops()["wheat"]
+    kept = replace(wheat, analyses=("trade", "outlook"), export_view="season", season_months=(5, 6))
+    monkeypatch.setattr(new_crop, "load_crops", lambda: {"wheat": kept})
+    written = {path.relative_to(tmp_path / "wheat").as_posix() for path in new_crop.write_pages("wheat", tmp_path)}
+    assert written == {"index.qmd", "dashboard.qmd", "explorer.qmd", "analyses/index.qmd", "analyses/trade.qmd",
+                       "analyses/outlook.qmd"}
+    assert "seasons and harvest" in (tmp_path / "wheat/analyses/outlook.qmd").read_text(encoding="utf-8")
 
 
 @pytest.mark.parametrize("page", ["outlook", "unusual-months"])

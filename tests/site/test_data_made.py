@@ -37,5 +37,5 @@ def test_the_rules_state_the_limits_the_code_uses():
 
 def test_the_methods_page_shows_the_section():
     page = (SITE_DIR / "methods.qmd").read_text(encoding="utf-8")
-    for part in ("pipeline_html()", "rules_html()", "quality_table_html(crops", "terms_html()"):
+    for part in ("pipeline_html()", "rules_html()", "quality_table_html(crops", "terms_html("):
         assert f"data_made.{part}" in page

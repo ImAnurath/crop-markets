@@ -1,0 +1,6 @@
+date,exchange,price_min,price_max,price_avg,quantity_kg,trades,value_try,product,code,n
+2005-04-05,AYDIN,1.15,1.9,1.75,15794.0,3.0,27642.3,natural,502,1
+2005-04-13,AYDIN,1.2,2.0,1.8,16134.0,4.0,29080.0,natural,502,1
+2005-07-22,AYDIN,1.0,1.45,1.9,22340.0,2.0,32380.0,natural,502,1
+2005-09-14,AYDIN,0.65,2.1,1.15,111937.0,13.0,128576.15,natural,502,1
+2005-10-06,AYDIN,0.45,1.74,3.04,967338.0,55.0,1264184.36,natural,502,1

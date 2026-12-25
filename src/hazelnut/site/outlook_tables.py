@@ -83,10 +83,11 @@ def _filled(name: str, build: Callable[[Tables], pd.DataFrame]) -> Callable[[Tab
 
 def builders(prices: Callable[[Tables], pd.DataFrame], trade: Callable[[Tables], pd.DataFrame],
              needs_prices: Sequence[str], needs_trade: Sequence[str], export: tuple[str | None, str | None],
-             harvest: tuple[Callable[[Tables], pd.DataFrame], Sequence[str]], effects: Sequence[Effect] = (),
+             harvest: tuple[Callable[[Tables], pd.DataFrame], Sequence[str]] | None, effects: Sequence[Effect] = (),
              season_months: Sequence[int] = ()) -> dict:
-    """OUTLOOK_BUILDERS entries. ``harvest`` builds the estimates: (builder, tables it needs). ``export`` is the (flow, product) of the crop's main export.
-    ``season_months`` (crop.yml) puts season totals in place of the monthly forecast."""
+    """OUTLOOK_BUILDERS entries. ``harvest`` builds the estimates: (builder, tables it needs), or None for a crop without
+    harvest figures. ``export`` is the (flow, product) of the crop's main export. ``season_months`` (crop.yml) puts
+    season totals in place of the monthly forecast."""
     if season_months and effects:
         raise ValueError("event effects need the monthly forecast, which a crop with an export season does not have")
     exports = lambda tables: world_tonnes(trade(tables), *export)  # noqa: E731
@@ -100,13 +101,14 @@ def builders(prices: Callable[[Tables], pd.DataFrame], trade: Callable[[Tables],
         "export_normal": (lambda tables: ol.unusual_exports(exports(tables)), tuple(needs_trade)),
         "export_outlook": (lambda tables: ol.outlook(exports(tables)), tuple(needs_trade)),
         "export_test": (lambda tables: ol.outlook_test(exports(tables)), tuple(needs_trade)),
-        "harvest_estimate": (harvest[0], tuple(harvest[1])),
     }
     if season_months:
         for name in ("export_normal", "export_outlook", "export_test"):
             del out[name]
         out["season_exports"] = (
             lambda tables: ol.season_totals(reported_tonnes(trade(tables), *export), season_months), tuple(needs_trade))
+    if harvest:
+        out["harvest_estimate"] = (harvest[0], tuple(harvest[1]))
     if effects:
         out["event_effects"] = (lambda tables: events(tables)[0], tuple(needs_trade))
         out["event_paths"] = (lambda tables: events(tables)[1], tuple(needs_trade))

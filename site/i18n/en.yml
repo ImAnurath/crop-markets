@@ -103,6 +103,8 @@ overview:
 dashboard:
   eyebrow: "Crops / {crop} / Dashboard"
   h1: "The price, and what we can honestly say about it"
+  # An ending _value: the same text for a crop whose figure is an export or import value.
+  h1_value: "The {value}, and what we can honestly say about it"
   price_foot: "Shaded: the {years} supply shocks. The {local} view uses a log scale."
   why_title: "Why did prices jump?"
   range_title: "Where the price could be in 6 months"
@@ -126,6 +128,11 @@ catalogue:
     nuts: "Nuts"
     cereals: "Cereals"
     oils: "Oils & oilseeds"
+    fruit: "Fruit"
+    vegetables: "Vegetables"
+    pulses: "Pulses"
+    fibre: "Fibre"
+    spices: "Spices & seeds"
   currency: "Currency"
   currency_name:
     try: "TL"
@@ -164,6 +171,8 @@ catalogue:
     full: "{n} crops selected, the most you can compare."
   compare: "Compare selected"
   foot: "Prices are monthly prices at Turkish commodity exchanges. The 1-year change is against the same month a year earlier. Top buyer: share of export volume over the last 12 months of data; for wheat this is flour, for sunflower it is sunflower oil. N/A: no figure."
+  # With crops that have another kind of price, or whose buyers are known by year.
+  foot_mixed: "Prices are monthly. Most come from Turkish commodity exchanges; where the table names something else, the figure is a wholesale price, a world price, or an export or import value. An export or import value is dollars divided by kilos: it includes packing and the mix of grades, so it is not a market price. The 1-year change is against the same month a year earlier. Top buyer: share of export volume over the last 12 months of data, or over the latest full year where countries are only known by year; for some crops this is a product made from the crop, such as flour for wheat. N/A: no figure."
 
 compare:
   eyebrow: "Crops"
@@ -180,6 +189,7 @@ compare:
     eur: "Price per kg in EUR, {month} = 100"
   hover: "%{fullData.name}: %{y:,.0f} (%{customdata})<extra></extra>"
   foot: "150 means 50% above the starting month, 50 means half of it. A gap in a line is a month without trades. TL prices include Turkish inflation; choose USD or EUR to compare in another currency."
+  foot_mixed: "Not every line is an exchange price: the table below names the wholesale prices, the world prices and the export and import values, which are dollars divided by kilos."
   table_title: "The crops side by side"
   table_sub: "Latest price, change over 1 year, Turkey's world role, top buyer and production."
   noscript: "The chart needs JavaScript. The table below shows the latest figures for every crop."
@@ -192,7 +202,9 @@ compare:
 
 strip:
   price_usd: "Price, USD"
+  price_usd_value: "{value}, USD"
   price_local: "Price, {name}"
+  price_local_value: "{value}, {name}"
   from_peak: "From the peak"
   # "−3.5% on September" / "+31.5% on 2025"
   change_on_month: "{change} on {month}"
@@ -260,7 +272,12 @@ crop_price:
     weak_negative: "Over {n} seasons, bigger crops have loosely gone with lower prices (correlation {r})."
     none: "Over {n} seasons, crop size alone says little about the price (correlation {r})."
     positive: "Over {n} seasons, bigger crops have not come with lower prices (correlation {r})."
+    strong_negative_value: "Over {n} seasons, bigger crops have usually come with a lower {value} (correlation {r})."
+    weak_negative_value: "Over {n} seasons, bigger crops have loosely gone with a lower {value} (correlation {r})."
+    none_value: "Over {n} seasons, crop size alone says little about the {value} (correlation {r})."
+    positive_value: "Over {n} seasons, bigger crops have not come with a lower {value} (correlation {r})."
   fallback: "Crop estimate against the season's average price."
+  fallback_value: "Harvest against the season's average {value}."
 
 scoreboard:
   subtitle_none: "Each method's error divided by naive's (the price stays where it is): above 1 is worse. None beat naive at any horizon."
@@ -367,6 +384,8 @@ explorer:
   outlier_one: "{months}: {name}'s price was more than {limit} away from {ref}'s, most likely an entry error in the source. It is shown as published."
   outlier_many: "{months}: {name}'s price was more than {limit} away from {ref}'s, most likely entry errors in the source. They are shown as published."
   outlier_link: "See the exchanges analysis"
+  # Takes the place of "Exchange" for a crop without exchanges.
+  series: "Price series"
   # The explorer's interface (filters, table, download), handed to its OJS cells by
   # page_helpers.explorer_ui. {fields} are filled in the browser.
   ui:
@@ -803,9 +822,9 @@ core:
     explore_label: "Explore the data"
     dashboard: "Dashboard"
     dashboard_text: "Price at home and abroad, trade and production, all on one page."
+    dashboard_text_value: "The {value}, trade and production, all on one page."
     analyses: "Analyses"
     explorer: "Data explorer"
-    explorer_text: "Monthly prices from each exchange. Filter them, then take them with you in Excel."
     methods: "Methods"
     methods_text: "How each number is made, in plain words, with no jargon left unexplained."
     production: "Production, {year}"
@@ -815,44 +834,59 @@ core:
     photo_cropped: "cropped"
     photo_resized: "resized"
   dashboard:
-    price_title: "Price at the Turkish exchanges"
     price_subtitle: "{price} per kg in {month}. The highest month was {peak_month}, at {peak}."
-    price_foot: "Solid: the median of the Turkish exchanges. Dotted: {world}. A month without trades is left empty. The TL view uses a log scale."
-    premium_title: "Turkish price against the world price"
-    premium_above: "In {month} the Turkish price was {gap} above {world}. Since {first} the median month was {median} times that price."
-    premium_below: "In {month} the Turkish price was {gap} below {world}. Since {first} the median month was {median} times that price."
+    price_subtitle_value: "The {value} was {price} per kg in {month}. The highest month was {peak_month}, at {peak}."
+    premium_above: "In {month} {price} was {gap} above {world}. Since {first} the median month was {median} times that price."
+    premium_below: "In {month} {price} was {gap} below {world}. Since {first} the median month was {median} times that price."
     premium_foot: "1× means the same price in US dollars."
+    premium_foot_value: "1× means the same amount in US dollars. The {value} includes packing and the mix of grades, so the two are not the same product."
     exports_title: "Where the exports go"
     exports_subtitle: "{names} took {share} of the {product} exports in the 12 months to {period}."
+    exports_subtitle_year: "{names} took {share} of the {product} exports in {period}."
     exports_foot: "Share of export weight. Source: UN Comtrade."
     imports_title: "Where the imports come from"
     imports_subtitle: "{names} supplied {share} of the {product} imports in the 12 months to {period}."
+    imports_subtitle_year: "{names} supplied {share} of the {product} imports in {period}."
     imports_foot: "Share of import weight. Source: UN Comtrade."
     imports_tiny: "Turkey imports almost no {product}: {imported} t in the 12 months to {period}, against {exported} t exported."
+    imports_tiny_year: "Turkey imports almost no {product}: {imported} t in {period}, against {exported} t exported."
     trade_source: "Source: UN Comtrade."
     trade_fallback: "Partners by weight, last 12 months."
+    trade_fallback_year: "Partners by weight, latest full year."
     production_title: "Bigger harvest, lower price?"
+    production_title_value: "Bigger harvest, lower {value}?"
     production_axis: "Production in Turkey"
     production_foot: "Production in Turkey against the season's average price in US dollars. The newest years can be estimates."
+    production_foot_value: "Production in Turkey against the season's average {value} in US dollars. The newest years can be estimates."
   seasonality:
     title: "Seasonality"
     summary: "Does the price follow the harvest calendar?"
     h1: "Does the price follow the harvest calendar?"
+    summary_value: "Does the {value} follow the harvest calendar?"
+    h1_value: "Does the {value} follow the harvest calendar?"
+    found_value: "Over {seasons} complete seasons, the {value} was lowest in {low_month} on average ({low} from the season's mean) and highest in {high_month} ({high})."
+    found_fallback_value: "The seasonal pattern needs at least one complete season of figures."
+    panel_title_value: "Average {value} by month of the season"
     found: "Over {seasons} complete seasons, {low_month} was the cheapest month on average ({low} from the season's mean) and {high_month} the dearest ({high})."
     found_fallback: "The seasonal pattern needs at least one complete season of prices."
     panel_title: "Average price by month of the season"
     foot: "In US dollars, as a change from each season's mean. The thin lines cover the middle half of the seasons: where they are long, the month is hard to predict."
+    foot_value: "In US dollars, as a change from each season's mean. The thin lines cover the middle half of the seasons: where they are long, the month is hard to predict."
     gap_foot: "Some months between harvests have no trades in some years, so their averages rest on fewer seasons."
   trade:
     title: "Trade"
     summary: "Who buys, who sells, and at what price?"
+    summary_value: "Who buys, who sells, and what is a kilogram worth?"
     h1: "Who buys from Turkey, and who sells to it?"
     found: "{buyer} bought {buyer_share} of the {export_product} exports and {seller} supplied {seller_share} of the {import_product} imports in the 12 months to {period}."
     found_exports: "{buyer} bought {buyer_share} of the {export_product} exports in the 12 months to {period}."
+    found_year: "{buyer} bought {buyer_share} of the {export_product} exports and {seller} supplied {seller_share} of the {import_product} imports in {period}."
+    found_exports_year: "{buyer} bought {buyer_share} of the {export_product} exports in {period}."
     found_fallback: "The trade tables are not available in this build."
     exports_title: "Biggest buyers of Turkish {product}"
     imports_title: "Biggest sellers of {product} to Turkey"
     shares_subtitle: "Share of each complete year's weight, for the five largest partners of the latest year."
+    shares_gap_year: "Only each year's ten largest countries are kept, so a line has a gap in a year when its country was not among them."
     unit_title: "What a kilogram is worth at the border"
     unit_subtitle: "Trade value divided by weight, in US dollars per kg."
     unit_foot: "This is a unit value, not a market price: it mixes qualities and contracts. A month without a reported weight is left empty."
@@ -869,11 +903,14 @@ core:
     export_title: "{product} exports and their normal range"
     export_sub: "The band is where a month should fall, judging by the season and the months before it."
     price_title: "Monthly price changes and their normal range"
+    price_title_value: "Monthly changes of the {value} and their normal range"
     price_sub: "Change in the US dollar price from one month to the next."
+    price_sub_value: "Change in US dollars from one month to the next."
     list_title: "The latest unusual months"
     list_sub: "The newest first, up to six each."
     list_exports: "Exports, against the expected amount"
     list_prices: "Price, against the month before"
+    list_prices_value: "{value}, against the month before"
     none: "None so far."
     limits: "A month is marked when it falls outside the range that held 95% of the earlier months, so a few are marked by chance alone. The mark says that a month was unusual, not why."
   outlook:
@@ -948,17 +985,74 @@ core:
     clear_never: "None of {n} ordinary periods had a gap this large, so normal swings are an unlikely explanation."
     unclear: "But {share} of ordinary periods had a gap at least this large, so the data cannot tell it apart from normal swings."
     foot: "The dotted line is what the months before the event pointed to. This is an estimate, not proof: other things changed at the same time."
-  explorer_lede: "Monthly exchange prices. Whatever you filter is what you download. The full workbook, with trade, production and world prices, is on the {link} page."
+  # After core.price.<kind>.explorer_lede.
+  explorer_lede: "Whatever you filter is what you download. The full workbook, with trade, production and world prices, is on the {link} page."
   downloads_link: "Downloads"
+  # What the headline price is (TableSpec.price). An export or import value is never called a price.
+  price:
+    dotted: "Dotted: {world}."
+    exchange:
+      title: "Price at the Turkish exchanges"
+      foot: "Solid: the median of the Turkish exchanges. {others} A month without trades is left empty. The TL view uses a log scale."
+      local_name: "Turkey"
+      subject: "the Turkish price"
+      premium_title: "Turkish price against the world price"
+      explorer_text: "Monthly prices from each exchange. Filter them, then take them with you in Excel."
+      explorer_lede: "Monthly exchange prices."
+    wholesale:
+      title: "Wholesale price in İzmir"
+      foot: "Solid: the average of the lowest and highest price of each market day at the İzmir wholesale market. {others} A month with fewer than five market days is left empty. The TL view uses a log scale."
+      local_name: "İzmir wholesale price"
+      short: "İzmir wholesale price"
+      subject: "the İzmir wholesale price"
+      premium_title: "İzmir wholesale price against the world price"
+      what: "This is the price at the city wholesale market in İzmir. It includes transport and traders' margins, so it is higher than what the farmer gets."
+      explorer_text: "Monthly wholesale prices in İzmir. Filter them, then take them with you in Excel."
+      explorer_lede: "Monthly prices at the İzmir wholesale market, traders' margins included."
+    export_value:
+      name: "export value"
+      title: "Export value per kilogram"
+      foot: "Solid: the export value, which is dollars divided by kilos. {others} A month with less than {tonnes} t of exports, or without a reported weight, is left empty. TL and euro figures are converted from dollars at the month's average rate. The TL view uses a log scale."
+      local_name: "Export value"
+      short: "export value"
+      subject: "the export value"
+      premium_title: "Export value against the world price"
+      what: "The export value is what Turkey's exports earned in dollars, divided by their weight in kilos. It includes packing and the mix of grades, so it is not a market price. The TL figure is converted from dollars at the month's average rate."
+      explorer_text: "Monthly export values. Filter them, then take them with you in Excel."
+      explorer_lede: "Monthly export values: dollars divided by kilos, not a market price. The TL figures are converted from dollars."
+    import_value:
+      name: "import value"
+      title: "Import value per kilogram"
+      foot: "Solid: the import value, which is dollars divided by kilos. {others} A month with less than {tonnes} t of imports, or without a reported weight, is left empty. TL and euro figures are converted from dollars at the month's average rate. The TL view uses a log scale."
+      local_name: "Import value"
+      short: "import value"
+      subject: "the import value"
+      premium_title: "Import value against the world price"
+      what: "The import value is what Turkey's imports cost in dollars, divided by their weight in kilos. It includes packing and the mix of grades, so it is not a market price. The TL figure is converted from dollars at the month's average rate."
+      explorer_text: "Monthly import values. Filter them, then take them with you in Excel."
+      explorer_lede: "Monthly import values: dollars divided by kilos, not a market price. The TL figures are converted from dollars."
+    world:
+      title: "World price"
+      foot: "Solid: {series}. {others} TL figures are converted at the month's average rate. The TL view uses a log scale."
+      local_name: "World price"
+      short: "world price"
+      subject: "the world price"
+      premium_title: "The two world prices"
+      what: "This is a world price, not a price paid in Turkey. The TL figure is converted at the month's average rate."
+      explorer_text: "Monthly world prices. Filter them, then take them with you in Excel."
+      explorer_lede: "Monthly world prices. The TL figures are converted at the month's average rate."
+    farm:
+      local_name: "TÜİK farm price"
+      foot: "Dashed: {farm}, until {month}."
 
 # Methods page: how the data is made.
 data_made:
   eyebrow: "From source to page"
   h2: "How the data is made"
   pipeline_title: "Six steps, every week"
-  pipeline_sub: "Wheat, olive oil and sunflower. The history is kept, so only new data is fetched."
+  pipeline_sub: "For every crop except hazelnut. The history is kept, so only new data is fetched."
   rules_title: "The cleaning rules"
-  rules_sub: "Applied to the daily exchange prices, before anything is drawn."
+  rules_sub: "Applied to the daily exchange prices and the monthly trade figures, before anything is drawn."
   table_title: "What cleaning did"
   table_sub: "Daily price rows since 2005."
   table_caption: "Rows collected, fixed and dropped per product"
@@ -987,6 +1081,7 @@ data_made:
     median: "Each exchange gets one price a month, weighted by the quantity sold. The crop's price is the middle one of the exchanges, so one odd exchange cannot move it far."
     gaps: "A month without sales stays empty and is drawn as a gap. Filling it would invent a price nobody paid."
     currency: "Dollar and euro prices use the European Central Bank's average rate of the same month."
+    doubled: "June 2016 and December 2018 are counted twice in the UN's monthly trade figures; its own yearly totals confirm it. This site halves them, so its figures for those two months differ from the UN's."
   term:
     unit_value:
       name: "Unit value"
@@ -997,6 +1092,16 @@ data_made:
     median_price:
       name: "Median price"
       text: "Put the exchanges' prices in order and take the middle one. Unlike an average, it barely moves when a single exchange reports something odd."
+    # Shown once a crop uses them.
+    wholesale:
+      name: "Wholesale price"
+      text: "The price at the İzmir wholesale market, where shops and street markets buy. Each market day counts as the middle of its lowest and highest price, and the month is the average of its days. It includes transport and traders' margins. A month with fewer than five market days is left empty."
+    trade_value:
+      name: "Export value and import value"
+      text: "A month's trade in dollars divided by its weight in kilos. It is shown for crops that have no usable exchange price. It includes packing and the mix of grades, so it is not a market price. Months with very little trade are left empty."
+    farm:
+      name: "Farm price"
+      text: "What farmers were paid, from the Turkish statistics office (TÜİK). It goes far back but is added here only about once a year, so its last month is always named."
   column:
     product: "Product"
     rows: "Rows collected"
@@ -1011,6 +1116,21 @@ crop_data:
     prices:
       name: "Prices"
       note: "Monthly price: the median of the Turkish exchanges"
+    prices_wholesale:
+      name: "Prices"
+      note: "Monthly average price at the İzmir wholesale market, traders' margins included"
+    prices_export_value:
+      name: "Export value"
+      note: "Export dollars divided by kilos. Not a market price. TL and EUR are converted from USD"
+    prices_import_value:
+      name: "Import value"
+      note: "Import dollars divided by kilos. Not a market price. TL and EUR are converted from USD"
+    prices_world:
+      name: "Prices"
+      note: "Monthly world price, not a price paid in Turkey. TL is converted at the month's rate"
+    farm:
+      name: "Farm price"
+      note: "Monthly farm price from TÜİK, added about once a year"
     exchange:
       note: "Monthly price at the {exchange} exchange"
     world:
@@ -1019,21 +1139,39 @@ crop_data:
     premium:
       name: "Turkey vs world"
       note: "The Turkish price as a multiple of the world price"
+    premium_value:
+      name: "Turkey vs world"
+      note: "The export or import value as a multiple of the world price"
     trade:
       name: "Trade"
       note: "Monthly imports and exports by country"
+    trade_totals:
+      name: "Trade"
+      note: "Monthly imports and exports, all countries together"
+    trade_yearly:
+      name: "Trade by country"
+      note: "Yearly imports and exports with the largest countries"
     exports_top:
       name: "Top buyers"
       note: "Largest export destinations, last 12 months"
+    exports_top_year:
+      name: "Top buyers"
+      note: "Largest export destinations, latest full year"
     imports_top:
       name: "Top sellers"
       note: "Largest import origins, last 12 months"
+    imports_top_year:
+      name: "Top sellers"
+      note: "Largest import origins, latest full year"
     unit_values:
       name: "Unit values"
       note: "Trade value divided by weight. Not a market price"
     production:
       name: "Production"
       note: "Production in Turkey by year, and the season average price"
+    production_value:
+      name: "Production"
+      note: "Production in Turkey by year, and the season average of the export or import value"
   column:
     month: "Month"
     season: "Season"
@@ -1073,6 +1211,22 @@ crop_data:
       name: "UN Comtrade"
       what: "Monthly imports and exports by country"
       terms: "Free preview data; source credited"
+    comtrade_totals:
+      name: "UN Comtrade"
+      what: "Monthly imports and exports, and yearly figures by country"
+      terms: "Free preview data; source credited"
+    izmir:
+      name: "İzmir Metropolitan Municipality open data"
+      what: "Daily lowest and highest prices at the İzmir wholesale market"
+      terms: "Source: İzmir Büyükşehir Belediyesi Açık Veri Portalı, CC BY 4.0. The monthly averages are ours"
+    farm:
+      name: "TÜİK farm prices"
+      what: "Monthly prices paid to farmers, added about once a year"
+      terms: "Public statistics; source credited"
+    worldbank:
+      name: "World Bank commodity prices"
+      what: "Monthly world prices"
+      terms: "Source: World Bank, Commodity Price Data (The Pink Sheet), CC BY 4.0"
     fpma:
       name: "FAO food price monitor (FPMA)"
       what: "Monthly world and retail prices"

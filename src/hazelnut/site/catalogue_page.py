@@ -17,8 +17,9 @@ import plotly.graph_objects as go
 from hazelnut.site import i18n
 from hazelnut.site import page_helpers as ph
 from hazelnut.site.catalogue import CURRENCIES
-from hazelnut.site.config import SITE_DIR, CropConfig
+from hazelnut.site.config import GROUPS, SITE_DIR, CropConfig
 from hazelnut.site.i18n import t
+from hazelnut.site.price_words import price_kind
 
 DEFAULT_CURRENCY = "try"
 COMPARE_YEARS = 10  # the compare chart starts this many years back unless the link says otherwise
@@ -119,17 +120,25 @@ def _name_cell(entry: Mapping, name: str) -> str:
             f'<small>{group}</small></span></div>')
 
 
+def _price_cell(entry: Mapping) -> str:
+    """The price, and under it what it is when it is not an exchange price."""
+    text = escape(price_text(entry["price"][DEFAULT_CURRENCY], DEFAULT_CURRENCY), quote=False)
+    kind = price_kind(entry["slug"])
+    if kind == "exchange":
+        return text
+    return f'<span data-price>{text}</span><small>{escape(t(f"core.price.{kind}.short"), quote=False)}</small>'
+
+
 def _row(entry: Mapping, crop: CropConfig, pick: bool) -> str:
     name = i18n.crop_name(crop)
     text = {
-        "price": price_text(entry["price"][DEFAULT_CURRENCY], DEFAULT_CURRENCY),
         "change": ph.fmt_change(entry["change_1y"][DEFAULT_CURRENCY]),
         "rank": role_text(entry["role"]),
         "buyer": buyer_text(entry["top_buyer"]),
         "production": production_text(entry["production"]),
         "as_of": i18n.month_label(entry["as_of"]),
     }
-    html = {"name": _name_cell(entry, name), "spark": _spark_svg(entry, name)}
+    html = {"name": _name_cell(entry, name), "price": _price_cell(entry), "spark": _spark_svg(entry, name)}
     cells = ""
     if pick:
         label = escape(t("catalogue.select", crop=name))
@@ -174,11 +183,17 @@ def _currency_buttons() -> str:
                     DEFAULT_CURRENCY)
 
 
+def mixed(entries: Sequence[Mapping], crops: Mapping[str, CropConfig]) -> bool:
+    """Whether some crop has another kind of price than its exchanges' or yearly buyers, so that the
+    notes under the table have to say so."""
+    return any(price_kind(e["slug"]) != "exchange" or crops[e["slug"]].yearly_partners for e in entries)
+
+
 def catalogue_html(entries: Sequence[Mapping], crops: Mapping[str, CropConfig]) -> str:
     """The home page's catalogue: controls, table, compare bar and the script's data."""
     present = {e["group"] for e in entries}
-    groups = {"all": t("catalogue.all")} | {
-        crop.group: t(f"catalogue.group.{crop.group}") for crop in crops.values() if crop.group in present}
+    groups = {"all": t("catalogue.all")} | {g: t(f"catalogue.group.{g}") for g in GROUPS if g in present}
+    foot = t("catalogue.foot_mixed" if mixed(entries, crops) else "catalogue.foot")
     data = {"rows": [_row_data(e, crops[e["slug"]]) for e in entries],
             "words": _words() | {key: t(f"catalogue.pick.{key}") for key in ("none", "one", "ready", "full")}}
     return (
@@ -187,7 +202,7 @@ def catalogue_html(entries: Sequence[Mapping], crops: Mapping[str, CropConfig]) 
         f"{_table(entries, crops, pick=True)}"
         '<div class="cat-bar" hidden><p role="status"></p>'
         f'<a class="btn pri" role="link" aria-disabled="true">{escape(t("catalogue.compare"), quote=False)} {ph.ARROW}</a></div>'
-        f'<p class="foot">{escape(t("catalogue.foot"), quote=False)}</p>'
+        f'<p class="foot">{escape(foot, quote=False)}</p>'
         f"{_json_block(data)}</div>{SCRIPTS}")
 
 
@@ -224,7 +239,7 @@ def compare_html(entries: Sequence[Mapping], crops: Mapping[str, CropConfig]) ->
         f'<label class="cat-tool"><span class="cat-tool-label">{e("start")}</span><select autocomplete="off"></select></label></div>'
         '<p class="cat-message" role="status"></p>'
         f'<div class="panel cat-chart" hidden><h2 class="ptitle">{e("chart_title")}</h2><p class="sub"></p>{_empty_chart()}'
-        f'<p class="foot">{e("foot")}</p></div>'
+        f'<p class="foot">{e("foot")}{" " + e("foot_mixed") if mixed(entries, crops) else ""}</p></div>'
         f'<div class="panel cat-facts"><h2 class="ptitle">{e("table_title")}</h2>'
         f'<p class="sub">{e("table_sub")}</p>{_table(entries, crops, pick=False)}</div>'
         f'{_json_block(data, " data-page")}</div>{SCRIPTS}')

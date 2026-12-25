@@ -1,0 +1,7 @@
+date,exchange,price_min,price_max,price_avg,quantity_kg,trades,value_try,product,code,n
+2007-12-14,GAZIANTEP,8.25,8.25,8.25,1640.0,2.0,13530.0,inshell_open,102,1
+2007-12-14,GAZIANTEP,20.0,25.0,21.725,1790.0,9.0,38887.0,kernel,106,1
+2007-12-18,GAZIANTEP,23.1,24.3,23.961,5046.0,18.0,120909.0,kernel,106,1
+2007-12-25,GAZIANTEP,21.5,21.5,21.5,266.0,1.0,5985.0,kernel,106,1
+2007-12-26,GAZIANTEP,8.5,8.8,8.639,1182.0,2.0,10211.0,inshell_open,102,1
+2007-12-28,GAZIANTEP,6.0,6.0,6.0,800.0,1.0,4800.0,inshell,903,1

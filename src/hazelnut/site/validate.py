@@ -11,8 +11,10 @@ import pandas as pd
 
 from hazelnut.site.config import MAX_LAG_MONTHS, CropConfig  # noqa: F401 - the Methods page reads the default
 from hazelnut.site.crops import crop_module
+from hazelnut.site.price_words import VALUE_FLOWS, price_kind
 
 FIRST_CONTIGUOUS = pd.Period("2005-01", "M")
+VALUE_LAG_MONTHS = 6  # trade figures arrive months later than prices
 MAX_STEP = 5  # the largest real step between two priced months in any crop is 1.6 times
 NULLABLE_STATS = {"crop_estimate_t", "crop_yoy", "crop_year"}
 RANGE_COLS = ("q05", "q10", "q50", "q90", "q95")
@@ -55,7 +57,7 @@ def _load_csv(path: Path, problems: list[str]) -> pd.DataFrame | None:
 
 def _check_prices(
     df: pd.DataFrame, as_of: pd.Period | None, price_cols: tuple[str, ...], crop: CropConfig,
-    problems: list[str]
+    problems: list[str], gaps_allowed: bool = False
 ) -> None:
     missing = [c for c in ("month", *price_cols) if c not in df.columns]
     if missing:
@@ -78,7 +80,7 @@ def _check_prices(
         problems.append("prices_monthly.csv: duplicate months")
     for col in price_cols:
         vals = pd.to_numeric(span[col], errors="coerce")
-        off_season = vals.isna() & span["_m"].map(crop.may_be_unpriced).astype(bool)
+        off_season = vals.isna() & (gaps_allowed | span["_m"].map(crop.may_be_unpriced).astype(bool))
         bad = span.loc[(~(vals > 0) | ~vals.map(_finite_number)) & ~off_season, "_m"]
         if len(bad):
             problems.append(
@@ -132,11 +134,16 @@ def validate_site_data(
     """Return human-readable problems with the crop's site data in `out_dir`; empty means OK.
 
     The price columns checked are the crop module's ``PRICE_COLUMNS``. A month may lack a price
-    only where the crop's settings say so. ``max_lag_months`` defaults to the crop's own.
+    only where the crop's settings say so; a wholesale price and an export or import value may lack one
+    in any month, because a month with few market days or little trade is left empty on purpose.
+    ``max_lag_months`` defaults to the crop's own, and to at least ``VALUE_LAG_MONTHS`` for a trade value. A farm price is not looked at: it is copied by
+    hand once a year and never makes a crop too old.
     """
     core = crop_module(crop.slug).CORE_OUTPUTS
+    kind = price_kind(crop.slug)
+    is_value, gaps_allowed = kind in VALUE_FLOWS, kind in (*VALUE_FLOWS, "wholesale")
     if max_lag_months is None:
-        max_lag_months = crop.max_lag_months
+        max_lag_months = max(crop.max_lag_months, VALUE_LAG_MONTHS) if is_value else crop.max_lag_months
     out_dir = Path(out_dir)
     problems: list[str] = []
 
@@ -164,13 +171,13 @@ def validate_site_data(
             problems.append(f"manifest.json: as_of {as_of} is older than {max_lag_months} months before {today}")
 
     if prices is not None:
-        _check_prices(prices, as_of, tuple(crop_module(crop.slug).PRICE_COLUMNS), crop, problems)
+        _check_prices(prices, as_of, tuple(crop_module(crop.slug).PRICE_COLUMNS), crop, problems, gaps_allowed)
         _check_steps(prices, as_of, problems)
     if prange is not None:
         _check_range(prange, problems)
     if stats is not None:
         nullable = set(NULLABLE_STATS)
-        if as_of is not None and crop.may_be_unpriced(as_of - 1):
+        if as_of is not None and (gaps_allowed or crop.may_be_unpriced(as_of - 1)):
             nullable |= {"usd_mom", crop.local_currency.mom_key}
         _check_stats(stats, nullable, problems)
     return problems

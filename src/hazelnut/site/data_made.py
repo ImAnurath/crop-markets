@@ -10,11 +10,13 @@ from hazelnut.ingest import prices
 from hazelnut.site import i18n
 from hazelnut.site import page_helpers as ph
 from hazelnut.site.config import CropConfig
+from hazelnut.site.crops import crop_module
 from hazelnut.site.i18n import t
 from hazelnut.site.labels import scroll_hint
+from hazelnut.site.price_words import VALUE_FLOWS
 
 STEPS = ("fetch", "store", "clean", "tables", "checks", "pages")
-RULES = ("units", "outliers", "median", "gaps", "currency")
+RULES = ("units", "outliers", "median", "gaps", "currency", "doubled")
 TERMS = ("unit_value", "cif", "median_price")
 
 
@@ -33,9 +35,17 @@ def rules_html() -> str:
     return '<ul class="steps">' + "".join(f"<li>{_w(f'rule.{r}', **values.get(r, {}))}</li>" for r in RULES) + "</ul>"
 
 
-def terms_html() -> str:
+def price_terms(crops: Mapping[str, CropConfig]) -> tuple[str, ...]:
+    """The other kinds of price some crop shows, which need a word of explanation."""
+    specs = [getattr(crop_module(slug), "SPEC", None) for slug in crops]
+    kinds = {spec.price for spec in specs if spec}
+    return tuple(term for term, shown in (("wholesale", "wholesale" in kinds), ("trade_value", kinds & set(VALUE_FLOWS)),
+                                          ("farm", any(spec and spec.farm for spec in specs))) if shown)
+
+
+def terms_html(more: tuple[str, ...] = ()) -> str:
     return "".join(f'<section class="panel" id="{term.replace("_", "-")}"><h3>{_w(f"term.{term}.name")}</h3>'
-                   f'<p>{_w(f"term.{term}.text")}</p></section>' for term in TERMS)
+                   f'<p>{_w(f"term.{term}.text")}</p></section>' for term in (*TERMS, *more))
 
 
 def quality_table_html(crops: Mapping[str, CropConfig], data_dir: Path) -> str:
