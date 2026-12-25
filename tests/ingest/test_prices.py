@@ -87,3 +87,19 @@ def test_a_real_jump_with_many_sales_stays():
     march = [(f"2022-03-{d:02d}", 16.0) for d in (3, 10, 17)]
     clean, quality = clean_daily(_sales(*before, *march))
     assert quality.dropped == 0 and len(clean) == 9
+
+
+def _season(prices):
+    """Three sales in each month of ``{month: price}``."""
+    return pd.DataFrame([{"date": f"{m}-{d:02d}", "exchange": "A", "price_avg": p, "quantity_kg": 100.0}
+                         for m, p in prices.items() for d in (1, 2, 3)])
+
+
+@pytest.mark.parametrize("months", [
+    {"2025-11": 20.0, "2025-12": 21.0, "2026-08": 30_000.0},  # reopening after an empty spring
+    {"2026-01": 20.0, "2026-02": 21.0, **{f"2026-{m:02d}": 22_000.0 for m in range(3, 8)}},
+])
+def test_per_tonne_months_without_good_neighbours_are_fixed(months):
+    clean, quality = clean_daily(_season(months))
+    assert quality.unit_fixed == 3 * sum(p > 1000 for p in months.values())
+    assert quality.dropped == 0 and clean["price_avg"].max() <= 30

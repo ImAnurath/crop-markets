@@ -15,6 +15,7 @@ import requests
 from hazelnut.ingest import comtrade, store, tobb, world
 from hazelnut.ingest.specs import SPECS, CropSpec
 
+SHOWN = 12  # kept months listed in one warning
 SESSION = requests.Session()
 SESSION.headers["User-Agent"] = "hazelnut-market-data/0.1 (research project)"
 
@@ -22,8 +23,13 @@ SESSION.headers["User-Agent"] = "hazelnut-market-data/0.1 (research project)"
 def report(source: str, crop: str, result: store.UpsertResult) -> None:
     print(f"{source}/{crop}: {len(result.added)} months added, {len(result.replaced)} replaced")
     if result.kept:
+        more = f" and {len(result.kept) - SHOWN} more" if len(result.kept) > SHOWN else ""
         print(f"warning: {source}/{crop}: fewer rows than stored, kept the old copy of "
-              + ", ".join(result.kept))
+              + ", ".join(result.kept[:SHOWN]) + more)
+
+
+def _this_month() -> str:
+    return dt.date.today().strftime("%Y-%m")
 
 
 def fetch_tobb(crop: CropSpec, since: dt.date | None) -> None:
@@ -33,7 +39,9 @@ def fetch_tobb(crop: CropSpec, since: dt.date | None) -> None:
     fresh = tobb.fetch(crop, start, SESSION)
     if fresh.empty:
         raise RuntimeError("no rows came back")
-    report("tobb", crop.slug, store.upsert("tobb", crop.slug, fresh, tobb.KEYS))
+    report("tobb", crop.slug, store.upsert(
+        "tobb", crop.slug, fresh, tobb.KEYS, by=["product", "code"],
+        asked=(start.strftime("%Y-%m"), _this_month())))
 
 
 def fetch_comtrade(crop: CropSpec, since: dt.date | None) -> None:
@@ -41,22 +49,27 @@ def fetch_comtrade(crop: CropSpec, since: dt.date | None) -> None:
     start = since.strftime("%Y-%m") if since else crop.trade_start
     stored = store.read("comtrade", crop.slug)
     total = store.UpsertResult()
-    for month in comtrade.months_to_fetch(stored, start, dt.date.today()):
-        fresh = comtrade.fetch_month(crop.comtrade, crop.flows, month, SESSION)
-        got = store.upsert("comtrade", crop.slug, fresh, comtrade.KEYS)
-        total.added += got.added
-        total.replaced += got.replaced
-        total.kept += got.kept
-    names = comtrade.fetch_partners(SESSION)
-    names.to_csv(store.STORE / "comtrade" / "partners.csv", index=False, lineterminator="\n")
-    report("comtrade", crop.slug, total)
+    try:
+        for month in comtrade.months_to_fetch(stored, start, dt.date.today()):
+            fresh = comtrade.fetch_month(crop.comtrade, crop.flows, month, SESSION)
+            got = store.upsert("comtrade", crop.slug, fresh, comtrade.KEYS, by=["flow", "hs_code"],
+                               asked=(month, month))
+            total.added += got.added
+            total.replaced += got.replaced
+            total.kept += got.kept
+    finally:  # what was kept is worth knowing even when a later month fails
+        report("comtrade", crop.slug, total)
+    if not comtrade.save_partners(comtrade.fetch_partners(SESSION), store.STORE / "comtrade" / "partners.csv"):
+        print("warning: comtrade: the partner list came back incomplete, kept the stored one")
 
 
 def fetch_world(crop: CropSpec, since: dt.date | None) -> None:
     if crop.slug == "hazelnut":
         return
     fresh = world.fetch_world(crop.slug, crop.fpma, SESSION)
-    report("world", crop.slug, store.upsert("world", crop.slug, fresh, world.KEYS))
+    report("world", crop.slug, store.upsert(
+        "world", crop.slug, fresh, world.KEYS, by=["series"],
+        asked=(f"{dt.date.today().year - 1}-01", _this_month())))
 
 
 def fetch_weather(crop: CropSpec, since: dt.date | None) -> None:
@@ -65,7 +78,8 @@ def fetch_weather(crop: CropSpec, since: dt.date | None) -> None:
     # Rain counts from October, so the first harvest year needs the autumn before it.
     year = since.year if since else dt.date.today().year - 1
     fresh = world.fetch_weather(crop.weather, year, SESSION)
-    report("weather", crop.slug, store.upsert("weather", crop.slug, fresh, world.WEATHER_KEYS))
+    report("weather", crop.slug, store.upsert(
+        "weather", crop.slug, fresh, world.WEATHER_KEYS, by=["location"], asked=(f"{year}-01", _this_month())))
 
 
 SOURCES = {"tobb": fetch_tobb, "comtrade": fetch_comtrade, "world": fetch_world, "weather": fetch_weather}

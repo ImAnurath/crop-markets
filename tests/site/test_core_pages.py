@@ -68,3 +68,13 @@ def test_the_production_note_is_silent_when_one_source_gives_every_year():
     plain = cp.production_foot("wheat", _made([3.0, None]))
     assert cp.production_foot("olive-oil", _made([3.0, 3.0])) == plain
     assert "Olive" not in plain
+
+
+def test_production_label_without_any_crop_year_names_no_year():
+    # FAOSTAT failed on the first build, so neither a figure nor a year is known.
+    assert cp.production_label({"crop_year": None}, None) == "Production"
+
+
+def test_production_note_holds_when_the_first_newer_figure_is_a_fall():
+    note = cp.production_foot("olive-oil", _made([3.0, 3.0, 3.0, None]))
+    assert "2025" in note and "jump" not in note

@@ -27,6 +27,13 @@ load_store = ct.load_store
 quality = ct.quality
 
 
+def adjust_stats(stats: dict, production: pd.DataFrame) -> dict:
+    """No change on the year before when only the newer figure is the olive council's: it counts
+    higher than FAOSTAT (451,000 t against 302,400 t for 2022)."""
+    crossed = ct.source_change_year(production) == stats["crop_year"]
+    return {**stats, "crop_yoy": None} if crossed else stats
+
+
 def spain_gap(tables: ct.Tables) -> pd.DataFrame:
     """Turkish and Spanish extra virgin in EUR per kg, one row for every month of Turkish prices.
     ``gap_pct`` is a share; negative means Turkey is cheaper."""

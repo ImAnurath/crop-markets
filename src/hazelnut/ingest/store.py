@@ -1,7 +1,8 @@
 """The history store: data/store/<source>/<crop>/<year>.csv, committed to git.
 
-Fresh rows replace whole stored months. A month that comes back with clearly fewer rows than
-the stored copy is treated as a broken reply, and the stored copy stays.
+Fresh rows replace whole stored months. A month (or one code's rows in it) that comes back empty
+or with clearly fewer rows than the stored copy is treated as a broken reply, and the stored
+copy stays.
 """
 
 import io
@@ -48,32 +49,53 @@ def _write(df: pd.DataFrame, path: Path) -> None:
     os.replace(tmp, path)
 
 
-def upsert(source: str, crop: str, fresh: pd.DataFrame, keys: list[str],
-           root: Path = STORE) -> UpsertResult:
-    """Merge fresh rows into the store, month by month."""
+def _groups(df: pd.DataFrame, by: list[str]) -> pd.Series:
+    """Each row's month, followed by its values in the ``by`` columns: "2025-01 durum 821"."""
+    out = df["date"].str[:7]
+    for column in by:
+        out = out + " " + df[column]
+    return out
+
+
+def _broken(stored: int, fresh: int) -> bool:
+    """One row less can be a correction; nothing at all, or a tenth less, is a broken reply."""
+    return fresh == 0 or (stored - fresh > 1 and fresh < stored * (1 - MAX_ROW_DROP))
+
+
+def upsert(source: str, crop: str, fresh: pd.DataFrame, keys: list[str], root: Path = STORE, *,
+           by: list[str] = (), asked: tuple[str, str] | None = None) -> UpsertResult:
+    """Merge fresh rows into the store, month by month.
+
+    ``by`` names the key columns the source was asked for one at a time: each such group is
+    checked on its own, because one empty reply hides among the others. ``asked`` is the first
+    and last month requested, so stored months that did not come back are reported as kept."""
     result = UpsertResult()
-    if fresh.empty:
-        return result
-    if fresh.duplicated(keys).any():
+    if len(fresh) and fresh.duplicated(keys).any():
         raise ValueError(f"{source}/{crop}: duplicate keys in the fresh rows")
 
-    fresh = _as_text(fresh)
-    for year, new in fresh.groupby(fresh["date"].str[:4]):
+    years = set(fresh["date"].str[:4]) if len(fresh) else set()
+    if asked:
+        years |= {f.stem for f in _files(source, crop, root) if asked[0][:4] <= f.stem <= asked[1][:4]}
+    text = _as_text(fresh) if len(fresh) else None
+    for year in sorted(years):
         path = root / source / crop / f"{year}.csv"
-        old = pd.read_csv(path, dtype=str, keep_default_na=False) if path.exists() else new.iloc[:0]
+        old = pd.read_csv(path, dtype=str, keep_default_na=False) if path.exists() else text.iloc[:0]
+        new = old.iloc[:0] if text is None else text[text["date"].str[:4] == year]
         old_months, new_months = old["date"].str[:7], new["date"].str[:7]
-        stored = old_months.value_counts()
-        take = []
-        for month, count in new_months.value_counts().sort_index().items():
-            if month not in stored:
-                result.added.append(month)
-            elif count < stored[month] * (1 - MAX_ROW_DROP):
-                result.kept.append(month)
-                continue
-            else:
-                result.replaced.append(month)
-            take.append(month)
-        if take:
-            merged = pd.concat([old[~old_months.isin(take)], new[new_months.isin(take)]])
-            _write(merged.sort_values(keys, kind="stable"), path)
+        old_groups, new_groups = _groups(old, by), _groups(new, by)
+
+        due = old_months.isin(new_months)
+        if asked:
+            due |= old_months.between(*asked)
+        counts = new_groups.value_counts()
+        kept = [g for g, n in old_groups[due].value_counts().sort_index().items() if _broken(n, counts.get(g, 0))]
+        result.kept += kept
+
+        take = new[~new_groups.isin(kept)]
+        if take.empty:
+            continue
+        for month in sorted(set(take["date"].str[:7])):
+            (result.replaced if (old_months == month).any() else result.added).append(month)
+        merged = pd.concat([old[~old_months.isin(new_months) | old_groups.isin(kept)], take])
+        _write(merged.sort_values(keys, kind="stable"), path)
     return result

@@ -70,6 +70,16 @@ def fetch_partners(session) -> pd.DataFrame:
                         columns=["partner", "name"]).sort_values("partner")
 
 
+def save_partners(names: pd.DataFrame, path: Path) -> bool:
+    """Write the partner list, unless it is clearly incomplete: without code 0 (World) or a
+    tenth shorter than the stored one, partners would be published as bare numbers."""
+    stored = len(partner_names(path)) if path.exists() else 1
+    if not (names["partner"].astype(str) == "0").any() or len(names) < 0.9 * stored:
+        return False
+    names.to_csv(path, index=False, lineterminator="\n")
+    return True
+
+
 def partner_names(path: Path) -> dict[int, str]:
     return dict(pd.read_csv(path, keep_default_na=False).itertuples(index=False))
 

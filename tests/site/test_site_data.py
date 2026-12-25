@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 import pandas as pd
 import pytest
 
+from hazelnut.site import olive_oil_data
 from hazelnut.site.config import CropConfig, LocalCurrency
 from hazelnut.site.hazelnut_data import BUILDERS, CORE_OUTPUTS, crop_by_year, prices_monthly
 from hazelnut.site.site_data import (
@@ -155,3 +156,23 @@ def test_notes_name_missing_sources(tiny_tables, tmp_path):
     write_site_data(CROP, {k: v for k, v in tiny_tables.items() if k != "weather"}, tmp_path, NOW,
                     notes=notes)
     assert notes == ["frost_by_year: KeyError: \"missing tables: ['weather']\""]
+
+
+def test_crop_figures_come_from_the_kept_table_when_its_source_fails(tiny_tables, tmp_path):
+    out = tmp_path / "hazelnut"
+    write_site_data(CROP, tiny_tables, out, NOW)
+    keys = ("crop_year", "crop_estimate_t", "crop_yoy")
+    before = json.loads((out / "stats.json").read_text(encoding="utf-8"))
+    lost = [k for k in BUILDERS["crop_by_year"][1] if k not in BUILDERS["prices_monthly"][1]]
+    assert lost and before["crop_year"]
+    write_site_data(CROP, {k: v for k, v in tiny_tables.items() if k not in lost}, out, NOW)
+    after = json.loads((out / "stats.json").read_text(encoding="utf-8"))
+    assert [after[k] for k in keys] == [before[k] for k in keys]
+
+
+@pytest.mark.parametrize("rank_2024, change", [(4.0, None), (None, -0.2)])
+def test_no_yearly_change_across_a_change_of_source(rank_2024, change):
+    made = pd.DataFrame({"year": [2023, 2024, 2025], "production_t": [300.0, 400.0, 320.0],
+                         "rank": [3.0, rank_2024, None]})
+    stats = {"crop_year": 2025, "crop_yoy": -0.2}
+    assert olive_oil_data.adjust_stats(stats, made)["crop_yoy"] == change

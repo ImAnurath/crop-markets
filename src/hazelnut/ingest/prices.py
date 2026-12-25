@@ -31,12 +31,16 @@ def _month_medians(price: pd.Series, month: pd.Series) -> pd.Series:
 
 
 def _references(price: pd.Series, month: pd.Series) -> pd.Series:
-    """Each month's median, or its neighbours' median when the whole month is per tonne."""
+    """Each month's median, or a usual price from other months when the whole month is per tonne.
+
+    That is the last priced months before it, however long ago and already corrected: a season
+    can reopen after months without trades. The neighbours stand in at the start of a series."""
     medians = _month_medians(price, month)
     refs = {}
     for m, own in medians.items():
-        near = _near(medians, m)
-        refs[str(m)] = near if own > PER_TONNE[0] * near else own
+        before = pd.Series(list(refs.values())[-NEIGHBOURS:], dtype=float).median()
+        usual = [ref for ref in (before, _near(medians, m)) if own > PER_TONNE[0] * ref]
+        refs[str(m)] = usual[0] if usual else own
     return month.map(refs)
 
 

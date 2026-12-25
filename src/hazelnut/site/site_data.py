@@ -174,6 +174,12 @@ def _row_drop(prev_entry: dict | None, rows: int) -> str | None:
     return None
 
 
+def _kept_table(out_dir: Path, name: str) -> pd.DataFrame | None:
+    """The last good copy, which stays published when its source fails."""
+    path = out_dir / f"{name}.csv"
+    return pd.read_csv(path) if path.exists() else None
+
+
 def _stale_entry(prev: dict, name: str) -> dict:
     kept = prev.get(name)
     return {**kept, "stale": True} if kept else {"as_of": None, "rows": 0, "stale": True}
@@ -211,9 +217,14 @@ def write_site_data(
             except Exception as exc:
                 errors["price_range"] = f"{type(exc).__name__}: {exc}"
         try:
-            crop_table = frames.get(getattr(mod, "STATS_CROP_TABLE", "crop_by_year"))
+            name = getattr(mod, "STATS_CROP_TABLE", "crop_by_year")
+            crop_table = frames.get(name)
+            if crop_table is None or _row_drop(prev.get(name), len(crop_table)):
+                crop_table = _kept_table(out_dir, name)
             stats = stat_strip(frames["prices_monthly"], crop_table,
                                local=crop.local_currency, crop_col=getattr(mod, "STATS_CROP_COL", None))
+            if hasattr(mod, "adjust_stats") and crop_table is not None:
+                stats = mod.adjust_stats(stats, crop_table)
         except Exception as exc:
             errors["stats"] = f"{type(exc).__name__}: {exc}"
     else:

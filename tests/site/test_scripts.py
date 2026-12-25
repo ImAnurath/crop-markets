@@ -277,6 +277,7 @@ def test_check_countries_is_quiet_when_every_destination_has_an_entry(tmp_path, 
     assert "every export destination" in summary.read_text(encoding="utf-8")
 
 
+LIVE_DATA_TEST = "tests/site/test_wheat_tables.py::test_correlation_matches_research"
 COUNTRY_TEST = "tests/site/test_i18n.py::test_every_destination_in_the_site_data_has_a_country_entry"
 
 
@@ -292,6 +293,10 @@ def test_workflow_warns_about_countries_instead_of_failing():
     pytest_runs = [r for r in runs if "pytest tests/site" in r]
     assert len(pytest_runs) == 2
     assert all(f"--deselect {COUNTRY_TEST}" in r for r in pytest_runs)
+    # Checks one past finding on whatever FAOSTAT serves today: a revision must not stop the site.
+    from tests.site import test_wheat_tables
+    assert hasattr(test_wheat_tables, LIVE_DATA_TEST.rsplit("::", 1)[1])
+    assert all(f"--deselect {LIVE_DATA_TEST}" in r for r in pytest_runs)
     warn = next(i for i, r in enumerate(runs) if "scripts/check_countries.py" in r)
     gate = next(i for i, r in enumerate(runs) if "scripts/build_site_data.py" in r)
     assert warn > gate and steps[warn].get("continue-on-error") is True

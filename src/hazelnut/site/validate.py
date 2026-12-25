@@ -13,6 +13,7 @@ from hazelnut.site.config import MAX_LAG_MONTHS, CropConfig  # noqa: F401 - the 
 from hazelnut.site.crops import crop_module
 
 FIRST_CONTIGUOUS = pd.Period("2005-01", "M")
+MAX_STEP = 5  # the largest real step between two priced months in any crop is 1.6 times
 NULLABLE_STATS = {"crop_estimate_t", "crop_yoy", "crop_year"}
 RANGE_COLS = ("q05", "q10", "q50", "q90", "q95")
 
@@ -74,6 +75,19 @@ def _check_prices(
             problems.append(
                 f"prices_monthly.csv: {col} missing or <= 0 in {len(bad)} month(s), first {bad.iloc[0]}"
             )
+
+
+def _check_steps(df: pd.DataFrame, as_of: pd.Period | None, problems: list[str]) -> None:
+    """A dollar price many times the last one is a unit error, however long ago the last one was."""
+    if as_of is None or not {"month", "usd_kg"} <= set(df.columns):
+        return
+    usd = pd.to_numeric(df["usd_kg"], errors="coerce")
+    priced = df.assign(usd=usd)[(usd > 0) & (df["month"].astype(str) <= str(as_of))].sort_values("month")
+    step = priced["usd"] / priced["usd"].shift(1)
+    for month, times in zip(priced["month"], step):
+        if times > MAX_STEP or times < 1 / MAX_STEP:
+            problems.append(f"prices_monthly.csv: usd_kg in {month} is {times:.3g} times the last price")
+            return
 
 
 def _check_range(df: pd.DataFrame, problems: list[str]) -> None:
@@ -142,6 +156,7 @@ def validate_site_data(
 
     if prices is not None:
         _check_prices(prices, as_of, tuple(crop_module(crop.slug).PRICE_COLUMNS), crop, problems)
+        _check_steps(prices, as_of, problems)
     if prange is not None:
         _check_range(prange, problems)
     if stats is not None:

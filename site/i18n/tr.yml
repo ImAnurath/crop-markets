@@ -1017,6 +1017,7 @@ core:
     methods: "Yöntemler"
     methods_text: "Her sayının nasıl üretildiği; sade bir dille, açıklanmamış terim bırakmadan."
     production: "Üretim, {year}"
+    production_no_year: "Üretim"
     production_estimate: "Üretim, {year} (tahmin)"
     photo: "Fotoğraf: {author}, {licence}, Wikimedia Commons üzerinden ({changes})"
     photo_cropped: "kırpılmış"
@@ -1307,7 +1308,7 @@ wheat:
     world: "Rusya ihracat fiyatı"
 
 "olive-oil":
-  production_break: "{year} ve sonrasının rakamları Uluslararası Zeytin Konseyi'nden. Konsey, önceki yılların kaynağı olan FAOSTAT'tan daha yüksek rakamlar veriyor (2022 için 302.400 tona karşı 451.000 ton). {year} yılındaki sıçramanın bir kısmı bu kaynak değişikliğinden geliyor."
+  production_break: "{year} ve sonrasının rakamları Uluslararası Zeytin Konseyi'nden. Konsey, önceki yılların kaynağı olan FAOSTAT'tan daha yüksek rakamlar veriyor (2022 için 302.400 tona karşı 451.000 ton). Bu yüzden önceki yıllarla doğrudan karşılaştırılamaz."
   analyses:
     spain:
       title: "Türkiye ve İspanya"
@@ -1372,7 +1373,7 @@ sunflower:
       price_sub: "Türkiye borsalarında ve AB'ye ithalatta ayçiçeği tohumu."
       ratio_title: "Türkiye fiyatı, Avrupa fiyatının kaç katı"
       ratio_sub: "1× çizgisinde ikisi ABD doları cinsinden aynı fiyattadır."
-      limits: "Türkiye'de nisan-temmuz arasında az işlem olur, bu aylar çoğu zaman boştur. Gümrük vergisi iki piyasayı kısmen ayırır."
+      limits: "Türkiye'de nisan-temmuz arasında az işlem olur, bu aylar çoğu zaman boştur. Karşılaştırmaya gümrük vergisi dahil değildir."
     oil_in_oil_out:
       title: "Giren yağ, çıkan yağ"
       summary: "Türkiye ne kadar ayçiçek yağı alıyor, ne kadarını satıyor?"

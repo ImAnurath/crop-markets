@@ -128,3 +128,14 @@ def test_the_catalogue_uses_the_exchange_rates_and_the_roles(script, tmp_path):
     crops = json.loads((tmp_path / "catalogue.json").read_text(encoding="utf-8"))["crops"]
     assert crops[0]["price"]["eur"] == pytest.approx(1 / 1.25)
     assert crops[0]["role"]["key"] == "producer"
+
+
+@pytest.mark.parametrize("factor", [1000.0, 0.001])
+def test_a_price_far_from_the_last_one_is_a_problem(tmp_path, factor):
+    # A month quoted per tonne that slipped through cleaning; the last price can be months old.
+    out = published(tmp_path, "sunflower", "2020-08", missing=["2020-04", "2020-05", "2020-06", "2020-07"])
+    df = pd.read_csv(out / "prices_monthly.csv")
+    df.loc[df["month"] == "2020-08", ["try_kg", "usd_kg", "eur_kg"]] *= factor
+    df.to_csv(out / "prices_monthly.csv", index=False)
+    found = validate_site_data(load_crops()["sunflower"], out, date(2020, 9, 1))
+    assert any("2020-08" in p and "times" in p for p in found)

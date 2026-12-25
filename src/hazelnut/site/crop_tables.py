@@ -196,6 +196,12 @@ def production_by_year(tables: Tables, crop: CropConfig, spec: TableSpec) -> pd.
     return out
 
 
+def source_change_year(production: pd.DataFrame) -> int | None:
+    """The first year whose figure is newer than FAOSTAT's: only FAOSTAT years carry a rank."""
+    newer = production.loc[production["year"] > production.loc[production["rank"].notna(), "year"].max(), "year"]
+    return None if newer.empty else int(newer.min())
+
+
 def quality(tables: Tables) -> dict:
     """What cleaning did to each product; months missing are counted from ``FIRST_MONTH``."""
     out = {}

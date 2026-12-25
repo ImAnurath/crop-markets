@@ -1079,6 +1079,7 @@ core:
     methods: "Methods"
     methods_text: "How each number is made, in plain words, with no jargon left unexplained."
     production: "Production, {year}"
+    production_no_year: "Production"
     production_estimate: "Production, {year} (estimate)"
     photo: "Photo: {author}, {licence}, via Wikimedia Commons ({changes})"
     photo_cropped: "cropped"
@@ -1369,7 +1370,7 @@ wheat:
     world: "the Russian export price"
 
 "olive-oil":
-  production_break: "Figures from {year} on come from the International Olive Council, which counts higher than FAOSTAT, the source for earlier years (for 2022: 451,000 t against 302,400 t). Part of the jump in {year} is this change of source."
+  production_break: "Figures from {year} on come from the International Olive Council, which counts higher than FAOSTAT, the source for earlier years (for 2022: 451,000 t against 302,400 t). They cannot be compared directly with earlier years."
   analyses:
     spain:
       title: "Turkey vs Spain"
@@ -1434,7 +1435,7 @@ sunflower:
       price_sub: "Sunflower seed at the Turkish exchanges and imported into the EU."
       ratio_title: "The Turkish price as a multiple of Europe's"
       ratio_sub: "At 1× both cost the same in US dollars."
-      limits: "There are few Turkish trades between April and July, so those months are often empty. Import duty keeps the two markets partly apart."
+      limits: "There are few Turkish trades between April and July, so those months are often empty. Import duty is not included in the comparison."
     oil_in_oil_out:
       title: "Oil in, oil out"
       summary: "How much sunflower oil does Turkey buy, and how much does it sell on?"
