@@ -125,13 +125,14 @@ def validate_site_data(
     """Return human-readable problems with the crop's site data in `out_dir`; empty means OK.
 
     The price columns checked are the crop module's ``PRICE_COLUMNS``. A month may lack a price
-    only where the crop's settings say so; an export or import value may lack one in any month, because
-    a month with little trade is left empty on purpose. ``max_lag_months`` defaults to the crop's own,
-    and to at least ``VALUE_LAG_MONTHS`` for such a value. A farm price is not looked at: it is copied by
+    only where the crop's settings say so; a wholesale price and an export or import value may lack one
+    in any month, because a month with few market days or little trade is left empty on purpose.
+    ``max_lag_months`` defaults to the crop's own, and to at least ``VALUE_LAG_MONTHS`` for a trade value. A farm price is not looked at: it is copied by
     hand once a year and never makes a crop too old.
     """
     core = crop_module(crop.slug).CORE_OUTPUTS
-    is_value = price_kind(crop.slug) in VALUE_FLOWS
+    kind = price_kind(crop.slug)
+    is_value, gaps_allowed = kind in VALUE_FLOWS, kind in (*VALUE_FLOWS, "wholesale")
     if max_lag_months is None:
         max_lag_months = max(crop.max_lag_months, VALUE_LAG_MONTHS) if is_value else crop.max_lag_months
     out_dir = Path(out_dir)
@@ -161,13 +162,13 @@ def validate_site_data(
             problems.append(f"manifest.json: as_of {as_of} is older than {max_lag_months} months before {today}")
 
     if prices is not None:
-        _check_prices(prices, as_of, tuple(crop_module(crop.slug).PRICE_COLUMNS), crop, problems, is_value)
+        _check_prices(prices, as_of, tuple(crop_module(crop.slug).PRICE_COLUMNS), crop, problems, gaps_allowed)
         _check_steps(prices, as_of, problems)
     if prange is not None:
         _check_range(prange, problems)
     if stats is not None:
         nullable = set(NULLABLE_STATS)
-        if as_of is not None and (is_value or crop.may_be_unpriced(as_of - 1)):
+        if as_of is not None and (gaps_allowed or crop.may_be_unpriced(as_of - 1)):
             nullable |= {"usd_mom", crop.local_currency.mom_key}
         _check_stats(stats, nullable, problems)
     return problems

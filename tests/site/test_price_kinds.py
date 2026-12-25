@@ -204,10 +204,11 @@ def test_an_old_farm_price_never_makes_a_crop_too_old(built, tmp_path, kind):
     assert check(built, tmp_path, kind) == []
 
 
-def test_a_value_may_have_an_empty_month_and_arrives_later(built, tmp_path):
+def test_a_value_or_wholesale_price_may_have_an_empty_month_and_a_value_arrives_later(built, tmp_path):
     assert check(built, tmp_path / "a", "export_value", change=[np.nan] * 3) == []
     assert check(built, tmp_path / "b", "export_value", change=[-1.0] * 3)
-    assert check(built, tmp_path / "c", "wholesale", change=[np.nan] * 3)
+    assert check(built, tmp_path / "c", "wholesale", change=[np.nan] * 3) == []
+    assert check(built, tmp_path / "g", "world", change=[np.nan] * 3)
     assert check(built, tmp_path / "d", "export_value", today=date(2027, 2, 1)) == []
     assert check(built, tmp_path / "e", "export_value", today=date(2027, 3, 1))
     assert check(built, tmp_path / "f", "wholesale", today=date(2027, 2, 1))
