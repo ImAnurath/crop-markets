@@ -44,5 +44,14 @@ def test_ingest_tests_run_in_the_job_and_every_named_test_file_exists(steps):
 
 
 def test_tables_and_workbooks_are_built_for_every_crop(steps):
-    assert "--crop" not in steps["Build site data (gate; writes the run summary)"]
+    assert "--crop" not in steps["Build site data (one gate per crop; writes the run summary)"]
     assert "--crop" not in steps["Build workbooks (English and Turkish)"]
+
+
+def test_a_held_crop_is_reported_only_after_the_deploy():
+    jobs = yaml.safe_load((ROOT / ".github/workflows/refresh-site.yml").read_text(encoding="utf-8"))["jobs"]
+    build = next(s for s in jobs["build"]["steps"] if s.get("id") == "site-data")
+    assert build["run"] == "python scripts/build_site_data.py"
+    assert jobs["build"]["outputs"]["held"] == "${{ steps.site-data.outputs.held }}"
+    assert jobs["deploy"]["needs"] == "build" and "held" not in str(jobs["deploy"])
+    assert "deploy" in jobs["held-crops"]["needs"] and "exit 1" in jobs["held-crops"]["steps"][0]["run"]

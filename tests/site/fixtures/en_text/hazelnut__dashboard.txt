@@ -15,7 +15,7 @@ HazelnutOverviewDashboardAnalysesData explorer
 Excel
 Crops / Hazelnut / Dashboard
 The price, and what we can honestly say about it
-Data as of November 2026 · refreshed weekly (some sources from December 2025)
+Data as of November 2026 · refreshed weekly
 Giresun in-shell price
 The 2014 frost took the price from $2.92 to $7.59 in 14 months; the 2025 short crop, from $3.69 to $7.56 in 9 months.
 Shaded: the 2005, 2014-15 and 2025 supply shocks. The TL view uses a log scale.
@@ -32,7 +32,7 @@ Today's price
 Range tested in USD only
 In testing, the 80% range held 83% of the time at 6 months.
 Where the exports go
-Italy and Germany took 51% of export volume in the 12 months to December 2025.
+Germany and Italy took 48% of export volume in the 12 months to August 2026.
 Share of export volume (net weight). Source: UN Comtrade.
 Bigger crop, lower price?
 Over 32 seasons, bigger crops have usually come with lower prices (correlation −0.56).

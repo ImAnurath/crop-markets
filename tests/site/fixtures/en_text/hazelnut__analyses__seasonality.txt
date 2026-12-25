@@ -15,7 +15,7 @@ HazelnutOverviewDashboardAnalysesData explorer
 Excel
 Crops / Hazelnut / Analyses / Seasonality
 Does the price follow the harvest calendar?
-Data as of November 2026 · refreshed weekly (some sources from December 2025)
+Data as of November 2026 · refreshed weekly
 What we found
 The price does follow the season, but only just. Averaged over 31 seasons it is lowest in September (−3.2% from the season's mean) and highest in May (+4.5%). One season's own ups and downs are far bigger: in a typical month the middle half of seasons spans 15 points, so the calendar alone is a weak guide to next month's price.
 Average price by month of the season

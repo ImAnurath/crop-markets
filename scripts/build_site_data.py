@@ -4,10 +4,11 @@ Writes <out>/<slug>/ (tables, stats.json, manifest.json, results/), then validat
 results/ is scored from the crop's own committed backtest folder (its module's BACKTEST_DIR,
 or --backtest); a crop without one gets no results tables.
 
-Hazelnut stops the build (exit 1) when a core output cannot be built or validation finds problems.
-Every other crop is built and checked in a staging copy first: if it fails, its last good files
-stay, a warning is printed and the exit code is 0, unless those files are older than the crop's
-max_lag_months or do not exist.
+No crop can stop another. Each is built and checked in a staging copy first: if a core output
+cannot be built, validation finds problems or its code crashes, its last good files stay however
+old they are, a warning is printed and the other crops are published. The slugs of such crops go
+to GITHUB_OUTPUT as `held`, so the workflow can report them after the deploy. The exit code is 1
+only for a crop that has no published files at all, because its pages could not be rendered.
 
 Last it writes <out>/catalogue.json and catalogue_prices.csv (home and compare pages) from the
 published files of every crop, also when only one crop was built.
@@ -36,9 +37,6 @@ from hazelnut.site.crops import crop_module
 from hazelnut.site.results import build_results
 from hazelnut.site.site_data import SiteDataError, load_interim_tables, write_site_data
 from hazelnut.site.validate import validate_site_data
-
-
-GATE_CROP = "hazelnut"  # its failure stops the build
 
 
 def status(entry: dict) -> str:
@@ -84,27 +82,30 @@ def build_crop(crop, args, out_dir: Path) -> tuple[list[tuple[str, str, str]], l
 
 
 def publish_if_good(crop, args, out_dir: Path) -> tuple[list[tuple[str, str, str]], list[str], list[str]]:
-    """Build a crop in a staging copy and publish it only if it passes; its failure is a warning
-    as long as the published copy is recent enough."""
+    """Build a crop in a staging copy and publish it only if it passes; otherwise the published
+    copy stays. Returns (summary rows, problems, notes)."""
     args.out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".site-data-", dir=args.out) as tmp:
         staged = Path(tmp) / crop.slug
         if out_dir.exists():
             shutil.copytree(out_dir, staged)
-        rows, problems, notes = build_crop(crop, args, staged)
+        try:
+            rows, problems, notes = build_crop(crop, args, staged)
+        except Exception as exc:  # one crop's crash must not stop the others
+            rows, problems, notes = [], [f"build crashed: {type(exc).__name__}: {exc}"], []
         if not problems:
             shutil.copytree(staged, out_dir, dirs_exist_ok=True)
             return rows, [], notes
     for problem in problems:
         print(f"::warning::{crop.slug} keeps its last good data: {problem}")
-    notes = notes + [f"kept the last good data: {p}" for p in problems]
-    try:
-        as_of = pd.Period(json.loads((out_dir / "manifest.json").read_text(encoding="utf-8"))["as_of"], "M")
-    except (OSError, ValueError, KeyError):
-        return rows, problems + ["nothing was published before"], notes
-    if as_of < pd.Period(args.today, "M") - crop.max_lag_months:
-        return rows, problems + [f"the published data ends in {as_of}, over {crop.max_lag_months} months ago"], notes
-    return rows, [], notes
+    return rows, problems, notes
+
+
+def _write_held(held: list[str]) -> None:
+    path = os.environ.get("GITHUB_OUTPUT")
+    if path:
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(f"held={','.join(held)}\n")
 
 
 def build_catalogue_files(args) -> None:
@@ -132,11 +133,10 @@ def main(argv: list[str] | None = None) -> int:
     if args.crop and args.crop not in crops:
         print(f"unknown crop: {args.crop}")
         return 1
-    failed = False
+    held, failed = [], False
     for crop in [crops[args.crop]] if args.crop else crops.values():
         print(f"== {crop.slug}")
-        build = build_crop if crop.slug == GATE_CROP else publish_if_good
-        rows, problems, notes = build(crop, args, args.out / crop.slug)
+        rows, problems, notes = publish_if_good(crop, args, args.out / crop.slug)
         for name, st, as_of in rows:
             print(f"{name}: {st}" + (f" (as of {as_of})" if as_of else ""))
         for note in notes:
@@ -144,7 +144,10 @@ def main(argv: list[str] | None = None) -> int:
         for problem in problems:
             print(f"PROBLEM: {problem}")
         _write_summary(crop.slug, rows, problems, notes)
-        failed |= bool(problems)
+        if problems:
+            held.append(crop.slug)
+            failed |= not (args.out / crop.slug / "manifest.json").is_file()
+    _write_held(held)
     args.out.mkdir(parents=True, exist_ok=True)
     build_catalogue_files(args)
     return 1 if failed else 0

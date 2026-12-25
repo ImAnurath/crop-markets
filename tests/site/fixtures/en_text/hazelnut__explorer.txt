@@ -15,7 +15,7 @@ HazelnutOverviewDashboardAnalysesData explorer
 Excel
 Crops / Hazelnut / Data explorer
 Every record, ready to filter and take
-Data as of November 2026 · refreshed weekly (some sources from December 2025)
+Data as of November 2026 · refreshed weekly
 Monthly exchange prices, as published. Whatever you filter is what you download. The full workbook, with exports, crop sizes and the forecast scores, is on the Downloads page.
 Filters
 Crop Markets · data refreshed weekly from public sources · Sources and credits

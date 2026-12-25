@@ -15,7 +15,7 @@ HazelnutOverviewDashboardAnalysesData explorer
 Excel
 Crops / Hazelnut / Analyses
 What the data says, and how sure we are
-Data as of November 2026 · refreshed weekly (some sources from December 2025)
+Data as of November 2026 · refreshed weekly
 Each analysis opens with what we found in plain words, then shows the charts and tables behind it. Every number on these pages is computed from the same data the dashboard uses.
 [aria-label] Analyses
 Seasonality

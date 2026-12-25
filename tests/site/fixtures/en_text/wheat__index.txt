@@ -23,13 +23,13 @@ Sources 7 public datasets TOBB exchanges, UN Comtrade, FAO food price monitor (F
 Wheat field, Suşehri, Sivas. Photo: Maurice Flesier, CC BY-SA 4.0, via Wikimedia Commons (resized)
 The market this monthData as of November 2026 · refreshed weekly
 Price, USD
-$0.342 /kg
-+1.2% on October
+$0.340 /kg
++0.4% on October
 Price, TL
 17.11 TL/kg
 +2.2% on October
 From the peak
-−29.6%
+−30.2%
 since March 2008 ($0.486)
 Production, 2026 (estimate)
 24,750,000 t

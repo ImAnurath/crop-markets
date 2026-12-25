@@ -17,7 +17,7 @@ Crops / Sunflower / Dashboard
 The price, and what we can honestly say about it
 Data as of November 2026 · refreshed weekly
 Price at the Turkish exchanges
-$0.680 per kg in November 2026. The highest month was March 2022, at $0.995.
+$0.675 per kg in November 2026. The highest month was March 2022, at $0.995.
 Solid: the median of the Turkish exchanges. Dotted: EU sunflower seed (import price). A month without trades is left empty. The TL view uses a log scale.
 Turkish price against the world price
 In October 2026 the Turkish price was 6% above the EU import price. Since January 2006 the median month was 1.12 times that price.

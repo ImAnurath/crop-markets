@@ -1,7 +1,7 @@
 # season_start: first month of the marketing season.
 # gap_months: calendar months that may have no price (off-season).
 # gaps_before: earlier than this month, any month may have no price.
-# max_lag_months: the last price may be this old before the weekly build fails (default 3).
+# max_lag_months: the last price may be this old before the weekly run reports the crop (default 3).
 hazelnut:
   slug: hazelnut
   name: Hazelnut

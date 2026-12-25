@@ -21,7 +21,7 @@ Built by Ozan Berk Gultegin Data analysis of Turkish crop markets. · GitHub · 
 Sources 8 public datasets Giresun & Ordu exchanges, UN Comtrade, FAOSTAT, TOBB, Open-Meteo, ECB, OECD
 [alt] Rows of hazelnut bushes on a green hillside in Giresun, Turkey
 Hazelnut field, Espiye, Giresun. Photo: Zeynel Cebeci, CC BY-SA 4.0, via Wikimedia Commons (cropped)
-The market this monthData as of November 2026 · refreshed weekly (some sources from December 2025)
+The market this monthData as of November 2026 · refreshed weekly
 Price, USD
 $3.91 /kg
 −5.4% on October

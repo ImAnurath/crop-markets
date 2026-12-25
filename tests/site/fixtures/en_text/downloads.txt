@@ -15,7 +15,7 @@ Each crop’s workbook holds the site’s main tables in one formatted Excel fil
 Hazelnut · Turkey
 Hazelnut market data workbook
 The site's main tables, formatted, with a README and the source credits; the sheets are listed below.
-Download the workbook (.xlsx, 561 KB)Filter the monthly records Data as of November 2026 · refreshed weekly (some sources from December 2025)
+Download the workbook (.xlsx, 576 KB)Filter the monthly records Data as of November 2026 · refreshed weekly
 [data-scroll-hint] Scroll for more →
 Sheets in the workbook
 Sheet

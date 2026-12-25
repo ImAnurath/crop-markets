@@ -77,22 +77,52 @@ def run(script, tmp_path, slug, today):
                         "--out", str(tmp_path), "--today", today])
 
 
-def test_failed_new_crop_keeps_its_files_and_exit_is_0(script, tmp_path, capsys):
-    out = published(tmp_path, "wheat", "2020-12")
+CROPS = ("hazelnut", "wheat", "olive-oil", "sunflower")
+
+
+def held(tmp_path):
+    return (tmp_path / "github_output").read_text(encoding="utf-8").splitlines()
+
+
+@pytest.fixture
+def github_output(monkeypatch, tmp_path):
+    monkeypatch.setenv("GITHUB_OUTPUT", str(tmp_path / "github_output"))
+
+
+@pytest.mark.parametrize("last", ["2020-12", "2020-01"])  # recent, and past every crop's age limit
+@pytest.mark.parametrize("slug", CROPS)
+def test_a_failed_crop_keeps_its_files_and_does_not_stop_the_run(
+        script, tmp_path, capsys, github_output, slug, last):
+    out = published(tmp_path, slug, last)
     before = {p.name: p.read_bytes() for p in out.iterdir()}
-    assert run(script, tmp_path, "wheat", "2021-01-10") == 0
+    assert run(script, tmp_path, slug, "2021-01-10") == 0
     assert {p.name: p.read_bytes() for p in out.iterdir()} == before
-    assert "::warning::wheat" in capsys.readouterr().out
+    assert f"::warning::{slug}" in capsys.readouterr().out
+    assert held(tmp_path) == [f"held={slug}"]
 
 
-def test_failed_hazelnut_gate_exits_1(script, tmp_path):
-    published(tmp_path, "hazelnut", "2020-12")
-    assert run(script, tmp_path, "hazelnut", "2021-01-10") == 1
+@pytest.mark.parametrize("bad", CROPS)
+def test_the_other_crops_are_published_when_one_crashes(script, tmp_path, monkeypatch, github_output, bad):
+    for slug in CROPS:
+        published(tmp_path, slug, "2020-12")
+
+    def build_crop(crop, args, out_dir):
+        if crop.slug == bad:
+            raise KeyError("a column the source renamed")
+        (out_dir / "new.txt").write_text("new")
+        return [], [], []
+
+    monkeypatch.setattr(script, "build_crop", build_crop)
+    assert script.main(["--out", str(tmp_path), "--today", "2021-01-10"]) == 0
+    assert {s for s in CROPS if (tmp_path / s / "new.txt").exists()} == set(CROPS) - {bad}
+    assert held(tmp_path) == [f"held={bad}"]
 
 
-def test_crop_past_its_lag_exits_1(script, tmp_path):
-    published(tmp_path, "wheat", "2020-08")
-    assert run(script, tmp_path, "wheat", "2021-01-10") == 1
+def test_no_crop_is_held_when_all_pass(script, tmp_path, monkeypatch, github_output):
+    published(tmp_path, "wheat", "2020-12")
+    monkeypatch.setattr(script, "build_crop", lambda crop, args, out_dir: ([], [], []))
+    assert run(script, tmp_path, "wheat", "2021-01-10") == 0
+    assert held(tmp_path) == ["held="]
 
 
 def test_new_crop_that_was_never_published_exits_1(script, tmp_path):

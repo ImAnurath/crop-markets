@@ -17,7 +17,7 @@ Crops / Olive oil / Dashboard
 The price, and what we can honestly say about it
 Data as of November 2026 · refreshed weekly
 Price at the Turkish exchanges
-$4.23 per kg in November 2026. The highest month was February 2024, at $8.89.
+$4.20 per kg in November 2026. The highest month was February 2024, at $8.89.
 Solid: the median of the Turkish exchanges. Dotted: Spanish extra virgin (Jaén). A month without trades is left empty. The TL view uses a log scale.
 Turkish price against the world price
 In November 2026 the Turkish price was 24% above the Spanish price (Jaén). Since June 2010 the median month was 1.15 times that price.

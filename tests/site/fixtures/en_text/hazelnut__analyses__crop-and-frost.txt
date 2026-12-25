@@ -15,7 +15,7 @@ HazelnutOverviewDashboardAnalysesData explorer
 Excel
 Crops / Hazelnut / Analyses / Crop and frost
 Bigger crop, lower price? And what frost does
-Data as of November 2026 · refreshed weekly (some sources from December 2025)
+Data as of November 2026 · refreshed weekly
 What we found
 Over 32 seasons, bigger crops have usually come with lower prices (correlation −0.56). Two frost years carry much of that: without 2004 and 2014, the correlation is −0.38 (30 seasons). A plain count of spring frost days says less: over 37 years, the frost-day count says little about the crop (correlation −0.17).
 Crop size against the season's price

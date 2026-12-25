@@ -15,7 +15,7 @@ HazelnutOverviewDashboardAnalysesData explorer
 Excel
 Crops / Hazelnut / Analyses / Giresun and Ordu
 Two exchanges, one market: Giresun against Ordu
-Data as of November 2026 · refreshed weekly (some sources from December 2025)
+Data as of November 2026 · refreshed weekly
 What we found
 Ordu's price has run below Giresun's in most months: a median 9.7% lower over 308 months, and higher in only 13. Over the years the two lines rise and fall together, so either exchange tells the same story about the market, at a different level.
 Giresun and Ordu prices

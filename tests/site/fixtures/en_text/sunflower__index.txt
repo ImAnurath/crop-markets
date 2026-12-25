@@ -23,13 +23,13 @@ Sources 6 public datasets TOBB exchanges, UN Comtrade, FAO food price monitor (F
 Sunflower field, Bafra, Samsun. Photo: sami yılmaz, CC BY 3.0, via Wikimedia Commons (cropped)
 The market this monthData as of November 2026 · refreshed weekly
 Price, USD
-$0.680 /kg
-+1.0% on October
+$0.675 /kg
++0.3% on October
 Price, TL
 34.01 TL/kg
 +2.1% on October
 From the peak
-−31.6%
+−32.1%
 since March 2022 ($0.995)
 Production, 2026 (estimate)
 2,358,000 t

@@ -15,11 +15,12 @@
 # - live_forecasts.py: never stops the job. It appends this month's forecasts to
 #   data/live/forecasts.csv (append-only) and re-scores the live log; a failure is a warning,
 #   so that month's forecasts are missing rather than made from stale data.
-# - build_site_data.py: the gate. It fails when a core output (monthly prices, price range,
-#   headline stats) cannot be rebuilt (or its row count drops more than 10%) or validation
-#   finds a problem for hazelnut; the job stops and the site already online stays as it was.
-#   Any other crop that fails keeps its last good data with a ::warning::, and stops the job
-#   only when that data is older than its max_lag_months in site/crops.yml.
+# - build_site_data.py: one gate per crop, and no crop can stop another. A crop fails its gate
+#   when a core output (monthly prices, price range, headline stats) cannot be rebuilt (or its
+#   row count drops more than 10%), validation finds a problem, or its data is older than its
+#   max_lag_months in site/crops.yml. It then keeps its last good data with a ::warning::,
+#   the other crops are published, and the held-crops job fails after the deploy, so the run
+#   is marked failed while the site is up to date for every other crop.
 # - check_countries.py: never stops the job (Ruling F1). An export destination in the
 #   refreshed data without a country.* entry (a new or renamed UN Comtrade partner) is a
 #   ::warning:: and a job-summary line; the Turkish pages show its English name meanwhile.
@@ -56,6 +57,8 @@ jobs:
     permissions:
       contents: write # push the site/data bot commit
       pages: read # configure-pages reads the Pages settings (GET /repos/{owner}/{repo}/pages)
+    outputs:
+      held: ${{ steps.site-data.outputs.held }}
     timeout-minutes: 120 # the fetch alone takes tens of minutes (rate-limited APIs)
     steps:
       - uses: actions/checkout@v7
@@ -120,7 +123,8 @@ jobs:
             exit 1
           }
 
-      - name: Build site data (gate; writes the run summary)
+      - name: Build site data (one gate per crop; writes the run summary)
+        id: site-data
         run: python scripts/build_site_data.py
 
       # Warning only (Ruling F1): see the header. Locally the country-coverage test fails
@@ -211,3 +215,16 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  # Runs after the deploy, so a crop that kept its old data is noticed without holding back
+  # the others.
+  held-crops:
+    needs: [build, deploy]
+    if: ${{ !cancelled() && needs.build.outputs.held != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          HELD: ${{ needs.build.outputs.held }}
+        run: |
+          echo "::error::these crops kept their last good data: ${HELD} (see the Build site data step)"
+          exit 1
