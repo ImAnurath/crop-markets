@@ -219,6 +219,8 @@ a:hover { color: var(--accent); }
 @for $i from 1 through 12 {
   .span-#{$i} { grid-column: span #{$i}; }
 }
+// A panel a crop does not have (core_pages.absent): hidden, and its neighbours take its room
+.panel:has([data-absent]) { display: none; }
 .panel { border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); padding: var(--s5); min-width: 0; }
 .panel .sub { color: var(--muted); font-size: 14px; margin: var(--s1) 0 var(--s4); }
 .phead { display: flex; justify-content: space-between; align-items: start; gap: var(--s4); }

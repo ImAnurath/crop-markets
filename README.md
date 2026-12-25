@@ -110,6 +110,10 @@ shared file lists the crops. For the slug `black-fig` (the Python folder name ha
      `exchanges`, `sections`, `analyses`, the season and gap rules, `photo` (credit line), `outlook`
      (which export product and clue its outlook names) and `fetch` (TOBB, trade, world price and rain
      codes; trade codes in quotes, they start with 0). `wheat/crop.yml` shows every key.
+     A crop exported in a few months of the year has `export_view: season` and `season_months: [5, 6, 7, 8]`
+     (in a row, in one calendar year), and passes `season_months=CROP.season_months` to
+     `outlook_tables.builders`: its pages compare seasons instead of forecasting months. List every month
+     that may have no price in `gap_months`, so a closed season is not taken for old data.
    - `en.yml` and `tr.yml`: the crop's texts. Every key has the slug in it, or belongs to one of the
      families `event.*`, `crop_data.product.*`, `crop_data.series.*`, `data_made.product.*`,
      `core.outlook.product.*`, `core.effect.product.*` and `catalogue.role.*`. These families are shared

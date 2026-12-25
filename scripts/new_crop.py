@@ -53,6 +53,15 @@ PAGES = {
         "{name}. What may come next for exports and the harvest?",
         "{name}. İhracatta ve hasatta sırada ne olabilir?"),
 }
+# The two pages a crop with an export season (crop.yml: export_view: season) has other titles for.
+SEASON_PAGES = {
+    "analyses/unusual-months": (
+        "{name}: unusual seasons", "{name}: olağan dışı sezonlar",
+        "{name}. Which seasons were far from normal?", "{name}. Hangi sezonlar normalin çok dışındaydı?"),
+    "analyses/outlook": (
+        "{name}: seasons and harvest", "{name}: sezonlar ve hasat",
+        "{name}. How was the last season?", "{name}. Son sezon nasıl geçti?"),
+}
 SHARED = {"index": "../_shared/overview.qmd", "analyses/index": "../../_shared/analyses-index.qmd"}
 EXPLORER = """{{{{< include ../_shared/explorer-setup.qmd >}}}}
 
@@ -77,9 +86,10 @@ def _attachment(slug: str, exchange: str) -> str:
     return f'  ["{path}", FileAttachment("{path}")],'
 
 
-def page_text(page: str, slug: str, words: dict[str, dict[str, str]], exchanges: tuple[str, ...]) -> str:
+def page_text(page: str, slug: str, words: dict[str, dict[str, str]], exchanges: tuple[str, ...],
+              by_season: bool = False) -> str:
     """One page: its titles and descriptions, then the shared page it includes."""
-    title, title_tr, description, description_tr = PAGES[page]
+    title, title_tr, description, description_tr = (SEASON_PAGES if by_season else {}).get(page, PAGES[page])
     en, tr = words["en"], words["tr"]
     folder, _, name = page.rpartition("/")
     include = SHARED.get(page, f"{'../../' if folder else '../'}_shared/{name}.qmd")
@@ -106,7 +116,7 @@ def write_pages(slug: str, site: Path = SITE_DIR) -> list[Path]:
         raise ValueError(f"already there, not overwritten: {', '.join(there)}")
     for page, path in paths.items():
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(page_text(page, slug, words, crops[slug].exchanges), encoding="utf-8", newline="\n")
+        path.write_text(page_text(page, slug, words, crops[slug].exchanges, bool(crops[slug].season_months)), encoding="utf-8", newline="\n")
     return list(paths.values())
 
 

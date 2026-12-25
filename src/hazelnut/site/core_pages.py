@@ -98,6 +98,11 @@ def explore_html(crop: CropConfig) -> str:
 
 # --- dashboard and trade --------------------------------------------------------------------
 
+def absent() -> None:
+    """Marks a panel this crop does not have; the theme hides it and widens its neighbours."""
+    ph.raw_html("<div data-absent hidden></div>")
+
+
 def world_series(data_dir, series: str) -> pd.DataFrame | None:
     world = ph.read_csv_or_none(data_dir / "world_monthly.csv", required=("month", "series", "usd_kg", "eur_kg"))
     return None if world is None else world[world["series"] == series]

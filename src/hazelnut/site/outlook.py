@@ -11,10 +11,13 @@ given, the weather.
 from __future__ import annotations
 
 import warnings
+from collections.abc import Sequence
 from functools import lru_cache
 
 import numpy as np
 import pandas as pd
+
+from hazelnut.site.seasons import check_export_season
 
 HORIZON = 12
 FIRST_ORIGIN = 60  # months of history before the first forecast
@@ -26,6 +29,7 @@ MARGIN = 0.9  # shown only with an error at least 10% below the simple rule's
 EVENT_MONTHS = 12  # an event is followed this long, and at least MIN_EVENT_MONTHS
 MIN_EVENT_MONTHS = 6
 AVERAGE_YEARS = 5
+SEASON_ERRORS = 8  # earlier seasons needed to call one unusual: there is only one a year
 MIN_TRAIN = 12  # harvests to learn from before the first estimate
 RIDGE = 3.0  # keeps the correction small while there are few harvests
 
@@ -114,13 +118,13 @@ def passes(test: pd.DataFrame) -> bool:
     return bool(d["error"].mean() < MARGIN * d["last_year_error"].mean())
 
 
-def _flags(change: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    """(limit, flag) per row: the limit is the 95% quantile of the earlier sizes."""
+def _flags(change: np.ndarray, fewest: int = MIN_ERRORS) -> tuple[np.ndarray, np.ndarray]:
+    """(limit, flag) per row: the limit is the 95% quantile of the earlier sizes, once there are ``fewest``."""
     limit, flag = np.full(len(change), np.nan), np.full(len(change), "", dtype=object)
     for i, value in enumerate(change):
         earlier = np.abs(change[:i])
         earlier = earlier[~np.isnan(earlier)]
-        if len(earlier) < MIN_ERRORS:
+        if len(earlier) < fewest:
             continue
         limit[i] = np.quantile(earlier, UNUSUAL)
         if abs(value) > limit[i]:
@@ -138,6 +142,23 @@ def unusual_exports(series: pd.Series) -> pd.DataFrame:
                         "expected_t": np.exp(middle), "low_t": np.exp(middle - limit),
                         "high_t": np.exp(middle + limit), "flag": flag})
     return out[out["low_t"].notna()].reset_index(drop=True)
+
+
+def season_totals(series: pd.Series, season_months: Sequence[int]) -> pd.DataFrame:
+    """Each season's exports beside the mean of the five seasons before it. A season counts only when
+    every one of its months is in ``series`` with a figure; zero is a figure here, a gap is not."""
+    check_export_season(season_months)
+    s = series[series.index.month.isin(season_months)].astype(float)
+    by_year = s.groupby(s.index.year)
+    total = by_year.sum().where(by_year.count() == len(season_months))
+    total = total.reindex(range(total.index.min(), total.index.max() + 1))
+    average = total.shift(1).rolling(AVERAGE_YEARS).mean()
+    average = average.where(average > 0)
+    # Sizes are compared in logs, as for months; a season below 1% of the average counts as 1%.
+    logs = np.log(total.clip(lower=average * 0.01) / average).to_numpy()
+    out = pd.DataFrame({"year": total.index, "export_t": total.to_numpy(), "average_t": average.to_numpy(),
+                        "change": (total / average - 1).to_numpy(), "flag": _flags(logs, SEASON_ERRORS)[1]})
+    return out[out["export_t"].notna()].reset_index(drop=True)
 
 
 def price_moves(prices: pd.Series) -> pd.DataFrame:

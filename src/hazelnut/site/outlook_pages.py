@@ -12,13 +12,20 @@ from hazelnut.site import core_pages as cp
 from hazelnut.site import i18n
 from hazelnut.site import outlook as ol
 from hazelnut.site import page_helpers as ph
-from hazelnut.site.config import SITE_DIR, load_crops
+from hazelnut.site.config import SITE_DIR, CropConfig, load_crops
 from hazelnut.site.i18n import fmt_pct, month_label, t
 
 LISTED = 6  # unusual months in each list
 CLEAR = 0.05  # an effect is told apart when at most this share of ordinary gaps is as big
 HISTORY = 48  # real months drawn before the outlook
 U, O, E = "core.unusual_months", "core.outlook", "core.effect"
+US, SO = "core.unusual_seasons", "core.season_outlook"  # the same two pages of a crop with an export season
+
+
+def page_words(crop: CropConfig, analysis: str) -> str:
+    """Where the shared texts of an analysis page are: "outlook" -> "core.outlook"."""
+    by_season = {"unusual-months": US, "outlook": SO} if crop.season_months else {}
+    return by_season.get(analysis, f"core.{analysis.replace('-', '_')}")
 
 
 def table(slug: str, name: str, *columns: str) -> pd.DataFrame | None:
@@ -63,18 +70,47 @@ def unusual_found(slug: str, normal: pd.DataFrame) -> str:
             + t(f"{U}.found_count", first=month_label(d["month"].iloc[0]), n=int(_flagged(d).sum()), total=len(d)))
 
 
-def unusual_list_html(normal: pd.DataFrame | None, moves: pd.DataFrame | None) -> str:
-    """The newest unusual months of exports and of prices, side by side."""
+def unusual_list_html(normal: pd.DataFrame | None, moves: pd.DataFrame | None, *,
+                      seasons: pd.DataFrame | None = None) -> str:
+    """The newest unusual months of exports (or ``seasons``) and of prices, side by side."""
     def rows(df: pd.DataFrame | None, change) -> str:
         found = pd.DataFrame() if df is None else df[_flagged(df)].iloc[::-1].head(LISTED)
         if found.empty:
             return f"<p>{escape(t(f'{U}.none'))}</p>"
-        return "<ul>" + "".join(f"<li>{escape(month_label(r.month))}: {escape(fmt_pct(change(r), signed=True))}</li>"
+        when = "year" if "year" in found else "month"
+        return "<ul>" + "".join(f"<li>{escape(month_label(getattr(r, when)))}: {escape(fmt_pct(change(r), signed=True))}</li>"
                                 for r in found.itertuples()) + "</ul>"
-    exports = rows(normal, lambda r: r.export_t / r.expected_t - 1)
+    exports = (rows(normal, lambda r: r.export_t / r.expected_t - 1) if seasons is None else
+               rows(seasons, lambda r: r.change))
     prices = rows(moves, lambda r: r.change)
     return (f'<div class="foot"><p><strong>{escape(t(f"{U}.list_exports"))}</strong></p>{exports}'
             f'<p><strong>{escape(t(f"{U}.list_prices"))}</strong></p>{prices}</div>')
+
+
+# --- seasons ----------------------------------------------------------------------------------
+
+def season_span(crop: CropConfig) -> dict[str, str]:
+    """The first and last month of the export season, as written inside a sentence."""
+    names = [i18n.month_name(m) for m in (crop.season_months[0], crop.season_months[-1])]
+    return dict(zip(("first", "last"), names if i18n.LANG == "en" else map(i18n.lower, names)))
+
+
+def season_found(slug: str, seasons: pd.DataFrame) -> str:
+    """The last season's exports against the average of the five before it."""
+    last = seasons.iloc[-1]
+    key = ("found_only" if pd.isna(last["change"]) else "found_same" if abs(last["change"]) < 0.02
+           else "found_above" if last["change"] > 0 else "found_below")
+    return t(f"{SO}.{key}", year=int(last["year"]), product=product(slug, False), gap=fmt_pct(abs(last["change"])),
+             total=f"{i18n.fmt_tonnes(last['export_t'])} {t('unit.tonnes')}")
+
+
+def unusual_seasons_found(seasons: pd.DataFrame) -> str:
+    last, judged = seasons.iloc[-1], seasons.dropna(subset=["change"]).iloc[ol.SEASON_ERRORS:]
+    if judged.empty:
+        return t("core.no_answer")
+    kind = last["flag"] if last["flag"] in ("low", "high") else "normal"
+    return (t(f"{US}.found_{kind}", year=int(last["year"]), gap=fmt_pct(abs(last["change"]))) + " "
+            + t(f"{US}.found_count", first=int(judged["year"].iloc[0]), n=int(_flagged(judged).sum()), total=len(judged)))
 
 
 # --- outlook ----------------------------------------------------------------------------------
