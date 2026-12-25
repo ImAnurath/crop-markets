@@ -18,13 +18,14 @@ photo:
   change: photo_cropped
 outlook: {export: olive_oil, clue: clue_cycle}
 fetch:
+  faostat: [Olives, Olive oil]
   tobb:
     extra_virgin: {group: 6, codes: [603]}
     crude: {group: 6, codes: [501]}
     edible: {group: 6, codes: [502]}
   trade: {codes: ["1509"], detail: countries}
   world:
-    jaen_ev: {source: ec_olive}
-    imf_olive: {source: imf}
+    jaen_ev: {source: ec_olive, id: "Jaén (ES616)|Extra virgin olive oil (up to 0.8%)", currency: EUR}
+    imf_olive: {source: imf, id: POLVOIL, per_kg: 1000}
   ranks:
     olive_oil_exporter: {flow: X, codes: ["1509"]}

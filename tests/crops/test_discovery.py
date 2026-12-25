@@ -138,8 +138,9 @@ def test_every_crop_says_what_to_fetch():
     for slug, spec in crops.fetch_specs().items():
         assert spec.slug == slug and spec.comtrade and all(re.fullmatch(r"\d{4,6}", c) for c in spec.comtrade)
         assert re.fullmatch(r"\d{4}-\d{2}", spec.trade_start) and set(spec.flows.split(",")) <= {"M", "X"}
-        assert all(entry["source"] for entry in spec.world.values())
-        assert set(spec.fpma) <= set(spec.world)
+        assert all(series.source and series.id for series in spec.world.values())
+    assert {i for spec in crops.fetch_specs().values() for i in spec.faostat} >= {
+        "Wheat", "Sunflower seed", "Olives", "Olive oil", "Sunflower-seed oil, crude"}
 
 
 @pytest.mark.parametrize("lang", i18n.LANGS)
@@ -153,3 +154,25 @@ def test_a_crop_s_texts_are_its_own(lang):
 def test_facts_have_plain_types():
     roles = crops.table("roles")
     assert pd.api.types.is_integer_dtype(roles["rank"]) and pd.api.types.is_integer_dtype(roles["headline"])
+
+
+def test_price_sources_in_a_crops_settings(add):
+    add("made_up", {"crop.yml": SETTINGS.format(slug="made-up", order=10) + """fetch:
+  izmir: {fig: [INCIR, INCIR SIYAH]}
+  farm: {fig: İncir (Yaş)}
+  world:
+    port: {source: ec_cereal, id: "FR|Rouen|Feed barley|Rendu Port - Delivered", currency: EUR}
+    imf: {source: imf, id: PCOTTIND, per_kg: 45.359237}
+"""})
+    spec = crops.fetch_specs()["made-up"]
+    assert spec.izmir == {"fig": ["INCIR", "INCIR SIYAH"]} and spec.farm == {"fig": "İncir (Yaş)"}
+    assert spec.world["port"] == crops.WorldSeries("ec_cereal", "FR|Rouen|Feed barley|Rendu Port - Delivered", "EUR")
+    assert (spec.world["imf"].currency, spec.world["imf"].unit, spec.world["imf"].per_kg) == ("USD", "kg", 45.359237)
+
+
+def test_a_mistyped_world_series_names_the_file(add):
+    folder = add("made_up", {"crop.yml": SETTINGS.format(slug="made-up", order=10)
+                             + "fetch:\n  world: {port: {source: fpma, uuid: x}}\n"})
+    with pytest.raises(ValueError, match="port") as error:
+        crops.fetch_specs()
+    assert str(folder / "crop.yml") in str(error.value)

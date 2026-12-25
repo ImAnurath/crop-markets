@@ -1,0 +1,45 @@
+{
+ "uuid": "1d723a09-4225-49ee-b629-2f23a7ce7fc4",
+ "datapoints": [
+  {
+   "id": 11578728,
+   "price_value": 198.86,
+   "price_value_real": null,
+   "price_value_dollar": 198.86,
+   "conversion_factor": 0.001,
+   "date": "2026-11-01",
+   "periodicity": "monthly",
+   "comment": ""
+  },
+  {
+   "id": 11320987,
+   "price_value": 210.91,
+   "price_value_real": null,
+   "price_value_dollar": 210.91,
+   "conversion_factor": 0.001,
+   "date": "2026-10-01",
+   "periodicity": "monthly",
+   "comment": ""
+  },
+  {
+   "id": 11048373,
+   "price_value": 211.0,
+   "price_value_real": null,
+   "price_value_dollar": 211.0,
+   "conversion_factor": 0.001,
+   "date": "2026-09-01",
+   "periodicity": "monthly",
+   "comment": ""
+  },
+  {
+   "id": 10821108,
+   "price_value": 210.95,
+   "price_value_real": null,
+   "price_value_dollar": 210.95,
+   "conversion_factor": 0.001,
+   "date": "2026-08-01",
+   "periodicity": "monthly",
+   "comment": ""
+  }
+ ]
+}
