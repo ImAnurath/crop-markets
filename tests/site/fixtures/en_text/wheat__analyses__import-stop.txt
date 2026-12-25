@@ -1,0 +1,33 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Wheat: The import stop
+What happened when wheat imports for flour were stopped in 2024?
+[aria-label] Wheat + flour
+Wheat + flourOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Wheat + flour
+Excel
+Crops / Wheat + flour / Analyses / The import stop
+What did the 2024 import stop change?
+Data as of November 2026 · refreshed weekly
+What we found
+Over the 12 months from July 2024, compared with the expected line: wheat imports −69%, flour exports −30%. Normal swings are an unlikely explanation.
+Wheat imports without the event
+In the 12 months from July 2024 the total was 69% below the expected line. None of 166 ordinary periods had a gap this large, so normal swings are an unlikely explanation.
+The dotted line is what the months before the event pointed to. This is an estimate, not proof: other things changed at the same time.
+Flour exports without the event
+In the 12 months from July 2024 the total was 30% below the expected line. Only 1% of ordinary periods had a gap this large, so normal swings are an unlikely explanation.
+The dotted line is what the months before the event pointed to. This is an estimate, not proof: other things changed at the same time.
+Marked dates:
+21 June 2024 to 15 October 2024: Imports for flour exports stopped (source)
+15 October 2024 to 31 December 2024: 85% Turkish wheat required (source)
+1 January 2025 to 19 March 2025: 75% Turkish wheat required (source)
+What this cannot show: Turkey stopped wheat imports for processing in June 2024 and allowed part of them again from October, so the year after the stop includes both. The harvest and world prices also changed.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

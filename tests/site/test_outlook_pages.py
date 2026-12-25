@@ -90,3 +90,11 @@ def test_every_crop_has_both_pages_and_words_in_both_languages(monkeypatch):
             monkeypatch.setattr(i18n, "LANG", lang)
             for key in (f"product.{op.EXPORT[slug]}", f"harvest.{slug}", op.CLUE[slug]):
                 assert i18n.has(f"core.outlook.{key}"), (lang, key)
+
+
+def test_turkish_charts_write_the_percent_sign_first(turkish):
+    for fig in (charts.error_lines(score_table()),
+                charts.normal_band(["2026-07", "2026-08"], [0.1, -0.4], [-0.1, -0.1], [0.2, 0.2], share=True)):
+        assert all("%" in label and not label.endswith("%") for label in fig.layout.yaxis.ticktext)
+        shown = [trace for trace in fig.data if trace.hovertemplate]
+        assert shown and all("customdata" in trace.hovertemplate for trace in shown)

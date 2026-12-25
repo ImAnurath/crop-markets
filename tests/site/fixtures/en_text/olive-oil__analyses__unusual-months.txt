@@ -1,0 +1,43 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Olive oil: unusual months
+Olive oil. Which months were far from normal for the season?
+[aria-label] Olive oil
+Olive oilOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Olive oil
+Excel
+Crops / Olive oil / Analyses / Unusual months
+Which months were far from normal?
+Data as of November 2026 · refreshed weekly
+What we found
+In August 2026, olive oil exports were in their normal range. Since January 2012, 14 of 176 months were unusual.
+Olive oil exports and their normal range
+The band is where a month should fall, judging by the season and the months before it.
+Monthly price changes and their normal range
+Change in the US dollar price from one month to the next.
+The latest unusual months
+The newest first, up to six each.
+Exports, against the expected amount
+March 2026: −59%
+November 2025: −57%
+February 2025: −55%
+May 2023: +131%
+January 2023: +150%
+January 2021: −61%
+Price, against the month before
+July 2023: +35%
+June 2016: −28%
+February 2013: −27%
+December 2012: −26%
+August 2012: −34%
+July 2012: +56%
+What this cannot show: A month is marked when it falls outside the range that held 95% of the earlier months, so a few are marked by chance alone. The mark says that a month was unusual, not why.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

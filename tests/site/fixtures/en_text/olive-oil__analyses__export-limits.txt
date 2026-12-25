@@ -27,6 +27,9 @@ Marked dates:
 1 August 2023: Bulk exports stopped (source)
 18 October 2023: Stop extended (source)
 14 September 2024: Export levy lifted (source)
+Olive oil exports without the event
+In the 12 months from August 2023 the total was 42% below the expected line. But 31% of ordinary periods had a gap at least this large, so the data cannot tell it apart from normal swings.
+The dotted line is what the months before the event pointed to. This is an estimate, not proof: other things changed at the same time.
 What this cannot show: The 2023 harvest was also a small one, and trade figures here do not separate bulk from bottled oil. So the change cannot be put down to the limits alone.
 All analyses
 Crop Markets · data refreshed weekly from public sources · Sources and credits

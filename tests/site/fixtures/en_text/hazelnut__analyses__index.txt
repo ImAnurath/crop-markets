@@ -28,4 +28,8 @@ Giresun and Ordu
 Two exchanges, one market: how far apart their prices run.
 Forecasting
 Every method we tried against "the price stays where it is", and an honest range.
+Unusual months
+Which months were far from normal for the season?
+Outlook
+What may come next for exports and the harvest?
 Crop Markets · data refreshed weekly from public sources · Sources and credits
