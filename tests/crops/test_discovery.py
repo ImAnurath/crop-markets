@@ -45,7 +45,7 @@ def add(tmp_path, monkeypatch):
 
     yield write
     i18n._load.cache_clear()
-    for name in [m for m in sys.modules if m.startswith("hazelnut.crops.black_fig")]:
+    for name in [m for m in sys.modules if m.startswith("hazelnut.crops.made_up")]:
         del sys.modules[name]
 
 
@@ -56,32 +56,32 @@ def test_the_live_crops_come_first_and_in_order():
 
 
 def test_a_new_folder_is_all_a_crop_needs(add):
-    name = 'crop:\n  black-fig:\n    name: "%s"\n'
-    add("black_fig", {"en.yml": name % "Fig", "tr.yml": name % "İncir",
+    name = 'crop:\n  made-up:\n    name: "%s"\n'
+    add("made_up", {"en.yml": name % "Fig", "tr.yml": name % "İncir",
                       "events.csv": "start,end,event_key,source_url\n2024-01-05,,b,https://x\n"
                                     "2023-01-05,2023-02-01,a,https://x\n2025-01-01,,no_source,\n",
                       "data.py": "SPEC = 'fig'\n"}, order=3)
-    assert list(crops.folders())[:4] == ["hazelnut", "wheat", "black-fig", "olive-oil"]  # order 3 twice: by slug
-    assert load_crops()["black-fig"].name == "Fig"
-    assert i18n.strings("tr")["crop.black-fig.name"] == "İncir"
-    assert crop_module("black-fig").SPEC == "fig"
-    assert [(e.key, e.start, e.end) for e in events_for("black-fig")] == [
+    assert list(crops.folders())[:4] == ["hazelnut", "wheat", "made-up", "olive-oil"]  # order 3 twice: by slug
+    assert load_crops()["made-up"].name == "Fig"
+    assert i18n.strings("tr")["crop.made-up.name"] == "İncir"
+    assert crop_module("made-up").SPEC == "fig"
+    assert [(e.key, e.start, e.end) for e in events_for("made-up")] == [
         ("a", "2023-01-05", "2023-02-01"), ("b", "2024-01-05", None)]  # by date, and never without a source
-    assert "black-fig" in set(crops.table("events")["crop"])
+    assert "made-up" in set(crops.table("events")["crop"])
 
 
 def test_crop_code_runs_only_when_asked_for(add):
-    add("black_fig", {"data.py": "raise RuntimeError('broken')\n"})
-    assert "black-fig" in load_crops()
+    add("made_up", {"data.py": "raise RuntimeError('broken')\n"})
+    assert "made-up" in load_crops()
     with pytest.raises(RuntimeError, match="broken"):
-        crop_module("black-fig")
+        crop_module("made-up")
     assert crop_module("wheat").SPEC.headline == "bread"
 
 
 def test_a_missing_import_inside_a_crop_is_not_an_unknown_crop(add):
-    add("black_fig", {"data.py": "import no_such_package\n"})
+    add("made_up", {"data.py": "import no_such_package\n"})
     with pytest.raises(ModuleNotFoundError, match="no_such_package"):
-        crop_module("black-fig")
+        crop_module("made-up")
     with pytest.raises(ValueError, match="unknown crop: 'pepper'"):
         crop_module("pepper")
 
@@ -91,10 +91,10 @@ def test_a_missing_import_inside_a_crop_is_not_an_unknown_crop(add):
     ({}, "red-fig", "slug 'red-fig' does not match"),
     ({"crop.yml": "- a\n"}, None, "mapping"),
     ({"crop.yml": "slug: [\n"}, None, "YAML"),
-    ({"crop.yml": "slug: black-fig\n"}, None, "order"),
+    ({"crop.yml": "slug: made-up\n"}, None, "order"),
 ])
 def test_a_broken_folder_is_an_error_that_names_the_file(add, files, slug, words):
-    folder = add("black_fig", files, slug=slug)
+    folder = add("made_up", files, slug=slug)
     with pytest.raises(ValueError, match=words) as error:
         crops.folders()
     assert str(folder / "crop.yml") in str(error.value)
@@ -106,14 +106,14 @@ def test_a_folder_left_behind_by_git_is_not_a_crop(add, tmp_path):
 
 
 def test_a_text_defined_twice_names_both_files(add):
-    folder = add("black_fig", {"en.yml": 'event:\n  processing_import_suspension: "Again"\n'})
+    folder = add("made_up", {"en.yml": 'event:\n  processing_import_suspension: "Again"\n'})
     with pytest.raises(ValueError, match="event.processing_import_suspension") as error:
         i18n.strings("en")
     assert str(folder / "en.yml") in str(error.value) and str(crops.folders()["wheat"] / "en.yml") in str(error.value)
 
 
 def test_a_table_without_a_column_names_the_file(add):
-    folder = add("black_fig", {"roles.csv": "role,rank\nproducer,1\n"})
+    folder = add("made_up", {"roles.csv": "role,rank\nproducer,1\n"})
     with pytest.raises(ValueError, match="year, share") as error:
         crops.table("roles")
     assert str(folder / "roles.csv") in str(error.value)
@@ -127,7 +127,7 @@ def test_a_crop_without_a_table_has_an_empty_one():
 
 def test_trade_codes_stay_text(add):
     assert crops.fetch_specs()["hazelnut"].comtrade == ("080221", "080222")
-    folder = add("black_fig", {"crop.yml": SETTINGS.format(slug="black-fig", order=10)
+    folder = add("made_up", {"crop.yml": SETTINGS.format(slug="made-up", order=10)
                                + "fetch:\n  trade: {codes: [0804, 1509]}\n"})
     with pytest.raises(ValueError, match="quote") as error:
         crops.fetch_specs()
