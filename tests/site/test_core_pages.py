@@ -4,6 +4,7 @@ import pandas as pd
 import pytest
 
 from hazelnut.site import core_pages as cp
+from hazelnut.site import i18n
 from hazelnut.site.config import SITE_DIR, load_crops
 
 WORLD = "the Russian export price"
@@ -58,7 +59,7 @@ def _made(ranks):
 
 @pytest.mark.parametrize("lang, name", [("en", "International Olive Council"), ("tr", "Uluslararası Zeytin Konseyi")])
 def test_the_olive_oil_production_note_says_where_the_source_changes(monkeypatch, lang, name):
-    monkeypatch.setenv("QUARTO_PROFILE", lang)
+    monkeypatch.setattr(i18n, "LANG", lang)
     note = cp.production_foot("olive-oil", _made([3.0, 3.0, None, None]))
     assert name in note and "2024" in note
 
