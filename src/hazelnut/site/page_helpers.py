@@ -22,6 +22,7 @@ from hazelnut import crops
 from hazelnut.site import i18n
 from hazelnut.site.config import CropConfig, LocalCurrency
 from hazelnut.site.i18n import MINUS, join_names, month_label, month_name, plural, t
+from hazelnut.site.price_words import words
 from hazelnut.site.workbook import workbook_filename
 from hazelnut.site.labels import (OTHER_PARTNER, METHOD_ANCHORS, crop_estimate_label,
                                   method_name, scroll_hint, shock_span)
@@ -117,12 +118,13 @@ def _stat(label: str, value_html: str, sub_html: str) -> str:
 
 
 def market_strip_html(stats: Mapping, *, local_name: str, local: LocalCurrency, crop_source: str = "",
-                      crop_label: str | None = None) -> str:
+                      crop_label: str | None = None, kind: str = "exchange", with_crop: bool = True) -> str:
     """The four-stat "market this month" strip.
 
     ``local_name`` names the local currency in the label ("Price, TL"), ``local`` is the
     crop's local currency (its label is the unit, "TL" -> "TL/kg", and its column names the
-    stats keys), ``crop_source`` says whose crop estimate it is (named in the tile label).
+    stats keys), ``crop_source`` says whose crop estimate it is (named in the tile label), ``kind``
+    is the crop's price kind. ``with_crop=False`` leaves the harvest out (a crop that has none).
     """
     prev = escape(previous_month_name(stats["as_of"]))
     missing = na()
@@ -151,15 +153,16 @@ def market_strip_html(stats: Mapping, *, local_name: str, local: LocalCurrency, 
     per_kg = escape(t("unit.per_kg"))
     local_per_kg = escape(t("unit.local_per_kg", unit=local.label))
     stats_html = [
-        _stat(escape(t("strip.price_usd")),
+        _stat(escape(words("strip.price_usd", kind)),
               usd + ("" if usd == missing else f"<small> {per_kg}</small>"),
               t("strip.change_on_month", change=_change_span(stats.get("usd_mom")), month=prev)),
-        _stat(escape(t("strip.price_local", name=local_name)),
+        _stat(escape(words("strip.price_local", kind, name=local_name)),
               local_price + ("" if local_price == missing else f"<small> {local_per_kg}</small>"),
               t("strip.change_on_month", change=_change_span(stats.get(local.mom_key)), month=prev)),
         _stat(escape(t("strip.from_peak")), fmt_change(stats.get("from_peak")), peak_sub),
-        _stat(crop_label, crop_value, crop_sub),
     ]
+    if with_crop:
+        stats_html.append(_stat(crop_label, crop_value, crop_sub))
     return '<div class="strip">' + "".join(stats_html) + "</div>"
 
 
@@ -408,15 +411,16 @@ def correlation_words(r: float) -> str:
 MIN_SEASONS = 3
 
 
-def crop_price_subtitle(crop: pd.DataFrame, x_col: str, exclude_season: str | None = None) -> str:
+def crop_price_subtitle(crop: pd.DataFrame, x_col: str, exclude_season: str | None = None,
+                        kind: str = "exchange") -> str:
     """The crop-size / season-price link over complete seasons, in words with the r."""
     df = crop.dropna(subset=[x_col, "season_avg_usd"])
     if exclude_season is not None:
         df = df[df["season"] != exclude_season]
     if len(df) < MIN_SEASONS:
-        return t("crop_price.fallback")
+        return words("crop_price.fallback", kind)
     r = float(df[x_col].corr(df["season_avg_usd"]))
-    return t(f"crop_price.subtitle.{_strength(r)}", n=len(df), r=_r_text(r))
+    return words(f"crop_price.subtitle.{_strength(r)}", kind, n=len(df), r=_r_text(r))
 
 
 def partial_season(crop: pd.DataFrame, x_col: str, prices: pd.DataFrame | None) -> str | None:
@@ -429,8 +433,8 @@ def partial_season(crop: pd.DataFrame, x_col: str, prices: pd.DataFrame | None) 
     return latest if season_to_date_note(prices, latest) is not None else None
 
 
-def crop_panel(crop: pd.DataFrame, x_col: str,
-               prices: pd.DataFrame | None) -> tuple[pd.DataFrame, str, str | None]:
+def crop_panel(crop: pd.DataFrame, x_col: str, prices: pd.DataFrame | None,
+               kind: str = "exchange") -> tuple[pd.DataFrame, str, str | None]:
     """Chart data, subtitle and note for the crop-vs-price panel.
 
     When the latest plotted season is still in progress (fewer than 12 priced months in
@@ -442,7 +446,7 @@ def crop_panel(crop: pd.DataFrame, x_col: str,
     if partial is not None:
         note = season_to_date_note(prices, partial)
         df.loc[df["season"] == partial, "season"] = t("season.to_date_label", season=partial)
-    return df, crop_price_subtitle(crop, x_col, exclude_season=partial), note
+    return df, crop_price_subtitle(crop, x_col, exclude_season=partial, kind=kind), note
 
 
 NAIVE = "naive"
@@ -622,15 +626,21 @@ def yearly_shares(exports: pd.DataFrame, product: str, top: int = 5,
                   exclude: Sequence[str] = ("World",), col: str = "net_kg") -> pd.DataFrame:
     """Each partner's share of ``product`` export volume by calendar year (complete years
     only), for the ``top`` partners of the latest year. Index year, one column per partner,
-    largest first. The share is of the partners' total of ``col`` (``exclude`` rows left out)."""
+    largest first. The share is of the partners' total of ``col`` (``exclude`` rows left out);
+    "Other" counts in the total but is no partner.
+
+    With a ``year`` column instead of ``month`` the rows are yearly and name only that year's largest
+    partners, so a year without a row is unknown, not zero."""
     e = exports[(exports["product"] == product) & ~exports["partner"].isin(list(exclude))].copy()
-    e["year"] = e["month"].astype(str).str[:4].astype(int)
-    months = e.groupby("year")["month"].nunique()
-    e = e[e["year"].isin(months[months == 12].index)]
+    by_year = "year" in e
+    if not by_year:
+        e["year"] = e["month"].astype(str).str[:4].astype(int)
+        months = e.groupby("year")["month"].nunique()
+        e = e[e["year"].isin(months[months == 12].index)]
     if e.empty:
         return pd.DataFrame()
-    kg = e.groupby(["year", "partner"])[col].sum().unstack(fill_value=0.0)
-    shares = kg.div(kg.sum(axis=1), axis=0)
+    kg = e.groupby(["year", "partner"])[col].sum().unstack(fill_value=float("nan") if by_year else 0.0)
+    shares = kg.div(kg.sum(axis=1), axis=0).drop(columns=OTHER_PARTNER, errors="ignore")
     order = shares.iloc[-1].sort_values(ascending=False).index[:top]
     return shares[list(order)]
 
@@ -1208,13 +1218,15 @@ def facts_foot_html(link_html: str) -> str:
 
 
 def explorer_config(crop: CropConfig, sheets: Mapping, exchange_sheets: Mapping[str, str],
-                    sources: Sequence, data_href: str, provider: Sequence | None = None) -> dict:
+                    sources: Sequence, data_href: str, provider: Sequence | None = None,
+                    providers: Mapping[str, Sequence] | None = None) -> dict:
     """JSON-ready settings for the data explorer, built from the crop's config and its
     workbook spec (``workbook_sheets()``), so the explorer and the workbook share files,
     labels and number formats.
 
-    ``exchange_sheets`` maps an exchange name to its monthly sheet; exchanges without one are
-    left out. ``data_href`` is the crop's data folder relative to the page. Each exchange's
+    ``exchange_sheets`` maps each choice (an exchange, or the crop's one price series) to its
+    monthly sheet; a choice without one is left out. ``providers`` names the source of single
+    choices. ``data_href`` is the crop's data folder relative to the page. Each exchange's
     ``extras`` are its columns other than the month and the currency prices (the visitor
     can show or hide them); ``source`` and ``terms`` come from the provider row that
     starts with its name, else from ``provider`` (one source for all exchanges). ``ui``, ``locale`` (for ``toLocaleString``) and ``months`` (short
@@ -1226,14 +1238,13 @@ def explorer_config(crop: CropConfig, sheets: Mapping, exchange_sheets: Mapping[
                   {"label": crop.local_currency.label, "column": crop.local_currency.column}]
     fixed = {"month"} | {c["column"] for c in currencies}
     exchanges = []
-    for name in crop.exchanges:
-        sheet = exchange_sheets.get(name)
-        if sheet is None or sheet not in sheets:
+    for name, sheet in exchange_sheets.items():
+        if sheet not in sheets:
             continue
         file, spec = sheets[sheet]
         columns = [{"key": k, "label": label, "decimals": number_decimals(fmt)}
                    for k, (label, fmt) in spec.items()]
-        row = next((r for r in sources if str(r[0]).startswith(name)), provider)
+        row = (providers or {}).get(name) or next((r for r in sources if str(r[0]).startswith(name)), provider)
         exchanges.append({
             "name": name,
             "file": f"{data_href.rstrip('/')}/{file}",
@@ -1242,8 +1253,11 @@ def explorer_config(crop: CropConfig, sheets: Mapping, exchange_sheets: Mapping[
             "source": row[0] if row else None,
             "terms": row[3] if row else None,
         })
+    ui = explorer_ui()
+    if not crop.exchanges:  # the choice is between price series
+        ui["exchange"] = ui["about"]["exchange"] = t("explorer.series")
     return {"slug": crop.slug, "name": i18n.crop_name(crop), "currencies": currencies,
-            "exchanges": exchanges, "ui": explorer_ui(), "locale": t("format.locale"),
+            "exchanges": exchanges, "ui": ui, "locale": t("format.locale"),
             "months": [month_name(m, short=True) for m in range(1, 13)],
             "month_format": t("format.xlsx_month"),
             "downloads_url": f"{i18n.site_url()}downloads.html"}

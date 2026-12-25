@@ -17,7 +17,7 @@ from hazelnut.site.config import SITE_DIR, live_crops
 # Export crop markets, *built in the open.*
 
 ::: {.lede}
-Exchange prices, exports, crop sizes and weather, collected from public sources every week. Each crop has an overview, a dashboard, analyses and a data explorer. Hazelnut also has price forecasts, tested without hindsight.
+Prices, exports, crop sizes and weather, collected from public sources every week. Each crop has an overview, a dashboard, analyses and a data explorer. Hazelnut also has price forecasts, tested without hindsight.
 :::
 :::
 
@@ -27,7 +27,7 @@ Exchange prices, exports, crop sizes and weather, collected from public sources 
 # İhraç ürünlerinin piyasaları, *şeffaf biçimde izleniyor.*
 
 ::: {.lede}
-Borsa fiyatları, ihracat, hasat miktarları ve hava durumu; her hafta kamuya açık kaynaklardan toplanır. Her ürünün bir genel bakış sayfası, bir gösterge paneli, analizleri ve bir veri gezgini vardır. Fındık için ayrıca fiyat tahminleri de var; bunlar sonradan öğrenilen hiçbir bilgi kullanılmadan test edilir.
+Fiyatlar, ihracat, hasat miktarları ve hava durumu; her hafta kamuya açık kaynaklardan toplanır. Her ürünün bir genel bakış sayfası, bir gösterge paneli, analizleri ve bir veri gezgini vardır. Fındık için ayrıca fiyat tahminleri de var; bunlar sonradan öğrenilen hiçbir bilgi kullanılmadan test edilir.
 :::
 :::
 

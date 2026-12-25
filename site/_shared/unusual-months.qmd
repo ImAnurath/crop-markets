@@ -5,11 +5,12 @@ from hazelnut.site import outlook_pages as op
 from hazelnut.site import page_helpers as ph
 from hazelnut.site.config import SITE_DIR, load_crops
 from hazelnut.site.i18n import t
+from hazelnut.site.price_words import price_kind, words
 
 crop = load_crops()[SLUG]
 manifest = ph.read_json_or_none(SITE_DIR / "data" / SLUG / "manifest.json")
 stamp = ph.as_of_stamp(manifest) if manifest is not None else None
-K = "core.unusual_months"
+K, KIND = "core.unusual_months", price_kind(SLUG)
 ph.raw_html(ph.crop_nav_html(crop, "analyses", depth=2))
 
 normal = op.table(SLUG, "export_normal", "month", "export_t", "expected_t", "low_t", "high_t", "flag")
@@ -30,7 +31,7 @@ cp.panel(t(f"{K}.export_title", product=op.product(SLUG)), t(f"{K}.export_sub"),
 
 ::: {#panel-prices .panel .span-8}
 ```{python}
-cp.panel(t(f"{K}.price_title"), t(f"{K}.price_sub"), None if moves is None else
+cp.panel(words(f"{K}.price_title", KIND), words(f"{K}.price_sub", KIND), None if moves is None else
          charts.normal_band(moves["month"], moves["change"], moves["low"], moves["high"],
                             flagged=op._flagged(moves), share=True))
 ```
@@ -38,7 +39,7 @@ cp.panel(t(f"{K}.price_title"), t(f"{K}.price_sub"), None if moves is None else
 
 ::: {#panel-list .panel .span-4}
 ```{python}
-ph.raw_html(ph.panel_head_html(t(f"{K}.list_title"), t(f"{K}.list_sub")) + op.unusual_list_html(normal, moves))
+ph.raw_html(ph.panel_head_html(t(f"{K}.list_title"), t(f"{K}.list_sub")) + op.unusual_list_html(normal, moves, KIND))
 ```
 :::
 

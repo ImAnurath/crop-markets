@@ -95,6 +95,7 @@ overview:
 dashboard:
   eyebrow: "Ürünler / {crop} / Gösterge paneli"
   h1: "Fiyat ve hakkında dürüstçe söyleyebileceklerimiz"
+  h1_value: "{value} ve hakkında dürüstçe söyleyebileceklerimiz"
   price_foot: "Gölgeli alanlar: {years} arz şokları. {local} görünümünde logaritmik ölçek kullanılır."
   why_title: "Fiyatlar neden sıçradı?"
   range_title: "Fiyat 6 ay sonra nerede olabilir"
@@ -116,6 +117,11 @@ catalogue:
     nuts: "Sert kabuklu meyveler"
     cereals: "Tahıllar"
     oils: "Yağlar ve yağlı tohumlar"
+    fruit: "Meyveler"
+    vegetables: "Sebzeler"
+    pulses: "Baklagiller"
+    fibre: "Lif bitkileri"
+    spices: "Baharat ve tohumlar"
   currency: "Para birimi"
   currency_name:
     try: "TL"
@@ -154,6 +160,7 @@ catalogue:
     full: "{n} ürün seçildi; en fazla bu kadar ürün karşılaştırılabilir."
   compare: "Seçilenleri karşılaştır"
   foot: "Fiyatlar, Türkiye'deki ticaret borsalarının aylık fiyatlarıdır. 1 yıllık değişim, bir önceki yılın aynı ayına göredir. En büyük alıcı: verideki son 12 ayın ihracat hacmindeki pay; buğdayda un, ayçiçeğinde ayçiçek yağı ihracatı esas alınır. N/A: veri yok."
+  foot_mixed: "Fiyatlar aylıktır. Çoğu, Türkiye'deki ticaret borsalarından gelir; tabloda başka bir ad yazıyorsa rakam toptan fiyat, dünya fiyatı, ihracat değeri veya ithalat değeridir. İhracat ve ithalat değeri, doların kilograma bölünmesiyle bulunur: ambalajı ve farklı kaliteleri de içerdiğinden piyasa fiyatı değildir. 1 yıllık değişim, bir önceki yılın aynı ayına göredir. En büyük alıcı: verideki son 12 ayın, ülkeler yalnızca yıllık biliniyorsa son tam yılın ihracat hacmindeki pay; bazı ürünlerde bu, buğdaydaki un gibi, üründen yapılan maldır. N/A: veri yok."
 
 compare:
   eyebrow: "Ürünler"
@@ -169,6 +176,7 @@ compare:
     eur: "EUR cinsinden kilogram fiyatı, {month} = 100"
   hover: "%{fullData.name}: %{y:,.0f} (%{customdata})<extra></extra>"
   foot: "150, başlangıç ayının %50 üstü; 50 ise yarısı demektir. Çizgideki boşluk, işlem olmayan aydır. TL fiyatları Türkiye'deki enflasyonu da içerir; başka bir para biriminde karşılaştırmak için USD veya EUR seçin."
+  foot_mixed: "Her çizgi borsa fiyatı değildir: aşağıdaki tabloda toptan fiyatlar, dünya fiyatları ve doların kilograma bölünmesiyle bulunan ihracat ve ithalat değerleri adıyla yazılıdır."
   table_title: "Ürünler yan yana"
   table_sub: "Son fiyat, 1 yıllık değişim, Türkiye'nin dünyadaki yeri, en büyük alıcı ve üretim."
   noscript: "Grafik için JavaScript gerekir. Aşağıdaki tablo her ürünün son rakamlarını gösterir."
@@ -181,7 +189,9 @@ compare:
 
 strip:
   price_usd: "Fiyat, USD"
+  price_usd_value: "{value}, USD"
   price_local: "Fiyat, {name}"
+  price_local_value: "{value}, {name}"
   from_peak: "Zirveden bu yana"
   change_on_month: "{month} ayına göre {change}"
   change_on_year: "{year} yılına göre {change}"
@@ -237,7 +247,12 @@ crop_price:
     weak_negative: "{n} sezon boyunca bol hasat ile düşük fiyat arasında zayıf bir ilişki görüldü (korelasyon {r})."
     none: "{n} sezon boyunca hasat miktarı tek başına fiyat hakkında pek bir şey söylemiyor (korelasyon {r})."
     positive: "{n} sezon boyunca bol hasat yıllarında fiyatlar daha düşük olmadı (korelasyon {r})."
+    strong_negative_value: "{n} sezon boyunca bol hasat yıllarında {value} genellikle daha düşük oldu (korelasyon {r})."
+    weak_negative_value: "{n} sezon boyunca bol hasat ile düşük {value} arasında zayıf bir ilişki görüldü (korelasyon {r})."
+    none_value: "{n} sezon boyunca hasat miktarı ile {value} arasında belirgin bir ilişki görülmedi (korelasyon {r})."
+    positive_value: "{n} sezon boyunca bol hasat yıllarında {value} daha düşük olmadı (korelasyon {r})."
   fallback: "Hasat tahmini ve sezonun ortalama fiyatı."
+  fallback_value: "Hasat ve sezon ortalaması ({value})."
 scoreboard:
   subtitle_none: "Her yöntemin hatası, naif tahminin (fiyat olduğu yerde kalır) hatasına bölündü: 1'in üzeri daha kötü demektir. Hiçbir yöntem hiçbir ufukta naif tahmini geçemedi."
   subtitle_some: "Her yöntemin hatası, naif tahminin (fiyat olduğu yerde kalır) hatasına bölündü: 1'in üzeri daha kötü demektir. {total} yöntem-ufuk puanının {under} tanesi 1'in altında kaldı; tahmin analizi bunun şans eseri olup olmadığını sınıyor."
@@ -330,6 +345,7 @@ explorer:
   outlier_one: "{months}: {name} borsasının fiyatı ile {ref} borsasınınki arasındaki fark {limit} sınırını aşıyordu; büyük olasılıkla kaynaktaki bir veri giriş hatası. Yayımlandığı gibi gösteriliyor."
   outlier_many: "{months}: {name} borsasının fiyatı ile {ref} borsasınınki arasındaki fark {limit} sınırını aşıyordu; büyük olasılıkla kaynaktaki veri giriş hataları. Yayımlandıkları gibi gösteriliyorlar."
   outlier_link: "Borsalar analizine bakın"
+  series: "Fiyat serisi"
   # The explorer's interface (filters, table, download), handed to its OJS cells by
   # page_helpers.explorer_ui. {fields} are filled in the browser.
   ui:
@@ -755,9 +771,9 @@ core:
     explore_label: "Verileri keşfedin"
     dashboard: "Gösterge paneli"
     dashboard_text: "Yurt içi ve dünya fiyatı, dış ticaret ve üretim, hepsi tek sayfada."
+    dashboard_text_value: "{value}, dış ticaret ve üretim, hepsi tek sayfada."
     analyses: "Analizler"
     explorer: "Veri gezgini"
-    explorer_text: "Her borsanın aylık fiyatları. Filtreleyin, sonra Excel'de yanınıza alın."
     methods: "Yöntemler"
     methods_text: "Her sayının nasıl üretildiği; sade bir dille, açıklanmamış terim bırakmadan."
     production: "Üretim, {year}"
@@ -767,29 +783,40 @@ core:
     photo_cropped: "kırpılmış"
     photo_resized: "yeniden boyutlandırılmış"
   dashboard:
-    price_title: "Türkiye borsalarındaki fiyat"
     price_subtitle: "{month} fiyatı kilogram başına {price}. En yüksek ay {peak_month}: {peak}."
-    price_foot: "Düz çizgi: Türkiye borsalarının ortancası. Noktalı çizgi: {world}. İşlem olmayan aylar boş bırakılır. TL görünümü logaritmik ölçek kullanır."
-    premium_title: "Türkiye fiyatı ve dünya fiyatı"
-    premium_above: "{month} itibarıyla Türkiye fiyatı, {world} ile karşılaştırıldığında {gap} daha yüksekti. {first} ayından bu yana ortanca oran {median} kat."
-    premium_below: "{month} itibarıyla Türkiye fiyatı, {world} ile karşılaştırıldığında {gap} daha düşüktü. {first} ayından bu yana ortanca oran {median} kat."
+    price_subtitle_value: "{month} döneminde {value} kilogram başına {price} oldu. En yüksek ay {peak_month}: {peak}."
+    premium_above: "{month} itibarıyla {price}, {world} ile karşılaştırıldığında {gap} daha yüksekti. {first} ayından bu yana ortanca oran {median} kat."
+    premium_below: "{month} itibarıyla {price}, {world} ile karşılaştırıldığında {gap} daha düşüktü. {first} ayından bu yana ortanca oran {median} kat."
     premium_foot: "1×, ABD doları cinsinden aynı fiyat demektir."
+    premium_foot_value: "1×, ABD doları cinsinden aynı tutar demektir. {value} ambalajı ve farklı kaliteleri de içerdiğinden ikisi aynı ürün değildir."
     exports_title: "İhracat nereye gidiyor"
     exports_subtitle: "{period} itibarıyla son 12 ayda {product} ihracatının {share} kadarı şu ülkelere gitti: {names}."
+    exports_subtitle_year: "{period} yılında {product} ihracatının {share} kadarı şu ülkelere gitti: {names}."
     exports_foot: "İhracat ağırlığı içindeki pay. Kaynak: UN Comtrade."
     imports_title: "İthalat nereden geliyor"
     imports_subtitle: "{period} itibarıyla son 12 ayda {product} ithalatının {share} kadarı şu ülkelerden geldi: {names}."
+    imports_subtitle_year: "{period} yılında {product} ithalatının {share} kadarı şu ülkelerden geldi: {names}."
     imports_foot: "İthalat ağırlığı içindeki pay. Kaynak: UN Comtrade."
     imports_tiny: "Türkiye'nin {product} ithalatı yok denecek kadar az: {period} itibarıyla son 12 ayda {imported} t; ihracat ise {exported} t."
+    imports_tiny_year: "Türkiye'nin {product} ithalatı yok denecek kadar az: {period} yılında {imported} t; ihracat ise {exported} t."
     trade_source: "Kaynak: UN Comtrade."
     trade_fallback: "Ağırlığa göre ülkeler, son 12 ay."
+    trade_fallback_year: "Ağırlığa göre ülkeler, son tam yıl."
     production_title: "Hasat büyüdükçe fiyat düşüyor mu?"
+    production_title_value: "Hasat büyüdükçe {value} düşüyor mu?"
     production_axis: "Türkiye üretimi"
     production_foot: "Türkiye üretimi ve sezonun ABD doları cinsinden ortalama fiyatı. En yeni yıllar tahmin olabilir."
+    production_foot_value: "Türkiye üretimi ve ABD doları cinsinden sezon ortalaması ({value}). En yeni yıllar tahmin olabilir."
   seasonality:
     title: "Mevsimsellik"
     summary: "Fiyat hasat takvimini izliyor mu?"
     h1: "Fiyat hasat takvimini izliyor mu?"
+    summary_value: "{value} hasat takvimini izliyor mu?"
+    h1_value: "{value} hasat takvimini izliyor mu?"
+    found_value: "{seasons} tam sezonda {value} ortalama olarak en düşük {low_month} ayında (sezon ortalamasına göre {low}), en yüksek {high_month} ayında ({high}) oldu."
+    found_fallback_value: "Mevsimsel görünüm için en az bir tam sezonluk veri gerekir."
+    panel_title_value: "Sezonun aylarına göre ortalama {value}"
+    foot_value: "ABD doları cinsinden, her sezonun ortalamasına göre değişim. İnce çizgiler sezonların ortadaki yarısını gösterir: uzun oldukları ayları öngörmek zordur."
     found: "{seasons} tam sezonda ortalama olarak en ucuz ay {low_month} (sezon ortalamasına göre {low}), en pahalı ay {high_month} ({high}) oldu."
     found_fallback: "Mevsimsel görünüm için en az bir tam sezonluk fiyat gerekir."
     panel_title: "Sezonun aylarına göre ortalama fiyat"
@@ -798,13 +825,17 @@ core:
   trade:
     title: "Dış ticaret"
     summary: "Kim alıyor, kim satıyor, hangi fiyattan?"
+    summary_value: "Kim alıyor, kim satıyor, bir kilogramın değeri ne?"
     h1: "Türkiye'den kim alıyor, Türkiye'ye kim satıyor?"
     found: "{period} itibarıyla son 12 ayda {export_product} ihracatında en büyük alıcının payı {buyer_share} ({buyer}), {import_product} ithalatında en büyük satıcının payı {seller_share} ({seller}) oldu."
     found_exports: "{period} itibarıyla son 12 ayda {export_product} ihracatında en büyük alıcının payı {buyer_share} ({buyer}) oldu."
+    found_year: "{period} yılında {export_product} ihracatında en büyük alıcının payı {buyer_share} ({buyer}), {import_product} ithalatında en büyük satıcının payı {seller_share} ({seller}) oldu."
+    found_exports_year: "{period} yılında {export_product} ihracatında en büyük alıcının payı {buyer_share} ({buyer}) oldu."
     found_fallback: "Dış ticaret tabloları bu sürümde yok."
     exports_title: "Türkiye'nin en büyük alıcıları: {product}"
     imports_title: "Türkiye'nin en büyük satıcıları: {product}"
     shares_subtitle: "Tamamlanmış her yılın ağırlığı içindeki pay; son yılın en büyük beş ülkesi için."
+    shares_gap_year: "Her yılın yalnızca en büyük on ülkesi saklanır; bir ülke o yıl aralarında değilse çizgisinde boşluk olur."
     unit_title: "Bir kilogramın sınırdaki değeri"
     unit_subtitle: "Dış ticaret değerinin ağırlığa bölümü, kilogram başına ABD doları."
     unit_foot: "Bu bir birim değerdir, piyasa fiyatı değildir: farklı kaliteleri ve sözleşmeleri karıştırır. Ağırlığı bildirilmeyen aylar boş bırakılır."
@@ -821,11 +852,14 @@ core:
     export_title: "{product} ihracatı ve normal aralığı"
     export_sub: "Bant, mevsime ve önceki aylara bakınca bir ayın nerede olması gerektiğini gösterir."
     price_title: "Aylık fiyat değişimleri ve normal aralığı"
+    price_title_value: "Aylık değişimler ve normal aralığı: {value}"
     price_sub: "ABD doları fiyatının bir aydan diğerine değişimi."
+    price_sub_value: "ABD doları cinsinden, bir aydan diğerine değişim."
     list_title: "Son olağan dışı aylar"
     list_sub: "En yenisi başta, her birinden en fazla altı ay."
     list_exports: "İhracat, beklenen miktara göre"
     list_prices: "Fiyat, bir önceki aya göre"
+    list_prices_value: "{value}, bir önceki aya göre"
     none: "Şimdiye kadar yok."
     limits: "Bir ay, önceki ayların %95'ini içine alan aralığın dışına çıkınca işaretlenir; bu yüzden birkaç ay yalnızca şans eseri işaretlenir. İşaret, ayın olağan dışı olduğunu söyler, nedenini söylemez."
   outlook:
@@ -873,17 +907,72 @@ core:
     clear_never: "{n} sıradan dönemin hiçbirinde bu büyüklükte bir fark görülmedi; yani bunu normal dalgalanmayla açıklamak zor."
     unclear: "Ancak sıradan dönemlerin {share} kadarında en az bu büyüklükte bir fark görüldü; veri bunu normal dalgalanmadan ayıramıyor."
     foot: "Noktalı çizgi, olaydan önceki ayların işaret ettiği miktardır. Bu bir tahmindir, kanıt değildir: aynı dönemde başka şeyler de değişti."
-  explorer_lede: "Aylık borsa fiyatları. İndirdiğiniz dosya, filtrelediğiniz görünümün aynısıdır. Dış ticareti, üretimi ve dünya fiyatlarını da içeren tam çalışma kitabı {link} sayfasında."
+  explorer_lede: "İndirdiğiniz dosya, filtrelediğiniz görünümün aynısıdır. Dış ticareti, üretimi ve dünya fiyatlarını da içeren tam çalışma kitabı {link} sayfasında."
   downloads_link: "İndirmeler"
+  price:
+    dotted: "Noktalı çizgi: {world}."
+    exchange:
+      title: "Türkiye borsalarındaki fiyat"
+      foot: "Düz çizgi: Türkiye borsalarının ortancası. {others} İşlem olmayan aylar boş bırakılır. TL görünümü logaritmik ölçek kullanır."
+      local_name: "Türkiye"
+      subject: "Türkiye fiyatı"
+      premium_title: "Türkiye fiyatı ve dünya fiyatı"
+      explorer_text: "Her borsanın aylık fiyatları. Filtreleyin, sonra Excel'de yanınıza alın."
+      explorer_lede: "Aylık borsa fiyatları."
+    wholesale:
+      title: "İzmir'de toptan fiyat"
+      foot: "Düz çizgi: İzmir toptancı halinin açık olduğu her günün en düşük ve en yüksek fiyatının ortalaması. {others} Halin beşten az gün açık olduğu aylar boş bırakılır. TL görünümü logaritmik ölçek kullanır."
+      local_name: "İzmir toptan fiyatı"
+      short: "İzmir toptan fiyatı"
+      subject: "İzmir toptan fiyatı"
+      premium_title: "İzmir toptan fiyatı ve dünya fiyatı"
+      what: "Bu, İzmir toptancı halindeki fiyattır. Nakliyeyi ve tüccar payını da içerdiğinden çiftçinin eline geçen fiyattan yüksektir."
+      explorer_text: "İzmir'deki aylık toptan fiyatlar. Filtreleyin, sonra Excel'de yanınıza alın."
+      explorer_lede: "İzmir toptancı halindeki aylık fiyatlar; tüccar payı dahildir."
+    export_value:
+      name: "ihracat değeri"
+      title: "Kilogram başına ihracat değeri"
+      foot: "Düz çizgi: ihracat değeri, yani doların kilograma bölümü. {others} İhracatın {tonnes} tondan az olduğu veya ağırlığın bildirilmediği aylar boş bırakılır. TL ve avro rakamları, ayın ortalama kuruyla dolardan çevrilir. TL görünümü logaritmik ölçek kullanır."
+      local_name: "İhracat değeri"
+      short: "ihracat değeri"
+      subject: "ihracat değeri"
+      premium_title: "İhracat değeri ve dünya fiyatı"
+      what: "İhracat değeri, Türkiye'nin ihracattan kazandığı doların kilograma bölümüdür. Ambalajı ve farklı kaliteleri de içerdiğinden piyasa fiyatı değildir. TL rakamı, ayın ortalama kuruyla dolardan çevrilir."
+      explorer_text: "Aylık ihracat değerleri. Filtreleyin, sonra Excel'de yanınıza alın."
+      explorer_lede: "Aylık ihracat değerleri: doların kilograma bölümü, piyasa fiyatı değil. TL rakamları dolardan çevrilir."
+    import_value:
+      name: "ithalat değeri"
+      title: "Kilogram başına ithalat değeri"
+      foot: "Düz çizgi: ithalat değeri, yani doların kilograma bölümü. {others} İthalatın {tonnes} tondan az olduğu veya ağırlığın bildirilmediği aylar boş bırakılır. TL ve avro rakamları, ayın ortalama kuruyla dolardan çevrilir. TL görünümü logaritmik ölçek kullanır."
+      local_name: "İthalat değeri"
+      short: "ithalat değeri"
+      subject: "ithalat değeri"
+      premium_title: "İthalat değeri ve dünya fiyatı"
+      what: "İthalat değeri, Türkiye'nin ithalata ödediği doların kilograma bölümüdür. Ambalajı ve farklı kaliteleri de içerdiğinden piyasa fiyatı değildir. TL rakamı, ayın ortalama kuruyla dolardan çevrilir."
+      explorer_text: "Aylık ithalat değerleri. Filtreleyin, sonra Excel'de yanınıza alın."
+      explorer_lede: "Aylık ithalat değerleri: doların kilograma bölümü, piyasa fiyatı değil. TL rakamları dolardan çevrilir."
+    world:
+      title: "Dünya fiyatı"
+      foot: "Düz çizgi: {series}. {others} TL rakamları ayın ortalama kuruyla çevrilir. TL görünümü logaritmik ölçek kullanır."
+      local_name: "Dünya fiyatı"
+      short: "dünya fiyatı"
+      subject: "dünya fiyatı"
+      premium_title: "İki dünya fiyatı"
+      what: "Bu bir dünya fiyatıdır, Türkiye'de ödenen fiyat değildir. TL rakamı ayın ortalama kuruyla çevrilir."
+      explorer_text: "Aylık dünya fiyatları. Filtreleyin, sonra Excel'de yanınıza alın."
+      explorer_lede: "Aylık dünya fiyatları. TL rakamları ayın ortalama kuruyla çevrilir."
+    farm:
+      local_name: "TÜİK çiftçi fiyatı"
+      foot: "Kesikli çizgi: TÜİK çiftçi fiyatı, son ay {month}."
 
 # Methods page: how the data is made.
 data_made:
   eyebrow: "Kaynaktan sayfaya"
   h2: "Veri nasıl hazırlanıyor"
   pipeline_title: "Her hafta altı adım"
-  pipeline_sub: "Buğday, zeytinyağı ve ayçiçeği. Geçmiş saklanır, yalnızca yeni veri indirilir."
+  pipeline_sub: "Fındık dışındaki bütün ürünler için. Geçmiş saklanır, yalnızca yeni veri indirilir."
   rules_title: "Temizleme kuralları"
-  rules_sub: "Çizimden önce günlük borsa fiyatlarına uygulanır."
+  rules_sub: "Çizimden önce günlük borsa fiyatlarına ve aylık dış ticaret rakamlarına uygulanır."
   table_title: "Temizleme ne yaptı"
   table_sub: "2005'ten bu yana günlük fiyat satırları."
   table_caption: "Ürüne göre toplanan, düzeltilen ve çıkarılan satırlar"
@@ -912,6 +1001,7 @@ data_made:
     median: "Her borsa için ayda bir fiyat hesaplanır ve satılan miktara göre ağırlıklandırılır. Ürünün fiyatı borsaların ortancasıdır; tek bir aykırı borsa sonucu fazla değiştiremez."
     gaps: "Satış olmayan ay boş kalır ve grafikte boşluk olarak çizilir. Doldurmak, kimsenin ödemediği bir fiyat uydurmak olurdu."
     currency: "Dolar ve avro fiyatlarında aynı ayın Avrupa Merkez Bankası ortalama kuru kullanılır."
+    doubled: "Haziran 2016 ve Aralık 2018, BM'nin aylık dış ticaret rakamlarında iki kez sayılmıştır; BM'nin kendi yıllık toplamları bunu doğrular. Bu site o iki ayın rakamlarını yarıya indirir, bu yüzden BM'nin aylık rakamlarından farklıdır."
   term:
     unit_value:
       name: "Birim değer"
@@ -922,6 +1012,15 @@ data_made:
     median_price:
       name: "Ortanca fiyat"
       text: "Borsaların fiyatları sıraya dizilir ve ortadaki alınır. Ortalamadan farklı olarak, tek bir borsa aykırı bir fiyat bildirdiğinde neredeyse hiç değişmez."
+    wholesale:
+      name: "Toptan fiyat"
+      text: "Manavların ve pazarcıların alışveriş ettiği İzmir toptancı halindeki fiyattır. Halin açık olduğu her gün için en düşük ve en yüksek fiyatın ortası, her ay için bu günlerin ortalaması alınır. Nakliyeyi ve tüccar payını içerir. Halin beşten az gün açık olduğu aylar boş bırakılır."
+    trade_value:
+      name: "İhracat değeri ve ithalat değeri"
+      text: "Bir aylık dış ticaretin dolar tutarının kilogram ağırlığına bölümüdür. Kullanılabilir borsa fiyatı olmayan ürünlerde gösterilir. Ambalajı ve farklı kaliteleri de içerdiğinden piyasa fiyatı değildir. Ticaretin çok az olduğu aylar boş bırakılır."
+    farm:
+      name: "Çiftçi fiyatı"
+      text: "Türkiye İstatistik Kurumu'nun (TÜİK) yayımladığı, çiftçinin eline geçen fiyattır. Geçmişi uzundur ama siteye yılda yaklaşık bir kez eklenir; bu yüzden son ayı her zaman yazılır."
   column:
     product: "Ürün"
     rows: "Toplanan satır"
@@ -936,6 +1035,21 @@ crop_data:
     prices:
       name: "Fiyatlar"
       note: "Aylık fiyat: Türkiye borsalarının ortancası"
+    prices_wholesale:
+      name: "Fiyatlar"
+      note: "İzmir toptancı halindeki aylık ortalama fiyat; tüccar payı dahildir"
+    prices_export_value:
+      name: "İhracat değeri"
+      note: "İhracat dolarının kilograma bölümü. Piyasa fiyatı değildir. TL ve EUR, USD'den çevrilir"
+    prices_import_value:
+      name: "İthalat değeri"
+      note: "İthalat dolarının kilograma bölümü. Piyasa fiyatı değildir. TL ve EUR, USD'den çevrilir"
+    prices_world:
+      name: "Fiyatlar"
+      note: "Aylık dünya fiyatı; Türkiye'de ödenen fiyat değildir. TL, ayın kuruyla çevrilir"
+    farm:
+      name: "Çiftçi fiyatı"
+      note: "TÜİK'in aylık çiftçi fiyatı; yılda yaklaşık bir kez eklenir"
     exchange:
       note: "{exchange} borsasındaki aylık fiyat"
     world:
@@ -944,21 +1058,39 @@ crop_data:
     premium:
       name: "Türkiye ve dünya"
       note: "Türkiye fiyatının dünya fiyatına oranı"
+    premium_value:
+      name: "Türkiye ve dünya"
+      note: "İhracat veya ithalat değerinin dünya fiyatına oranı"
     trade:
       name: "Dış ticaret"
       note: "Ülkelere göre aylık ithalat ve ihracat"
+    trade_totals:
+      name: "Dış ticaret"
+      note: "Bütün ülkeler birlikte, aylık ithalat ve ihracat"
+    trade_yearly:
+      name: "Ülkelere göre ticaret"
+      note: "En büyük ülkelerle yıllık ithalat ve ihracat"
     exports_top:
       name: "En büyük alıcılar"
       note: "En büyük ihracat pazarları, son 12 ay"
+    exports_top_year:
+      name: "En büyük alıcılar"
+      note: "En büyük ihracat pazarları, son tam yıl"
     imports_top:
       name: "En büyük satıcılar"
       note: "En büyük ithalat kaynakları, son 12 ay"
+    imports_top_year:
+      name: "En büyük satıcılar"
+      note: "En büyük ithalat kaynakları, son tam yıl"
     unit_values:
       name: "Birim değerler"
       note: "Dış ticaret değerinin ağırlığa bölümü. Piyasa fiyatı değildir"
     production:
       name: "Üretim"
       note: "Yıllara göre Türkiye üretimi ve sezon ortalama fiyatı"
+    production_value:
+      name: "Üretim"
+      note: "Yıllara göre Türkiye üretimi ve ihracat veya ithalat değerinin sezon ortalaması"
   column:
     month: "Ay"
     season: "Sezon"
@@ -998,6 +1130,22 @@ crop_data:
       name: "UN Comtrade"
       what: "Ülkelere göre aylık ithalat ve ihracat"
       terms: "Ücretsiz önizleme verisi; kaynak gösterilir"
+    comtrade_totals:
+      name: "UN Comtrade"
+      what: "Aylık ithalat ve ihracat, ülkelere göre yıllık rakamlar"
+      terms: "Ücretsiz önizleme verisi; kaynak gösterilir"
+    izmir:
+      name: "İzmir Büyükşehir Belediyesi açık verisi"
+      what: "İzmir toptancı halindeki günlük en düşük ve en yüksek fiyatlar"
+      terms: "Kaynak: İzmir Büyükşehir Belediyesi Açık Veri Portalı, CC BY 4.0. Aylık ortalamalar bize aittir"
+    farm:
+      name: "TÜİK çiftçi fiyatları"
+      what: "Çiftçinin eline geçen aylık fiyatlar; yılda yaklaşık bir kez eklenir"
+      terms: "Kamuya açık istatistikler; kaynak gösterilir"
+    worldbank:
+      name: "Dünya Bankası emtia fiyatları"
+      what: "Aylık dünya fiyatları"
+      terms: "Kaynak: World Bank, Commodity Price Data (The Pink Sheet), CC BY 4.0"
     fpma:
       name: "FAO gıda fiyat izleme (FPMA)"
       what: "Aylık dünya ve perakende fiyatları"

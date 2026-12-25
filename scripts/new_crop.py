@@ -3,7 +3,8 @@
 Usage:
     python scripts/new_crop.py black-fig    # writes site/black-fig/
 
-Reads the crop's folder in src/hazelnut/crops/: the exchanges in crop.yml, and two texts in each
+Reads the crop's folder in src/hazelnut/crops/: data.py (what its price is, and the files its
+explorer reads, so the folder comes first), and two texts in each
 language, <slug>.page.name (starts a title: "Wheat and flour") and <slug>.page.thing (inside a
 sentence: "wheat and flour"). Analyses only this crop has are written by hand. A page that is
 already there is never overwritten: the script stops before it writes anything.
@@ -15,7 +16,8 @@ from pathlib import Path
 
 from hazelnut.site import i18n
 from hazelnut.site.config import SITE_DIR, load_crops
-from hazelnut.site.crop_tables import exchange_slug
+from hazelnut.site.crops import crop_module
+from hazelnut.site.price_words import VALUE_FLOWS, price_kind
 
 # page: (title, Turkish title, description, Turkish description)
 PAGES = {
@@ -53,12 +55,47 @@ PAGES = {
         "{name}. What may come next for exports and the harvest?",
         "{name}. İhracatta ve hasatta sırada ne olabilir?"),
 }
+# What the four pages that talk about the price say when it is not an exchange price: (English, Turkish).
+OTHER_PRICES = {
+    "wholesale": {
+        "index": ("Turkish {thing} market: wholesale prices in İzmir, trade, production and what drives them, updated every week.",
+                  "Türkiye {thing} piyasası: İzmir'deki toptan fiyatlar, dış ticaret, üretim ve bunların arkasındaki etkenler; "
+                  "her hafta güncellenir."),
+        "dashboard": ("Turkish {thing}: the wholesale price in İzmir since 2005, trade partners and production.",
+                      "Türkiye {thing}: 2005'ten bu yana İzmir'deki toptan fiyat, ticaret ortakları ve üretim."),
+        "explorer": ("Monthly {thing} wholesale prices in İzmir, filtered in the browser and downloadable as Excel.",
+                     "İzmir'deki aylık toptan {thing} fiyatları; tarayıcıda filtreleyip Excel olarak indirebilirsiniz.")},
+    "world": {
+        "index": ("Turkish {thing} market: world prices, trade, production and what drives them, updated every week.",
+                  "Türkiye {thing} piyasası: dünya fiyatları, dış ticaret, üretim ve bunların arkasındaki etkenler; "
+                  "her hafta güncellenir."),
+        "dashboard": ("Turkish {thing}: the world price since 2005, trade partners and production.",
+                      "Türkiye {thing}: 2005'ten bu yana dünya fiyatı, ticaret ortakları ve üretim."),
+        "explorer": ("Monthly {thing} world prices, filtered in the browser and downloadable as Excel.",
+                     "Aylık {thing} dünya fiyatları; tarayıcıda filtreleyip Excel olarak indirebilirsiniz."),
+        "analyses/seasonality": (
+            "Does the {thing} price follow the harvest calendar? Average price by month of the season.",
+            "Dünya {thing} fiyatı hasat takvimini izliyor mu? Sezonun aylarına göre ortalama fiyat.")},
+    "value": {
+        "index": ("Turkish {thing} market: {value}, trade, production and what drives them, updated every week.",
+                  "Türkiye {thing} piyasası: {value}, dış ticaret, üretim ve bunların arkasındaki etkenler; "
+                  "her hafta güncellenir."),
+        "dashboard": ("Turkish {thing}: the {value} per kilogram since 2005, trade partners and production.",
+                      "Türkiye {thing}: 2005'ten bu yana kilogram başına {value}, ticaret ortakları ve üretim."),
+        "explorer": ("Monthly {thing} figures ({value} per kilogram), filtered in the browser and downloadable as Excel.",
+                     "Aylık {thing} rakamları (kilogram başına {value}); tarayıcıda filtreleyip Excel olarak indirebilirsiniz."),
+        "analyses/seasonality": (
+            "Does the {value} of Turkish {thing} follow the harvest calendar? Average by month of the season.",
+            "Türkiye {thing}: {value} hasat takvimini izliyor mu? Sezonun aylarına göre ortalama."),
+        "analyses/trade": (
+            "Who buys {thing} from Turkey, who sells it to Turkey, and what a kilogram is worth.",
+            "Türkiye'den {thing} alanlar, Türkiye'ye satanlar ve kilogram başına değer.")},
+}
 SHARED = {"index": "../_shared/overview.qmd", "analyses/index": "../../_shared/analyses-index.qmd"}
 EXPLORER = """{{{{< include ../_shared/explorer-setup.qmd >}}}}
 
 ```{{python}}
-link = f'<a href="../downloads.qmd">{{ph.escape(t("core.downloads_link"))}}</a>'
-ph.raw_html(f'<div class="lede explorer-lede"><p>{{t("core.explorer_lede", link=link)}}</p></div>')
+ph.raw_html(cp.explorer_lede_html(crop))
 ```
 
 ```{{ojs}}
@@ -72,18 +109,26 @@ attachments = new Map([
 """
 
 
-def _attachment(slug: str, exchange: str) -> str:
-    path = f"../data/{slug}/ex_{exchange_slug(exchange)}.csv"
+def explorer_files(slug: str) -> list[str]:
+    """The site data files behind the explorer's choices, in order."""
+    mod = crop_module(slug)
+    sheets = mod.workbook_sheets()
+    return [sheets[sheet][0] for sheet in mod.explorer_sheets().values()]
+
+
+def _attachment(slug: str, file: str) -> str:
+    path = f"../data/{slug}/{file}"
     return f'  ["{path}", FileAttachment("{path}")],'
 
 
-def page_text(page: str, slug: str, words: dict[str, dict[str, str]], exchanges: tuple[str, ...]) -> str:
+def page_text(page: str, slug: str, words: dict[str, dict[str, str]], files: list[str], kind: str) -> str:
     """One page: its titles and descriptions, then the shared page it includes."""
-    title, title_tr, description, description_tr = PAGES[page]
+    title, title_tr, *descriptions = PAGES[page]
+    description, description_tr = OTHER_PRICES.get("value" if kind in VALUE_FLOWS else kind, {}).get(page, descriptions)
     en, tr = words["en"], words["tr"]
     folder, _, name = page.rpartition("/")
     include = SHARED.get(page, f"{'../../' if folder else '../'}_shared/{name}.qmd")
-    extra = EXPLORER.format(files="\n".join(_attachment(slug, x) for x in exchanges)) if page == "explorer" else ""
+    extra = EXPLORER.format(files="\n".join(_attachment(slug, x) for x in files)) if page == "explorer" else ""
     return (f'---\ntitle: "{title.format(**en)}"\ntitle-tr: "{title_tr.format(**tr)}"\n'
             f'description: "{description.format(**en)}"\ndescription-tr: "{description_tr.format(**tr)}"\n---\n\n'
             f'```{{python}}\nSLUG = "{slug}"\n```\n\n{extra}{{{{< include {include} >}}}}\n')
@@ -100,13 +145,17 @@ def write_pages(slug: str, site: Path = SITE_DIR) -> list[Path]:
     if missing:
         raise ValueError(f"texts missing: {', '.join(missing)}")
     words = {lang: {word: texts[lang][key] for word, key in keys.items()} for lang in texts}
+    kind, files = price_kind(slug), explorer_files(slug)
+    if kind in VALUE_FLOWS:
+        for lang in texts:
+            words[lang]["value"] = texts[lang][f"core.price.{kind}.name"]
     paths = {page: site / slug / f"{page}.qmd" for page in PAGES}
     there = [path.as_posix() for path in paths.values() if path.exists()]
     if there:
         raise ValueError(f"already there, not overwritten: {', '.join(there)}")
     for page, path in paths.items():
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(page_text(page, slug, words, crops[slug].exchanges), encoding="utf-8", newline="\n")
+        path.write_text(page_text(page, slug, words, files, kind), encoding="utf-8", newline="\n")
     return list(paths.values())
 
 

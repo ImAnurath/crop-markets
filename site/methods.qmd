@@ -318,7 +318,7 @@ ph.raw_html(
     + made("made-pipeline", 12, "pipeline", data_made.pipeline_html())
     + made("made-rules", 5 if table else 12, "rules", data_made.rules_html())
     + (made("made-table", 7, "table", table) if table else "")
-    + f'</div><div class="glossary">{data_made.terms_html()}</div>'
+    + f'</div><div class="glossary">{data_made.terms_html(data_made.price_terms(crops))}</div>'
 )
 ```
 
@@ -341,7 +341,7 @@ ph.raw_html(f"""
   <h3 class="ptitle" id="stamp-heading">The as-of stamp</h3>
   <div class="sub">How fresh the numbers are, on every page.</div>
   <p class="muted"><span class="live"><i aria-hidden="true"></i>Data as of &lt;month&gt; · refreshed weekly</span></p>
-  <p class="muted">The month is the latest month of the crop's exchange price series.</p>
+  <p class="muted">The month is the latest month of the crop's price series.</p>
   <p class="muted">If a table is running on an older copy because its source failed, the stamp adds "(some sources from &lt;month&gt;)", naming the oldest such month, or "(some sources unavailable)" if a table has no earlier copy yet. The workbook's README sheet lists each stale table and its date.</p>
 </section>
 </div>
@@ -368,7 +368,7 @@ ph.raw_html(f"""
   <h3 class="ptitle" id="stamp-heading">Veri tarihi damgası</h3>
   <div class="sub">Her sayfada, sayıların ne kadar güncel olduğu.</div>
   <p class="muted"><span class="live"><i aria-hidden="true"></i>Veriler &lt;ay&gt; itibarıyla · haftalık güncellenir</span></p>
-  <p class="muted">Buradaki ay, ürünün borsa fiyat serisindeki son aydır.</p>
+  <p class="muted">Buradaki ay, ürünün fiyat serisindeki son aydır.</p>
   <p class="muted">Bir tablo, kaynağına ulaşılamadığı için daha eski bir kopyayla çalışıyorsa damgaya, bu durumdaki en eski ayı belirten "(bazı kaynaklar &lt;ay&gt; tarihli)" ifadesi eklenir; tablonun henüz önceki bir kopyası yoksa "(bazı kaynaklara ulaşılamadı)" eklenir. Çalışma kitabının açıklama sayfası, güncel olmayan her tabloyu ve tarihini listeler.</p>
 </section>
 </div>

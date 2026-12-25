@@ -3,13 +3,14 @@ from hazelnut.site import charts, i18n
 from hazelnut.site import core_pages as cp
 from hazelnut.site import page_helpers as ph
 from hazelnut.site.config import SITE_DIR, load_crops
-from hazelnut.site.i18n import t
+from hazelnut.site.price_words import price_kind, words
 
 crop = load_crops()[SLUG]
 data_dir = SITE_DIR / "data" / crop.slug
 manifest = ph.read_json_or_none(data_dir / "manifest.json")
 stamp = ph.as_of_stamp(manifest) if manifest is not None else None
-K = "core.seasonality"
+K, KIND = "core.seasonality", price_kind(SLUG)
+t = lambda key, **values: words(key, KIND, **values)
 
 prices = ph.read_csv_or_none(data_dir / "prices_monthly.csv", required=("month", "season", "usd_kg"))
 profile = None

@@ -13,7 +13,7 @@ SITE_DIR = REPO_ROOT / "site"
 SITE_URL = "https://imanurath.github.io/crop-markets/"
 
 _STR_KEYS = ("slug", "name", "country")
-GROUPS = ("nuts", "cereals", "oils")
+GROUPS = ("nuts", "cereals", "oils", "fruit", "vegetables", "pulses", "fibre", "spices")
 MAX_LAG_MONTHS = 3  # default for max_lag_months
 _LIST_KEYS = ("exchanges", "sections", "analyses", "range_currencies")
 
@@ -70,6 +70,8 @@ class CropConfig:
     order: int = 0  # place on the site
     photo: Photo | None = None
     outlook: OutlookWords | None = None
+    # Trade partners are kept by year, not by month (``fetch.trade.detail: totals``, the default).
+    yearly_partners: bool = False
 
     def may_be_unpriced(self, month: pd.Period) -> bool:
         return month.month in self.gap_months or (
@@ -123,6 +125,7 @@ def _crop(key: str, entry: dict) -> CropConfig:
         raise ValueError(f"crop '{key}' (crop.yml): 'group' must be one of {', '.join(GROUPS)}")
     if entry.get("season_start", 9) not in range(1, 13):
         raise ValueError(f"crop '{key}' (crop.yml): 'season_start' must be a month number")
+    trade = (entry.get("fetch") or {}).get("trade")
     return CropConfig(
         slug=entry["slug"],
         name=entry["name"],
@@ -137,4 +140,5 @@ def _crop(key: str, entry: dict) -> CropConfig:
         order=entry["order"],
         photo=_words(Photo, key, "photo", entry),
         outlook=_words(OutlookWords, key, "outlook", entry),
+        yearly_partners=trade is not None and trade.get("detail", "totals") == "totals",
     )

@@ -19,7 +19,8 @@
     press(all(root, "button[data-cur]"), "cur", function (c) { return c === cur; });
     page.rows.forEach(function (r) {
       var row = rowOf(root, r.slug), price = r.price[cur];
-      row.querySelector('[data-col="price"]').textContent = price === null ? words.na
+      var cell = row.querySelector('[data-col="price"]');
+      (cell.querySelector("[data-price]") || cell).textContent = price === null ? words.na
         : C.fill(words.price[cur], { value: C.formatPrice(price, cur, words.locale, words.na) });
       row.querySelector('[data-col="change"]').textContent = C.formatChange(r.change[cur], words.locale, words);
       row.querySelector(".spark .line").setAttribute("d", r.spark[cur].d);
