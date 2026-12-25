@@ -18417,14 +18417,14 @@ month,product,partner,net_kg,fob_usd
 2025-11,shelled,Spain,377010.0,4589838.0
 2025-11,shelled,State of Palestine,18000.0,204732.0
 2025-11,shelled,Sweden,18224.0,233648.0
-2025-11,shelled,Switzerland,507979.0,6762958.0
+2025-11,shelled,Switzerland,507979.0,6832213.0
 2025-11,shelled,Tunisia,24001.0,404401.0
 2025-11,shelled,USA,19074.0,190617.0
 2025-11,shelled,Ukraine,40093.0,614667.0
 2025-11,shelled,United Arab Emirates,56512.0,895191.0
 2025-11,shelled,United Kingdom,76155.0,1318167.0
 2025-11,shelled,Viet Nam,6.0,62.0
-2025-11,shelled,World,5960862.0,84787401.0
+2025-11,shelled,World,5960862.0,84856656.0
 2025-12,in_shell,China,1.0,1.0
 2025-12,in_shell,Cyprus,1610.0,16189.0
 2025-12,in_shell,Czechia,1.0,6.0
@@ -18499,3 +18499,534 @@ month,product,partner,net_kg,fob_usd
 2025-12,shelled,United Arab Emirates,66007.0,1062944.0
 2025-12,shelled,United Kingdom,99629.0,1662771.0
 2025-12,shelled,World,5679305.0,81790096.0
+2026-01,in_shell,Bahrain,35.0,60.0
+2026-01,in_shell,Belgium,6.0,14.0
+2026-01,in_shell,Germany,5.0,4.0
+2026-01,in_shell,Hungary,1.0,2.0
+2026-01,in_shell,Italy,2.0,5.0
+2026-01,in_shell,Lebanon,6000.0,48000.0
+2026-01,in_shell,Netherlands,8.0,50.0
+2026-01,in_shell,Qatar,1.0,10.0
+2026-01,in_shell,Saudi Arabia,47.0,128.0
+2026-01,in_shell,Switzerland,1.0,2.0
+2026-01,in_shell,USA,5.0,85.0
+2026-01,in_shell,United Arab Emirates,419.0,617.0
+2026-01,in_shell,World,6530.0,48977.0
+2026-01,shelled,Algeria,96000.0,1623360.0
+2026-01,shelled,Argentina,12000.0,116450.0
+2026-01,shelled,Australia,44700.0,640271.0
+2026-01,shelled,Austria,43567.0,438967.0
+2026-01,shelled,Bahamas,2.0,17.0
+2026-01,shelled,Bahrain,2.0,24.0
+2026-01,shelled,Belgium,112126.0,1877347.0
+2026-01,shelled,Brazil,165700.0,2295667.0
+2026-01,shelled,Bulgaria,16420.0,213140.0
+2026-01,shelled,Canada,27557.0,438150.0
+2026-01,shelled,"China, Hong Kong SAR",1200.0,20832.0
+2026-01,shelled,Colombia,1500.0,23100.0
+2026-01,shelled,Congo,7.0,61.0
+2026-01,shelled,Croatia,20580.0,313200.0
+2026-01,shelled,Egypt,291800.0,4149117.0
+2026-01,shelled,Finland,11000.0,176898.0
+2026-01,shelled,France,471864.0,7730360.0
+2026-01,shelled,Germany,1233897.0,19034489.0
+2026-01,shelled,Greece,41803.0,615486.0
+2026-01,shelled,Indonesia,5000.0,58250.0
+2026-01,shelled,Italy,813386.0,10279419.0
+2026-01,shelled,Japan,17250.0,301645.0
+2026-01,shelled,Jordan,22000.0,266627.0
+2026-01,shelled,Lebanon,25000.0,340400.0
+2026-01,shelled,Liberia,77.0,597.0
+2026-01,shelled,Malaysia,22674.0,249244.0
+2026-01,shelled,Malta,17.0,117.0
+2026-01,shelled,Mexico,24000.0,373200.0
+2026-01,shelled,Morocco,38401.0,498492.0
+2026-01,shelled,Netherlands,71348.0,955958.0
+2026-01,shelled,New Zealand,1500.0,25516.0
+2026-01,shelled,North Macedonia,2000.0,29351.0
+2026-01,shelled,Norway,17500.0,198480.0
+2026-01,shelled,"Other Asia, nes",10000.0,141000.0
+2026-01,shelled,Panama,11.0,76.0
+2026-01,shelled,Poland,41000.0,592918.0
+2026-01,shelled,Qatar,4297.0,64714.0
+2026-01,shelled,Russian Federation,160000.0,2107652.0
+2026-01,shelled,Saudi Arabia,15002.0,254256.0
+2026-01,shelled,Serbia,9800.0,134950.0
+2026-01,shelled,Singapore,23.0,173.0
+2026-01,shelled,Slovakia,1000.0,17119.0
+2026-01,shelled,Spain,229001.0,2502949.0
+2026-01,shelled,Sweden,31013.0,380408.0
+2026-01,shelled,Switzerland,537534.0,7221109.0
+2026-01,shelled,Syria,24000.0,152842.0
+2026-01,shelled,Tunisia,48000.0,684000.0
+2026-01,shelled,Turkmenistan,500.0,8700.0
+2026-01,shelled,USA,64004.0,865378.0
+2026-01,shelled,Ukraine,40000.0,530415.0
+2026-01,shelled,United Arab Emirates,57.0,150.0
+2026-01,shelled,United Kingdom,91255.0,1055695.0
+2026-01,shelled,World,4958375.0,69998736.0
+2026-02,in_shell,Bahrain,55.0,249.0
+2026-02,in_shell,Belgium,2.0,9.0
+2026-02,in_shell,Cyprus,2000.0,20583.0
+2026-02,in_shell,France,2.0,2.0
+2026-02,in_shell,Germany,11.0,7.0
+2026-02,in_shell,Hungary,3.0,2.0
+2026-02,in_shell,India,3.0,2.0
+2026-02,in_shell,Iran,10350.0,58941.0
+2026-02,in_shell,Lebanon,2.0,50.0
+2026-02,in_shell,Netherlands,7.0,18.0
+2026-02,in_shell,North Macedonia,1.0,12.0
+2026-02,in_shell,Qatar,3.0,8.0
+2026-02,in_shell,Saudi Arabia,398.0,857.0
+2026-02,in_shell,Sweden,2.0,14.0
+2026-02,in_shell,United Arab Emirates,737.0,685.0
+2026-02,in_shell,United Kingdom,2.0,37.0
+2026-02,in_shell,World,13578.0,81476.0
+2026-02,shelled,Algeria,96000.0,1624160.0
+2026-02,shelled,Australia,47433.0,624797.0
+2026-02,shelled,Austria,22002.0,184805.0
+2026-02,shelled,Belgium,112413.0,964241.0
+2026-02,shelled,Bosnia Herzegovina,3001.0,42695.0
+2026-02,shelled,Brazil,348000.0,5203063.0
+2026-02,shelled,Bulgaria,900.0,16602.0
+2026-02,shelled,Canada,35552.0,562902.0
+2026-02,shelled,China,120000.0,2190776.0
+2026-02,shelled,"China, Hong Kong SAR",1901.0,28645.0
+2026-02,shelled,Croatia,2940.0,37386.0
+2026-02,shelled,Denmark,1328.0,20481.0
+2026-02,shelled,Egypt,417691.0,5503074.0
+2026-02,shelled,France,364212.0,5260694.0
+2026-02,shelled,Germany,1851869.0,27772556.0
+2026-02,shelled,Greece,85350.0,1210503.0
+2026-02,shelled,Hungary,2.0,2.0
+2026-02,shelled,India,2.0,4.0
+2026-02,shelled,Indonesia,11000.0,156624.0
+2026-02,shelled,Italy,1562037.0,19485936.0
+2026-02,shelled,Japan,20751.0,328895.0
+2026-02,shelled,Jordan,30814.0,392479.0
+2026-02,shelled,Lebanon,12400.0,183568.0
+2026-02,shelled,Liberia,38.0,303.0
+2026-02,shelled,Lithuania,19000.0,280112.0
+2026-02,shelled,Malaysia,9075.0,139358.0
+2026-02,shelled,Malta,6803.0,88006.0
+2026-02,shelled,Marshall Isds,11.0,95.0
+2026-02,shelled,Morocco,19200.0,248856.0
+2026-02,shelled,Netherlands,106152.0,1464668.0
+2026-02,shelled,North Macedonia,24000.0,326407.0
+2026-02,shelled,Norway,20200.0,311528.0
+2026-02,shelled,Panama,37.0,317.0
+2026-02,shelled,Poland,213000.0,3628100.0
+2026-02,shelled,Portugal,9000.0,90400.0
+2026-02,shelled,Rep. of Korea,5.0,11.0
+2026-02,shelled,Romania,7000.0,93712.0
+2026-02,shelled,Russian Federation,170018.0,2504220.0
+2026-02,shelled,Saudi Arabia,4.0,19.0
+2026-02,shelled,Serbia,34520.0,387143.0
+2026-02,shelled,Singapore,4.0,27.0
+2026-02,shelled,South Africa,21216.0,264905.0
+2026-02,shelled,Spain,260209.0,2662139.0
+2026-02,shelled,Sweden,14400.0,196236.0
+2026-02,shelled,Switzerland,458445.0,5927436.0
+2026-02,shelled,Thailand,14100.0,223458.0
+2026-02,shelled,Tunisia,1.0,2.0
+2026-02,shelled,Turkmenistan,1530.0,5211.0
+2026-02,shelled,USA,33149.0,403402.0
+2026-02,shelled,Ukraine,80000.0,1033930.0
+2026-02,shelled,United Arab Emirates,11.0,4.0
+2026-02,shelled,United Kingdom,22306.0,378696.0
+2026-02,shelled,World,6691032.0,92453589.0
+2026-03,in_shell,Canada,2.0,38.0
+2026-03,in_shell,Cyprus,2050.0,22405.0
+2026-03,in_shell,Germany,25.0,18.0
+2026-03,in_shell,Hungary,1.0,2.0
+2026-03,in_shell,Italy,1.0,2.0
+2026-03,in_shell,Montenegro,20.0,194.0
+2026-03,in_shell,Netherlands,6.0,15.0
+2026-03,in_shell,North Macedonia,1.0,47.0
+2026-03,in_shell,Qatar,36.0,50.0
+2026-03,in_shell,Saudi Arabia,8.0,190.0
+2026-03,in_shell,Switzerland,43.0,47.0
+2026-03,in_shell,USA,10.0,113.0
+2026-03,in_shell,United Arab Emirates,21.0,50.0
+2026-03,in_shell,United Kingdom,3.0,22.0
+2026-03,in_shell,World,2227.0,23193.0
+2026-03,shelled,Argentina,32000.0,297550.0
+2026-03,shelled,Australia,54625.0,671281.0
+2026-03,shelled,Austria,52500.0,560418.0
+2026-03,shelled,Barbados,2.0,17.0
+2026-03,shelled,Belgium,82200.0,921639.0
+2026-03,shelled,Bosnia Herzegovina,21060.0,273729.0
+2026-03,shelled,Brazil,917200.0,15444882.0
+2026-03,shelled,Bulgaria,62152.0,649639.0
+2026-03,shelled,Canada,55500.0,759748.0
+2026-03,shelled,China,384002.0,6937246.0
+2026-03,shelled,"China, Hong Kong SAR",2.0,21.0
+2026-03,shelled,Colombia,1.0,1.0
+2026-03,shelled,Croatia,25271.0,340307.0
+2026-03,shelled,Cyprus,2594.0,36126.0
+2026-03,shelled,Czechia,3000.0,29100.0
+2026-03,shelled,Denmark,12000.0,195400.0
+2026-03,shelled,Egypt,323900.0,4050890.0
+2026-03,shelled,France,971890.0,16311834.0
+2026-03,shelled,Germany,1830033.0,27844185.0
+2026-03,shelled,Greece,64190.0,879697.0
+2026-03,shelled,Indonesia,2000.0,21880.0
+2026-03,shelled,Italy,3814038.0,63868085.0
+2026-03,shelled,Japan,27578.0,421276.0
+2026-03,shelled,Jordan,22001.0,236171.0
+2026-03,shelled,Lebanon,18500.0,234000.0
+2026-03,shelled,Liberia,20.0,173.0
+2026-03,shelled,Malta,227.0,1921.0
+2026-03,shelled,Mexico,2000.0,26440.0
+2026-03,shelled,Montenegro,25.0,209.0
+2026-03,shelled,Netherlands,142681.0,1811502.0
+2026-03,shelled,North Macedonia,501.0,8076.0
+2026-03,shelled,Norway,33000.0,401358.0
+2026-03,shelled,Pakistan,9.0,7.0
+2026-03,shelled,Panama,17.0,144.0
+2026-03,shelled,Poland,428000.0,7462315.0
+2026-03,shelled,Rep. of Korea,1000.0,13500.0
+2026-03,shelled,Romania,540.0,7261.0
+2026-03,shelled,Russian Federation,200006.0,3162477.0
+2026-03,shelled,Saudi Arabia,15000.0,225600.0
+2026-03,shelled,Serbia,41044.0,559454.0
+2026-03,shelled,Sierra Leone,7.0,57.0
+2026-03,shelled,Singapore,1.0,1.0
+2026-03,shelled,Slovenia,3000.0,37338.0
+2026-03,shelled,Spain,194403.0,1950719.0
+2026-03,shelled,Sweden,14336.0,198653.0
+2026-03,shelled,Switzerland,499825.0,6125870.0
+2026-03,shelled,Syria,26350.0,254620.0
+2026-03,shelled,Tunisia,24000.0,334800.0
+2026-03,shelled,Turkmenistan,2000.0,9083.0
+2026-03,shelled,USA,23190.0,334273.0
+2026-03,shelled,Ukraine,40000.0,486000.0
+2026-03,shelled,United Kingdom,136004.0,2002486.0
+2026-03,shelled,World,10605425.0,166399459.0
+2026-04,in_shell,Canada,2.0,26.0
+2026-04,in_shell,Cyprus,6.0,17.0
+2026-04,in_shell,Germany,30.0,24.0
+2026-04,in_shell,Greece,1.0,2.0
+2026-04,in_shell,Hungary,1.0,1.0
+2026-04,in_shell,India,2.0,1.0
+2026-04,in_shell,Italy,2.0,2.0
+2026-04,in_shell,Jordan,5000.0,35857.0
+2026-04,in_shell,Netherlands,5.0,17.0
+2026-04,in_shell,Qatar,11.0,20.0
+2026-04,in_shell,Spain,3.0,3.0
+2026-04,in_shell,Switzerland,1.0,4.0
+2026-04,in_shell,USA,3.0,27.0
+2026-04,in_shell,United Arab Emirates,156.0,705.0
+2026-04,in_shell,United Kingdom,1.0,11.0
+2026-04,in_shell,World,5224.0,36717.0
+2026-04,shelled,Algeria,1.0,1.0
+2026-04,shelled,Argentina,25500.0,218413.0
+2026-04,shelled,Australia,225170.0,3478604.0
+2026-04,shelled,Austria,47001.0,558967.0
+2026-04,shelled,Belgium,137201.0,1324753.0
+2026-04,shelled,Bosnia Herzegovina,15000.0,165930.0
+2026-04,shelled,Brazil,791200.0,12086723.0
+2026-04,shelled,Bulgaria,64104.0,612105.0
+2026-04,shelled,Canada,34769.0,471583.0
+2026-04,shelled,China,144000.0,2546752.0
+2026-04,shelled,"China, Hong Kong SAR",4.0,34.0
+2026-04,shelled,Colombia,2000.0,24500.0
+2026-04,shelled,Croatia,27083.0,333477.0
+2026-04,shelled,Cyprus,187.0,1593.0
+2026-04,shelled,Czechia,700.0,7402.0
+2026-04,shelled,Denmark,44435.0,615416.0
+2026-04,shelled,Egypt,100000.0,1058924.0
+2026-04,shelled,Estonia,5.0,2.0
+2026-04,shelled,France,918413.0,15250124.0
+2026-04,shelled,Germany,2931100.0,46105929.0
+2026-04,shelled,Greece,120600.0,1431779.0
+2026-04,shelled,Indonesia,1020.0,13873.0
+2026-04,shelled,Ireland,10000.0,115073.0
+2026-04,shelled,Italy,4976072.0,84299091.0
+2026-04,shelled,Japan,33036.0,500183.0
+2026-04,shelled,Jordan,140192.0,1581432.0
+2026-04,shelled,Lebanon,25040.0,306805.0
+2026-04,shelled,Liberia,40.0,329.0
+2026-04,shelled,Malaysia,22375.0,288030.0
+2026-04,shelled,Malta,17.0,140.0
+2026-04,shelled,Marshall Isds,26.0,222.0
+2026-04,shelled,Mongolia,1900.0,31160.0
+2026-04,shelled,Netherlands,92208.0,1078485.0
+2026-04,shelled,New Zealand,3000.0,45600.0
+2026-04,shelled,North Macedonia,12600.0,137945.0
+2026-04,shelled,Norway,60005.0,707275.0
+2026-04,shelled,Panama,25.0,218.0
+2026-04,shelled,Peru,10000.0,127545.0
+2026-04,shelled,Poland,887018.0,14405798.0
+2026-04,shelled,Portugal,15000.0,174329.0
+2026-04,shelled,Romania,3000.0,33750.0
+2026-04,shelled,Russian Federation,196001.0,2949571.0
+2026-04,shelled,Saudi Arabia,177.0,1482.0
+2026-04,shelled,Serbia,45500.0,311737.0
+2026-04,shelled,Singapore,1.0,3.0
+2026-04,shelled,Spain,393888.0,3795959.0
+2026-04,shelled,Sweden,21492.0,264787.0
+2026-04,shelled,Switzerland,305012.0,3953148.0
+2026-04,shelled,Syria,14000.0,158771.0
+2026-04,shelled,Tunisia,14000.0,54000.0
+2026-04,shelled,USA,13610.0,108866.0
+2026-04,shelled,United Arab Emirates,10019.0,104544.0
+2026-04,shelled,United Kingdom,91843.0,1054749.0
+2026-04,shelled,World,13026590.0,202897911.0
+2026-05,in_shell,Australia,2.0,13.0
+2026-05,in_shell,Bahrain,9.0,10.0
+2026-05,in_shell,Germany,27.0,19.0
+2026-05,in_shell,India,15.0,5.0
+2026-05,in_shell,Kuwait,3.0,50.0
+2026-05,in_shell,Lebanon,1000.0,6250.0
+2026-05,in_shell,Netherlands,1.0,1.0
+2026-05,in_shell,Oman,1.0,40.0
+2026-05,in_shell,Qatar,25.0,80.0
+2026-05,in_shell,Spain,5.0,5.0
+2026-05,in_shell,United Arab Emirates,26.0,135.0
+2026-05,in_shell,World,1114.0,6608.0
+2026-05,shelled,Argentina,14000.0,116455.0
+2026-05,shelled,Aruba,12.0,103.0
+2026-05,shelled,Australia,84200.0,1218647.0
+2026-05,shelled,Austria,25924.0,314644.0
+2026-05,shelled,Azerbaijan,3.0,10.0
+2026-05,shelled,Belgium,46803.0,322074.0
+2026-05,shelled,Bosnia Herzegovina,1000.0,11245.0
+2026-05,shelled,Brazil,351700.0,5056519.0
+2026-05,shelled,Bulgaria,5002.0,53622.0
+2026-05,shelled,Canada,14001.0,135851.0
+2026-05,shelled,China,696001.0,12222220.0
+2026-05,shelled,Colombia,7700.0,62755.0
+2026-05,shelled,Croatia,30583.0,323295.0
+2026-05,shelled,France,754485.0,12733922.0
+2026-05,shelled,Germany,2470408.0,37638045.0
+2026-05,shelled,Greece,79800.0,929010.0
+2026-05,shelled,Hungary,34000.0,428467.0
+2026-05,shelled,Indonesia,1000.0,13476.0
+2026-05,shelled,Italy,1322484.0,16712725.0
+2026-05,shelled,Japan,14500.0,214160.0
+2026-05,shelled,Jordan,30001.0,334016.0
+2026-05,shelled,Lebanon,28500.0,307880.0
+2026-05,shelled,Liberia,5.0,41.0
+2026-05,shelled,Malaysia,18175.0,188324.0
+2026-05,shelled,Malta,3000.0,31577.0
+2026-05,shelled,Marshall Isds,12.0,103.0
+2026-05,shelled,Mexico,2000.0,20640.0
+2026-05,shelled,Morocco,14000.0,159000.0
+2026-05,shelled,Netherlands,64135.0,734953.0
+2026-05,shelled,New Zealand,7000.0,94850.0
+2026-05,shelled,Panama,10.0,89.0
+2026-05,shelled,Poland,425001.0,7426587.0
+2026-05,shelled,Russian Federation,120003.0,2240606.0
+2026-05,shelled,Saudi Arabia,8000.0,83207.0
+2026-05,shelled,Serbia,70520.0,678243.0
+2026-05,shelled,Spain,351511.0,3008324.0
+2026-05,shelled,Sweden,28106.0,307774.0
+2026-05,shelled,Switzerland,501379.0,6450571.0
+2026-05,shelled,Syria,6970.0,67372.0
+2026-05,shelled,Tunisia,50000.0,515002.0
+2026-05,shelled,USA,50516.0,459977.0
+2026-05,shelled,United Arab Emirates,13500.0,143275.0
+2026-05,shelled,United Kingdom,107050.0,1087612.0
+2026-05,shelled,World,7853000.0,112847268.0
+2026-06,in_shell,Germany,33.0,19.0
+2026-06,in_shell,India,2.0,2.0
+2026-06,in_shell,Italy,2.0,6.0
+2026-06,in_shell,Netherlands,1007.0,2720.0
+2026-06,in_shell,Norway,29016.0,177761.0
+2026-06,in_shell,Saudi Arabia,48.0,105.0
+2026-06,in_shell,Slovakia,1.0,1.0
+2026-06,in_shell,Thailand,2.0,5.0
+2026-06,in_shell,USA,34.0,202.0
+2026-06,in_shell,United Arab Emirates,21.0,264.0
+2026-06,in_shell,United Kingdom,1.0,11.0
+2026-06,in_shell,World,30167.0,181096.0
+2026-06,shelled,Algeria,40000.0,394760.0
+2026-06,shelled,Argentina,47000.0,381493.0
+2026-06,shelled,Australia,308550.0,4750510.0
+2026-06,shelled,Austria,70080.0,754540.0
+2026-06,shelled,Belarus,1.0,6.0
+2026-06,shelled,Belgium,27131.0,347164.0
+2026-06,shelled,Bosnia Herzegovina,20000.0,203988.0
+2026-06,shelled,Brazil,393275.0,5830174.0
+2026-06,shelled,Bulgaria,11402.0,106172.0
+2026-06,shelled,Canada,39200.0,459757.0
+2026-06,shelled,China,408000.0,7625344.0
+2026-06,shelled,"China, Hong Kong SAR",1600.0,19760.0
+2026-06,shelled,Colombia,10000.0,101555.0
+2026-06,shelled,Costa Rica,2000.0,21000.0
+2026-06,shelled,Croatia,41161.0,413402.0
+2026-06,shelled,Cyprus,196.0,2554.0
+2026-06,shelled,Denmark,16259.0,271353.0
+2026-06,shelled,Egypt,84000.0,708705.0
+2026-06,shelled,France,1209287.0,21882404.0
+2026-06,shelled,Germany,1271207.0,13981141.0
+2026-06,shelled,Greece,47507.0,478107.0
+2026-06,shelled,Hungary,1.0,2.0
+2026-06,shelled,Indonesia,13001.0,126080.0
+2026-06,shelled,Ireland,10000.0,105473.0
+2026-06,shelled,Italy,1328049.0,18097673.0
+2026-06,shelled,Japan,17500.0,195500.0
+2026-06,shelled,Jordan,53825.0,544466.0
+2026-06,shelled,Kazakhstan,5.0,5.0
+2026-06,shelled,Lebanon,2040.0,22440.0
+2026-06,shelled,Liberia,21.0,185.0
+2026-06,shelled,Malaysia,1750.0,18397.0
+2026-06,shelled,Malta,3658.0,34442.0
+2026-06,shelled,Marshall Isds,12.0,101.0
+2026-06,shelled,Mexico,16000.0,170400.0
+2026-06,shelled,Netherlands,129650.0,1240335.0
+2026-06,shelled,New Zealand,4000.0,44503.0
+2026-06,shelled,North Macedonia,6400.0,57929.0
+2026-06,shelled,Norway,16000.0,173140.0
+2026-06,shelled,"Other Asia, nes",1000.0,13010.0
+2026-06,shelled,Panama,58.0,506.0
+2026-06,shelled,Poland,771002.0,14213572.0
+2026-06,shelled,Portugal,9750.0,87407.0
+2026-06,shelled,Qatar,4000.0,39042.0
+2026-06,shelled,Romania,4500.0,41893.0
+2026-06,shelled,Russian Federation,160023.0,2935927.0
+2026-06,shelled,Saudi Arabia,15008.0,211884.0
+2026-06,shelled,Serbia,5400.0,52630.0
+2026-06,shelled,Singapore,4.0,33.0
+2026-06,shelled,Somalia,1000.0,12480.0
+2026-06,shelled,South Africa,10000.0,105875.0
+2026-06,shelled,Spain,466502.0,3840044.0
+2026-06,shelled,Sri Lanka,1.0,1.0
+2026-06,shelled,Sweden,35881.0,379268.0
+2026-06,shelled,Switzerland,521961.0,6189683.0
+2026-06,shelled,Syria,4500.0,45000.0
+2026-06,shelled,Thailand,1000.0,13625.0
+2026-06,shelled,Tunisia,10000.0,40000.0
+2026-06,shelled,USA,77795.0,838985.0
+2026-06,shelled,Ukraine,20000.0,238000.0
+2026-06,shelled,United Arab Emirates,45003.0,578573.0
+2026-06,shelled,United Kingdom,145500.0,1509060.0
+2026-06,shelled,Uruguay,4000.0,38550.0
+2026-06,shelled,World,7963656.0,110990008.0
+2026-07,in_shell,Austria,2.0,19.0
+2026-07,in_shell,Bulgaria,7.0,5.0
+2026-07,in_shell,China,2.0,3.0
+2026-07,in_shell,Cyprus,500.0,958.0
+2026-07,in_shell,Germany,29.0,25.0
+2026-07,in_shell,India,4.0,4.0
+2026-07,in_shell,Italy,105.0,437.0
+2026-07,in_shell,Netherlands,21.0,14.0
+2026-07,in_shell,Saudi Arabia,55.0,25.0
+2026-07,in_shell,Tunisia,3000.0,6388.0
+2026-07,in_shell,USA,612.0,2484.0
+2026-07,in_shell,World,4337.0,10362.0
+2026-07,shelled,Argentina,24000.0,199725.0
+2026-07,shelled,Australia,397375.0,5995918.0
+2026-07,shelled,Austria,54522.0,489801.0
+2026-07,shelled,Azerbaijan,2.0,1.0
+2026-07,shelled,Belgium,25739.0,365065.0
+2026-07,shelled,Bosnia Herzegovina,4500.0,42116.0
+2026-07,shelled,Brazil,341500.0,4132548.0
+2026-07,shelled,Bulgaria,10100.0,76380.0
+2026-07,shelled,Canada,48000.0,482701.0
+2026-07,shelled,China,672000.0,11448350.0
+2026-07,shelled,Czechia,16000.0,131461.0
+2026-07,shelled,Dem. Rep. of the Congo,69.0,823.0
+2026-07,shelled,Denmark,26011.0,222169.0
+2026-07,shelled,Egypt,124012.0,954377.0
+2026-07,shelled,France,156212.0,1650446.0
+2026-07,shelled,Germany,1586006.0,15762734.0
+2026-07,shelled,Greece,35101.0,345248.0
+2026-07,shelled,Hungary,1.0,1.0
+2026-07,shelled,India,2.0,1.0
+2026-07,shelled,Indonesia,15000.0,150100.0
+2026-07,shelled,Iran,30000.0,180672.0
+2026-07,shelled,Italy,639514.0,5928877.0
+2026-07,shelled,Japan,36700.0,384508.0
+2026-07,shelled,Jordan,40270.0,359502.0
+2026-07,shelled,Kazakhstan,1.0,2.0
+2026-07,shelled,Lebanon,20300.0,209041.0
+2026-07,shelled,Liberia,19.0,155.0
+2026-07,shelled,Libya,52500.0,545000.0
+2026-07,shelled,Lithuania,19000.0,165960.0
+2026-07,shelled,Malaysia,5000.0,54864.0
+2026-07,shelled,Malta,23.0,188.0
+2026-07,shelled,Marshall Isds,29.0,227.0
+2026-07,shelled,Morocco,14400.0,122856.0
+2026-07,shelled,Netherlands,131615.0,1207792.0
+2026-07,shelled,New Zealand,2000.0,22600.0
+2026-07,shelled,North Macedonia,4800.0,41364.0
+2026-07,shelled,Norway,19000.0,196080.0
+2026-07,shelled,Oman,500.0,3425.0
+2026-07,shelled,Panama,79.0,651.0
+2026-07,shelled,Poland,163761.0,2415761.0
+2026-07,shelled,Qatar,750.0,8226.0
+2026-07,shelled,Russian Federation,198319.0,2977252.0
+2026-07,shelled,Serbia,1630.0,12833.0
+2026-07,shelled,Spain,169500.0,1363505.0
+2026-07,shelled,Sweden,52395.0,601179.0
+2026-07,shelled,Switzerland,614152.0,6412164.0
+2026-07,shelled,Syria,25000.0,254683.0
+2026-07,shelled,Trinidad and Tobago,9000.0,157770.0
+2026-07,shelled,Tunisia,90000.0,629880.0
+2026-07,shelled,USA,6.0,30.0
+2026-07,shelled,Ukraine,80001.0,677701.0
+2026-07,shelled,United Arab Emirates,30502.0,276011.0
+2026-07,shelled,United Kingdom,125200.0,1160721.0
+2026-07,shelled,Venezuela,2.0,3.0
+2026-07,shelled,World,6112120.0,68821448.0
+2026-08,in_shell,Cyprus,6443.0,9085.0
+2026-08,in_shell,Germany,30.0,29.0
+2026-08,in_shell,Hungary,1.0,1.0
+2026-08,in_shell,India,1.0,1.0
+2026-08,in_shell,Italy,2.0,1.0
+2026-08,in_shell,Morocco,1.0,1.0
+2026-08,in_shell,Netherlands,8.0,5.0
+2026-08,in_shell,Saudi Arabia,2.0,12.0
+2026-08,in_shell,USA,10.0,65.0
+2026-08,in_shell,United Kingdom,4.0,39.0
+2026-08,in_shell,World,6502.0,9239.0
+2026-08,shelled,Argentina,13500.0,90990.0
+2026-08,shelled,Australia,149750.0,2087545.0
+2026-08,shelled,Austria,46940.0,537419.0
+2026-08,shelled,Belgium,47502.0,346678.0
+2026-08,shelled,Bosnia Herzegovina,1800.0,15419.0
+2026-08,shelled,Brazil,116003.0,859629.0
+2026-08,shelled,Bulgaria,69920.0,588749.0
+2026-08,shelled,Canada,9294.0,83831.0
+2026-08,shelled,Croatia,20582.0,186903.0
+2026-08,shelled,Cyprus,1000.0,9402.0
+2026-08,shelled,Czechia,5000.0,47700.0
+2026-08,shelled,Denmark,15002.0,229411.0
+2026-08,shelled,Djibouti,111.0,940.0
+2026-08,shelled,France,72359.0,779377.0
+2026-08,shelled,Germany,734434.0,6518920.0
+2026-08,shelled,Greece,16000.0,148115.0
+2026-08,shelled,India,3.0,6.0
+2026-08,shelled,Indonesia,3501.0,30993.0
+2026-08,shelled,Italy,487776.0,4695701.0
+2026-08,shelled,Japan,8250.0,80190.0
+2026-08,shelled,Jordan,27000.0,270880.0
+2026-08,shelled,Liberia,3.0,70.0
+2026-08,shelled,Libya,5003.0,48891.0
+2026-08,shelled,Malaysia,12000.0,98977.0
+2026-08,shelled,Malta,3.0,76.0
+2026-08,shelled,Morocco,1.0,2.0
+2026-08,shelled,Netherlands,72107.0,717490.0
+2026-08,shelled,New Zealand,2000.0,19600.0
+2026-08,shelled,North Macedonia,3400.0,31066.0
+2026-08,shelled,Norway,22000.0,301400.0
+2026-08,shelled,"Other Asia, nes",2525.0,21740.0
+2026-08,shelled,Panama,9.0,86.0
+2026-08,shelled,Poland,29000.0,251900.0
+2026-08,shelled,Russian Federation,140070.0,2678804.0
+2026-08,shelled,Saudi Arabia,7500.0,80311.0
+2026-08,shelled,Serbia,42260.0,381302.0
+2026-08,shelled,South Africa,7440.0,68532.0
+2026-08,shelled,Spain,80500.0,568486.0
+2026-08,shelled,Sweden,51750.0,504108.0
+2026-08,shelled,Switzerland,441852.0,4957189.0
+2026-08,shelled,Tunisia,50000.0,478000.0
+2026-08,shelled,USA,17.0,105.0
+2026-08,shelled,Ukraine,80000.0,671200.0
+2026-08,shelled,United Arab Emirates,55003.0,493052.0
+2026-08,shelled,United Kingdom,83504.0,702367.0
+2026-08,shelled,United Rep. of Tanzania,116.0,980.0
+2026-08,shelled,Venezuela,12000.0,125990.0
+2026-08,shelled,World,3045790.0,30810522.0

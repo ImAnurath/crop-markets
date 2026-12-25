@@ -1,6 +1,6 @@
 {
   "crop": "hazelnut",
-  "built_at": "2026-12-21T12:56:09.047028+00:00",
+  "built_at": "2026-12-25T15:15:06.989203+00:00",
   "as_of": "2026-11",
   "outputs": {
     "prices_monthly": {
@@ -11,6 +11,21 @@
     "ordu_monthly": {
       "as_of": "2026-11",
       "rows": 310,
+      "stale": false
+    },
+    "exports_monthly": {
+      "as_of": "2026-08",
+      "rows": 19031,
+      "stale": false
+    },
+    "exports_top": {
+      "as_of": "2026-08",
+      "rows": 11,
+      "stale": false
+    },
+    "export_unit_value": {
+      "as_of": "2026-08",
+      "rows": 636,
       "stale": false
     },
     "crop_by_year": {
@@ -32,21 +47,6 @@
       "as_of": "2026-11",
       "rows": 1,
       "stale": false
-    },
-    "exports_monthly": {
-      "as_of": "2025-12",
-      "rows": 18500,
-      "stale": true
-    },
-    "exports_top": {
-      "as_of": "2025-12",
-      "rows": 11,
-      "stale": true
-    },
-    "export_unit_value": {
-      "as_of": "2025-12",
-      "rows": 620,
-      "stale": true
     }
   }
 }
