@@ -15,7 +15,8 @@ NAMES = pd.DataFrame({"partner": range(20), "name": ["World"] + [f"P{i}" for i i
 
 
 def trade(month, usd=1.0):
-    return pd.DataFrame({"date": month, "flow": "X", "hs_code": "110100", "partner": range(5), "usd": usd})
+    return pd.DataFrame({"date": month, "flow": "X", "hs_code": "110100", "partner": range(5), "net_kg": usd,
+                         "usd": [4 * usd, usd, usd, usd, usd]})
 
 
 @pytest.fixture
@@ -28,6 +29,9 @@ def script(monkeypatch, tmp_path):
     monkeypatch.setattr(mod.store, "upsert", lambda *a, **k: upsert(*a, root=tmp_path, **k))
     monkeypatch.setattr(mod.store, "read", lambda *a: read(*a, root=tmp_path))
     monkeypatch.setattr(mod.comtrade, "fetch_partners", lambda session: NAMES)
+    (tmp_path / "comtrade").mkdir()
+    pd.DataFrame({"crop": "wheat", "flow": "X", "hs_code": "110100", "partner": range(1, 5)}).to_csv(
+        tmp_path / "comtrade" / "kept_partners.csv", index=False)
     return mod
 
 

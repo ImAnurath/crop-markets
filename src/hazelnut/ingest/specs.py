@@ -12,14 +12,16 @@ class CropSpec:
     weather: dict[str, tuple[float, float]]       # place -> (latitude, longitude)
     flows: str = "M,X"                            # imports and exports
     trade_start: str = "2005-01"
+    detail: str = "totals"                        # stored months: "countries", or only the world's "totals"
 
 
 SPECS = {
     # Hazelnut's other sources are fetched by scripts/fetch_raw.py.
     "hazelnut": CropSpec(slug="hazelnut", tobb={}, comtrade=("080221", "080222"), fpma={}, weather={},
-                         flows="X", trade_start="2000-01"),
+                         flows="X", trade_start="2000-01", detail="countries"),
     "wheat": CropSpec(
         slug="wheat",
+        detail="countries",
         # Every milling grade. Feed and off-spec wheat (824, 825, 831) are left out.
         tobb={"bread": (1, (*range(808, 824), 835, 836, 837)), "durum": (1, (807,))},
         comtrade=("1001", "1101"),
@@ -30,6 +32,7 @@ SPECS = {
     ),
     "olive-oil": CropSpec(
         slug="olive-oil",
+        detail="countries",
         tobb={"extra_virgin": (6, (603,)), "crude": (6, (501,)), "edible": (6, (502,))},
         comtrade=("1509",),
         fpma={},
@@ -37,6 +40,7 @@ SPECS = {
     ),
     "sunflower": CropSpec(
         slug="sunflower",
+        detail="countries",
         tobb={"oilseed": (4, (602,))},
         comtrade=("1206", "151211", "151219"),
         fpma={"eu_seed": "35c70575-f1e9-4859-adec-31c39548447f",

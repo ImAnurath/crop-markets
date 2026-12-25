@@ -18,7 +18,7 @@ from hazelnut.ingest import prices as px
 from hazelnut.ingest import comtrade, store, world
 from hazelnut.site import sheets
 from hazelnut.site.config import CropConfig
-from hazelnut.site.labels import partner_label
+from hazelnut.site.labels import OTHER_PARTNER, partner_label
 from hazelnut.site.seasons import label_of_start, season_labels, season_start
 
 FIRST_MONTH = "2005-01"  # the new lira
@@ -36,8 +36,6 @@ INPUT_FILES = {
 }
 STORE_SOURCES = ("tobb", "comtrade", "world")
 CORE_OUTPUTS = ("prices_monthly", "stats")
-WORLD_CODE = 0  # Comtrade's partner code for the world total
-COVERED = 0.99  # share of the value the weighed countries must cover to stand for the world
 PRICE_COLUMNS = ("usd_kg", "try_kg", "eur_kg")
 
 
@@ -122,29 +120,24 @@ def premium_monthly(tables: Tables, spec: TableSpec, start: int) -> pd.DataFrame
     return out.assign(ratio=out["local_usd"] / out["world_usd"]).reset_index(drop=True)
 
 
-def _with_world_weights(c: pd.DataFrame) -> pd.DataFrame:
-    """The trade rows with unreported weights empty (Comtrade writes 0 beside a value). A missing
-    world weight is the sum of the countries' when those with a weight cover the value."""
-    c = c.assign(net_kg=c["net_kg"].mask((c["net_kg"] == 0) & (c["usd"] > 0)))
-    keys = ["date", "flow", "hs_code"]
-    weighed = c[(c["partner"] != WORLD_CODE) & c["net_kg"].notna()].groupby(keys)[["net_kg", "usd"]].sum()
-    lost = c.index[(c["partner"] == WORLD_CODE) & c["net_kg"].isna()]
-    known = weighed.reindex(pd.MultiIndex.from_frame(c.loc[lost, keys]))
-    enough = known["usd"].to_numpy() >= COVERED * c.loc[lost, "usd"].to_numpy()
-    c.loc[lost, "net_kg"] = known["net_kg"].where(enough).to_numpy()
-    return c
-
-
 def trade_monthly(tables: Tables, products: dict[str, str]) -> pd.DataFrame:
-    """Trade by flow, product and partner. A total with an unknown part stays unknown."""
-    c = _with_world_weights(tables["comtrade"])
-    names = dict(tables["partners"].itertuples(index=False))
+    """Trade by flow, product and partner. A total with an unknown part stays unknown, so the grouped
+    small countries give two "Other" rows: one with a weight, one without."""
+    c = comtrade.with_world_weights(tables["comtrade"])
+    names = dict(tables["partners"].itertuples(index=False)) | comtrade.OTHER_NAMES
     df = pd.DataFrame({
         "month": c["date"], "flow": c["flow"].map(FLOWS), "product": c["hs_code"].map(products),
         "partner": [names.get(p, str(p)) for p in c["partner"]], "usd": c["usd"],
-        "net_kg": c["net_kg"]})
-    keys = ["month", "flow", "product", "partner"]
-    return df.groupby(keys)[["net_kg", "usd"]].sum(skipna=False).reset_index()
+        "net_kg": c["net_kg"], "unweighed": c["partner"] == comtrade.OTHER_UNWEIGHED})
+    keys = ["month", "flow", "product", "partner", "unweighed"]
+    return df.groupby(keys)[["net_kg", "usd"]].sum(skipna=False).reset_index().drop(columns="unweighed")
+
+
+def with_other(by_partner: pd.DataFrame, top: int) -> pd.DataFrame:
+    """The first ``top`` countries, then one row "Other" for the rest and the already grouped ones."""
+    named = by_partner.drop(index=OTHER_PARTNER, errors="ignore")
+    rest = by_partner.drop(index=named.index[:top])
+    return pd.concat([named.iloc[:top], rest.sum().to_frame(OTHER_PARTNER).T]) if len(rest) else named
 
 
 def top_partners(trade: pd.DataFrame, flow: str, product: str, months: int = 12, top: int = 10) -> pd.DataFrame:
@@ -153,9 +146,7 @@ def top_partners(trade: pd.DataFrame, flow: str, product: str, months: int = 12,
     recent = sorted(c["month"].unique())[-months:]
     by_partner = (c[c["month"].isin(recent)].groupby("partner")[["net_kg", "usd"]].sum()
                   .sort_values("net_kg", ascending=False))
-    head, rest = by_partner.iloc[:top], by_partner.iloc[top:]
-    if len(rest):
-        head = pd.concat([head, rest.sum().to_frame("Other").T])
+    head = with_other(by_partner, top)
     return head.assign(share=head["net_kg"] / head["net_kg"].sum()).rename_axis("partner").reset_index()
 
 

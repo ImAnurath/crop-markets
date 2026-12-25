@@ -154,7 +154,7 @@ def missing_countries(data_dir=None) -> list[str]:
     for path in sorted([*folder.glob("*/exports_monthly.csv"), *folder.glob("*/trade_monthly.csv")]):
         with path.open(encoding="utf-8", newline="") as f:
             names.update(row["partner"] for row in csv.DictReader(f))
-    names.discard("World")  # the total, never shown as a country
+    names -= {"World", "Other"}  # the total and the grouped small countries
     return sorted(n for n in names if n and not has(f"country.{country_key(n)}"))
 
 

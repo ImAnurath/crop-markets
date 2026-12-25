@@ -10,6 +10,7 @@ import argparse
 import datetime as dt
 import sys
 
+import pandas as pd
 import requests
 
 from hazelnut.ingest import comtrade, store, tobb, world
@@ -45,13 +46,20 @@ def fetch_tobb(crop: CropSpec, since: dt.date | None) -> None:
 
 
 def fetch_comtrade(crop: CropSpec, since: dt.date | None) -> None:
-    """Saved after every month, so an interrupted first load resumes where it stopped."""
+    """Saved after every month, so an interrupted first load resumes where it stopped.
+    Only the kept countries are stored; a reply whose countries do not add up is left out."""
+    if crop.detail == "totals":
+        return  # see fetch_trade_totals
     start = since.strftime("%Y-%m") if since else crop.trade_start
     stored = store.read("comtrade", crop.slug)
     total = store.UpsertResult()
     try:
         for month in comtrade.months_to_fetch(stored, start, dt.date.today()):
             fresh = comtrade.fetch_month(crop.comtrade, crop.flows, month, SESSION)
+            whole = comtrade.complete(fresh)
+            if len(whole) < len(fresh):
+                print(f"warning: comtrade/{crop.slug}: {month}: a product's countries do not add up to the world, left out")
+            fresh = comtrade.trim(whole, comtrade.kept_partners(crop.slug, store.STORE))
             got = store.upsert("comtrade", crop.slug, fresh, comtrade.KEYS, by=["flow", "hs_code"],
                                asked=(month, month))
             total.added += got.added
@@ -61,6 +69,55 @@ def fetch_comtrade(crop: CropSpec, since: dt.date | None) -> None:
         report("comtrade", crop.slug, total)
     if not comtrade.save_partners(comtrade.fetch_partners(SESSION), store.STORE / "comtrade" / "partners.csv"):
         print("warning: comtrade: the partner list came back incomplete, kept the stored one")
+
+
+def fetch_trade_totals(crops: list[CropSpec], since: dt.date | None) -> list[str]:
+    """The world's months of every "totals" crop, all codes in one request a month, and each
+    crop's years by country not stored yet. Returns what failed, as "comtrade/<crop>"."""
+    todo = {crop.slug: comtrade.months_to_fetch(store.read("comtrade", crop.slug),
+                                                since.strftime("%Y-%m") if since else crop.trade_start, dt.date.today())
+            for crop in crops}
+    results = {crop.slug: store.UpsertResult() for crop in crops}
+    failed: dict[str, None] = {}
+
+    def attempt(crop: CropSpec, step) -> None:
+        try:
+            step()
+        except Exception as exc:  # the other crops go on
+            print(f"comtrade/{crop.slug}: FAILED: {type(exc).__name__}: {exc}")
+            failed[f"comtrade/{crop.slug}"] = None
+
+    def save_month(crop: CropSpec, month: str, reply: pd.DataFrame) -> None:
+        own = reply[reply["hs_code"].isin(crop.comtrade) & reply["flow"].isin(crop.flows.split(","))]
+        got = store.upsert("comtrade", crop.slug, comtrade.fill_world_weights(own, SESSION), comtrade.KEYS,
+                           by=["flow", "hs_code"], asked=(month, month))
+        for name in ("added", "replaced", "kept"):
+            getattr(results[crop.slug], name).extend(getattr(got, name))
+
+    def save_years(crop: CropSpec) -> None:
+        have = set(store.read("trade_yearly", crop.slug).get("date", []))
+        first = since.year if since else int(crop.trade_start[:4])
+        for year in map(str, range(first, dt.date.today().year)):
+            if since or year not in have:
+                store.upsert("trade_yearly", crop.slug, comtrade.fetch_yearly(crop.comtrade, crop.flows, year, SESSION),
+                             comtrade.KEYS, by=["flow", "hs_code"], asked=(year, year))
+
+    for month in sorted(set().union(*todo.values())):
+        due = [crop for crop in crops if month in todo[crop.slug]]
+        codes = tuple(sorted({code for crop in due for code in crop.comtrade}))
+        try:
+            reply = comtrade.fetch_totals(codes, month, SESSION)
+        except Exception as exc:  # the UN refuses or is down: asking for more months would not help
+            print(f"comtrade totals: FAILED at {month}: {type(exc).__name__}: {exc}")
+            failed |= {f"comtrade/{crop.slug}": None for crop in due}
+            break
+        for crop in due:
+            attempt(crop, lambda: save_month(crop, month, reply))
+    for crop in crops:
+        report("comtrade", crop.slug, results[crop.slug])
+        if f"comtrade/{crop.slug}" not in failed:
+            attempt(crop, lambda: save_years(crop))
+    return list(failed)
 
 
 def fetch_world(crop: CropSpec, since: dt.date | None) -> None:
@@ -103,6 +160,9 @@ def main(argv: list[str] | None = None) -> int:
             except Exception as exc:  # one broken source must not block the others
                 print(f"{source}/{slug}: FAILED: {type(exc).__name__}: {exc}")
                 failed.append(f"{source}/{slug}")
+        totals = [SPECS[slug] for slug in ([args.crop] if args.crop else SPECS) if SPECS[slug].detail == "totals"]
+        if source == "comtrade" and totals:
+            failed += fetch_trade_totals(totals, args.since)
     if failed:
         print("failed sources:", ", ".join(failed))
     return 1 if failed else 0
