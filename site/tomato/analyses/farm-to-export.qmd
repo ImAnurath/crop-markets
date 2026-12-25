@@ -1,0 +1,53 @@
+---
+title: "Tomato and paste: from farm to market to export"
+title-tr: "Domates ve salça: tarladan hale, halden ihracata"
+description: "How much of the tomato's market price does the farmer get? Farm price, wholesale price and export value side by side."
+description-tr: "Domatesin hal fiyatının ne kadarı çiftçinin eline geçiyor? Çiftçi fiyatı, toptan fiyat ve ihracat değeri yan yana."
+---
+
+```{python}
+from hazelnut.crops.tomato import analyses as own
+from hazelnut.site import analyses as an
+from hazelnut.site import charts
+from hazelnut.site import core_pages as cp
+from hazelnut.site.i18n import t
+from hazelnut.site.price_words import farm_name
+
+page = an.open_page("tomato", "farm-to-export")
+w = page.words
+prices = page.table("prices_monthly", "month", "try_kg", "usd_kg", "usd_try")
+farm = page.table("farm_monthly", "month", "try_kg", "usd_kg")
+chain = page.table("price_chain", "month", "export_usd")
+shares = page.table("farm_shares", "year", "of_market", "of_export")
+page.head(None if shares is None else own.farm_to_export_found(shares))
+```
+
+::: {.dash}
+
+::: {#panel-shares .panel .span-12}
+```{python}
+fig = None
+if shares is not None:
+    names = {c: w(c) for c in ("of_market", "of_export")}
+    fig = charts.share_lines(shares.set_index("year").rename(columns=names), highlight=names["of_market"], spread_labels=True)
+    fig.update_xaxes(range=[shares["year"].min(), shares["year"].max()])  # else the labels squeeze the lines on a phone
+cp.panel(w("share_title"), w("share_sub"), fig)
+```
+:::
+
+::: {#panel-prices .panel .span-12}
+```{python}
+ready = prices is not None and farm is not None and chain is not None
+cp.panel(w("price_title"), "", None if not ready else charts.price_lines(
+    prices, ("usd", "try"), chain.assign(usd_kg=chain["export_usd"], eur_kg=None), t("core.price.export_value.local_name"),
+    name=t("core.price.wholesale.local_name"), farm=farm, farm_name=farm_name("tomato")), w("price_foot"))
+```
+:::
+
+:::
+
+```{python}
+page.limits()
+```
+
+{{< include ../../_shared/back.qmd >}}

@@ -1,0 +1,44 @@
+---
+title: "Tomato and paste: the Russian ban"
+title-tr: "Domates ve salça: Rusya yasağı"
+description: "Where did Turkey's fresh tomatoes go when Russia closed its door in 2016?"
+description-tr: "Rusya 2016'da kapıyı kapatınca Türkiye'nin taze domatesleri nereye gitti?"
+---
+
+```{python}
+from hazelnut.crops.tomato import analyses as own
+from hazelnut.site import analyses as an
+from hazelnut.site import charts
+from hazelnut.site import core_pages as cp
+from hazelnut.site import outlook_pages as op
+from hazelnut.site import page_helpers as ph
+
+page = an.open_page("tomato", "russian-ban")
+w = page.words
+yearly = page.table("russia_yearly", "year", "russia_t", "others_t", "total_t", "usd")
+page.head(None if yearly is None else own.russian_ban_found(yearly))
+```
+
+::: {.dash}
+
+::: {#panel-buyers .panel .span-12}
+```{python}
+cp.panel(w("yearly_title"), w("yearly_sub"), None if yearly is None else charts.yearly_lines(
+    yearly, {"russia_t": w("russia"), "others_t": w("others")}))
+```
+:::
+
+::: {#panel-effect .panel .span-12}
+```{python}
+op.effect_panel("tomato", "export", "tomato_fresh")
+```
+:::
+
+:::
+
+```{python}
+ph.raw_html(an.events_html(page.events))
+page.limits()
+```
+
+{{< include ../../_shared/back.qmd >}}

@@ -1,0 +1,12 @@
+---
+title: "Tomato and paste overview"
+title-tr: "Domates ve salça: genel bakış"
+description: "Turkish tomato market: wholesale prices in İzmir, trade, production and what drives them, updated every week."
+description-tr: "Türkiye domates piyasası: İzmir'deki toptan fiyatlar, dış ticaret, üretim ve bunların arkasındaki etkenler; her hafta güncellenir."
+---
+
+```{python}
+SLUG = "tomato"
+```
+
+{{< include ../_shared/overview.qmd >}}

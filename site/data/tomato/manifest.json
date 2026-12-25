@@ -1,0 +1,102 @@
+{
+  "crop": "tomato",
+  "built_at": "2026-12-25T23:19:44.964601+00:00",
+  "as_of": "2026-11",
+  "outputs": {
+    "prices_monthly": {
+      "as_of": "2026-11",
+      "rows": 263,
+      "stale": false
+    },
+    "trade_monthly": {
+      "as_of": "2026-08",
+      "rows": 913,
+      "stale": false
+    },
+    "trade_yearly": {
+      "as_of": "2025",
+      "rows": 885,
+      "stale": false
+    },
+    "exports_top": {
+      "as_of": "2025",
+      "rows": 11,
+      "stale": false
+    },
+    "imports_top": {
+      "as_of": "2025",
+      "rows": 11,
+      "stale": false
+    },
+    "unit_values": {
+      "as_of": "2026-08",
+      "rows": 913,
+      "stale": false
+    },
+    "production_by_year": {
+      "as_of": "2026",
+      "rows": 66,
+      "stale": false
+    },
+    "farm_monthly": {
+      "as_of": "2025-12",
+      "rows": 216,
+      "stale": false
+    },
+    "price_chain": {
+      "as_of": "2026-11",
+      "rows": 263,
+      "stale": false
+    },
+    "farm_shares": {
+      "as_of": "2025",
+      "rows": 15,
+      "stale": false
+    },
+    "russia_yearly": {
+      "as_of": "2025",
+      "rows": 21,
+      "stale": false
+    },
+    "price_moves": {
+      "as_of": "2026-11",
+      "rows": 262,
+      "stale": false
+    },
+    "export_normal": {
+      "as_of": "2026-08",
+      "rows": 176,
+      "stale": false
+    },
+    "export_outlook": {
+      "as_of": "2026-08",
+      "rows": 12,
+      "stale": false
+    },
+    "export_test": {
+      "as_of": null,
+      "rows": 12,
+      "stale": false
+    },
+    "harvest_estimate": {
+      "as_of": "2026",
+      "rows": 50,
+      "stale": false
+    },
+    "event_effects": {
+      "as_of": null,
+      "rows": 1,
+      "stale": false
+    },
+    "event_paths": {
+      "as_of": "2016-12",
+      "rows": 12,
+      "stale": false
+    },
+    "stats": {
+      "as_of": "2026-11",
+      "rows": 1,
+      "stale": false
+    }
+  }
+}

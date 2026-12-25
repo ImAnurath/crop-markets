@@ -1,0 +1,24 @@
+slug: tomato
+name: Tomato + paste
+order: 6
+country: Turkey
+group: vegetables
+season_start: 7  # field and paste harvest; January would label a calendar year "2024/25"
+exchanges: []
+sections: [overview, dashboard, analyses, explorer]
+analyses: [seasonality, trade, farm-to-export, russian-ban, unusual-months, outlook]
+range_currencies: []
+local_currency: {label: TL, column: try_kg}
+photo:
+  author: Vikiçizer
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0/
+  page: https://commons.wikimedia.org/wiki/File:Domates_salk%C4%B1m.JPG
+  change: photo_cropped
+outlook: {export: tomato_paste, clue: clue_past}
+fetch:
+  trade: {codes: ["070200", "200290"]}
+  # Field tomatoes (DOMATES TARLA) are left out of the wholesale price; the pages say so.
+  izmir: {tomato: [DOMATES SALKIM, DOMATES SALKIM (IYI TARIM), DOMATES SERA, DOMATES (DIGER)]}
+  farm: {tomato: "Domates (Sofralık)", tomato_paste: "Domates (Salçalık)"}
+  faostat: [Tomatoes]
