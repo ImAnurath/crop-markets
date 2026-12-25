@@ -1,0 +1,43 @@
+---
+title: "Sunflower: Turkey vs Europe"
+title-tr: "Ayçiçeği: Türkiye ve Avrupa"
+description: "Does the Turkish seed price follow Europe's?"
+description-tr: "Türkiye'de tohum fiyatı Avrupa'yı izliyor mu?"
+---
+
+```{python}
+from hazelnut.site import analyses as an
+from hazelnut.site import charts
+from hazelnut.site import core_pages as cp
+from hazelnut.site import page_helpers as ph
+from hazelnut.site.i18n import t
+
+page = an.open_page("sunflower", "europe")
+w = page.words
+premium = page.table("premium_monthly", "month", "local_usd", "world_usd", "ratio")
+prices = page.table("prices_monthly", "month", "try_kg", "usd_kg", "eur_kg", "usd_try")
+page.head(None if premium is None else an.europe_found(premium))
+```
+
+::: {.dash}
+
+::: {#panel-prices .panel .span-12}
+```{python}
+cp.panel(w("price_title"), w("price_sub"), None if prices is None else charts.price_lines(
+    prices, ("usd", "eur", "try"), page.world("eu_seed"), t("crop_data.series.eu_seed")))
+```
+:::
+
+::: {#panel-ratio .panel .span-12}
+```{python}
+cp.panel(w("ratio_title"), w("ratio_sub"), None if premium is None else charts.premium_line(premium))
+```
+:::
+
+:::
+
+```{python}
+page.limits()
+```
+
+{{< include ../../_shared/back.qmd >}}

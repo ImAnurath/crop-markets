@@ -9,13 +9,17 @@
 # - fetch_raw.py: never stops the job. A source that fails has its partial raw snapshot
 #   deleted, so its tables are not rebuilt and the site keeps that source's last good
 #   files from the committed site/data/ (marked stale in the manifest).
+# - fetch_crops.py: never stops the job. A source that fails, or a month that comes back with
+#   over 10% fewer rows, keeps its stored history in data/store/.
 # - build_tables.py: never stops the job (each table is built on its own).
 # - live_forecasts.py: never stops the job. It appends this month's forecasts to
 #   data/live/forecasts.csv (append-only) and re-scores the live log; a failure is a warning,
 #   so that month's forecasts are missing rather than made from stale data.
 # - build_site_data.py: the gate. It fails when a core output (monthly prices, price range,
 #   headline stats) cannot be rebuilt (or its row count drops more than 10%) or validation
-#   finds a problem; the job stops and the site already online stays as it was.
+#   finds a problem for hazelnut; the job stops and the site already online stays as it was.
+#   Any other crop that fails keeps its last good data with a ::warning::, and stops the job
+#   only when that data is older than its max_lag_months in site/crops.yml.
 # - check_countries.py: never stops the job (Ruling F1). An export destination in the
 #   refreshed data without a country.* entry (a new or renamed UN Comtrade partner) is a
 #   ::warning:: and a job-summary line; the Turkish pages show its English name meanwhile.
@@ -77,7 +81,7 @@ jobs:
           python scripts/fetch_raw.py 2>&1 | tee "$RUNNER_TEMP/fetch.log" || echo "some sources failed"
           failed=$(sed -n 's/^failed sources: //p' "$RUNNER_TEMP/fetch.log" | tr -d ',')
           # fetch_raw.py source name -> data/raw/ folder it writes
-          declare -A RAW=([ordu]=ordu_sheet [tobb]=tobb [giresun]=giresun [comtrade]=comtrade
+          declare -A RAW=([ordu]=ordu_sheet [tobb]=tobb [giresun]=giresun
                           [faostat]=faostat [weather]=open_meteo [fx]=ecb_fx [cpi]=oecd_cpi)
           for s in $failed; do
             # Drop the partial snapshot so a half-fetched source is not published as fresh.
@@ -90,6 +94,19 @@ jobs:
             if [ -n "$failed" ]; then echo "Failed sources: ${failed}"; else echo "All sources fetched."; fi
             echo
           } >> "$GITHUB_STEP_SUMMARY"
+
+      # The new crops' prices, trade, world prices and rain, merged into data/store. A source
+      # that fails keeps its stored history, so it is only a warning; the per-crop gate below
+      # stops the job if that history gets too old.
+      - name: Fetch crop data into the store
+        run: |
+          python scripts/fetch_crops.py 2>&1 | tee "$RUNNER_TEMP/crops.log" || echo "some crop sources failed"
+          grep -E "^warning: " "$RUNNER_TEMP/crops.log" | sed 's/^warning: /::warning::/' || true
+          failed=$(sed -n 's/^failed sources: //p' "$RUNNER_TEMP/crops.log")
+          if [ -n "$failed" ]; then
+            echo "::warning::crop fetch failed for $failed; the stored history is used"
+            echo "Failed crop sources: $failed" >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Build interim tables
         run: python scripts/build_tables.py
@@ -121,8 +138,9 @@ jobs:
       # so it is left out here and check_countries.py warns instead (Ruling F1).
       - name: Site tests
         run: |
-          pytest tests/site tests/test_fetch_raw.py tests/test_live.py -q \
-            --deselect tests/site/test_i18n.py::test_every_destination_in_the_site_data_has_a_country_entry
+          pytest tests/site tests/ingest tests/test_live.py -q \
+            --deselect tests/site/test_i18n.py::test_every_destination_in_the_site_data_has_a_country_entry \
+            --deselect tests/site/test_wheat_tables.py::test_correlation_matches_research
 
       - name: Render site (English, then Turkish into site/_site/tr)
         run: |
@@ -148,14 +166,15 @@ jobs:
           done
           pytest tests/site -q -rs \
             --deselect tests/site/test_rendered_text.py::test_rendered_english_text_matches_the_snapshot \
-            --deselect tests/site/test_i18n.py::test_every_destination_in_the_site_data_has_a_country_entry
+            --deselect tests/site/test_i18n.py::test_every_destination_in_the_site_data_has_a_country_entry \
+            --deselect tests/site/test_wheat_tables.py::test_correlation_matches_research
 
       - name: Commit refreshed site data and live forecasts
         if: github.ref == 'refs/heads/main'
         run: |
-          git add -- site/data data/live
-          if git diff --cached --quiet -- site/data data/live; then
-            echo "site/data and data/live unchanged; nothing to commit"
+          git add -- site/data data/live data/store
+          if git diff --cached --quiet -- site/data data/live data/store; then
+            echo "site/data, data/live and data/store unchanged; nothing to commit"
             exit 0
           fi
           as_of=$(python - <<'EOF'

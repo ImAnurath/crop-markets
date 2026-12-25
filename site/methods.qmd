@@ -9,11 +9,12 @@ description-tr: "Bu sitedeki sayıların nasıl üretildiği: tahmin terimlerini
 from hazelnut.site import i18n
 from hazelnut.site import page_helpers as ph
 from hazelnut.site import validate
-from hazelnut.site.config import SITE_DIR, load_crops
+from hazelnut.site.config import SITE_DIR, live_crops
 from hazelnut.site.crops import crop_module
+from hazelnut.site import data_made
 from hazelnut.site.i18n import t
 
-crops = load_crops()
+crops = live_crops()
 first_month = ph.month_label(str(validate.FIRST_CONTIGUOUS))
 max_lag = validate.MAX_LAG_MONTHS
 holdout_text = ph.holdout_glossary_sentence(
@@ -300,6 +301,25 @@ if blocks:
         f'<h2>{ph.escape(t("methods_page.facts_h2"), quote=False)}</h2></div></div>'
         f'<div class="dash">{"".join(blocks)}</div>'
     )
+```
+
+```{python}
+# "How the data is made": the crops fed from the store (words in site/i18n, data_made).
+def made(id_, span, title, body):
+    return (f'<section class="panel span-{span}" aria-labelledby="{id_}"><h3 class="ptitle" id="{id_}">'
+            f'{ph.escape(t(f"data_made.{title}_title"), quote=False)}</h3>'
+            f'<div class="sub">{ph.escape(t(f"data_made.{title}_sub"), quote=False)}</div>{body}</section>')
+
+table = data_made.quality_table_html(crops, SITE_DIR / "data")
+ph.raw_html(
+    f'<div class="sect analysis-sect" id="data-made"><div><span class="eyebrow">{ph.escape(t("data_made.eyebrow"))}</span>'
+    f'<h2>{ph.escape(t("data_made.h2"), quote=False)}</h2></div></div>'
+    '<div class="dash">'
+    + made("made-pipeline", 12, "pipeline", data_made.pipeline_html())
+    + made("made-rules", 5 if table else 12, "rules", data_made.rules_html())
+    + (made("made-table", 7, "table", table) if table else "")
+    + f'</div><div class="glossary">{data_made.terms_html()}</div>'
+)
 ```
 
 ::: {.content-visible when-profile="en"}

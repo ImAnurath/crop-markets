@@ -1,9 +1,54 @@
+# season_start: first month of the marketing season.
+# gap_months: calendar months that may have no price (off-season).
+# gaps_before: earlier than this month, any month may have no price.
+# max_lag_months: the last price may be this old before the weekly build fails (default 3).
 hazelnut:
   slug: hazelnut
   name: Hazelnut
   country: Turkey
+  group: nuts
+  season_start: 9
   exchanges: [Giresun, Ordu]
   sections: [overview, dashboard, analyses, explorer]
   analyses: [seasonality, exports, crop-and-frost, exchanges, forecasting]
   range_currencies: [usd]
+  local_currency: {label: TL, column: try_kg}
+
+wheat:
+  slug: wheat
+  name: Wheat + flour
+  country: Turkey
+  group: cereals
+  season_start: 6
+  exchanges: [Edirne, Bandırma, Uzunköprü, Sungurlu, Eskişehir]
+  sections: [overview, dashboard, analyses, explorer]
+  analyses: [seasonality, trade, price-gap, grain-to-flour, rain]
+  range_currencies: []
+  local_currency: {label: TL, column: try_kg}
+
+olive-oil:
+  slug: olive-oil
+  name: Olive oil
+  country: Turkey
+  group: oils
+  season_start: 11
+  gaps_before: "2014-07"
+  exchanges: [Edremit, Aydın]
+  sections: [overview, dashboard, analyses, explorer]
+  analyses: [seasonality, trade, spain, two-year-cycle, export-limits]
+  range_currencies: []
+  local_currency: {label: TL, column: try_kg}
+
+sunflower:
+  slug: sunflower
+  name: Sunflower
+  country: Turkey
+  group: oils
+  season_start: 9
+  gap_months: [4, 5, 6, 7]
+  max_lag_months: 5  # its off-season is four months long
+  exchanges: [Uzunköprü, Edirne, Bandırma]
+  sections: [overview, dashboard, analyses, explorer]
+  analyses: [seasonality, trade, europe, oil-in-oil-out, war-shock]
+  range_currencies: []
   local_currency: {label: TL, column: try_kg}

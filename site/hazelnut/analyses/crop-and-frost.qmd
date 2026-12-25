@@ -45,6 +45,7 @@ if frost is not None and crop_by_year is not None:
         frost_crop = frost_crop[frost_crop["year"] != latest_frost]
     if frost_crop.empty:
         frost_crop = None
+ph.raw_html(ph.crop_nav_html(crop, "analyses", depth=2))
 ```
 
 ```{python}

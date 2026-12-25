@@ -52,7 +52,8 @@ def test_every_key_lands_in_a_known_group(review):
 def test_key_groups_follow_the_prefix(review):
     assert review.key_group("hazelnut.analyses.forecasting.h1") == "forecasting"
     assert review.key_group("hazelnut.analyses.crop_and_frost.found") == "crop-and-frost"
-    assert review.key_group("home.crop_price") == "home"
+    assert review.key_group("catalogue.price.usd") == "home"
+    assert review.key_group("compare.h1") == "compare"
     assert review.key_group("explorer.ui.about.title") == "explorer"
     assert review.key_group("country.cyprus") == "countries"
     assert review.key_group("hazelnut.column.usd_try") == "workbook"

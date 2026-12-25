@@ -27,6 +27,7 @@ stamp = ""
 if manifest is not None:
     stamp = (f'<span class="live"><i aria-hidden="true"></i>'
              f'{ph.escape(ph.as_of_stamp(manifest))}</span>')
+ph.raw_html(ph.crop_nav_html(crop, "analyses", depth=2))
 ph.raw_html(
     '<div class="dash-head"><div>'
     f'<span class="eyebrow">{ph.escape(t("analyses.index_eyebrow", crop=i18n.crop_name(crop)))}</span>'

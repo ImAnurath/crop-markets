@@ -1,0 +1,12 @@
+---
+title: "Sunflower seasonality"
+title-tr: "Ayçiçeği: mevsimsellik"
+description: "Does the Turkish sunflower seed and oil price follow the harvest calendar? Average price by month of the season."
+description-tr: "Türkiye ayçiçeği tohumu ve yağı fiyatı hasat takvimini izliyor mu? Sezonun aylarına göre ortalama fiyat."
+---
+
+```{python}
+SLUG = "sunflower"
+```
+
+{{< include ../../_shared/seasonality.qmd >}}

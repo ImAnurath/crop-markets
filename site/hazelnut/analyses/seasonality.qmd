@@ -23,6 +23,7 @@ prices = ph.read_csv_or_none(data_dir / "prices_monthly.csv",
 profile = ph.seasonal_profile(prices, "usd_kg") if prices is not None else None
 if profile is not None and profile.empty:
     profile = None
+ph.raw_html(ph.crop_nav_html(crop, "analyses", depth=2))
 ```
 
 ```{python}

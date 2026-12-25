@@ -1,0 +1,25 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Wheat and flour seasonality
+Does the Turkish wheat and flour price follow the harvest calendar? Average price by month of the season.
+[aria-label] Wheat + flour
+Wheat + flourOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Wheat + flour
+Excel
+Crops / Wheat + flour / Analyses / Seasonality
+Does the price follow the harvest calendar?
+Data as of November 2026 · refreshed weekly
+What we found
+Over 21 complete seasons, August was the cheapest month on average (−4.1% from the season's mean) and February the dearest (+3.5%).
+Average price by month of the season
+Across 21 complete seasons, the average month sits between −4.1% (August) and +3.5% (February) from its season's mean; the middle half of seasons spans 8 points in a typical month.
+In US dollars, as a change from each season's mean. The thin lines cover the middle half of the seasons: where they are long, the month is hard to predict.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

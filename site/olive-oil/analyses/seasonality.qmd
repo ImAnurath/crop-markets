@@ -1,0 +1,12 @@
+---
+title: "Olive oil seasonality"
+title-tr: "Zeytinyağı: mevsimsellik"
+description: "Does the Turkish olive oil price follow the harvest calendar? Average price by month of the season."
+description-tr: "Türkiye zeytinyağı fiyatı hasat takvimini izliyor mu? Sezonun aylarına göre ortalama fiyat."
+---
+
+```{python}
+SLUG = "olive-oil"
+```
+
+{{< include ../../_shared/seasonality.qmd >}}

@@ -1,0 +1,22 @@
+```{python}
+from hazelnut.site import core_pages as cp
+from hazelnut.site import i18n
+from hazelnut.site import page_helpers as ph
+from hazelnut.site.config import SITE_DIR, load_crops
+from hazelnut.site.i18n import t
+
+crop = load_crops()[SLUG]
+manifest = ph.read_json_or_none(SITE_DIR / "data" / crop.slug / "manifest.json")
+
+# Every crop's own analyses take their words from "<crop>.analyses.<slug>"; seasonality and
+# trade are the same page everywhere ("core.<slug>").
+def entry(slug):
+    own = f"{crop.slug}.analyses.{slug.replace('-', '_')}"
+    key = own if i18n.has(f"{own}.title") else f"core.{slug}"
+    return (t(f"{key}.title"), t(f"{key}.summary"))
+
+ph.raw_html(ph.crop_nav_html(crop, "analyses", depth=2))
+ph.raw_html(cp.page_head_html(t("analyses.index_eyebrow", crop=i18n.crop_name(crop)), t("analyses.h1"), manifest)
+            + f'<p class="lede">{ph.escape(t("analyses.lede"), quote=False)}</p>')
+ph.raw_html(ph.analyses_list_html(crop.analyses, {slug: entry(slug) for slug in crop.analyses}))
+```

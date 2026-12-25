@@ -1,0 +1,89 @@
+```{python}
+from hazelnut.site import charts, i18n
+from hazelnut.site import core_pages as cp
+from hazelnut.site import page_helpers as ph
+from hazelnut.site.config import SITE_DIR, load_crops
+from hazelnut.site.crops import crop_module
+from hazelnut.site.i18n import t
+
+crop = load_crops()[SLUG]
+spec = crop_module(crop.slug).SPEC
+data_dir = SITE_DIR / "data" / crop.slug
+manifest = ph.read_json_or_none(data_dir / "manifest.json")
+prices = ph.read_csv_or_none(data_dir / "prices_monthly.csv",
+                             required=("month", "season", "try_kg", "usd_kg", "eur_kg", "usd_try"))
+world = cp.world_series(data_dir, spec.world_series)
+premium = ph.read_csv_or_none(data_dir / "premium_monthly.csv", required=("month", "ratio"))
+exports_top = ph.read_csv_or_none(data_dir / "exports_top.csv", required=("partner", "net_kg", "usd", "share"))
+imports_top = ph.read_csv_or_none(data_dir / "imports_top.csv", required=("partner", "net_kg", "usd", "share"))
+production = ph.read_csv_or_none(data_dir / "production_by_year.csv",
+                                 required=("year", "season", "production_t", "rank", "season_avg_usd"))
+W = "core.dashboard"
+WORLD = t(f"{crop.slug}.overview.world")
+product = lambda code: t(f"crop_data.product.{code}")
+ph.raw_html(ph.crop_nav_html(crop, "dashboard", depth=1))
+ph.raw_html(cp.page_head_html(t("dashboard.eyebrow", crop=i18n.crop_name(crop)), t("dashboard.h1"), manifest))
+```
+
+::: {.dash}
+
+::: {#panel-price .panel .span-8}
+```{python}
+if prices is None:
+    cp.panel(t(f"{W}.price_title"), t("price.fallback"))
+else:
+    cp.panel(t(f"{W}.price_title"), cp.headline_subtitle(prices),
+             charts.price_lines(prices, world=world, world_name=t(f"crop_data.series.{spec.world_series}")),
+             t(f"{W}.price_foot", world=t(f"crop_data.series.{spec.world_series}")))
+```
+:::
+
+::: {#panel-premium .panel .span-4}
+```{python}
+if premium is None:
+    cp.panel(t(f"{W}.premium_title"), t("price.fallback"))
+else:
+    cp.panel(t(f"{W}.premium_title"), cp.premium_subtitle(premium, WORLD), charts.premium_line(premium),
+             t(f"{W}.premium_foot"))
+```
+:::
+
+::: {#panel-exports .panel .span-4}
+```{python}
+period = ph.output_month_label(manifest, "exports_top")
+if exports_top is None or not period:
+    cp.panel(t(f"{W}.exports_title"), t(f"{W}.trade_fallback"))
+else:
+    cp.panel(t(f"{W}.exports_title"),
+             cp.partners_subtitle(exports_top, "exports", product(spec.top_export), period),
+             charts.bar_top(exports_top), t(f"{W}.exports_foot"))
+```
+:::
+
+::: {#panel-imports .panel .span-4}
+```{python}
+if imports_top is None or not period:
+    cp.panel(t(f"{W}.imports_title"), t(f"{W}.trade_fallback"))
+elif cp.tiny_imports(exports_top, imports_top):
+    ph.raw_html(ph.panel_head_html(t(f"{W}.imports_title"), cp.tiny_imports_text(
+        exports_top, imports_top, product(spec.top_import), period)))
+else:
+    cp.panel(t(f"{W}.imports_title"),
+             cp.partners_subtitle(imports_top, "imports", product(spec.top_import), period),
+             charts.bar_top(imports_top, flow="import"), t(f"{W}.imports_foot"))
+```
+:::
+
+::: {#panel-production .panel .span-4}
+```{python}
+if production is None:
+    cp.panel(t(f"{W}.production_title"), t("crop_price.fallback"))
+else:
+    crop_df, crop_sub, crop_note = ph.crop_panel(production, "production_t", prices)
+    cp.panel(t(f"{W}.production_title"), crop_sub,
+             charts.crop_vs_price(crop_df, "production_t", t(f"{W}.production_axis")),
+             cp.production_foot(crop.slug, production) + (f" {crop_note}" if crop_note else ""))
+```
+:::
+
+:::

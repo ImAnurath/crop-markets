@@ -1,0 +1,12 @@
+---
+title: "Wheat and flour dashboard"
+title-tr: "Buğday ve un: gösterge paneli"
+description: "Turkish wheat and flour: the price since 2005, the gap to the world price, trade partners and production."
+description-tr: "Türkiye buğday ve un: 2005'ten bu yana fiyat, dünya fiyatıyla fark, ticaret ortakları ve üretim."
+---
+
+```{python}
+SLUG = "wheat"
+```
+
+{{< include ../_shared/dashboard.qmd >}}

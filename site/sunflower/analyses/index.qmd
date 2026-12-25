@@ -1,0 +1,12 @@
+---
+title: "Sunflower analyses"
+title-tr: "Ayçiçeği analizleri"
+description: "What the data says about the Turkish sunflower seed and oil market, one question per page."
+description-tr: "Verinin Türkiye ayçiçeği tohumu ve yağı piyasası hakkında söyledikleri, her sayfada bir soru."
+---
+
+```{python}
+SLUG = "sunflower"
+```
+
+{{< include ../../_shared/analyses-index.qmd >}}

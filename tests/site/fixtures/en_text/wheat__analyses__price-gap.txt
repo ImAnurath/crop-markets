@@ -1,0 +1,31 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Wheat and flour: Turkey vs the Black Sea
+How much more does wheat cost in Turkey, and when did that change?
+[aria-label] Wheat + flour
+Wheat + flourOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Wheat + flour
+Excel
+Crops / Wheat + flour / Analyses / Turkey vs the Black Sea
+How much more does wheat cost in Turkey?
+Data as of November 2026 · refreshed weekly
+What we found
+In November 2026 bread wheat cost 80% more in Turkey than Russian wheat at the port. Taking whole years, the Turkish price ranged from 1% above in 2018 to 71% above in 2009.
+The two prices
+Bread wheat at the Turkish exchanges and Russian wheat for export.
+The Turkish price as a multiple of the Russian one
+At 1× both cost the same in US dollars.
+Marked dates:
+21 June 2024 to 15 October 2024: Imports for flour exports stopped (source)
+15 October 2024 to 31 December 2024: 85% Turkish wheat required (source)
+1 January 2025 to 19 March 2025: 75% Turkish wheat required (source)
+What this cannot show: The Russian price is at the port, before freight, import duty and trade costs, so some gap is normal. The dates show when rules changed, not that a rule moved the price.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

@@ -60,6 +60,7 @@ RATIO_HEAD = t(f"{K}.ratio_head")
 def foot(text):
     """A panel's footnote, from plain text."""
     ph.raw_html(f'<p class="foot">{ph.escape(text, quote=False)}</p>')
+ph.raw_html(ph.crop_nav_html(crop, "analyses", depth=2))
 ```
 
 ```{python}

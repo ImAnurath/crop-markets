@@ -38,6 +38,7 @@ if unit_value is not None and prices is not None:
     if shelled.empty:
         uv = None
 ratio = ph.ratio_stats(uv["usd_per_kg"], uv["usd_kg"]) if uv is not None else None
+ph.raw_html(ph.crop_nav_html(crop, "analyses", depth=2))
 ```
 
 ```{python}

@@ -1,0 +1,51 @@
+---
+title: "Sunflower: Oil in, oil out"
+title-tr: "Ayçiçeği: Giren yağ, çıkan yağ"
+description: "How much sunflower oil does Turkey buy, and how much does it sell on?"
+description-tr: "Türkiye ne kadar ayçiçek yağı alıyor, ne kadarını satıyor?"
+---
+
+```{python}
+from hazelnut.site import analyses as an
+from hazelnut.site import charts
+from hazelnut.site import core_pages as cp
+from hazelnut.site import page_helpers as ph
+from hazelnut.site.i18n import t
+
+page = an.open_page("sunflower", "oil-in-oil-out")
+w = page.words
+flows = page.table("oil_flows", "year", "imported_t", "exported_t", "export_import_ratio")
+partners = page.table("oil_partners", "flow", "partner", "net_kg", "usd", "share")
+page.head(None if flows is None or partners is None else an.oil_found(flows, partners))
+```
+
+::: {.dash}
+
+::: {#panel-flows .panel .span-12}
+```{python}
+cp.panel(w("flow_title"), w("flow_sub"), None if flows is None else charts.yearly_lines(
+    flows, {"imported_t": w("in_name"), "exported_t": w("out_name")}), t("core.dashboard.trade_source"))
+```
+:::
+
+::: {#panel-from .panel .span-6}
+```{python}
+cp.panel(w("from_title"), t("core.dashboard.trade_fallback"), None if partners is None else charts.bar_top(
+    partners[partners["flow"] == "import"], flow="import"), t("core.dashboard.imports_foot"))
+```
+:::
+
+::: {#panel-to .panel .span-6}
+```{python}
+cp.panel(w("to_title"), t("core.dashboard.trade_fallback"), None if partners is None else charts.bar_top(
+    partners[partners["flow"] == "export"]), t("core.dashboard.exports_foot"))
+```
+:::
+
+:::
+
+```{python}
+page.limits()
+```
+
+{{< include ../../_shared/back.qmd >}}

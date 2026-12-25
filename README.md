@@ -1,12 +1,12 @@
-# Hazelnut Market Data
+# Turkish Crop Market Data
 
-A data platform for the Turkish hazelnut market: daily prices, exchange rates, weather in the
-growing regions, and production and export figures, collected every week and turned into
-analysis, a public dashboard, an Excel workbook, and a tested price forecast.
+A data platform for four Turkish crops: hazelnut, wheat and flour, olive oil, and sunflower. Exchange
+prices, trade, production and weather are collected every week and turned into a public site with
+dashboards and analyses, and an Excel workbook per crop. Hazelnut also has a tested price forecast.
 
-Turkey grows roughly two thirds of the world's hazelnuts, and Ordu is the centre of it.
-Traders, cooperatives and exporters make pricing and stocking decisions on exactly this data,
-mostly from memory and WhatsApp groups.
+Turkey is the largest hazelnut producer and the largest flour exporter. Traders, cooperatives and
+exporters make pricing and stocking decisions on exactly this data, mostly from memory and WhatsApp
+groups.
 
 **Site:** <https://imanurath.github.io/crop-markets/> (live once the first deploy from `main` has run).
 
@@ -31,6 +31,12 @@ branch is merged to `main`.
 | ML        | Price forecast with a baseline comparison and backtest          | Done: [results](reports/forecast_results.md) |
 
 ## What the site shows
+
+- **Catalogue**: all crops in one table to filter and sort, and a page that compares up to four of them.
+- **Wheat, olive oil, sunflower**: the same overview, dashboard, analyses, explorer and workbook for each,
+  with three questions of their own (for example Turkey against the Black Sea price). No forecasts.
+
+For hazelnut:
 
 - **Overview**: the market in numbers (price in USD and lira, distance from the peak, the crop
   estimate) and four ways in.

@@ -59,3 +59,17 @@ def test_load_crops_rejects_malformed_local_currency(tmp_path, value):
 def test_local_currency_mom_key_follows_the_column():
     assert LocalCurrency("TL", "try_kg").mom_key == "try_mom"
     assert LocalCurrency("Rs", "inr_kg").mom_key == "inr_mom"
+
+
+def test_new_crops_have_their_season_and_gap_rules():
+    crops = load_crops()
+    assert [c.season_start for c in crops.values()] == [9, 6, 11, 9]
+    assert [c.group for c in crops.values()] == ["nuts", "cereals", "oils", "oils"]
+    assert crops["sunflower"].gap_months == (4, 5, 6, 7) and crops["sunflower"].max_lag_months == 5
+    assert crops["olive-oil"].gaps_before == "2014-07" and crops["wheat"].gap_months == ()
+
+
+def test_crops_without_an_overview_page_are_not_listed_yet():
+    from hazelnut.site.config import live_crops
+    assert all("overview" in c.sections for c in live_crops().values())
+    assert "hazelnut" in live_crops()

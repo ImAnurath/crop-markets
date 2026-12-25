@@ -1,0 +1,40 @@
+---
+title: "Wheat and flour: Rain and the harvest"
+title-tr: "Buğday ve un: Yağış ve hasat"
+description: "How much of a good or bad harvest is October to May rain?"
+description-tr: "İyi ya da kötü hasadın ne kadarı ekim-mayıs yağışıyla ilgili?"
+---
+
+```{python}
+from hazelnut.site import analyses as an
+from hazelnut.site import charts
+from hazelnut.site import core_pages as cp
+from hazelnut.site import page_helpers as ph
+from hazelnut.site.i18n import t
+
+page = an.open_page("wheat", "rain")
+w = page.words
+rain = page.table("rain_yield", "year", "rain_mm", "yield_vs_trend")
+page.head(None if rain is None else an.rain_found(rain))
+```
+
+::: {.dash}
+
+::: {#panel-rain .panel .span-12}
+```{python}
+fig = None
+if rain is not None:
+    y = rain.set_index("year")["yield_vs_trend"]
+    named = [*y.nsmallest(2).index, *y.nlargest(2).index]
+    fig = charts.change_scatter(rain, "rain_mm", "yield_vs_trend", named, x_title=w("x"), y_title=w("y"), x_suffix=" mm")
+cp.panel(w("panel_title"), w("panel_sub"), fig)
+```
+:::
+
+:::
+
+```{python}
+page.limits()
+```
+
+{{< include ../../_shared/back.qmd >}}

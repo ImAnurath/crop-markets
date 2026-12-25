@@ -43,6 +43,7 @@ if ref is not None and other is not None:
     both.loc[both["month"].isin(dropped["month"]), "usd_kg_oth"] = float("nan")
     if gap.empty:
         both, gap = None, None
+ph.raw_html(ph.crop_nav_html(crop, "analyses", depth=2))
 ```
 
 ```{python}

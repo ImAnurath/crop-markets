@@ -1,0 +1,47 @@
+---
+title: "Olive oil: The two-year cycle"
+title-tr: "Zeytinyağı: İki yıllık döngü"
+description: "How strong is the swing between good and bad years, and does the price follow?"
+description-tr: "Var yılı ile yok yılı arasındaki salınım ne kadar güçlü, fiyat bunu izliyor mu?"
+---
+
+```{python}
+from hazelnut.site import analyses as an
+from hazelnut.site import charts
+from hazelnut.site import core_pages as cp
+from hazelnut.site import page_helpers as ph
+from hazelnut.site.i18n import t
+
+page = an.open_page("olive-oil", "two-year-cycle")
+w = page.words
+bearing = page.table("bearing", "year", "olives_t", "change_pct", "season_avg_usd")
+page.head(None if bearing is None else an.cycle_found(bearing))
+```
+
+::: {.dash}
+
+::: {#panel-harvest .panel .span-12}
+```{python}
+cp.panel(w("harvest_title"), w("harvest_sub"),
+         None if bearing is None else charts.yearly_lines(bearing, {"olives_t": w("harvest_name")}))
+```
+:::
+
+::: {#panel-price .panel .span-12}
+```{python}
+fig = None
+if bearing is not None:
+    cycle = an.cycle_table(bearing).dropna(subset=["change_pct", "price_change"])
+    fig = charts.change_scatter(cycle, "change_pct", "price_change", [cycle["year"].max()],
+                                x_title=w("x"), y_title=w("y"), x_pct=True)
+cp.panel(w("price_title"), w("price_sub"), fig)
+```
+:::
+
+:::
+
+```{python}
+page.limits()
+```
+
+{{< include ../../_shared/back.qmd >}}

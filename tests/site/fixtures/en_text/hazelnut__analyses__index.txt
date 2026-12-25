@@ -2,20 +2,20 @@ Skip to main content
 [aria-label] Site
 Crop Markets
 [aria-label] Toggle navigation
-Overview
-Dashboard
-Analyses
-Data explorer
+Crops
 Methods
 Downloads
-Excel
 [title] Toggle dark mode
 [aria-label] Toggle dark mode
 Hazelnut analyses
 Seasons, export markets, crop size and frost, the Giresun and Ordu exchanges, and how the price forecasts scored.
+[aria-label] Hazelnut
+HazelnutOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Hazelnut
+Excel
 Crops / Hazelnut / Analyses
 What the data says, and how sure we are
-Data as of October 2026 · refreshed weekly (some sources from December 2025)
+Data as of November 2026 · refreshed weekly (some sources from December 2025)
 Each analysis opens with what we found in plain words, then shows the charts and tables behind it. Every number on these pages is computed from the same data the dashboard uses.
 [aria-label] Analyses
 Seasonality
@@ -29,4 +29,3 @@ Two exchanges, one market: how far apart their prices run.
 Forecasting
 Every method we tried against "the price stays where it is", and an honest range.
 Crop Markets · data refreshed weekly from public sources · Sources and credits
-Hero photo: Zeynel Cebeci, CC BY-SA 4.0, via Wikimedia Commons (cropped)

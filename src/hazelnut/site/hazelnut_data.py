@@ -21,8 +21,8 @@ from hazelnut.forecast.dataset import (
     target_series,
     target_series_try,
 )
+from hazelnut.site import seasons, sheets
 from hazelnut.site.config import REPO_ROOT
-from hazelnut.site.i18n import has as i18n_has
 from hazelnut.site.i18n import t
 from hazelnut.site.labels import partner_label
 
@@ -35,6 +35,8 @@ INPUT_FILES: dict[str, tuple[str, str]] = {
     "ordu_daily": ("interim", ORDU_FILE),
     "national_crop": ("manual", NATIONAL_CROP_FILE),
 }
+# Outputs the build cannot do without.
+CORE_OUTPUTS = ("prices_monthly", "price_range", "stats")
 # prices_monthly columns the validation gate checks for gaps and non-positive values.
 PRICE_COLUMNS = ("usd_kg", "try_kg", "usd_try")
 # crop_by_year column the stat strip shows as the crop estimate: Giresun exchange's estimate.
@@ -50,20 +52,19 @@ CROP_CHECK_METHODS = {
 }
 
 
+SEASON_START = 9  # September
+
+
 def season_label(month: pd.Period) -> str:
-    return _label_of_start(month.year if month.month >= 9 else month.year - 1)
+    return seasons.season_label(month, SEASON_START)
 
 
 def _season_start(months: pd.PeriodIndex) -> np.ndarray:
-    return np.where(np.asarray(months.month) >= 9, np.asarray(months.year), np.asarray(months.year) - 1)
-
-
-def _label_of_start(start: int) -> str:
-    return f"{start}/{(start + 1) % 100:02d}"
+    return seasons.season_start(months, SEASON_START)
 
 
 def _seasons(months: pd.PeriodIndex) -> list[str]:
-    return [_label_of_start(int(s)) for s in _season_start(months)]
+    return seasons.season_labels(months, SEASON_START)
 
 
 def prices_monthly(tables: dict[str, pd.DataFrame]) -> pd.DataFrame:
@@ -158,7 +159,7 @@ def crop_by_year(tables: dict[str, pd.DataFrame]) -> pd.DataFrame:
     return pd.DataFrame(
         {
             "year": years.to_numpy(),
-            "season": [_label_of_start(int(y)) for y in years],
+            "season": [seasons.label_of_start(int(y)) for y in years],
             "giresun_estimate_t": crop["estimate_t"].astype(float).to_numpy(),
             "giresun_registered_t": crop["registered_t"].astype(float).to_numpy(),
             "national_estimate_t": national.to_numpy(),
@@ -190,16 +191,9 @@ AS_OF = {"exports_top": exports_top_as_of}
 
 # --- Excel workbook content for this crop ---------------------------------------------
 # Sheet names, column headers, notes and source credits are this crop's entries in
-# site/i18n/{en,tr}.yml ("hazelnut.*"), read in the active language when this module loads.
+# site/i18n/{en,tr}.yml ("hazelnut.*"), read in the active language on every call.
 
 PRICE, KG, SHARE, TONNES = "0.00", "#,##0", "0.0%", "#,##0"
-
-
-def _sheet(key: str, csv: str, columns: dict[str, str | None]) -> tuple[str, tuple[str, dict]]:
-    """(sheet name, (csv name, {column: (header, number format or None)}))."""
-    headers = {c: (t(f"hazelnut.column.{c}"), fmt) for c, fmt in columns.items()}
-    return t(f"hazelnut.sheet.{key}.name"), (csv, headers)
-
 
 # Sheet key -> csv and {column: number format}, in workbook order.
 _SHEETS = {
@@ -218,23 +212,6 @@ _SHEETS = {
                                   "from_month": None, "from_usd": PRICE}),
 }
 
-# sheet -> (csv name, {column: (header, number format or None)})
-WORKBOOK_SHEETS = dict(_sheet(key, csv, cols) for key, (csv, cols) in _SHEETS.items())
-
-# Text values shown in the language's words, by column (every sheet): destinations by
-# their country name ("Other" as exports.other), UN Comtrade's product codes by the
-# "hazelnut.product.<code>" labels. A value without a label stays as it is.
-def _product_label(code: str) -> str:
-    key = f"hazelnut.product.{code}"
-    return t(key) if i18n_has(key) else code
-
-
-WORKBOOK_VALUES = {"partner": partner_label, "product": _product_label}
-
-WORKBOOK_SHEET_NOTES = {t(f"hazelnut.sheet.{key}.name"): t(f"hazelnut.sheet.{key}.note")
-                        for key in _SHEETS}
-
-# (provider, what we use, URL, credit and terms); the words are "hazelnut.source.<key>.*".
 _SOURCE_URLS = {
     "comtrade": "https://comtradeplus.un.org/",
     "faostat": "https://www.fao.org/faostat/",
@@ -245,16 +222,33 @@ _SOURCE_URLS = {
     "ecb": "https://data.ecb.europa.eu/",
     "oecd": "https://data-explorer.oecd.org/",
 }
-WORKBOOK_SOURCES = [
-    (t(f"hazelnut.source.{key}.name"), t(f"hazelnut.source.{key}.what"), url,
-     t(f"hazelnut.source.{key}.terms"))
-    for key, url in _SOURCE_URLS.items()
-]
 
 
-# Data explorer: each exchange's monthly sheet above (its file and column labels).
-EXPLORER_SHEETS = {"Giresun": t("hazelnut.sheet.prices.name"), "Ordu": t("hazelnut.sheet.ordu.name")}
+def workbook_sheets() -> dict[str, tuple[str, dict]]:
+    return sheets.named_sheets("hazelnut", _SHEETS)
+
+
+def workbook_values() -> dict[str, Callable[[str], str]]:
+    """Text values shown in the language's words, by column (every sheet)."""
+    return {"partner": partner_label, "product": lambda code: sheets.word("hazelnut", "product", code)}
+
+
+def workbook_sheet_notes() -> dict[str, str]:
+    return sheets.notes("hazelnut", _SHEETS)
+
+
+def workbook_sources() -> list[tuple[str, str, str, str]]:
+    return sheets.sources("hazelnut", _SOURCE_URLS)
+
+
+def explorer_sheets() -> dict[str, str]:
+    """Data explorer: each exchange's monthly sheet above (its file and column labels)."""
+    return {"Giresun": sheets.sheet_name("hazelnut", "prices"), "Ordu": sheets.sheet_name("hazelnut", "ordu")}
+
+
+def timing_note() -> str:
+    return t("hazelnut.timing_note")  # reports/crop_estimate_findings.md, section 3
+
 
 # Methods page facts that live in the forecasting reports, not in the site data.
 HOLDOUT_PERIOD = ("2024-10", "2026-09")  # reports/forecast_results.md: final holdout
-TIMING_NOTE = t("hazelnut.timing_note")  # reports/crop_estimate_findings.md, section 3

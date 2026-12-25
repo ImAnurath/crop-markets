@@ -373,6 +373,7 @@ table.metric.sources td:last-child { white-space: nowrap; }
   table.metric.sources td:first-child, table.metric.sources td:last-child { white-space: normal; }
 }
 .glossary { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: var(--s4); }
+.dash + .glossary { margin-top: var(--s4); }
 .glossary .panel h3 { font-size: 17px; margin: 0 0 var(--s2); }
 .glossary .panel p { margin: 0; color: var(--muted); font-size: 15px; }
 .glossary .panel p + p { margin-top: var(--s2); }
@@ -410,14 +411,81 @@ div.lede > p { margin: 0; }
 .photo { position: relative; aspect-ratio: 4 / 3; border-radius: var(--r); border: 1px solid var(--line); overflow: hidden; margin: 0; }
 .photo img { display: block; width: 100%; height: 100%; object-fit: cover; margin: 0; }
 .photo::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgba(0, 0, 0, 0.5)); pointer-events: none; }
+/* A crop's own pages, under the top bar. Scrolls sideways on a phone. */
+.crop-nav { display: flex; gap: var(--s5); align-items: center; overflow-x: auto; white-space: nowrap;
+  margin-bottom: var(--s5); padding-block: var(--s3); border-bottom: 1px solid var(--line); font-size: 14px; }
+.crop-nav-name { color: var(--fg); font-weight: 600; }
+.crop-nav a { color: var(--muted); text-decoration: none; }
+.crop-nav a:hover, .crop-nav a:focus-visible, .crop-nav a[aria-current="page"] { color: var(--fg); }
+.crop-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; }
+.crop-nav .excel { margin-left: auto; }
+
+.photo figcaption a { color: inherit; }
 .photo figcaption { position: absolute; left: var(--s3); bottom: var(--s3); z-index: 1; font-size: 12px; color: #efe3cf; }
 
-/* Home page: one card per crop */
-.crops { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: var(--s4); }
-.crop-card { display: block; color: inherit; text-decoration: none; }
-.crop-card:hover { color: inherit; border-color: var(--dim); }
-.crop-card h3 { display: flex; justify-content: space-between; align-items: center; font-size: 20px; margin: var(--s3) 0 var(--s2); }
-.crop-card p { margin: 0; color: var(--muted); font-size: 14px; }
+/* Home page: the crop catalogue; the compare page uses the same table and controls */
+.catalogue [hidden], .compare [hidden] { display: none !important; }
+.cat-tools { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s5); margin: 0 0 var(--s4); }
+.cat-tool { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--s2); max-width: 100%; }
+.cat-tool-label { color: var(--muted); font-size: 13px; }
+.cat-tool .seg { flex-wrap: wrap; font-size: 13px; }
+.cat-tool .seg button { padding: 7px 12px; font: inherit; }
+.cat-tool .seg button:hover { color: var(--fg); }
+.cat-tool .seg button[aria-pressed="true"], .cat-tool .seg button[aria-pressed="true"]:hover { background: var(--fg); color: var(--bg); }
+.cat-tool .seg button:disabled { opacity: 0.45; cursor: not-allowed; }
+.cat-tool .seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+.cat-tool select { padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); color: var(--fg); font-size: 13px; }
+.cat-table th, .cat-table td { vertical-align: middle; box-shadow: none !important; } // no stripes
+.cat-table th { white-space: nowrap; }
+.cat-table th + th, .cat-table td + td { padding-left: var(--s4); }
+.cat-table .n { white-space: nowrap; }
+.cat-table th.n { font-family: inherit; }
+.cat-table tbody tr:last-child td { border-bottom: 0; }
+// Quarto gives every column the same width
+.cat-table col { width: auto !important; }
+.cat-table .pick { width: 28px; }
+.cat-table td.n[data-col="production"] { font-family: inherit; }
+.cat-table .pick input { display: block; width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+.cat-table th button { padding: 0; border: 0; background: none; color: inherit; font: inherit; }
+.cat-table th button:hover, .cat-table th[aria-sort] button { color: var(--fg); }
+.cat-table th button::after { content: "↕"; content: "↕" / ""; display: inline-block; width: 1em; margin-left: 4px; opacity: 0.5; }
+.cat-table th[aria-sort] button::after { opacity: 1; }
+.cat-table th[aria-sort="ascending"] button::after { content: "↑"; content: "↑" / ""; }
+.cat-table th[aria-sort="descending"] button::after { content: "↓"; content: "↓" / ""; }
+.cat-name { display: flex; align-items: center; gap: var(--s3); }
+.cat-name img { flex: none; border-radius: var(--r); }
+.cat-name span { white-space: nowrap; word-break: normal; overflow-wrap: normal; }
+.cat-name a { color: var(--fg); font-size: 16px; font-weight: 500; text-underline-offset: 4px; }
+.cat-name small { display: block; color: var(--muted); font-size: 12px; }
+.spark { display: block; }
+.spark path { fill: none; stroke: var(--fg); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.spark .end { stroke: var(--accent); stroke-width: 5; }
+.cat-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--s3) var(--s4); margin-top: var(--s4); }
+.cat-bar p { margin: 0; color: var(--muted); font-size: 14px; }
+.btn[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; filter: none; }
+.compare { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); margin-bottom: var(--s8); }
+.compare .cat-tools { margin: 0; }
+.cat-message { margin: 0; padding: var(--s3) var(--s4); border: 1px solid var(--accent); border-radius: var(--r); }
+.cat-message:empty { display: none; }
+// Phones: each row becomes a card, and the header a row of sort buttons
+@media (max-width: 719.98px) {
+  .catalogue.panel { padding: var(--s4); }
+  .cat-table, .cat-table tbody { display: block; }
+  .cat-table thead { display: none; }
+  .catalogue .cat-table thead { display: block; margin-bottom: var(--s4); }
+  .cat-table thead tr { display: flex; flex-wrap: wrap; gap: var(--s2); }
+  .cat-table thead th { display: none; }
+  .cat-table thead th:has(button) { display: block; padding: 0; border: 0; }
+  .cat-table thead th button { padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--r); font-size: 12px; }
+  .cat-table tbody tr { position: relative; display: block; padding: var(--s3) var(--s4); border: 1px solid var(--line); border-radius: var(--r); }
+  .cat-table tbody tr + tr { margin-top: var(--s3); }
+  .cat-table tbody td, .cat-table tbody td + td { display: flex; justify-content: space-between; align-items: center; gap: var(--s4); padding: 6px 0; border: 0; text-align: right; white-space: normal; }
+  .cat-table tbody td[data-col]:not([data-col="name"])::before { content: attr(data-label); content: attr(data-label) / ""; color: var(--muted); font: 400 13px/1.4 Geist, system-ui, sans-serif; text-align: left; }
+  .cat-table tbody td[data-col="name"] { text-align: left; }
+  .cat-table tbody td.pick { position: absolute; top: var(--s4); right: var(--s4); width: auto; padding: 0; z-index: 1; }
+  .cat-table .pick input { width: 24px; height: 24px; }
+  .cat-bar { justify-content: flex-start; }
+}
 
 /* A divided row of links instead of cards */
 .explore { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); }
@@ -486,4 +554,14 @@ td { padding: var(--s3) 0; border-bottom: 1px solid var(--line); }
   .stat { padding: var(--s4); }
   .stat .v { font-size: 24px; white-space: nowrap; }
   .stat .v small { font-size: 13px; }
+}
+
+/* Methods page: the data pipeline as boxes joined by arrows; stacked on a phone. */
+ol.pipeline { list-style: none; margin: var(--s3) 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 28px; }
+ol.pipeline li { position: relative; border: 1px solid var(--line); border-radius: 8px; padding: 14px; font-size: 13px; color: var(--muted); }
+ol.pipeline strong { display: block; color: var(--fg); font-weight: 500; margin-bottom: 4px; }
+ol.pipeline li + li::before { content: "\2192"; position: absolute; left: -21px; top: 50%; transform: translateY(-50%); color: var(--accent); }
+@media (max-width: 900px) {
+  ol.pipeline { grid-template-columns: 1fr; }
+  ol.pipeline li + li::before { content: "\2193"; left: 50%; top: -14px; transform: translate(-50%, -50%); }
 }

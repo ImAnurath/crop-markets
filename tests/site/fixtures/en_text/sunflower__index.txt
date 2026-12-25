@@ -1,0 +1,48 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Sunflower overview
+Turkish sunflower seed and oil market: exchange prices, trade, production and what drives them, updated every week.
+[aria-label] Sunflower
+SunflowerOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Sunflower
+Excel
+Crops / Sunflower / Turkish exchanges
+Seed from Thrace, oil from across the Black Sea. This is where they meet.
+Sunflower seed prices from the Turkish exchanges since 2005, set beside Europe's price, the trade in seed and oil, and the harvest.
+Open the dashboard What we found
+Built by Ozan Berk Gultegin Data analysis of Turkish crop markets. · GitHub · LinkedIn
+Sources 6 public datasets TOBB exchanges, UN Comtrade, FAO food price monitor (FPMA), FAOSTAT, Turkey’s agriculture ministry and TurkStat, European Central Bank
+[alt] Sunflower field in bloom under a blue sky in Bafra, Turkey, with bees on the nearest flower
+Sunflower field, Bafra, Samsun. Photo: sami yılmaz, CC BY 3.0, via Wikimedia Commons (cropped)
+The market this monthData as of November 2026 · refreshed weekly
+Price, USD
+$0.680 /kg
++1.0% on October
+Price, TL
+34.01 TL/kg
++2.1% on October
+From the peak
+−31.6%
+since March 2022 ($0.995)
+Production, 2026 (estimate)
+2,358,000 t
++21.8% on 2025
+Explore
+Four ways into the data
+[aria-label] Explore the data
+Dashboard
+Price at home and abroad, trade and production, all on one page.
+Analyses
+Turkey against Europe, oil in and oil out, the 2022 war shock.
+Data explorer
+Monthly prices from each exchange. Filter them, then take them with you in Excel.
+Methods
+How each number is made, in plain words, with no jargon left unexplained.
+Crop Markets · data refreshed weekly from public sources · Sources and credits

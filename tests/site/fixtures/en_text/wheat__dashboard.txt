@@ -1,0 +1,34 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Wheat and flour dashboard
+Turkish wheat and flour: the price since 2005, the gap to the world price, trade partners and production.
+[aria-label] Wheat + flour
+Wheat + flourOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Wheat + flour
+Excel
+Crops / Wheat + flour / Dashboard
+The price, and what we can honestly say about it
+Data as of November 2026 · refreshed weekly
+Price at the Turkish exchanges
+$0.342 per kg in November 2026. The highest month was March 2008, at $0.486.
+Solid: the median of the Turkish exchanges. Dotted: Russian wheat (export price). A month without trades is left empty. The TL view uses a log scale.
+Turkish price against the world price
+In November 2026 the Turkish price was 80% above the Russian export price. Since October 2006 the median month was 1.27 times that price.
+1× means the same price in US dollars.
+Where the exports go
+Syria and Somalia took 39% of the flour exports in the 12 months to August 2026.
+Share of export weight. Source: UN Comtrade.
+Where the imports come from
+Russian Federation and Ukraine supplied 95% of the wheat imports in the 12 months to August 2026.
+Share of import weight. Source: UN Comtrade.
+Bigger harvest, lower price?
+Over 22 seasons, bigger crops have usually come with lower prices (correlation −0.40).
+Production in Turkey against the season's average price in US dollars. The newest years can be estimates. 2026/27 is season to date (June to November 2026), so its average is provisional.
+Crop Markets · data refreshed weekly from public sources · Sources and credits

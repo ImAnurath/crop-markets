@@ -1,0 +1,12 @@
+---
+title: "Wheat and flour overview"
+title-tr: "Buğday ve un: genel bakış"
+description: "Turkish wheat and flour market: exchange prices, trade, production and what drives them, updated every week."
+description-tr: "Türkiye buğday ve un piyasası: borsa fiyatları, dış ticaret, üretim ve bunların arkasındaki etkenler; her hafta güncellenir."
+---
+
+```{python}
+SLUG = "wheat"
+```
+
+{{< include ../_shared/overview.qmd >}}

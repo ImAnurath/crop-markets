@@ -15,7 +15,8 @@ crop = load_crops()["hazelnut"]
 stats, manifest = ph.load_page_data(SITE_DIR / "data" / crop.slug)
 eyebrow = i18n.t("overview.eyebrow", crop=i18n.crop_name(crop),
                  exchanges=ph.exchanges_phrase(crop.exchanges))
-sources_count, sources_list = ph.sources_summary(crop_module(crop.slug).WORKBOOK_SOURCES)
+sources_count, sources_list = ph.sources_summary(crop_module(crop.slug).workbook_sources())
+ph.raw_html(ph.crop_nav_html(crop, "overview", depth=1))
 ```
 
 ::: {.hero}
@@ -23,7 +24,7 @@ sources_count, sources_list = ph.sources_summary(crop_module(crop.slug).WORKBOOK
 [`{python} eyebrow`]{.eyebrow}
 
 ::: {.content-visible when-profile="en"}
-# Two thirds of the world's hazelnuts grow in Turkey. *This is their market.*
+# About 60% of the world's hazelnuts grow in Turkey. *This is their market.*
 
 ::: {.lede}
 Thirty years of exchange prices, where the exports go, how big the crop is, and what the weather did to it. Collected automatically every week, cleaned, and tested without hindsight.
@@ -36,7 +37,7 @@ Thirty years of exchange prices, where the exports go, how big the crop is, and 
 :::
 
 ::: {.content-visible when-profile="tr"}
-# Dünyadaki fındığın üçte ikisi Türkiye'de yetişiyor. *İşte o fındığın piyasası.*
+# Dünyadaki fındığın yaklaşık %60'ı Türkiye'de yetişiyor. *İşte o fındığın piyasası.*
 
 ::: {.lede}
 Otuz yıllık borsa fiyatları, ihracatın nereye gittiği, hasat miktarı ve havanın hasadı nasıl etkilediği. Hepsi her hafta otomatik olarak toplanır, temizlenir ve sonradan öğrenilen hiçbir bilgi kullanılmadan test edilir.
@@ -73,7 +74,7 @@ Otuz yıllık borsa fiyatları, ihracatın nereye gittiği, hasat miktarı ve ha
 ```{=html}
 <figure class="photo">
   <img src="../assets/hero.jpg" width="1200" height="900" alt="Rows of hazelnut bushes on a green hillside in Giresun, Turkey">
-  <figcaption>Hazelnut field, Espiye, Giresun</figcaption>
+  <figcaption>Hazelnut field, Espiye, Giresun. Photo: <a href="https://commons.wikimedia.org/wiki/File:Corylus_avellana_-_Hazelnut_-_F%C4%B1nd%C4%B1k_1.JPG">Zeynel Cebeci</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via Wikimedia Commons (cropped)</figcaption>
 </figure>
 ```
 :::
@@ -81,7 +82,7 @@ Otuz yıllık borsa fiyatları, ihracatın nereye gittiği, hasat miktarı ve ha
 ```{=html}
 <figure class="photo">
   <img src="../assets/hero.jpg" width="1200" height="900" alt="Giresun'da yeşil bir yamaçta sıra sıra fındık ocakları">
-  <figcaption>Fındık bahçesi, Espiye, Giresun</figcaption>
+  <figcaption>Fındık bahçesi, Espiye, Giresun. Fotoğraf: <a href="https://commons.wikimedia.org/wiki/File:Corylus_avellana_-_Hazelnut_-_F%C4%B1nd%C4%B1k_1.JPG">Zeynel Cebeci</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, Wikimedia Commons üzerinden (kırpılmış)</figcaption>
 </figure>
 ```
 :::

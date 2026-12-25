@@ -1,0 +1,55 @@
+```{python}
+from hazelnut.site import core_pages as cp
+from hazelnut.site import i18n
+from hazelnut.site import page_helpers as ph
+from hazelnut.site.config import SITE_DIR, load_crops
+from hazelnut.site.crops import crop_module
+
+crop = load_crops()[SLUG]
+data_dir = SITE_DIR / "data" / crop.slug
+stats, manifest = ph.load_page_data(data_dir)
+production = ph.read_csv_or_none(data_dir / "production_by_year.csv", required=("year", "estimate"))
+sources_count, sources_list = ph.sources_summary(crop_module(crop.slug).workbook_sources())
+ph.raw_html(ph.crop_nav_html(crop, "overview", depth=1))
+```
+
+::: {.hero}
+::: {}
+```{python}
+ph.raw_html(cp.hero_text_html(crop))
+```
+
+::: {.byline}
+::: {}
+::: {.content-visible when-profile="en"}
+[Built by]{.eyebrow} **{{< var author_name >}}** {{< var author_bio >}} · [GitHub]({{< var github_url >}}) · [LinkedIn]({{< var linkedin_url >}})
+:::
+::: {.content-visible when-profile="tr"}
+[Hazırlayan]{.eyebrow} **{{< var author_name >}}** {{< var author_bio_tr >}} · [GitHub]({{< var github_url >}}) · [LinkedIn]({{< var linkedin_url >}})
+:::
+:::
+
+::: {}
+::: {.content-visible when-profile="en"}
+[Sources]{.eyebrow} **`{python} sources_count`** `{python} sources_list`
+:::
+::: {.content-visible when-profile="tr"}
+[Kaynaklar]{.eyebrow} **`{python} sources_count`** `{python} sources_list`
+:::
+:::
+:::
+:::
+
+```{python}
+ph.raw_html(cp.hero_photo_html(crop))
+```
+:::
+
+```{python}
+ph.raw_html(
+    ph.market_meta_html(manifest)
+    + ph.market_strip_html(stats, local_name=i18n.t(f"crop.{crop.slug}.local_name"), local=crop.local_currency,
+                           crop_label=cp.production_label(stats, production))
+)
+ph.raw_html(cp.explore_html(crop))
+```

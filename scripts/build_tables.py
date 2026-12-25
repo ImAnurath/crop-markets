@@ -18,6 +18,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from hazelnut.ingest import comtrade, store, world
+
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
 OUT = ROOT / "data" / "interim"
@@ -155,38 +157,33 @@ def giresun_tables() -> None:
 # --- Drivers --------------------------------------------------------------------------
 
 def comtrade_monthly() -> None:
-    folder = latest("comtrade")
-    partners = {p["PartnerCode"]: p["PartnerDesc"]
-                for p in json.loads((folder / "partner_areas.json").read_text(encoding="utf-8"))["results"]}
-    rows = []
-    for path in sorted(folder.glob("[0-9]*.json")):
-        for r in json.loads(path.read_text(encoding="utf-8")).get("data", []):
-            rows.append({
-                "month": f"{r['period'][:4]}-{r['period'][4:]}",
-                "hs_code": r["cmdCode"],
-                "product": {"080221": "in_shell", "080222": "shelled"}.get(r["cmdCode"], r["cmdCode"]),
-                "partner": partners.get(r["partnerCode"], str(r["partnerCode"])),
-                "net_kg": r["netWgt"], "fob_usd": r["primaryValue"],
-            })
-    save(pd.DataFrame(rows).sort_values(["month", "hs_code", "partner"]), "comtrade_monthly")
+    names = comtrade.partner_names(store.STORE / "comtrade" / "partners.csv")
+    save(comtrade.hazelnut_monthly(store.read("comtrade", "hazelnut"), names), "comtrade_monthly")
 
 
 def faostat_tables() -> None:
     folder = latest("faostat")
 
-    def read_hazelnut(zip_name: str) -> pd.DataFrame:
+    def read(zip_name: str, *pickers) -> list[pd.DataFrame]:
+        """One pass over a big FAOSTAT file, giving one table per picker."""
         with zipfile.ZipFile(folder / zip_name) as z:
             name = next(n for n in z.namelist() if n.endswith("(Normalized).csv"))
             with z.open(name) as f:
                 chunks = pd.read_csv(io.TextIOWrapper(f, encoding="utf-8"), chunksize=500_000,
                                      dtype={"Note": str})
-                return pd.concat(c[c["Item"].str.startswith("Hazelnuts")] for c in chunks)
+                parts = [[pick(c) for pick in pickers] for c in chunks]
+        return [pd.concat(p) for p in zip(*parts)]
 
-    prod = read_hazelnut("Production_Crops_Livestock_E_All_Data_(Normalized).zip")
+    def hazelnuts(c: pd.DataFrame) -> pd.DataFrame:
+        return c[c["Item"].str.startswith("Hazelnuts")]
+
+    prod, crops = read("Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+                       hazelnuts, world.crop_production)
     save(prod[["Area", "Element", "Year", "Unit", "Value", "Flag"]]
          .rename(columns=str.lower), "faostat_production")
+    save(crops, "faostat_crops")
 
-    prices = read_hazelnut("Prices_E_All_Data_(Normalized).zip")
+    (prices,) = read("Prices_E_All_Data_(Normalized).zip", hazelnuts)
     keep = [c for c in ["Area", "Element", "Year", "Months", "Unit", "Value", "Flag"] if c in prices]
     save(prices[keep].rename(columns=str.lower), "faostat_prices")
 

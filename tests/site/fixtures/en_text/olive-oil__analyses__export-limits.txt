@@ -1,0 +1,32 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Olive oil: The export limits
+What happened when bulk exports were stopped in 2023?
+[aria-label] Olive oil
+Olive oilOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Olive oil
+Excel
+Crops / Olive oil / Analyses / The export limits
+What happened when bulk exports were stopped?
+Data as of November 2026 · refreshed weekly
+What we found
+In the 12 months from August 2023 Turkey exported 93,572 t of olive oil, against 176,906 t in the 12 months before (−47%). The average gap to Spain's price went from −19% to −8%.
+Olive oil exports by month
+All olive oil, bulk and bottled, in tonnes.
+Source: UN Comtrade.
+Turkey's price against Spain's
+Below zero, Turkey is cheaper.
+Marked dates:
+1 August 2023: Bulk exports stopped (source)
+18 October 2023: Stop extended (source)
+14 September 2024: Export levy lifted (source)
+What this cannot show: The 2023 harvest was also a small one, and trade figures here do not separate bulk from bottled oil. So the change cannot be put down to the limits alone.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

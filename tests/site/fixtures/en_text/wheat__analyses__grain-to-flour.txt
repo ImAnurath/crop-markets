@@ -1,0 +1,29 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Wheat and flour: Imported wheat, exported flour
+How does Turkey import wheat and lead the world in flour?
+[aria-label] Wheat + flour
+Wheat + flourOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Wheat + flour
+Excel
+Crops / Wheat + flour / Analyses / Imported wheat, exported flour
+How much of the imported wheat leaves again as flour?
+Data as of November 2026 · refreshed weekly
+What we found
+In 2025 Turkey imported 4,568,545 t of wheat and exported flour that takes about 3,128,143 t of wheat to make: 68% of the imported weight.
+Wheat in, flour out
+Yearly weight. Flour is counted as the wheat needed to make it (1.33 kg of wheat per kg of flour).
+Source: UN Comtrade.
+What a kilogram is worth
+Yearly trade value divided by weight, in US dollars.
+This is a unit value, not a market price: it mixes qualities and contracts. A month without a reported weight is left empty.
+What this cannot show: Flour can also be made from Turkish wheat; trade data cannot tell which wheat went into it. Years in which part of the import weight was not reported are left empty.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

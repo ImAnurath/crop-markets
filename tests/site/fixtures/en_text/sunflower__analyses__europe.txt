@@ -1,0 +1,27 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Sunflower: Turkey vs Europe
+Does the Turkish seed price follow Europe’s?
+[aria-label] Sunflower
+SunflowerOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Sunflower
+Excel
+Crops / Sunflower / Analyses / Turkey vs Europe
+Does the Turkish price follow Europe's?
+Data as of November 2026 · refreshed weekly
+What we found
+Loosely: the levels stay close, but from month to month the two prices only partly move together (correlation 0.46 over 192 months). The middle month's Turkish price was 1.12 times Europe's.
+The two prices
+Sunflower seed at the Turkish exchanges and imported into the EU.
+The Turkish price as a multiple of Europe's
+At 1× both cost the same in US dollars.
+What this cannot show: There are few Turkish trades between April and July, so those months are often empty. Import duty is not included in the comparison.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

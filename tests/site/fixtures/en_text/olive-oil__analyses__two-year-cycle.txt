@@ -1,0 +1,27 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Olive oil: The two-year cycle
+How strong is the swing between good and bad years, and does the price follow?
+[aria-label] Olive oil
+Olive oilOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Olive oil
+Excel
+Crops / Olive oil / Analyses / The two-year cycle
+Does a bad olive year follow a good one?
+Data as of November 2026 · refreshed weekly
+What we found
+Yes: a rise in the harvest is usually followed by a fall, and a fall by a rise (correlation −0.79 between one year's change and the next). The price loosely moves the other way (correlation −0.38 over 20 seasons).
+Turkey's olive harvest
+All olives, for oil and for the table, in tonnes.
+Harvest change against price change
+Each dot is one season against the season before. The newest is named.
+What this cannot show: The harvest counts table olives too. Turkish prices also follow Spain and the lira, so a harvest alone does not set them.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

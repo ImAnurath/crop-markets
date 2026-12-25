@@ -1,0 +1,77 @@
+{
+  "crop": "olive-oil",
+  "built_at": "2026-12-24T17:15:58.836564+00:00",
+  "as_of": "2026-11",
+  "outputs": {
+    "prices_monthly": {
+      "as_of": "2026-11",
+      "rows": 263,
+      "stale": false
+    },
+    "world_monthly": {
+      "as_of": "2026-12",
+      "rows": 618,
+      "stale": false
+    },
+    "premium_monthly": {
+      "as_of": "2026-11",
+      "rows": 188,
+      "stale": false
+    },
+    "trade_monthly": {
+      "as_of": "2026-08",
+      "rows": 15517,
+      "stale": false
+    },
+    "exports_top": {
+      "as_of": "2026-08",
+      "rows": 11,
+      "stale": false
+    },
+    "imports_top": {
+      "as_of": "2026-08",
+      "rows": 11,
+      "stale": false
+    },
+    "unit_values": {
+      "as_of": "2026-08",
+      "rows": 469,
+      "stale": false
+    },
+    "production_by_year": {
+      "as_of": "2025",
+      "rows": 65,
+      "stale": false
+    },
+    "ex_edremit": {
+      "as_of": "2026-11",
+      "rows": 245,
+      "stale": false
+    },
+    "ex_aydin": {
+      "as_of": "2026-09",
+      "rows": 111,
+      "stale": false
+    },
+    "spain_gap": {
+      "as_of": "2026-11",
+      "rows": 263,
+      "stale": false
+    },
+    "bearing": {
+      "as_of": "2024",
+      "rows": 64,
+      "stale": false
+    },
+    "export_events": {
+      "as_of": "2026-08",
+      "rows": 260,
+      "stale": false
+    },
+    "stats": {
+      "as_of": "2026-11",
+      "rows": 1,
+      "stale": false
+    }
+  }
+}

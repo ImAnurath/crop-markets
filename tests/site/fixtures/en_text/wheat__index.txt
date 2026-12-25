@@ -1,0 +1,48 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Wheat and flour overview
+Turkish wheat and flour market: exchange prices, trade, production and what drives them, updated every week.
+[aria-label] Wheat + flour
+Wheat + flourOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Wheat + flour
+Excel
+Crops / Wheat + flour / Turkish exchanges
+Turkey buys wheat and sells flour. This is the market in between.
+Bread wheat prices from the Turkish exchanges since 2005, set beside the Russian export price, the trade in wheat and flour, the harvest and the rain.
+Open the dashboard What we found
+Built by Ozan Berk Gultegin Data analysis of Turkish crop markets. · GitHub · LinkedIn
+Sources 7 public datasets TOBB exchanges, UN Comtrade, FAO food price monitor (FPMA), FAOSTAT, Turkey’s agriculture ministry and TurkStat, Open-Meteo, European Central Bank
+[alt] Ripe golden wheat field under a cloudy blue sky in Suşehri, Sivas Province, Turkey
+Wheat field, Suşehri, Sivas. Photo: Maurice Flesier, CC BY-SA 4.0, via Wikimedia Commons (resized)
+The market this monthData as of November 2026 · refreshed weekly
+Price, USD
+$0.342 /kg
++1.2% on October
+Price, TL
+17.11 TL/kg
++2.2% on October
+From the peak
+−29.6%
+since March 2008 ($0.486)
+Production, 2026 (estimate)
+24,750,000 t
++37.9% on 2025
+Explore
+Four ways into the data
+[aria-label] Explore the data
+Dashboard
+Price at home and abroad, trade and production, all on one page.
+Analyses
+The gap to the Black Sea price, wheat into flour, rain and the harvest.
+Data explorer
+Monthly prices from each exchange. Filter them, then take them with you in Excel.
+Methods
+How each number is made, in plain words, with no jargon left unexplained.
+Crop Markets · data refreshed weekly from public sources · Sources and credits

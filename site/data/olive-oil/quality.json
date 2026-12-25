@@ -1,0 +1,23 @@
+{
+  "edible": {
+    "rows": 1016,
+    "unit_fixed": 0,
+    "dropped": 11,
+    "dropped_kg_share": 0.0017621722393464064,
+    "months_missing": 13
+  },
+  "crude": {
+    "rows": 4120,
+    "unit_fixed": 1,
+    "dropped": 18,
+    "dropped_kg_share": 0.0042099869025793895,
+    "months_missing": 4
+  },
+  "extra_virgin": {
+    "rows": 1912,
+    "unit_fixed": 0,
+    "dropped": 5,
+    "dropped_kg_share": 0.0005980400778526474,
+    "months_missing": 17
+  }
+}

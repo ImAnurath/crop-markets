@@ -2,24 +2,56 @@ Skip to main content
 [aria-label] Site
 Crop Markets
 [aria-label] Toggle navigation
-Overview
-Dashboard
-Analyses
-Data explorer
+Crops
 Methods
 Downloads
-Excel
 [title] Toggle dark mode
 [aria-label] Toggle dark mode
 Crop Markets
-Prices, exports, crop sizes and tested forecasts for export crops, rebuilt every week from public data.
+Prices, exports and crop sizes for Turkish export crops, rebuilt every week from public data.
 Crop Markets
 Export crop markets, built in the open.
-Exchange prices, exports, crop sizes and weather, collected from public sources every week. Each crop gets an overview, a dashboard, analyses and a data explorer, and its forecasts are tested without hindsight.
+Exchange prices, exports, crop sizes and weather, collected from public sources every week. Each crop has an overview, a dashboard, analyses and a data explorer. Hazelnut also has price forecasts, tested without hindsight.
 Crops
-Pick a crop
-Turkey · Giresun & Ordu exchanges
-Hazelnut
-$4.13/kg in October 2026
+Pick a crop, or compare a few
+[aria-label] Crop table
+[data-scroll-hint] Scroll for more →
+[aria-label] Crops with their price per kg, change over 1 year, Turkey's world role, top buyer and production
+Crop
+Price per kg
+1-year change
+Last 5 years
+Turkey's world role
+Top buyer
+Production
+Price month
+HazelnutNuts
+196.68 TL
+−38.1%
+1st producer, 2024
+Italy (29%)
+704,946 t (2026, estimate)
+November 2026
+Wheat + flourCereals
+17.11 TL
++24.9%
+1st flour exporter, 2024
+Syria (29%)
+24,750,000 t (2026, estimate)
+November 2026
+Olive oilOils & oilseeds
+211.48 TL
+−20.0%
+3rd producer, 2023
+USA (28%)
+310,000 t (2025, estimate)
+November 2026
+SunflowerOils & oilseeds
+34.01 TL
++10.6%
+2nd sunflower oil importer, 2024
+Iraq (23%)
+2,358,000 t (2026, estimate)
+November 2026
+Prices are monthly prices at Turkish commodity exchanges. The 1-year change is against the same month a year earlier. Top buyer: share of export volume over the last 12 months of data; for wheat this is flour, for sunflower it is sunflower oil. N/A: no figure.
 Crop Markets · data refreshed weekly from public sources · Sources and credits
-Hero photo: Zeynel Cebeci, CC BY-SA 4.0, via Wikimedia Commons (cropped)

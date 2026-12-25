@@ -1,0 +1,12 @@
+---
+title: "Olive oil overview"
+title-tr: "Zeytinyağı: genel bakış"
+description: "Turkish olive oil market: exchange prices, trade, production and what drives them, updated every week."
+description-tr: "Türkiye zeytinyağı piyasası: borsa fiyatları, dış ticaret, üretim ve bunların arkasındaki etkenler; her hafta güncellenir."
+---
+
+```{python}
+SLUG = "olive-oil"
+```
+
+{{< include ../_shared/overview.qmd >}}

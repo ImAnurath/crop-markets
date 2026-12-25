@@ -48,6 +48,7 @@ shock_reasons = {y: (t(f"{crop.slug}.dashboard.why.y{y}.text"),
                      t(f"{crop.slug}.dashboard.why.y{y}.source"), url)
                  for y, url in SHOCK_SOURCES.items()}
 RANGE_METHOD = "naive_emp"  # price_range.csv is the empirical-naive range (site_data.py)
+ph.raw_html(ph.crop_nav_html(crop, "dashboard", depth=1))
 ```
 
 ```{python}

@@ -1,0 +1,31 @@
+---
+title: "Wheat and flour data explorer"
+title-tr: "Buğday ve un: veri gezgini"
+description: "Monthly wheat and flour prices from each Turkish exchange, filtered in the browser and downloadable as Excel."
+description-tr: "Türkiye borsalarının aylık buğday ve un fiyatları; tarayıcıda filtreleyip Excel olarak indirebilirsiniz."
+---
+
+```{python}
+SLUG = "wheat"
+```
+
+{{< include ../_shared/explorer-setup.qmd >}}
+
+```{python}
+link = f'<a href="../downloads.qmd">{ph.escape(t("core.downloads_link"))}</a>'
+ph.raw_html(f'<div class="lede explorer-lede"><p>{t("core.explorer_lede", link=link)}</p></div>')
+```
+
+```{ojs}
+//| output: false
+// FileAttachment takes only literal paths, so this page names its files here.
+attachments = new Map([
+  ["../data/wheat/ex_edirne.csv", FileAttachment("../data/wheat/ex_edirne.csv")],
+  ["../data/wheat/ex_bandirma.csv", FileAttachment("../data/wheat/ex_bandirma.csv")],
+  ["../data/wheat/ex_uzunkopru.csv", FileAttachment("../data/wheat/ex_uzunkopru.csv")],
+  ["../data/wheat/ex_sungurlu.csv", FileAttachment("../data/wheat/ex_sungurlu.csv")],
+  ["../data/wheat/ex_eskisehir.csv", FileAttachment("../data/wheat/ex_eskisehir.csv")],
+])
+```
+
+{{< include ../_shared/explorer.qmd >}}
