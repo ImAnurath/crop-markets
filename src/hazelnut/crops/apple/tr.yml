@@ -1,0 +1,71 @@
+crop:
+  apple:
+    name: "Elma + elma suyu"
+    country: "Türkiye"
+    local_name: "TL"
+
+# Shared pages of the crops fed from the store (site/_shared).
+core:
+  outlook:
+    product:
+      apple_juice: "Elma suyu"
+    harvest:
+      apple: "Elma"
+  effect:
+    product:
+      apple_fresh: "Taze elma"
+      apple_juice: "Elma suyu"
+
+crop_data:
+  product:
+    apple_fresh: "taze elma"
+    apple_juice: "elma suyu"
+  series:
+    farm_golden: "TÜİK çiftçi fiyatı (Golden)"
+
+# Dated events with a source (events.csv).
+event:
+  apple_april_frost: "Yurt genelinde şiddetli don"
+
+apple:
+  # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
+  page:
+    name: "Elma ve elma suyu"
+    thing: "elma"
+  analyses:
+    frost_2025:
+      title: "2025 donu"
+      summary: "Nisan 2025 donundan sonra ihracat ve fiyat nasıl değişti?"
+      h1: "Nisan 2025 donundan sonra ne oldu?"
+      found: "Donun ardından 2025 hasadı {harvest} azaldı. Eylül-ağustos döneminde taze elma ihracatı {fresh}, elma suyu ihracatı {juice} düştü."
+      found_price: "İzmir'de Golden elmanın ortalama fiyatı dolar olarak {price} arttı."
+      seasons_title: "Yurt dışına satılan taze elma ve elma suyu"
+      seasons_sub: "Eylülden ağustosa; her sezon hasat yılında gösterilir."
+      fresh: "Taze elma"
+      juice: "Elma suyu"
+      limits: "Elma suyu depodaki elmadan ya da ithal elma suyundan da üretilebilir; bu yüzden hasadı daha gevşek izler. Aynı sezonda kuraklık yaşandı, fiyatlar da değişti."
+    harvest_use:
+      title: "Hasat nereye gidiyor?"
+      summary: "Hasadın ne kadarı taze ya da elma suyu olarak yurt dışına gidiyor?"
+      h1: "Hasadın ne kadarı yurt dışına gidiyor?"
+      found: "{year} hasadının {fresh} kadarı taze, yaklaşık {juice} kadarı elma suyu olarak ihraç edildi. Geri kalanı {rest} oldu."
+      found_import: "Türkiye elma suyu da satın aldı: sattığının ağırlıkça {ratio} kadarı."
+      share_title: "Her hasadın dağılımı"
+      share_sub: "Elma suyu, ithal edilen düşüldükten sonra elmaya çevrilmiştir."
+      fresh: "Taze"
+      juice: "Elma suyu"
+      rest: "Geri kalan"
+      juice_title: "Satılan ve alınan elma suyu"
+      juice_sub: "Eylülden ağustosa, elma suyunun ağırlığı."
+      sold: "İhracat"
+      bought: "İthalat"
+      factor: "Varsayım: 1 kg konsantre için {concentrate} kg, 1 kg normal elma suyu için {juice} kg elma."
+      factor_source: "Elma suyundaki elma miktarı için kaynak: Kanada Tarım Bakanlığı, 1985"
+      limits: "Elma suyunun payı bir tahmindir: verim fabrikadan fabrikaya değişir, yoğun elma suyunun tamamı konsantre sayılmıştır. Geri kalan, Türkiye'de yenen ve işlenen elmayı, depodakileri ve fireyi kapsar."
+  overview:
+    h1: "Türkiye'nin elmasının çoğu ülkede kalır."
+    h1_em: "Yurt dışında elma suyu, meyvenin kendisinden çok kazandırır."
+    lede: "Golden elmanın İzmir toptan fiyatı ve çiftçi fiyatı, elma ve elma suyu ihracatı, hasat."
+    analyses_text: "2025 donu, hasadın nereye gittiği, dış ticaret ve elma suyu ihracatında beklentiler."
+    photo_alt: "Mavi gök altında, otlu bir bahçede meyveleri kızaran elma ağacı"
+    photo_caption: "Niğde'de elma ağaçları, Ağustos 2017."

@@ -1,0 +1,71 @@
+crop:
+  apple:
+    name: "Apple + juice"
+    country: "Turkey"
+    local_name: "TL"
+
+# Shared pages of the crops fed from the store (site/_shared).
+core:
+  outlook:
+    product:
+      apple_juice: "Apple juice"
+    harvest:
+      apple: "Apples"
+  effect:
+    product:
+      apple_fresh: "Fresh apple"
+      apple_juice: "Apple juice"
+
+crop_data:
+  product:
+    apple_fresh: "fresh apple"
+    apple_juice: "apple juice"
+  series:
+    farm_golden: "TÜİK farm price (Golden)"
+
+# Dated events with a source (events.csv).
+event:
+  apple_april_frost: "Severe frost across Turkey"
+
+apple:
+  # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
+  page:
+    name: "Apple and juice"
+    thing: "apple"
+  analyses:
+    frost_2025:
+      title: "The 2025 frost"
+      summary: "What happened to exports and the price after the frost of April 2025?"
+      h1: "What happened after the frost of April 2025?"
+      found: "After the frost, the 2025 harvest was {harvest} smaller. From September to August, fresh exports fell {fresh} and juice exports {juice}."
+      found_price: "The average Golden price in İzmir rose {price} in dollars."
+      seasons_title: "Fresh apples and juice sold abroad"
+      seasons_sub: "September to August, shown at the year of the harvest."
+      fresh: "Fresh apples"
+      juice: "Juice"
+      limits: "Juice can be made from stored apples or from imported juice, so it follows the harvest less closely. Drought and prices also changed in the same season."
+    harvest_use:
+      title: "Where the harvest goes"
+      summary: "How much of the harvest leaves the country, fresh or as juice?"
+      h1: "How much of the harvest leaves the country?"
+      found: "Of the {year} harvest, {fresh} was exported fresh and about {juice} as juice. Everything else was {rest}."
+      found_import: "Turkey also bought juice: {ratio} of the weight it sold."
+      share_title: "Parts of each harvest"
+      share_sub: "Juice is turned back into apples, after taking off imported juice."
+      fresh: "Fresh"
+      juice: "As juice"
+      rest: "Everything else"
+      juice_title: "Juice sold and juice bought"
+      juice_sub: "September to August, in weight of juice."
+      sold: "Exported"
+      bought: "Imported"
+      factor: "Assumed: {concentrate} kg of apples for 1 kg of concentrate, {juice} kg for 1 kg of plain juice."
+      factor_source: "Source for the kilos of apples in juice: Agriculture Canada, 1985"
+      limits: "The juice share is an estimate: factories differ, and all strong juice is counted as concentrate. Everything else includes apples eaten or processed in Turkey, storage and losses."
+  overview:
+    h1: "Most Turkish apples stay in Turkey."
+    h1_em: "Abroad, juice earns more than the fruit."
+    lede: "The İzmir wholesale price of Golden apples beside the farm price, the exports of apples and juice, and the harvest."
+    analyses_text: "The 2025 frost, where the harvest goes, trade and the outlook for juice."
+    photo_alt: "An apple tree with reddening fruit in a grassy orchard under a blue sky"
+    photo_caption: "Apple trees in Niğde, August 2017."

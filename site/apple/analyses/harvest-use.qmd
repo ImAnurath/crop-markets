@@ -1,0 +1,52 @@
+---
+title: "Apple and juice: where the harvest goes"
+title-tr: "Elma ve elma suyu: hasat nereye gidiyor?"
+description: "How much of Turkey's apple harvest leaves the country, fresh or as juice?"
+description-tr: "Türkiye'nin elma hasadının ne kadarı taze ya da elma suyu olarak yurt dışına gidiyor?"
+---
+
+```{python}
+from html import escape
+
+from hazelnut.crops.apple import analyses as own
+from hazelnut.crops.apple.data import FACTOR_SOURCE
+from hazelnut.site import analyses as an
+from hazelnut.site import charts
+from hazelnut.site import core_pages as cp
+from hazelnut.site import page_helpers as ph
+
+page = an.open_page("apple", "harvest-use")
+w = page.words
+use = page.table("harvest_use", "year", "fresh", "juice", "rest")
+trade = page.table("season_trade", "year", "juice_t", "juice_import_t")
+page.head(None if use is None or trade is None else own.harvest_use_found(use, trade))
+```
+
+::: {.dash}
+
+::: {#panel-shares .panel .span-12}
+```{python}
+fig = None
+if use is not None:
+    names = {part: w(part) for part in ("fresh", "juice", "rest")}
+    fig = charts.share_lines(use.set_index("year")[list(names)].rename(columns=names), highlight=names["juice"], spread_labels=True)
+    fig.update_xaxes(range=[use["year"].min(), use["year"].max()])  # else the labels squeeze the lines on a phone
+cp.panel(w("share_title"), w("share_sub"), fig, own.factor_text())
+```
+:::
+
+::: {#panel-juice .panel .span-12}
+```{python}
+cp.panel(w("juice_title"), w("juice_sub"), None if trade is None else charts.yearly_lines(
+    trade, {"juice_t": w("sold"), "juice_import_t": w("bought")}))
+```
+:::
+
+:::
+
+```{python}
+ph.raw_html(f'<p class="foot"><a href="{escape(FACTOR_SOURCE)}">{escape(w("factor_source"))}</a></p>')
+page.limits()
+```
+
+{{< include ../../_shared/back.qmd >}}
