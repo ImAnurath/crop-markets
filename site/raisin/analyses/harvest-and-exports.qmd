@@ -25,7 +25,8 @@ page.head(None if seasons is None else own.harvest_found(seasons))
 known = None if seasons is None else seasons.dropna(subset=["harvest_change", "export_change"])
 cp.panel(w("change_title"), "", None if known is None or known.empty else charts.change_scatter(
     known, "harvest_change", "export_change", highlight=[known["year"].max()], x_title=w("harvest_change"),
-    y_title=w("export_change"), x_pct=True), w("change_foot"))
+    y_title=w("export_change"), x_pct=True),
+    w("change_foot") + (" " + w("change_gap") if seasons is not None and own.weight_missing(seasons) else ""))
 ```
 :::
 

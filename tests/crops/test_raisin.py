@@ -112,3 +112,8 @@ def test_the_headline_is_true():
     assert own.harvest_found(d.reset_index()).startswith("Usually: in 16 of 18 seasons")
     assert d.loc[2024, "exported_t"] / d.loc[2022, "exported_t"] == pytest.approx(2 / 3, abs=0.01)
     assert 1.9 < d.loc[2024, "usd_kg"] / d.loc[2022, "usd_kg"] < 2
+
+
+@pytest.mark.parametrize("weight, missing", [(None, True), (5.0, False)])
+def test_the_gap_note_goes_when_the_weight_arrives(weight, missing):
+    assert own.weight_missing(pd.DataFrame({"year": [2022, 2023], "exported_t": [1.0, weight]})) == missing

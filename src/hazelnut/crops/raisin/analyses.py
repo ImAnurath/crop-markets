@@ -38,6 +38,11 @@ def harvest_found(seasons: pd.DataFrame) -> str | None:
                harvest=ph.fmt_change(last["harvest_change"]), exports=ph.fmt_change(last["export_change"]))])
 
 
+def weight_missing(seasons: pd.DataFrame) -> bool:
+    """Whether the season that ends in August 2024, a month without a weight, is still without one."""
+    return bool(seasons.loc[seasons["year"] == 2023, "exported_t"].isna().any())
+
+
 def yearly_ratio(prices: pd.DataFrame) -> pd.Series:
     """The export value as a share of the exchange price: each year's middle month, years with enough months."""
     p = prices.dropna(subset=["of_exchange"])

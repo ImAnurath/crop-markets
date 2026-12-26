@@ -32,7 +32,8 @@ cp.panel(w("price_title"), "", None if both is None else charts.price_lines(
 
 ::: {#panel-sales .panel .span-12}
 ```{python}
-cp.panel(w("sales_title"), w("sales_sub"), None if sales is None else charts.yearly_lines(sales, {"sold_t": w("sold")}))
+cp.panel(w("sales_title"), w("sales_sub"), None if sales is None else charts.yearly_lines(
+    sales[["year", "sold_t"]], {"sold_t": w("sold")}))
 ```
 :::
 
