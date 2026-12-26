@@ -18,7 +18,7 @@ photo:
   licence: CC BY 2.5
   licence_url: https://creativecommons.org/licenses/by/2.5/
   page: https://commons.wikimedia.org/wiki/File:Rice_Osmancık97.jpg
-  change: photo_cropped
+  change: photo_resized
 outlook: {export: rice, clue: clue_past}
 fetch:
   # Heading 1006 as a whole: paddy, husked, milled and broken rice together. kinds.csv and kinds_un.csv split it.

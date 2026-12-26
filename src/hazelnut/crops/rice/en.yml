@@ -29,8 +29,6 @@ event:
   rice_paddy_quota: "100 kt paddy at 0%"
   rice_duty_cut_2020: "Duty cut to 5–15%"
   rice_duty_zero: "Duty cut to 0%"
-  rice_india_ban: "India export ban"
-  rice_register: "Imports registered"
 
 rice:
   # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
@@ -54,14 +52,13 @@ rice:
       found_gain: "They were {low} to {high} above the year before."
       found_end: "The month after each cut ended, they fell {low} to {high}. A fall that deep came in only {deep} of {changes} months."
       import_title: "Imports by month"
-      rates: "Duty on paddy / husked / milled rice: normally 34% / 36% / 45%. First two cuts: 5% / 10% / 15%. Third cut: 0%."
+      rates: "Shaded: duty cuts. Duty on paddy / husked / milled rice: normally 34% / 36% / 45%. First two cuts: 5% / 10% / 15%. Third cut: 0%."
       table_title: "Imports in tonnes, whole months of each cut"
-      col_cut: "Cut"
+      col_cut: "Months"
       col_before: "Year before"
-      col_during: "Cut"
+      col_during: "During the cut"
       col_after: "Year after"
-      span: "{first} – {last}"
-      limits: "Three cuts are few, and harvests and world prices changed too. The normal rates came back on 1 September 2023 and still stood in the trade ministry's list of 27 August 2026. We did not check the steps before 2018. Since 2019 the state grain board (TMO) may import 100,000 t a year duty-free, and rice from Bosnia pays no duty. Rice waiting in customs warehouses counts as imported before any duty is paid."
+      limits: "Three cuts are few, and harvests and world prices changed too. The normal rates came back on 1 September 2023 and still stood in the trade ministry's list of 27 August 2026. We did not check the steps before 2018. Since 2019 the state grain board (TMO) may import 100,000 t a year duty-free. Since 9 October 2026 rice imports must be registered; the duty did not change. Rice waiting in customs warehouses counts as imported before any duty is paid."
     in_and_out:
       title: "Rice in, rice out"
       summary: "What kind of rice does Turkey import, and how much does it sell on?"
@@ -76,11 +73,11 @@ rice:
       rice_name: "Rice"
       paddy_name: "Paddy"
       mix: "Paddy was {low} ({low_season}) to {high} ({high_season}) of the import weight."
-      mix_below: "Our monthly import value has both in it. That put it up to {gap} below the value of rice alone ({season}), and {last} in {last_season}."
-      mix_above: "Our monthly import value has both in it. That put it up to {gap} above the value of rice alone ({season}), and {last} in {last_season}."
+      mix_below: "Our monthly import value has both in it. Paddy pulls it below the value of rice alone: by {gap} at most ({season}) and by {last} in {last_season}."
+      mix_above: "Our monthly import value has both in it. Paddy lifts it above the value of rice alone: by {gap} at most ({season}) and by {last} in {last_season}."
       shares: "In {year}, by weight: milled rice {milled}, husked (brown) rice {husked}, paddy {paddy}, broken rice {broken}."
       source: "Sources: the agriculture ministry's rice report of 2025 (TEPGE), from TÜİK trade data; the split by kind is from UN Comtrade."
-      limits: "Here “rice” is husked, milled and broken rice together. Trade data does not say where exported rice grew. The US agriculture department says most of it is foreign rice passing through Turkey."
+      limits: "Here “rice” is husked, milled and broken rice together. Trade data does not say where exported rice grew. The US agriculture department says most of it is foreign rice passing through Turkey. It also counts a smaller paddy harvest than TÜİK: 836,000 t against 998,000 t for 2025."
     paddy_price:
       title: "Farm price and world price"
       summary: "Does the Turkish farm price of paddy move with the world price of rice?"

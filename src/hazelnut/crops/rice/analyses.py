@@ -9,7 +9,7 @@ import pandas as pd
 from hazelnut.site import analyses as an
 from hazelnut.site import i18n
 from hazelnut.site import page_helpers as ph
-from hazelnut.site.i18n import fmt_pct, fmt_tonnes, fmt_usd, month_label
+from hazelnut.site.i18n import fmt_pct, fmt_tonnes, fmt_usd, month_name
 
 DUTY, KINDS, PADDY = (f"rice.analyses.{name}" for name in ("import_duty", "in_and_out", "paddy_price"))
 LINK = 0.4  # below this, a correlation of 20 yearly changes could well be chance
@@ -40,13 +40,18 @@ def import_duty_found(cuts: pd.DataFrame) -> str:
     return text
 
 
+def _span(first: str, last: str) -> str:
+    """"Jan–Jun 2018": every cut's whole months lie in one calendar year."""
+    return f"{month_name(int(first[5:]), short=True)}–{month_name(int(last[5:]), short=True)} {last[:4]}"
+
+
 def cuts_table_html(cuts: pd.DataFrame) -> str:
     """The cuts as a table: imports in the same months a year before, during the cut and a year after."""
     heads = ("cut", "before", "during", "after")
     head = "".join(f'<th scope="col"{"" if k == "cut" else " class=\"n\""}>{escape(an.say(DUTY, f"col_{k}"))}</th>'
                    for k in heads)
     rows = "".join(
-        f"<tr><td>{escape(an.say(DUTY, 'span', first=month_label(c.first), last=month_label(c.last)))}</td>"
+        f"<tr><td>{escape(_span(c.first, c.last))}</td>"
         + "".join(f'<td class="n">{_rounded(v)}</td>' for v in (c.before_t, c.during_t, c.after_t)) + "</tr>"
         for c in cuts.itertuples())
     return (f'<div class="table-wrap" data-scroll-hint="{escape(ph.scroll_hint())}">'

@@ -23,26 +23,30 @@ page.head(None if cuts is None else own.import_duty_found(cuts))
 
 ::: {#panel-imports .panel .span-12}
 ```{python}
-steps = [e for e in page.events if e.key.startswith("rice_duty")]
+fig = None
 if imports is not None:
     imports = imports[imports["month"] >= "2017-01"]
-cp.panel(w("import_title"), "", None if imports is None else charts.monthly_bars(
-    imports["month"], imports["tonnes"], steps), w("rates"))
+    fig = charts.monthly_bars(imports["month"], imports["tonnes"], [e for e in page.events if "quota" in e.key])
+    fig.update_annotations(xanchor="left", xshift=4)
+    for e in page.events:
+        if e.key.startswith("rice_duty"):
+            fig.add_vrect(x0=e.start, x1=e.end, fillcolor=charts.ACCENT, opacity=0.18, line_width=0, layer="below")
+    fig.update_xaxes(range=[f"{imports['month'].min()}-01", f"{imports['month'].max()}-28"])  # labels stretch it on a phone
+cp.panel(w("import_title"), "", fig, w("rates"))
 ```
 :::
 
 ::: {#panel-cuts .panel .span-12}
 ```{python}
-cp.panel(w("table_title"), "")
-if cuts is not None:
-    ph.raw_html(own.cuts_table_html(cuts))
+ph.raw_html(ph.panel_head_html(w("table_title"), ""))
+ph.raw_html(ph.unavailable_html() if cuts is None else own.cuts_table_html(cuts))
 ```
 :::
 
 :::
 
 ```{python}
-ph.raw_html(an.events_html([e for e in page.events if e.key != "rice_india_ban"]))
+ph.raw_html(an.events_html(page.events))
 page.limits()
 ```
 

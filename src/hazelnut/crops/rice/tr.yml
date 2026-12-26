@@ -29,8 +29,6 @@ event:
   rice_paddy_quota: "Çeltiğe %0 kota"
   rice_duty_cut_2020: "Vergi %5–15'e indi"
   rice_duty_zero: "Vergi sıfırlandı"
-  rice_india_ban: "Hindistan yasağı"
-  rice_register: "İthalata kayıt şartı"
 
 rice:
   # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
@@ -54,14 +52,13 @@ rice:
       found_gain: "İthalat, önceki yılın {low} ile {high} üzerindeydi."
       found_end: "Her indirimin bitiminden sonraki ay ithalat {low} ile {high} arasında düştü. Bu kadar sert bir düşüş {changes} ayın yalnızca {deep} tanesinde görüldü."
       import_title: "Aylara göre ithalat"
-      rates: "Çeltik / kahverengi / işlenmiş pirinçte vergi: normalde %34 / %36 / %45. İlk iki indirimde: %5 / %10 / %15. Üçüncüsünde: %0."
+      rates: "Gölgeli alanlar: vergi indirimleri. Çeltik / kahverengi / işlenmiş pirinçte vergi: normalde %34 / %36 / %45. İlk iki indirimde: %5 / %10 / %15. Üçüncüsünde: %0."
       table_title: "Ton olarak ithalat, indirimin tam ayları"
-      col_cut: "İndirim"
-      col_before: "Bir yıl önce"
+      col_cut: "Aylar"
+      col_before: "Önceki yıl"
       col_during: "İndirimde"
-      col_after: "Bir yıl sonra"
-      span: "{first} – {last}"
-      limits: "Üç indirim azdır; üretim ve dünya fiyatları da değişti. Normal oranlar 1 Eylül 2023'te geri geldi ve Ticaret Bakanlığının 27 Ağustos 2026 tarihli listesinde de aynıydı. 2018'den önceki değişikliklere bakmadık. TMO 2019'dan beri yılda 100 bin tonu vergisiz ithal edebiliyor, Bosna-Hersek pirincinden de vergi alınmıyor. Gümrük antreposunda bekleyen pirinç, vergisi ödenmeden ithalat sayılıyor."
+      col_after: "Sonraki yıl"
+      limits: "Üç indirim azdır; üretim ve dünya fiyatları da değişti. Normal oranlar 1 Eylül 2023'te geri geldi ve Ticaret Bakanlığının 27 Ağustos 2026 tarihli listesinde de aynıydı. 2018'den önceki değişikliklere bakmadık. TMO 2019'dan beri yılda 100 bin tonu vergisiz ithal edebiliyor. 9 Ekim 2026'dan beri pirinç ithalatı kayda alınıyor; vergi değişmedi. Gümrük antreposunda bekleyen pirinç, vergisi ödenmeden ithalat sayılıyor."
     in_and_out:
       title: "Giren ve çıkan pirinç"
       summary: "Türkiye ne tür pirinç ithal ediyor, ne kadarını yeniden satıyor?"
@@ -76,11 +73,11 @@ rice:
       rice_name: "Pirinç"
       paddy_name: "Çeltik"
       mix: "Çeltiğin ithalat ağırlığındaki payı en az {low} ({low_season}), en çok {high} ({high_season}) oldu."
-      mix_below: "Aylık ithalat değerimiz ikisini birlikte içeriyor. Bu yüzden değer, yalnız pirincinkinin en çok {gap} altında kaldı ({season}); {last_season} sezonunda fark {last}."
-      mix_above: "Aylık ithalat değerimiz ikisini birlikte içeriyor. Bu yüzden değer, yalnız pirincinkinin en çok {gap} üstüne çıktı ({season}); {last_season} sezonunda fark {last}."
+      mix_below: "Aylık ithalat değerimiz ikisini birlikte içeriyor. Çeltik bu değeri yalnız pirincinkinin altına çekiyor: en çok {gap} ({season}), {last_season} sezonunda {last}."
+      mix_above: "Aylık ithalat değerimiz ikisini birlikte içeriyor. Çeltik bu değeri yalnız pirincinkinin üstüne çıkarıyor: en çok {gap} ({season}), {last_season} sezonunda {last}."
       shares: "{year} yılında ağırlığa göre: işlenmiş pirinç {milled}, kahverengi pirinç {husked}, çeltik {paddy}, kırık pirinç {broken}."
       source: "Kaynaklar: Tarım ve Orman Bakanlığının 2025 pirinç raporu (TEPGE; TÜİK dış ticaret verileri). Türlere göre dağılım UN Comtrade'den."
-      limits: "Burada “pirinç”, kahverengi, işlenmiş ve kırık pirincin toplamıdır. Dış ticaret verisi, ihraç edilen pirincin nerede yetiştiğini söylemez. ABD Tarım Bakanlığına göre çoğu, Türkiye üzerinden geçen yabancı pirinçtir."
+      limits: "Burada “pirinç”, kahverengi, işlenmiş ve kırık pirincin toplamıdır. Dış ticaret verisi, ihraç edilen pirincin nerede yetiştiğini söylemez. ABD Tarım Bakanlığına göre çoğu, Türkiye üzerinden geçen yabancı pirinçtir. Aynı bakanlık çeltik üretimini de TÜİK'ten düşük hesaplıyor: 2025 için 998 bin tona karşı 836 bin ton."
     paddy_price:
       title: "Üretici fiyatı ve dünya fiyatı"
       summary: "Türkiye'de çeltiğin üretici fiyatı, dünya pirinç fiyatıyla birlikte mi hareket ediyor?"
@@ -102,7 +99,7 @@ rice:
   overview:
     h1: "Türkiye yılda yaklaşık bir milyon ton çeltik yetiştiriyor"
     h1_em: "ama yine de pirinç ithal ediyor."
-    lede: "Gösterilen fiyat bir ithalat değeridir: çoğu işlenmiş olan bütün ithal pirincin doları bölü kilosu. Üretim ise çeltiktir, yani kavuzlu tane; ağırlığının yaklaşık %60'ı işlenmiş pirince dönüşür."
+    lede: "Gösterilen fiyat bir ithalat değeridir: ithal edilen bütün pirincin (çoğu işlenmiş) dolar tutarı bölü ağırlığı. Üretim ise çeltiktir, yani kavuzlu tane; ağırlığının yaklaşık %60'ı işlenmiş pirince dönüşür."
     analyses_text: "Gümrük vergisi, giren ve çıkan pirinç, üretici fiyatı ile dünya fiyatı."
     photo_alt: "Başakları eğilmiş olgun çeltik; arkada, tepesinde Türk bayrağı olan çıplak bir kayalık"
     photo_caption: "Osmancık, Çorum: hasat öncesi çeltik, Eylül 2008."
