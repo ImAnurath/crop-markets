@@ -48,7 +48,7 @@ lemon:
     thing: "limon"
     goods: "limon"
   source:
-    izmir: "İzmir toptancı halinde sıradan limonun günlük fiyatları. Yıllık dosyalarda adı 2021'e kadar Dökme, 2022 ve 2023'te Limon, 2024'ten beri Diğer. Üçünü birleştirdik: halin çevrimiçi servisi hepsini tek tür olarak veriyor, ad değişirken fiyat aralığı da değişmedi. Ayrı listelenen Lamas, Mayer ve kasalık limon dahil değildir: 2020'de Lamas, sıradan limonun 2,7 katına satıldı. Fiyat serimiz Eylül 2007'de başlar: daha önce hal fiyatı neredeyse hiç değişmiyordu ve çiftçi fiyatının yaklaşık yarısıydı. Hal sonraki yıllarda da bazen aylarca aynı fiyat aralığını yineler"
+    izmir: "İzmir toptancı halinde sıradan limonun günlük fiyatları. Yıllık dosyalarda adı 2021'e kadar Dökme, 2022 ve 2023'te Limon, 2024'ten beri Diğer. Üçünü birleştirdik: halin çevrimiçi servisi hepsini tek tür olarak veriyor, ad değişirken fiyat aralığı da değişmedi. Ayrı listelenen Lamas, Mayer, Enter ve kasalık limon dahil değildir: 2020'de Lamas, sıradan limonun 2,7 katına satıldı. Fiyat serimiz Eylül 2007'de başlar: daha önce hal fiyatı neredeyse hiç değişmiyordu ve çiftçi fiyatının yaklaşık yarısıydı. Hal sonraki yıllarda da bazen aylarca aynı fiyat aralığını yineler"
     comtrade_totals: "Limon ve misket limonunun aylık ithalatı ve ihracatı, ülkelere göre yıllık rakamlar. Tarım ve Orman Bakanlığının ihracat toplamları (Temmuz 2026 raporu), ekimden eylüle sayıldığında bizimkilerden %2 ile %5 arasında daha yüksek"
   dashboard:
     price_note: "İzmir çizgisi, halin sıradan limon için kullandığı üç adı birleştirir; Lamas ve Mayer dahil değildir."
@@ -64,9 +64,9 @@ lemon:
       export_title: "Aylara göre ihracat"
       window_title: "Nisan-temmuz ihracatı"
       window_line: "Nisan-temmuz"
-      weak_before: "Sezon ön izinden önce de zayıftı: Eylül 2019-Mart 2020 ihracatı bir önceki sezondan {gap} azdı."
+      weak_before: "İhracat ön izinden önce de düşüktü: Eylül 2019-Mart 2020'de önceki beş sezonun ortalamasından {gap} azdı."
       price_title: "Peki İzmir'de fiyat?"
-      price_sub: "Hal, 10 Şubat'tan 22 Mayıs 2020'ye kadar her gün aynı fiyat aralığını yazdı: kilosu 0,80-2,50 TL. Hiç değişmeyen bir fiyat, ön iznin etkisini gösteremez."
+      price_sub: "Hal, 10 Şubat'tan 22 Mayıs 2020'ye kadar açık olduğu her gün aynı fiyat aralığını yazdı: kilosu 0,80-2,50 TL. Hiç değişmeyen bir fiyat, ön iznin etkisini gösteremez."
       limits: "7 Nisan 2020'den itibaren taze limon ihracatı için Tarım ve Orman Bakanlığından ön izin gerekiyordu. Şart 31 Ağustos'a kadar sürecekti, 7 Ağustos'ta kaldırıldı. Kaç izin verildiğine dair bir rakam bulamadık. Salgın da aynı haftalarda başladı, ama öteki taze ürünlerin ihracatı sürdü: nisan-temmuz 2020'de domates ihracatı 2019'un %6 altında, kiraz ihracatı %9 üstündeydi."
     frost_2025:
       title: "2025 donları"
@@ -84,7 +84,7 @@ lemon:
       prices_title: "İzmir fiyatı ve ihracat değeri"
       price_down: "{month:'de} limonun kilosu İzmir'de {price} TL idi, bir yıl öncesinden {gap} düşük."
       price_up: "{month:'de} limonun kilosu İzmir'de {price} TL idi, bir yıl öncesinden {gap} yüksek."
-      price_2024: "Fiyat 2024'te, yani bu donlardan önce de lira olarak beş katına çıkmıştı."
+      price_2024: "Lira olarak fiyat, bu donlardan önce de 2022'de on katına, 2024'te beş katına çıkmıştı."
       market_line: "İzmir toptan fiyatı"
       value_line: "İhracat değeri"
       prices_foot: "Kilogram başına ABD doları, sezon ortalaması. İhracat değeri = dolar ÷ kilogram; piyasa fiyatı değildir."
@@ -99,7 +99,7 @@ lemon:
       limits: "2025'te şubatta ve nisanda don, ağustosta rekor sıcak görüldü. Rakamlar bunların etkisini birbirinden ayıramaz; her birinin ne kadar limona zarar verdiğine dair resmî bir rakam bulamadık. Bakanlığın don desteği limonu da kapsıyor ve 1 Şubat-13 Nisan arasındaki donlar için veriliyor. 8 Nisan 2025'te başlaması kararlaştırılan ihracat durdurması 9 Nisan'da kaldırılmıştı; 11 Eylül 2025'ten beri ihracat kayda bağlı. Fiyatlar Türkiye dışında da yükseldi: bakanlığın Temmuz 2026 raporuna göre dünya ihracat fiyatı bir önceki sezondan %19 yüksek."
   overview:
     h1: "Limonun fiyatı bir yıl içinde beş katına çıkabiliyor."
-    h1_em: "Lira olarak 2024'te de 2025'te de öyle oldu; ikisinde de sonra geriledi."
+    h1_em: "Lira olarak 2022, 2024 ve 2025'te öyle oldu."
     lede: "İzmir toptan fiyatı ve çiftçi fiyatı, dış ticaret, hasat."
     analyses_text: "2020'deki ihracat ön izni, 2025 donları, mevsimler ve dış ticaret."
     photo_alt: "Beyaz bir binanın önünde, sarı ve yeşil meyveli limon ağacı"

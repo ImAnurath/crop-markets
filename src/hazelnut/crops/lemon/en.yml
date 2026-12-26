@@ -48,7 +48,7 @@ lemon:
     thing: "lemon"
     goods: "lemons"
   source:
-    izmir: "Daily prices of ordinary lemons at the İzmir wholesale market. The yearly files call them Dökme until 2021, Limon in 2022 and 2023, and Diğer since 2024. We join the three: the market's online service lists them as one kind, and the quoted range did not change with the name. Lamas, Mayer and boxed lemons are listed apart and left out: in 2020 Lamas sold at 2.7 times the ordinary price. Our price starts in September 2007: before that the quote hardly moved and stood at about half the farm price. Later too the market sometimes repeats one range for months"
+    izmir: "Daily prices of ordinary lemons at the İzmir wholesale market. The yearly files call them Dökme until 2021, Limon in 2022 and 2023, and Diğer since 2024. We join the three: the market's online service lists them as one kind, and the quoted range did not change with the name. Lamas, Mayer, Enter and boxed lemons are listed apart and left out: in 2020 Lamas sold at 2.7 times the ordinary price. Our price starts in September 2007: before that the quote hardly moved and stood at about half the farm price. Later too the market sometimes repeats one range for months"
     comtrade_totals: "Monthly imports and exports of lemons and limes, and yearly figures by country. The agriculture ministry's export totals (July 2026 report) are 2% to 5% higher than ours counted from October to September"
   dashboard:
     price_note: "The İzmir line joins the market's three names for ordinary lemons; Lamas and Mayer lemons are left out."
@@ -64,7 +64,7 @@ lemon:
       export_title: "Exports by month"
       window_title: "Exports from April to July"
       window_line: "April to July"
-      weak_before: "The season was weak before the rule too: from September 2019 to March 2020 exports were {gap} below the season before."
+      weak_before: "Exports were lower before the rule too: from September 2019 to March 2020 they were {gap} below the average of the five seasons before."
       price_title: "And the price in İzmir?"
       price_sub: "The market quoted the same range, 0.80 to 2.50 TL per kg, on every market day from 10 February to 22 May 2020. Such a quote cannot show what the rule did to prices."
       limits: "From 7 April 2020 every export of fresh lemons needed a permit from the agriculture ministry. The rule was to run until 31 August and was dropped on 7 August. We found no count of the permits given. The pandemic began in the same weeks, but other fresh exports went on: from April to July 2020 tomatoes were 6% below 2019 and cherries 9% above."
@@ -84,7 +84,7 @@ lemon:
       prices_title: "İzmir price and export value"
       price_down: "In {month} a kilo cost {price} TL in İzmir, {gap} less than a year before."
       price_up: "In {month} a kilo cost {price} TL in İzmir, {gap} more than a year before."
-      price_2024: "The price had also risen fivefold in lira in 2024, before these frosts."
+      price_2024: "In lira the price had also risen tenfold in 2022 and fivefold in 2024, before these frosts."
       market_line: "İzmir wholesale price"
       value_line: "Export value"
       prices_foot: "US dollars per kg, season average. Export value = dollars ÷ kilos; it is not a market price."
@@ -99,7 +99,7 @@ lemon:
       limits: "Frost came in February and again in April 2025, record heat in August. The figures cannot separate them, and we found no official count of the lemons lost to each. The ministry's frost aid names lemons and covers frosts from 1 February to 13 April. An export stop set for 8 April 2025 was lifted by 9 April; since 11 September 2025 exports must be registered. Prices rose outside Turkey too: the ministry's July 2026 report puts the world export price 19% above the season before."
   overview:
     h1: "The price of lemons can rise fivefold within a year."
-    h1_em: "In lira it did so in 2024 and in 2025, and fell back both times."
+    h1_em: "In lira it did so in 2022, 2024 and 2025."
     lede: "The İzmir wholesale price beside the farm price, the trade and the harvest."
     analyses_text: "The export permit of 2020, the frosts of 2025, the seasons and the trade."
     photo_alt: "A lemon tree with yellow and green fruit in front of a white building"

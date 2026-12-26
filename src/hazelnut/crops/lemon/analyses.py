@@ -55,12 +55,15 @@ def permit_found(flows: pd.DataFrame) -> str | None:
 
 
 def weak_before(flows: pd.DataFrame) -> str | None:
-    """How the season's exports before the rule compare with the season before."""
+    """How the season's exports before the rule compare with the average of the five seasons before. The season just
+    before had the largest exports of all in these months, so it alone would make the fall look larger."""
     sold = flows.set_index("month")["export_t"]
-    total = [sold.reindex([f"{y - (int(m) >= 9)}-{m}" for m in BEFORE_RULE]).sum(skipna=False) for y in (RULE - 1, RULE)]
-    if pd.isna(total).any() or total[1] >= total[0]:
+    total = [sold.reindex([f"{y - (int(m) >= 9)}-{m}" for m in BEFORE_RULE]).sum(skipna=False)
+             for y in range(RULE - YEARS_BEFORE, RULE + 1)]
+    average = sum(total[:-1]) / YEARS_BEFORE
+    if pd.isna(total).any() or total[-1] >= average:
         return None
-    return an.say("lemon.analyses.permit_2020", "weak_before", gap=ph.fmt_pct(1 - total[1] / total[0]))
+    return an.say("lemon.analyses.permit_2020", "weak_before", gap=ph.fmt_pct(1 - total[-1] / average))
 
 
 def frost_found(seasons: pd.DataFrame) -> str | None:

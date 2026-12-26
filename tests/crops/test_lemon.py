@@ -71,8 +71,8 @@ def test_lamas_mayer_and_the_first_years_stay_out_of_the_price(tmp_path):
 
 
 def flows(rule_t, normal_t=100.0):
-    """The same exports every month from 2014 to 2020, but ``rule_t`` in the months of the rule."""
-    m = list(months("2014-01", "2020-12"))
+    """The same exports every month from September 2013 to 2020, but ``rule_t`` in the months of the rule."""
+    m = list(months("2013-09", "2020-12"))
     return pd.DataFrame({"month": m, "import_t": 1.0,
                          "export_t": [rule_t if "2020-04" <= x <= "2020-07" else normal_t for x in m]})
 
@@ -92,7 +92,9 @@ def test_weak_before_is_silent_when_the_season_was_not_weak():
     assert own.weak_before(flows(1.0)) is None
     f = flows(1.0)
     f.loc[f["month"].between("2019-09", "2020-03"), "export_t"] = 75.0
-    assert "25% below" in own.weak_before(f)
+    assert "25% below the average of the five seasons before" in own.weak_before(f)
+    f.loc[f["month"].between("2018-09", "2019-03"), "export_t"] = 600.0  # one record season: the average is 200
+    assert "62% below" in own.weak_before(f)
 
 
 def seasons(rows):
@@ -166,11 +168,12 @@ def test_the_quote_stood_still_under_the_rule(plain):
 
 
 @pytest.mark.committed_data
-def test_the_price_rose_fivefold_in_2024_and_2025_and_fell_back():
-    """The overview and the frost page say so, in lira."""
+def test_the_years_in_which_the_price_rose_fivefold():
+    """The overview and the frost page name them: the year's highest month against the December before, in lira."""
     p = pd.read_csv(SITE_DIR / "data" / "lemon" / "prices_monthly.csv").set_index("month")["try_kg"]
-    for low, high, after in (("2023-12", "2024-08", "2024-12"), ("2024-12", "2025-10", "2026-11")):
-        assert p[high] / p[low] > 5 and p[after] < p[high] / 2
+    rise = {y: p[f"{y}-01":f"{y}-12"].max() / p[f"{y - 1}-12"] for y in range(2008, 2027)}
+    assert {y for y, r in rise.items() if r > 5} == {2022, 2024, 2025}
+    assert rise[2022] > 10 and rise[2024] < 6 and rise[2025] < 6
 
 
 @pytest.fixture(scope="module")
@@ -212,6 +215,7 @@ def test_other_fresh_exports_went_on_in_2020():
 def test_what_the_pages_say_today(committed):
     f, s = committed["flows_monthly"], committed["season_values"]
     assert "89% below" in own.permit_found(f) and "the least in these months since 2005" in own.permit_found(f)
+    assert "14% below" in own.weak_before(f)
     assert "34% smaller" in own.frost_found(s) and "fell 36%" in own.frost_found(s) and "16% more" in own.frost_found(s)
     assert "in 7 seasons. In 6 of them" in own.shrunk_text(s) and "2014/15" in own.shrunk_text(s)
     assert "740 t" in own.imports_text(f)
