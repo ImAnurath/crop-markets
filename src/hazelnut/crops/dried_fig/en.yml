@@ -1,0 +1,75 @@
+crop:
+  dried-fig:
+    name: "Dried figs"
+    country: "Turkey"
+    local_name: "TL"
+
+core:
+  outlook:
+    product:
+      fig: "Fig"
+    harvest:
+      dried-fig: "Figs"
+  effect:
+    product:
+      fig: "Fig"
+
+data_made:
+  product:
+    dried_fig: "Dried figs"
+
+crop_data:
+  product:
+    dried_fig: "dried fig"
+    fig: "fig"
+
+event:
+  fig_eu_checks_2019: "EU checks: 10 → 20%"
+  fig_eu_checks_2023: "EU checks: 20 → 30%"
+  fig_eu_checks_2024: "EU checks: 30 → 20%"
+  fig_eu_checks_2025: "EU checks: 20 → 30%"
+
+dried-fig:
+  # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
+  page:
+    name: "Dried figs"
+    thing: "dried fig"
+  source:
+    tobb: "Daily prices of natural dried figs at the Aydın exchange, from 2010. Earlier sales mix in dearer processed figs. Nazilli, which sells dearer lots, is left out of the price"
+    comtrade_totals: "Turkey's monthly exports and imports, and the ten largest partner countries of each year. Fresh and dried figs share one customs code"
+  analyses:
+    exchange_and_export:
+      title: "Exchange and export"
+      summary: "How far apart are the exchange price and the export value?"
+      h1: "How far apart are the exchange price and the export value?"
+      found: "Aydın's price was {last_low} to {last_high} of the export value in {last}, against {first_low} to {first_high} in {first}."
+      price_title: "Two exchanges and the border"
+      price_foot: "Solid: Aydın. Dashed: Nazilli, {times} times Aydın in the middle of the {n} months both have. Dotted: export value, which is dollars divided by kilos."
+      aydin: "Aydın"
+      nazilli: "Nazilli"
+      export_name: "Export value"
+      share_title: "Aydın's price as a share of the export value"
+      share_sub: "Each year's middle month, for years with at least nine months of prices."
+      limits: "Exported figs are sorted and packed, and the export code also holds fresh figs. The export value usually dips in August and September, when fresh figs are in season. Aydın sells mixed lots, and the data does not show whether they got better over the years. The gap is not anyone's profit."
+    eu_checks:
+      title: "The EU's checks"
+      summary: "Did exports change when the EU checked more figs for mould poison?"
+      h1: "Did exports change when the EU checked more figs?"
+      found_none: "Not visibly. After none of the {total} changes did Turkey's fig exports have an unusual year."
+      found_some: "After {n} of the {total} changes Turkey's fig exports had an unusual year."
+      found_share: "Four large EU buyers took {early} of the weight in {early_years}, {before} in {before_years} and {now} in {now_years}."
+      found_before: "The fall began before the checks were tightened."
+      buyers_title: "Fig exports by buyer"
+      buyers_sub: "These four EU countries were among the ten largest buyers in every year."
+      eu4: "Germany, France, Italy, Netherlands"
+      others: "All other countries"
+      foot: "Line: real exports. Band: the usual range from the years before."
+      limits: "The percentages are the share of dried fig shipments checked at the EU border. The EU looks for aflatoxin, a poison made by mould. Only dried figs are checked, but the code also holds fresh ones. Monthly figures cover all countries, not the EU alone, and cannot show what the checks cost."
+  overview:
+    h1: "Turkey grows more figs than any other country."
+    h1_em: "The dried ones are priced in Aydın."
+    lede: "The Aydın exchange price since 2010, beside the exports and the harvest."
+    analyses_text: "Exchange price against export value, the EU's checks, unusual months."
+    photo_alt: "Old coloured postcard: men with baskets of figs in a crowded stone-paved street in İzmir"
+    photo_caption: "The fig market in İzmir on an old postcard."
+    exchanges: "Turkish exchange"

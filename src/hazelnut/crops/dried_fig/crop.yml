@@ -1,0 +1,26 @@
+slug: dried-fig
+name: Dried figs
+order: 9
+country: Turkey
+group: fruit
+season_start: 9
+gap_months: [7, 8, 10]  # before the harvest, and October in some years, Aydın may have no sales
+gaps_before: "2018-04"
+exchanges: [Aydın]  # Nazilli sells dearer lots; data.py says why it is not joined
+sections: [overview, dashboard, analyses, explorer]
+analyses: [seasonality, trade, exchange-and-export, eu-checks, unusual-months, outlook]
+range_currencies: []
+local_currency: {label: TL, column: try_kg}
+photo:
+  author: Nicholas Catsimpoolas Collection
+  licence: Public domain
+  licence_url: http://rightsstatements.org/vocab/NoC-US/1.0/
+  page: https://commons.wikimedia.org/wiki/File:Smyrne._March%C3%A9_aux_figues_dans_les_Bazars_-_DPLA_-_1ae938db8e86338a49169a25992cca7d_(page_1).jpg
+  change: photo_cropped
+outlook: {export: fig, clue: clue_past}
+fetch:
+  faostat: [Figs]
+  tobb:
+    natural: {group: 9, codes: [502]}
+    processed: {group: 9, codes: [501]}
+  trade: {codes: ["080420"]}  # fresh and dried figs in one code

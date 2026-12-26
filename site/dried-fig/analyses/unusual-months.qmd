@@ -1,0 +1,12 @@
+---
+title: "Dried figs: unusual months"
+title-tr: "Kuru incir: olağan dışı aylar"
+description: "Dried figs. Which months were far from normal for the season?"
+description-tr: "Kuru incir. Hangi aylar mevsim normallerinin çok dışında kaldı?"
+---
+
+```{python}
+SLUG = "dried-fig"
+```
+
+{{< include ../../_shared/unusual-months.qmd >}}

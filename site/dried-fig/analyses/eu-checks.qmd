@@ -1,0 +1,79 @@
+---
+title: "Dried figs: The EU's checks"
+title-tr: "Kuru incir: AB kontrolleri"
+description: "Did exports change when the EU checked more figs for mould poison?"
+description-tr: "AB küf zehri için daha çok incir kontrol edince ihracat değişti mi?"
+---
+
+```{python}
+from hazelnut.crops.dried_fig import analyses as own
+from hazelnut.site import analyses as an
+from hazelnut.site import charts
+from hazelnut.site import core_pages as cp
+from hazelnut.site import outlook_pages as op
+from hazelnut.site import page_helpers as ph
+from hazelnut.site.i18n import t
+
+page = an.open_page("dried-fig", "eu-checks")
+w = page.words
+buyers = page.table("eu_buyers", "year", "eu4_t", "others_t", "total_t", "eu4_share")
+effects = page.table("event_effects", "event_key", "flow", "product", "first_month", "gap", "share_as_big")
+paths = page.table("event_paths", "month", "actual_t", "expected_t", "low_t", "high_t")
+trade = page.table("trade_monthly", "month", "flow", "product", "partner", "net_kg")
+page.head(None if effects is None or buyers is None else own.eu_checks_found(effects, buyers))
+
+
+def change_panel(year):
+    """The year after one change, beside what the years before pointed to."""
+    key = f"fig_eu_checks_{year}"
+    title = f"{year}: " + t(f"event.{key}")
+    found = None if effects is None else effects[effects["event_key"] == key]
+    if found is None or found.empty or paths is None or trade is None:
+        cp.panel(title, t("core.no_answer"))
+        return
+    d = op.effect_band(paths, trade, found.iloc[0])
+    cp.panel(title, op.effect_text(found.iloc[0]),
+             charts.normal_band(d["month"], d["actual_t"], d["low_t"], d["high_t"], d["expected_t"]), w("foot"))
+```
+
+::: {.dash}
+
+::: {#panel-buyers .panel .span-12}
+```{python}
+cp.panel(w("buyers_title"), w("buyers_sub"), None if buyers is None else charts.yearly_lines(
+    buyers, {"eu4_t": w("eu4"), "others_t": w("others")}), t("core.dashboard.trade_source"))
+```
+:::
+
+::: {#panel-2019 .panel .span-6}
+```{python}
+change_panel(2019)
+```
+:::
+
+::: {#panel-2023 .panel .span-6}
+```{python}
+change_panel(2023)
+```
+:::
+
+::: {#panel-2024 .panel .span-6}
+```{python}
+change_panel(2024)
+```
+:::
+
+::: {#panel-2025 .panel .span-6}
+```{python}
+change_panel(2025)
+```
+:::
+
+:::
+
+```{python}
+ph.raw_html(an.events_html(page.events))
+page.limits()
+```
+
+{{< include ../../_shared/back.qmd >}}

@@ -1,0 +1,54 @@
+---
+title: "Dried figs: Exchange and export"
+title-tr: "Kuru incir: Borsa ve ihracat"
+description: "How far apart are the exchange price and the export value?"
+description-tr: "Borsa fiyatı ile ihracat değeri birbirinden ne kadar uzak?"
+---
+
+```{python}
+from hazelnut.crops.dried_fig import analyses as own
+from hazelnut.site import analyses as an
+from hazelnut.site import charts
+from hazelnut.site import core_pages as cp
+from hazelnut.site import i18n
+
+page = an.open_page("dried-fig", "exchange-and-export")
+w = page.words
+both = page.table("exchange_and_export", "month", "aydin_usd", "nazilli_try", "nazilli_usd", "nazilli_eur",
+                  "export_usd", "export_eur", "of_export")
+prices = page.table("prices_monthly", "month", "try_kg", "usd_kg", "eur_kg", "usd_try")
+ready = both is not None and prices is not None
+page.head(None if both is None else own.exchange_and_export_found(both))
+```
+
+::: {.dash}
+
+::: {#panel-prices .panel .span-12}
+```{python}
+if ready:
+    prices = prices[prices["month"] >= both["month"].min()]
+    times, months = own.nazilli_times(both)
+cp.panel(w("price_title"), "", None if not ready else charts.price_lines(
+    prices, ("usd", "eur", "try"), both.rename(columns={"export_usd": "usd_kg", "export_eur": "eur_kg"}),
+    w("export_name"), name=w("aydin"),
+    farm=both.rename(columns={f"nazilli_{c}": f"{c}_kg" for c in ("try", "usd", "eur")}), farm_name=w("nazilli")),
+    "" if not ready else w("price_foot", times=i18n.fmt_number(times, 1), n=months))
+```
+:::
+
+::: {#panel-share .panel .span-12}
+```{python}
+share = None if both is None else own.yearly_share(both)
+cp.panel(w("share_title"), w("share_sub"), None if share is None or share.empty else charts.share_lines(
+    share.reindex(range(share.index.min(), share.index.max() + 1)).to_frame(w("aydin")), highlight=w("aydin"),
+    spread_labels=True))
+```
+:::
+
+:::
+
+```{python}
+page.limits()
+```
+
+{{< include ../../_shared/back.qmd >}}

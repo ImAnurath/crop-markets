@@ -1,0 +1,12 @@
+---
+title: "Dried figs overview"
+title-tr: "Kuru incir: genel bakış"
+description: "Turkish dried fig market: exchange prices, trade, production and what drives them, updated every week."
+description-tr: "Türkiye kuru incir piyasası: borsa fiyatları, dış ticaret, üretim ve bunların arkasındaki etkenler; her hafta güncellenir."
+---
+
+```{python}
+SLUG = "dried-fig"
+```
+
+{{< include ../_shared/overview.qmd >}}
