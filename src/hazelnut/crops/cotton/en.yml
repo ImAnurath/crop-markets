@@ -62,7 +62,6 @@ cotton:
       world_name: "World price"
       gap_title: "Import value against the world price 3 months earlier"
       limits: "The import value is dollars divided by kilos. It mixes qualities and contracts, so it is not a market price. The data shows the delay, not its cause."
-  production_break: "The harvest is seed cotton, seeds still in. From {year} on the figures come from the agriculture ministry."
   overview:
     h1: "Turkey grows cotton, imports it too, and sells yarn."
     h1_em: "The price shown is the world's, not Turkey's."

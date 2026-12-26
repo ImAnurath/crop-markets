@@ -62,7 +62,6 @@ cotton:
       world_name: "Dünya fiyatı"
       gap_title: "İthalat değerinin 3 ay önceki dünya fiyatından farkı"
       limits: "İthalat değeri, doların kilograma bölümüdür. Farklı kaliteleri ve sözleşmeleri içerir; piyasa fiyatı değildir. Veriler gecikmeyi gösterir, nedenini göstermez."
-  production_break: "Hasat kütlü (çekirdekli) pamuktur. {year} ve sonrasının rakamları Tarım ve Orman Bakanlığı'ndan alınmıştır."
   overview:
     h1: "Türkiye pamuk yetiştirir, dışarıdan da alır, iplik satar."
     h1_em: "Gösterilen fiyat dünyanındır, Türkiye'nin değil."
