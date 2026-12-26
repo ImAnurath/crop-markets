@@ -1,0 +1,12 @@
+---
+title: "Dried apricots analyses"
+title-tr: "Kuru kayısı analizleri"
+description: "What the data says about the Turkish dried apricot market, one question per page."
+description-tr: "Verinin Türkiye kuru kayısı piyasası hakkında söyledikleri, her sayfada bir soru."
+---
+
+```{python}
+SLUG = "dried-apricot"
+```
+
+{{< include ../../_shared/analyses-index.qmd >}}

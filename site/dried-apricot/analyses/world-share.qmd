@@ -1,0 +1,50 @@
+---
+title: "Dried apricots: Turkey's share of the world"
+title-tr: "Kuru kayısı: Türkiye'nin dünyadaki payı"
+description: "How much of the world's dried apricot exports come from Turkey, before and after the 2025 frost."
+description-tr: "2025 donundan önce ve sonra dünya kuru kayısı ihracatının ne kadarı Türkiye'den yapıldı?"
+---
+
+```{python}
+from hazelnut.crops.dried_apricot import analyses as own
+from hazelnut.site import analyses as an
+from hazelnut.site import charts
+from hazelnut.site import core_pages as cp
+
+page = an.open_page("dried-apricot", "world-share")
+w = page.words
+shares = page.table("world_shares", "year", "partner", "net_kg", "usd", "share", "weight_share", "countries")
+page.head(None if shares is None else own.world_share_found(shares))
+
+
+def panel(nth):
+    """The last year (-1) or the one before (-2)."""
+    if shares is None:
+        cp.panel(w("title"), "")
+        return
+    year = sorted(shares["year"].unique())[nth]
+    d = shares[shares["year"] == year]
+    cp.panel(w("year_title", year=int(year)), w("year_sub", countries=int(d["countries"].iloc[0])), charts.bar_top(d))
+```
+
+::: {.dash}
+
+::: {#panel-last .panel .span-6}
+```{python}
+panel(-1)
+```
+:::
+
+::: {#panel-before .panel .span-6}
+```{python}
+panel(-2)
+```
+:::
+
+:::
+
+```{python}
+page.limits()
+```
+
+{{< include ../../_shared/back.qmd >}}

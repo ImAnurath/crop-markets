@@ -1,0 +1,53 @@
+---
+title: "Dried apricots: two spring frosts"
+title-tr: "Kuru kayısı: iki bahar donu"
+description: "What the frosts of March 2014 and April 2025 did to Turkey's dried apricot exports."
+description-tr: "Mart 2014 ve Nisan 2025 donları Türkiye'nin kuru kayısı ihracatını nasıl etkiledi?"
+---
+
+```{python}
+from hazelnut.crops.dried_apricot import analyses as own
+from hazelnut.site import analyses as an
+from hazelnut.site import charts
+from hazelnut.site import core_pages as cp
+from hazelnut.site import page_helpers as ph
+
+page = an.open_page("dried-apricot", "frost")
+w = page.words
+seasons = page.table("season_trade", "year", "exported_t", "export_usd", "usd_kg")
+harvest = page.table("fresh_harvest", "year", "fresh_t")
+page.head(None if seasons is None else own.frost_found(seasons))
+```
+
+::: {.dash}
+
+::: {#panel-weight .panel .span-6}
+```{python}
+cp.panel(w("weight_title"), w("weight_sub"), None if seasons is None else charts.yearly_lines(
+    seasons, {"exported_t": w("exported")}))
+```
+:::
+
+::: {#panel-value .panel .span-6}
+```{python}
+cp.panel(w("value_title"), "", None if seasons is None else charts.yearly_lines(
+    seasons, {"usd_kg": w("value")}, usd=True), w("value_foot"))
+```
+:::
+
+::: {#panel-harvest .panel .span-12}
+```{python}
+cp.panel(w("harvest_title"), w("harvest_sub"), None if harvest is None else charts.yearly_lines(
+    harvest, {"fresh_t": w("harvest")}))
+```
+:::
+
+:::
+
+```{python}
+ph.raw_html(own.stock_html())
+ph.raw_html(an.events_html(page.events))
+page.limits()
+```
+
+{{< include ../../_shared/back.qmd >}}

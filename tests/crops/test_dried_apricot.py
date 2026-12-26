@@ -1,0 +1,107 @@
+import pandas as pd
+import pytest
+
+from hazelnut import crops
+from hazelnut.crops.dried_apricot import analyses as own
+from hazelnut.crops.dried_apricot import data as apricot
+from hazelnut.site import crop_tables as ct
+from hazelnut.site import i18n
+
+PARTNERS = pd.DataFrame({"partner": [0], "name": ["World"]})
+
+
+def trade(first, last, tonnes=100.0, usd=200_000.0):
+    months = pd.period_range(first, last, freq="M").astype(str)
+    return pd.DataFrame([(m, "X", "081310", 0, tonnes * 1000, usd) for m in months],
+                        columns=["date", "flow", "hs_code", "partner", "net_kg", "usd"])
+
+
+def test_a_season_runs_from_august_to_july_and_must_be_whole():
+    s = apricot.season_trade({"comtrade": trade("2020-07", "2021-09"), "partners": PARTNERS})
+    assert s["year"].tolist() == [2020]
+    assert s.iloc[0][["exported_t", "export_usd", "usd_kg"]].tolist() == [1200, 2_400_000, 2]
+
+
+def test_a_season_with_an_unknown_weight_has_no_weight():
+    t = trade("2020-08", "2021-07")
+    t.loc[3, "net_kg"] = None
+    s = apricot.season_trade({"comtrade": t, "partners": PARTNERS})
+    assert s["exported_t"].isna().all() and s["usd_kg"].isna().all()
+
+
+def test_hand_copied_harvests_only_fill_the_years_after_faostat():
+    fao = pd.DataFrame({"item": "Apricots", "element": "Production", "area_code": [ct.TURKEY, ct.TURKEY, 1],
+                        "year": [2023, 2024, 2024], "value": [5.0, 6.0, 99.0]})
+    hand = pd.DataFrame({"year": [2024, 2025], "fresh_t": [7.0, 8.0], "source_url": "https://x"})
+    out = apricot.fresh_harvest({"faostat_crops": fao, "fresh_harvest": hand})
+    assert dict(zip(out["year"], out["fresh_t"])) == {2023: 5, 2024: 6, 2025: 8}
+
+
+def test_world_shares_are_of_the_dollars_and_name_the_largest():
+    rows = [(2024, f"c{i}", 10, 10) for i in range(9)] + [(2024, "Türkiye", 110, 10 * 11)]
+    out = apricot.world_shares({"world_exports": pd.DataFrame(rows, columns=["year", "partner", "net_kg", "usd"])})
+    assert len(out) == apricot.SHOWN + 1 and out["partner"].iloc[[0, -1]].tolist() == ["Türkiye", "Other"]
+    assert out["share"].iloc[0] == pytest.approx(0.55) and out["share"].sum() == pytest.approx(1)
+    assert (out["countries"] == 10).all()
+
+
+# --- what the analysis pages say ---
+
+SEASONS = pd.DataFrame({"year": [2013, 2014, 2024, 2025], "exported_t": [100.0, 50.0, 100.0, 60.0],
+                        "export_usd": [200.0, 180.0, 400.0, 360.0], "usd_kg": [2.0, 3.6, 4.0, 6.0]})
+WORLD = pd.DataFrame({"year": [2024, 2024, 2025, 2025], "partner": ["Türkiye", "Uzbekistan"] * 2,
+                      "net_kg": [7e6, 3e6, 5e6, 5e6], "share": [0.8, 0.2, 0.7, 0.3], "weight_share": [0.7, 0.3, 0.5, 0.5]})
+
+
+def test_frost_names_each_change(monkeypatch):
+    text = own.frost_found(SEASONS)
+    assert "fell 50% in weight but 10% in dollars" in text and "fell 40% and 10%" in text and "rose 80% and 50%" in text
+    monkeypatch.setattr(i18n, "LANG", "tr")
+    assert "ağırlıkta %50, dolar olarak %10 azaldı" in own.frost_found(SEASONS)
+
+
+def test_frost_says_nothing_when_a_season_is_missing_or_the_pattern_is_gone():
+    assert own.frost_found(SEASONS[SEASONS["year"] != 2013]) is None
+    assert own.frost_found(SEASONS.assign(export_usd=[200.0, 220.0, 400.0, 360.0])) is None
+
+
+def test_world_share_compares_the_last_two_years():
+    text = own.world_share_found(WORLD)
+    assert "In 2025 Turkey had 70% of the reported exports in dollars and 50% in weight" in text
+    assert "80% and 70%" in text and "from 3,000 t to 5,000 t" in text
+    assert own.world_share_found(WORLD[WORLD["year"] == 2025]) is None
+
+
+# --- the committed data ---
+
+@pytest.fixture(scope="module")
+def tables():
+    return apricot.load_store("dried-apricot")
+
+
+@pytest.mark.committed_data
+def test_last_seasons_match_the_figures_of_the_aegean_exporters(tables):
+    """Ekonomi, 2025-08-08: 74,774 t and 377.4 million dollars in 2024/25, 66,178 t and 398 million in 2023/24."""
+    s = apricot.season_trade(tables).set_index("year")
+    assert s.loc[[2023, 2024], "exported_t"].tolist() == pytest.approx([66_178, 74_774], rel=0.02)
+    assert s.loc[[2023, 2024], "export_usd"].tolist() == pytest.approx([398e6, 377.4e6], rel=0.02)
+
+
+@pytest.mark.committed_data
+def test_the_copied_world_table_agrees_with_the_store_and_the_role(tables):
+    w = tables["world_exports"].set_index(["year", "partner"])
+    ours = ct.world_yearly(ct.trade_monthly(tables, apricot.SPEC.products), "export", "dried_apricot")
+    for year in (2024, 2025):
+        assert w.loc[(year, "Türkiye"), "net_kg"] == pytest.approx(ours.loc[year, "net_kg"], rel=0.001)
+    shares = apricot.world_shares(tables)
+    top = shares[shares["year"] == 2024].iloc[0]
+    role = crops.table("roles", "dried-apricot").iloc[0]
+    assert top["partner"] == "Türkiye" and role["rank"] == 1 and role["share"] == pytest.approx(top["share"], abs=1e-4)
+
+
+@pytest.mark.committed_data
+def test_the_countries_named_as_not_reporting_do_not_report_but_sell_to_turkey(tables):
+    names = {"Iran", "Tajikistan", "Afghanistan"}
+    assert not names & set(tables["world_exports"]["partner"])
+    t = ct.trade_yearly(tables, apricot.SPEC.products)
+    assert names <= set(t[(t["year"] == 2025) & (t["flow"] == "import") & (t["net_kg"] > 1e6)]["partner"])

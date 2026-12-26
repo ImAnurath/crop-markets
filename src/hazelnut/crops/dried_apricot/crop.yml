@@ -1,0 +1,24 @@
+slug: dried-apricot
+name: Dried apricots
+order: 8
+country: Turkey
+group: fruit
+season_start: 8  # dried in July; the export season opens on 1 August
+exchanges: []
+sections: [overview, dashboard, analyses, explorer]
+analyses: [seasonality, trade, frost, world-share, unusual-months, outlook]
+range_currencies: []
+local_currency: {label: TL, column: try_kg}
+photo:
+  author: Bjørn Christian Tørrissen
+  licence: CC BY-SA 3.0
+  licence_url: https://creativecommons.org/licenses/by-sa/3.0/
+  page: https://commons.wikimedia.org/wiki/File:Apricots_Drying_In_Cappadocia.JPG
+  change: photo_resized
+outlook: {export: dried_apricot, clue: clue_past}
+fetch:
+  trade: {codes: ["081310"]}
+  farm: {fresh: "Kayısı"}   # kept in the store, not on the site: it is the price of fresh apricots
+  faostat: [Apricots]       # fresh apricots, for the frost page only
+  ranks:
+    dried_apricot_exporter: {flow: X, codes: ["081310"]}

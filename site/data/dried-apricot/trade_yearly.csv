@@ -1,0 +1,505 @@
+year,flow,product,partner,net_kg,usd
+2005,export,dried_apricot,Australia,4551990.0,9613596.0
+2005,export,dried_apricot,Canada,1762947.0,3783372.0
+2005,export,dried_apricot,France,7292039.0,19012364.0
+2005,export,dried_apricot,Free Zones,2106303.0,4896707.0
+2005,export,dried_apricot,Germany,6944398.0,16419669.0
+2005,export,dried_apricot,Netherlands,2534312.0,5930177.0
+2005,export,dried_apricot,Other,26745325.0,47218690.0
+2005,export,dried_apricot,Poland,2328400.0,3740007.0
+2005,export,dried_apricot,Russian Federation,18331118.0,16806939.0
+2005,export,dried_apricot,USA,14810582.0,31450185.0
+2005,export,dried_apricot,United Kingdom,8611962.0,20863752.0
+2005,export,dried_apricot,World,96019376.0,179735458.0
+2005,import,dried_apricot,Canada,40000.0,111250.0
+2005,import,dried_apricot,France,34366.0,92198.0
+2005,import,dried_apricot,Free Zones,23988.0,94372.0
+2005,import,dried_apricot,Germany,244837.0,968624.0
+2005,import,dried_apricot,Greece,89743.0,248562.0
+2005,import,dried_apricot,Israel,27038.0,57635.0
+2005,import,dried_apricot,New Zealand,18750.0,67980.0
+2005,import,dried_apricot,Other,142190.0,277199.0
+2005,import,dried_apricot,Poland,54368.0,146151.0
+2005,import,dried_apricot,Ukraine,52060.0,82627.0
+2005,import,dried_apricot,United Kingdom,134513.0,367132.0
+2005,import,dried_apricot,World,861853.0,2513730.0
+2006,export,dried_apricot,Australia,7126305.0,13002029.0
+2006,export,dried_apricot,Canada,2403068.0,4849985.0
+2006,export,dried_apricot,France,6892328.0,15966997.0
+2006,export,dried_apricot,Free Zones,2198274.0,4684159.0
+2006,export,dried_apricot,Germany,7610841.0,15724557.0
+2006,export,dried_apricot,Netherlands,2385366.0,4829876.0
+2006,export,dried_apricot,Other,28410944.0,52900540.0
+2006,export,dried_apricot,Russian Federation,23343855.0,23794851.0
+2006,export,dried_apricot,USA,17606582.0,33867276.0
+2006,export,dried_apricot,Ukraine,5834815.0,5702336.0
+2006,export,dried_apricot,United Kingdom,10047196.0,19041085.0
+2006,export,dried_apricot,World,113859574.0,194363691.0
+2006,import,dried_apricot,Czechia,33000.0,53135.0
+2006,import,dried_apricot,Denmark,20095.0,63986.0
+2006,import,dried_apricot,France,58620.0,165152.0
+2006,import,dried_apricot,Free Zones,19663.0,46515.0
+2006,import,dried_apricot,Germany,187305.0,469663.0
+2006,import,dried_apricot,Other,183796.0,340501.0
+2006,import,dried_apricot,Saudi Arabia,46400.0,85450.0
+2006,import,dried_apricot,Spain,19000.0,49145.0
+2006,import,dried_apricot,USA,170126.0,413124.0
+2006,import,dried_apricot,Ukraine,70735.0,59739.0
+2006,import,dried_apricot,United Kingdom,112276.0,239152.0
+2006,import,dried_apricot,World,921016.0,1985562.0
+2007,export,dried_apricot,Australia,4307000.0,10511518.0
+2007,export,dried_apricot,Brazil,2146293.0,6040949.0
+2007,export,dried_apricot,France,6821268.0,19466862.0
+2007,export,dried_apricot,Free Zones,2721679.0,7195724.0
+2007,export,dried_apricot,Germany,8451268.0,23406872.0
+2007,export,dried_apricot,Netherlands,2386057.0,6230931.0
+2007,export,dried_apricot,Other,27381735.0,65268854.0
+2007,export,dried_apricot,Russian Federation,20210105.0,29545158.0
+2007,export,dried_apricot,USA,15514236.0,39446195.0
+2007,export,dried_apricot,Ukraine,5711426.0,6537875.0
+2007,export,dried_apricot,United Kingdom,9380087.0,22370016.0
+2007,export,dried_apricot,World,105031154.0,236020954.0
+2007,import,dried_apricot,Czechia,50425.0,70687.0
+2007,import,dried_apricot,France,160504.0,449750.0
+2007,import,dried_apricot,Germany,121227.0,345993.0
+2007,import,dried_apricot,Netherlands,37667.0,110205.0
+2007,import,dried_apricot,Other,289089.0,598975.0
+2007,import,dried_apricot,Russian Federation,88341.0,155330.0
+2007,import,dried_apricot,Saudi Arabia,21600.0,62408.0
+2007,import,dried_apricot,Spain,119438.0,333761.0
+2007,import,dried_apricot,Switzerland,20000.0,62100.0
+2007,import,dried_apricot,Ukraine,89265.0,64418.0
+2007,import,dried_apricot,United Kingdom,97975.0,208898.0
+2007,import,dried_apricot,World,1095531.0,2462525.0
+2008,export,dried_apricot,Australia,5136179.0,17113940.0
+2008,export,dried_apricot,Canada,2049392.0,7189551.0
+2008,export,dried_apricot,France,7341657.0,27642673.0
+2008,export,dried_apricot,Free Zones,2378695.0,8219250.0
+2008,export,dried_apricot,Germany,7546780.0,27121929.0
+2008,export,dried_apricot,Netherlands,2430211.0,8166389.0
+2008,export,dried_apricot,Other,25979306.0,88114471.0
+2008,export,dried_apricot,Russian Federation,16796679.0,42943278.0
+2008,export,dried_apricot,USA,14248059.0,47852434.0
+2008,export,dried_apricot,Ukraine,5344985.0,10458661.0
+2008,export,dried_apricot,United Kingdom,8925894.0,28673786.0
+2008,export,dried_apricot,World,98177837.0,313496362.0
+2008,import,dried_apricot,Czechia,24488.0,94799.0
+2008,import,dried_apricot,Denmark,20000.0,63600.0
+2008,import,dried_apricot,France,148247.0,590903.0
+2008,import,dried_apricot,Free Zones,53775.0,217026.0
+2008,import,dried_apricot,Germany,115188.0,388260.0
+2008,import,dried_apricot,Greece,38000.0,163332.0
+2008,import,dried_apricot,Other,92979.0,261468.0
+2008,import,dried_apricot,Spain,24000.0,74958.0
+2008,import,dried_apricot,Switzerland,40000.0,129162.0
+2008,import,dried_apricot,USA,51720.0,205111.0
+2008,import,dried_apricot,United Kingdom,36836.0,114637.0
+2008,import,dried_apricot,World,645233.0,2303256.0
+2009,export,dried_apricot,Australia,5136996.0,14822823.0
+2009,export,dried_apricot,Brazil,2744929.0,7677513.0
+2009,export,dried_apricot,Canada,2658504.0,7668847.0
+2009,export,dried_apricot,France,6889771.0,23068509.0
+2009,export,dried_apricot,Free Zones,2672358.0,8021022.0
+2009,export,dried_apricot,Germany,8588500.0,28143458.0
+2009,export,dried_apricot,Netherlands,2996938.0,8476925.0
+2009,export,dried_apricot,Other,32494145.0,83418387.0
+2009,export,dried_apricot,Russian Federation,14079479.0,31957506.0
+2009,export,dried_apricot,USA,14772019.0,42057450.0
+2009,export,dried_apricot,United Kingdom,8210547.0,23567538.0
+2009,export,dried_apricot,World,101244186.0,278879978.0
+2009,import,dried_apricot,Czechia,21000.0,74831.0
+2009,import,dried_apricot,Denmark,55000.0,273593.0
+2009,import,dried_apricot,Egypt,49500.0,153586.0
+2009,import,dried_apricot,France,49726.0,175325.0
+2009,import,dried_apricot,Germany,175583.0,690578.0
+2009,import,dried_apricot,Greece,20000.0,71070.0
+2009,import,dried_apricot,Italy,21000.0,85803.0
+2009,import,dried_apricot,Japan,17060.0,88082.0
+2009,import,dried_apricot,Netherlands,91138.0,308285.0
+2009,import,dried_apricot,Other,55942.0,212150.0
+2009,import,dried_apricot,USA,24044.0,83952.0
+2009,import,dried_apricot,World,579993.0,2217255.0
+2010,export,dried_apricot,Australia,5107456.0,19875664.0
+2010,export,dried_apricot,Brazil,3107394.0,12040949.0
+2010,export,dried_apricot,France,6996150.0,29558266.0
+2010,export,dried_apricot,Free Zones,2487521.0,9827601.0
+2010,export,dried_apricot,Germany,8027851.0,35180431.0
+2010,export,dried_apricot,Netherlands,2492972.0,10376430.0
+2010,export,dried_apricot,Other,27123770.0,96787376.0
+2010,export,dried_apricot,Poland,1914249.0,7981931.0
+2010,export,dried_apricot,Russian Federation,13908102.0,43191853.0
+2010,export,dried_apricot,USA,13718248.0,57465997.0
+2010,export,dried_apricot,United Kingdom,7803435.0,28310847.0
+2010,export,dried_apricot,World,92687148.0,350597345.0
+2010,import,dried_apricot,Australia,29465.0,92621.0
+2010,import,dried_apricot,Germany,83995.0,262803.0
+2010,import,dried_apricot,Greece,26550.0,124718.0
+2010,import,dried_apricot,Iran,41000.0,145770.0
+2010,import,dried_apricot,Israel,20000.0,69113.0
+2010,import,dried_apricot,Japan,19750.0,74903.0
+2010,import,dried_apricot,Netherlands,39988.0,153656.0
+2010,import,dried_apricot,Other,139250.0,499724.0
+2010,import,dried_apricot,Saudi Arabia,12000.0,61817.0
+2010,import,dried_apricot,USA,25692.0,130161.0
+2010,import,dried_apricot,United Kingdom,40988.0,129294.0
+2010,import,dried_apricot,World,478678.0,1744580.0
+2011,export,dried_apricot,Australia,4856643.0,20608430.0
+2011,export,dried_apricot,Brazil,3966105.0,16252731.0
+2011,export,dried_apricot,France,6369887.0,29456279.0
+2011,export,dried_apricot,Free Zones,1910463.0,7984312.0
+2011,export,dried_apricot,Germany,8034756.0,36497480.0
+2011,export,dried_apricot,Netherlands,2909863.0,12024951.0
+2011,export,dried_apricot,Other,29446526.0,108679420.0
+2011,export,dried_apricot,Russian Federation,11470829.0,38797161.0
+2011,export,dried_apricot,Spain,1828124.0,7755730.0
+2011,export,dried_apricot,USA,13032178.0,55502023.0
+2011,export,dried_apricot,United Kingdom,6495549.0,27348044.0
+2011,export,dried_apricot,World,90320923.0,360906561.0
+2011,import,dried_apricot,Brazil,20000.0,123170.0
+2011,import,dried_apricot,Canada,23125.0,144688.0
+2011,import,dried_apricot,Denmark,50313.0,304082.0
+2011,import,dried_apricot,Germany,182297.0,880923.0
+2011,import,dried_apricot,Iran,255040.0,797977.0
+2011,import,dried_apricot,New Zealand,36900.0,218450.0
+2011,import,dried_apricot,Other,223501.0,947065.0
+2011,import,dried_apricot,Slovakia,28263.0,145680.0
+2011,import,dried_apricot,Switzerland,39838.0,205807.0
+2011,import,dried_apricot,USA,273148.0,1554012.0
+2011,import,dried_apricot,United Kingdom,41000.0,167810.0
+2011,import,dried_apricot,World,1173425.0,5489664.0
+2012,export,dried_apricot,Australia,5290887.0,16191862.0
+2012,export,dried_apricot,Brazil,3619265.0,12784720.0
+2012,export,dried_apricot,France,7310514.0,26997268.0
+2012,export,dried_apricot,Free Zones,2795162.0,8505587.0
+2012,export,dried_apricot,Germany,7145805.0,24787203.0
+2012,export,dried_apricot,Netherlands,2623360.0,8111375.0
+2012,export,dried_apricot,Other,36081421.0,94062824.0
+2012,export,dried_apricot,Russian Federation,13532231.0,32907648.0
+2012,export,dried_apricot,Spain,2241295.0,8080235.0
+2012,export,dried_apricot,USA,14295336.0,44511837.0
+2012,export,dried_apricot,United Kingdom,6614543.0,19563394.0
+2012,export,dried_apricot,World,101549819.0,296503953.0
+2012,import,dried_apricot,Brazil,20000.0,89664.0
+2012,import,dried_apricot,Canada,44875.0,280013.0
+2012,import,dried_apricot,France,26246.0,95017.0
+2012,import,dried_apricot,Germany,108741.0,566713.0
+2012,import,dried_apricot,Iran,31300.0,108662.0
+2012,import,dried_apricot,Israel,34840.0,158429.0
+2012,import,dried_apricot,Lithuania,64151.0,178631.0
+2012,import,dried_apricot,Netherlands,58735.0,227939.0
+2012,import,dried_apricot,Other,156876.0,559329.0
+2012,import,dried_apricot,USA,49422.0,247253.0
+2012,import,dried_apricot,United Kingdom,94704.0,422730.0
+2012,import,dried_apricot,World,689890.0,2934380.0
+2013,export,dried_apricot,Australia,5335270.0,14454200.0
+2013,export,dried_apricot,Brazil,4029020.0,13996568.0
+2013,export,dried_apricot,France,7633395.0,26107773.0
+2013,export,dried_apricot,Germany,8544453.0,29849534.0
+2013,export,dried_apricot,Netherlands,3487598.0,11340670.0
+2013,export,dried_apricot,Other,37476551.0,103997704.0
+2013,export,dried_apricot,Russian Federation,15036251.0,32572625.0
+2013,export,dried_apricot,Spain,2688302.0,9704269.0
+2013,export,dried_apricot,USA,14860875.0,42258643.0
+2013,export,dried_apricot,Ukraine,4274229.0,8438252.0
+2013,export,dried_apricot,United Kingdom,7245518.0,18603359.0
+2013,export,dried_apricot,World,110611462.0,311323597.0
+2013,import,dried_apricot,Australia,167186.0,612524.0
+2013,import,dried_apricot,Denmark,33000.0,143956.0
+2013,import,dried_apricot,France,92174.0,306995.0
+2013,import,dried_apricot,Germany,235988.0,997838.0
+2013,import,dried_apricot,Greece,48610.0,212913.0
+2013,import,dried_apricot,Other,180486.0,456358.0
+2013,import,dried_apricot,Slovakia,55194.0,258312.0
+2013,import,dried_apricot,Spain,100328.0,470337.0
+2013,import,dried_apricot,USA,62974.0,262654.0
+2013,import,dried_apricot,United Kingdom,51716.0,208730.0
+2013,import,dried_apricot,Uzbekistan,66416.0,102624.0
+2013,import,dried_apricot,World,1094072.0,4033241.0
+2014,export,dried_apricot,Australia,4647400.0,18667503.0
+2014,export,dried_apricot,Brazil,3167390.0,21812693.0
+2014,export,dried_apricot,France,7169823.0,36792940.0
+2014,export,dried_apricot,Germany,7633034.0,42147784.0
+2014,export,dried_apricot,Netherlands,2727511.0,15555372.0
+2014,export,dried_apricot,Other,24562772.0,97603517.0
+2014,export,dried_apricot,Poland,1774470.0,8315343.0
+2014,export,dried_apricot,Russian Federation,6394316.0,17199979.0
+2014,export,dried_apricot,Spain,1843625.0,10599685.0
+2014,export,dried_apricot,USA,10933899.0,50474372.0
+2014,export,dried_apricot,United Kingdom,6541740.0,25635713.0
+2014,export,dried_apricot,World,77395980.0,344804901.0
+2014,import,dried_apricot,Afghanistan,297675.0,493719.0
+2014,import,dried_apricot,China,278740.0,953487.0
+2014,import,dried_apricot,France,123151.0,664340.0
+2014,import,dried_apricot,Germany,609574.0,3240057.0
+2014,import,dried_apricot,Italy,82304.0,344787.0
+2014,import,dried_apricot,Kyrgyzstan,586241.0,958983.0
+2014,import,dried_apricot,Other,946010.0,2838735.0
+2014,import,dried_apricot,Portugal,65626.0,383334.0
+2014,import,dried_apricot,Spain,166905.0,974215.0
+2014,import,dried_apricot,USA,222695.0,673363.0
+2014,import,dried_apricot,Uzbekistan,1424472.0,3198513.0
+2014,import,dried_apricot,World,4803393.0,14723533.0
+2015,export,dried_apricot,Australia,3559634.0,19102187.0
+2015,export,dried_apricot,Brazil,2212200.0,10892862.0
+2015,export,dried_apricot,Egypt,2507740.0,8294553.0
+2015,export,dried_apricot,France,5093979.0,29403517.0
+2015,export,dried_apricot,Germany,4260880.0,23057996.0
+2015,export,dried_apricot,Netherlands,2411062.0,12825916.0
+2015,export,dried_apricot,Other,22258111.0,98697866.0
+2015,export,dried_apricot,Russian Federation,5564632.0,12250295.0
+2015,export,dried_apricot,Spain,1951540.0,10421031.0
+2015,export,dried_apricot,USA,9984883.0,51225605.0
+2015,export,dried_apricot,United Kingdom,5075378.0,25768817.0
+2015,export,dried_apricot,World,64880039.0,301940645.0
+2015,import,dried_apricot,Egypt,162000.0,411005.0
+2015,import,dried_apricot,France,210325.0,1681520.0
+2015,import,dried_apricot,Germany,335823.0,2305022.0
+2015,import,dried_apricot,Italy,23591.0,266077.0
+2015,import,dried_apricot,Kyrgyzstan,47034.0,411124.0
+2015,import,dried_apricot,Other,440445.0,2032997.0
+2015,import,dried_apricot,Poland,144860.0,829058.0
+2015,import,dried_apricot,Spain,76604.0,467401.0
+2015,import,dried_apricot,USA,176391.0,1478110.0
+2015,import,dried_apricot,United Kingdom,299082.0,1916764.0
+2015,import,dried_apricot,Uzbekistan,156420.0,726317.0
+2015,import,dried_apricot,World,2072575.0,12525395.0
+2016,export,dried_apricot,Australia,3777023.0,13873121.0
+2016,export,dried_apricot,Brazil,3606230.0,12890816.0
+2016,export,dried_apricot,France,6778013.0,29052683.0
+2016,export,dried_apricot,Germany,5721086.0,24934716.0
+2016,export,dried_apricot,Netherlands,2676456.0,11056609.0
+2016,export,dried_apricot,Other,29190375.0,97128121.0
+2016,export,dried_apricot,Poland,2635790.0,9109315.0
+2016,export,dried_apricot,Russian Federation,4314325.0,10218921.0
+2016,export,dried_apricot,Spain,2398680.0,9992290.0
+2016,export,dried_apricot,USA,10687658.0,44652724.0
+2016,export,dried_apricot,United Kingdom,5812168.0,22532363.0
+2016,export,dried_apricot,World,77597804.0,285441679.0
+2016,import,dried_apricot,Algeria,60000.0,329586.0
+2016,import,dried_apricot,France,145210.0,893902.0
+2016,import,dried_apricot,Germany,256662.0,1327511.0
+2016,import,dried_apricot,Netherlands,101101.0,476935.0
+2016,import,dried_apricot,Other,590930.0,2734489.0
+2016,import,dried_apricot,Poland,196266.0,856020.0
+2016,import,dried_apricot,Russian Federation,198611.0,478112.0
+2016,import,dried_apricot,Spain,106852.0,631564.0
+2016,import,dried_apricot,USA,317603.0,1878700.0
+2016,import,dried_apricot,United Kingdom,126042.0,652857.0
+2016,import,dried_apricot,Uzbekistan,336477.0,524046.0
+2016,import,dried_apricot,World,2435754.0,10783722.0
+2017,export,dried_apricot,Australia,4876330.0,14082897.0
+2017,export,dried_apricot,Brazil,4165080.0,11330755.0
+2017,export,dried_apricot,France,7569600.0,24695066.0
+2017,export,dried_apricot,Germany,6082944.0,21259547.0
+2017,export,dried_apricot,Netherlands,2958359.0,9163379.0
+2017,export,dried_apricot,Other,36409026.0,94362301.0
+2017,export,dried_apricot,Poland,2636087.0,7101902.0
+2017,export,dried_apricot,Russian Federation,6128637.0,11884828.0
+2017,export,dried_apricot,Spain,2533151.0,8457723.0
+2017,export,dried_apricot,USA,13906259.0,43063424.0
+2017,export,dried_apricot,United Kingdom,5694111.0,16963836.0
+2017,export,dried_apricot,World,92959584.0,262365658.0
+2017,import,dried_apricot,Algeria,80000.0,265936.0
+2017,import,dried_apricot,"China, Hong Kong SAR",58126.0,263961.0
+2017,import,dried_apricot,France,193293.0,735416.0
+2017,import,dried_apricot,Germany,277334.0,1106833.0
+2017,import,dried_apricot,Latvia,95836.0,385395.0
+2017,import,dried_apricot,Lithuania,128250.0,353711.0
+2017,import,dried_apricot,Other,481913.0,1180900.0
+2017,import,dried_apricot,Poland,263274.0,865888.0
+2017,import,dried_apricot,Spain,97651.0,319835.0
+2017,import,dried_apricot,USA,234846.0,1080849.0
+2017,import,dried_apricot,United Kingdom,110435.0,548114.0
+2017,import,dried_apricot,World,2020958.0,7106838.0
+2018,export,dried_apricot,Australia,4928410.0,13108448.0
+2018,export,dried_apricot,Brazil,4575630.0,14180654.0
+2018,export,dried_apricot,Canada,2432859.0,7123997.0
+2018,export,dried_apricot,France,7720168.0,24785705.0
+2018,export,dried_apricot,Germany,6329040.0,19975741.0
+2018,export,dried_apricot,Netherlands,3124736.0,9192103.0
+2018,export,dried_apricot,Other,38426137.0,93864106.0
+2018,export,dried_apricot,Russian Federation,5577353.0,11662793.0
+2018,export,dried_apricot,Spain,2021261.0,7171882.0
+2018,export,dried_apricot,USA,11325412.0,33723268.0
+2018,export,dried_apricot,United Kingdom,5907375.0,15924683.0
+2018,export,dried_apricot,World,92368381.0,250713380.0
+2018,import,dried_apricot,Algeria,72360.0,280176.0
+2018,import,dried_apricot,Australia,71100.0,264902.0
+2018,import,dried_apricot,Egypt,80000.0,178614.0
+2018,import,dried_apricot,France,166396.0,666882.0
+2018,import,dried_apricot,Germany,418398.0,1656671.0
+2018,import,dried_apricot,Netherlands,98180.0,304242.0
+2018,import,dried_apricot,Other,428491.0,1262209.0
+2018,import,dried_apricot,Poland,104176.0,305549.0
+2018,import,dried_apricot,Spain,123075.0,423122.0
+2018,import,dried_apricot,USA,417021.0,1844636.0
+2018,import,dried_apricot,United Kingdom,65706.0,252415.0
+2018,import,dried_apricot,World,2044903.0,7439418.0
+2019,export,dried_apricot,Algeria,2965620.0,7488992.0
+2019,export,dried_apricot,Australia,4512120.0,11655829.0
+2019,export,dried_apricot,Brazil,4176420.0,12053030.0
+2019,export,dried_apricot,France,7948797.0,24708884.0
+2019,export,dried_apricot,Germany,6650746.0,21783412.0
+2019,export,dried_apricot,Netherlands,3003393.0,8827652.0
+2019,export,dried_apricot,Other,43963241.0,100830885.0
+2019,export,dried_apricot,Russian Federation,7284095.0,12941156.0
+2019,export,dried_apricot,Spain,2094260.0,7000114.0
+2019,export,dried_apricot,USA,11488433.0,32629511.0
+2019,export,dried_apricot,United Kingdom,6199440.0,16133608.0
+2019,export,dried_apricot,World,100286565.0,256053073.0
+2019,import,dried_apricot,Brazil,155000.0,372960.0
+2019,import,dried_apricot,France,258468.0,909473.0
+2019,import,dried_apricot,Germany,320681.0,1136316.0
+2019,import,dried_apricot,Greece,108070.0,370944.0
+2019,import,dried_apricot,Iraq,370118.0,549131.0
+2019,import,dried_apricot,Italy,90020.0,321080.0
+2019,import,dried_apricot,Lithuania,76016.0,245428.0
+2019,import,dried_apricot,Other,823463.0,2199706.0
+2019,import,dried_apricot,Poland,296041.0,774305.0
+2019,import,dried_apricot,Spain,133700.0,502179.0
+2019,import,dried_apricot,USA,124935.0,467404.0
+2019,import,dried_apricot,World,2756512.0,7848926.0
+2020,export,dried_apricot,Australia,4481133.0,13300871.0
+2020,export,dried_apricot,Brazil,4764173.0,14938231.0
+2020,export,dried_apricot,Canada,2163349.0,6691916.0
+2020,export,dried_apricot,France,7261256.0,24761792.0
+2020,export,dried_apricot,Germany,6869847.0,26373030.0
+2020,export,dried_apricot,Netherlands,3139716.0,10433373.0
+2020,export,dried_apricot,Other,33299373.0,89963706.0
+2020,export,dried_apricot,Poland,2333322.0,6963871.0
+2020,export,dried_apricot,Russian Federation,4500272.0,9009691.0
+2020,export,dried_apricot,USA,13243410.0,41454305.0
+2020,export,dried_apricot,United Kingdom,6018301.0,16439729.0
+2020,export,dried_apricot,World,88074152.0,260330515.0
+2020,import,dried_apricot,Afghanistan,120980.0,260556.0
+2020,import,dried_apricot,Czechia,43000.0,120453.0
+2020,import,dried_apricot,France,187507.0,681792.0
+2020,import,dried_apricot,Germany,450616.0,1692667.0
+2020,import,dried_apricot,Iraq,156929.0,175591.0
+2020,import,dried_apricot,Italy,108824.0,498465.0
+2020,import,dried_apricot,Other,497638.0,1075991.0
+2020,import,dried_apricot,Poland,44655.0,132184.0
+2020,import,dried_apricot,Spain,47750.0,147073.0
+2020,import,dried_apricot,USA,48534.0,148529.0
+2020,import,dried_apricot,Uzbekistan,731256.0,1472627.0
+2020,import,dried_apricot,World,2437689.0,6405928.0
+2021,export,dried_apricot,Australia,4028309.0,16116963.0
+2021,export,dried_apricot,Brazil,3370165.0,14116001.0
+2021,export,dried_apricot,China,3513072.0,9743402.0
+2021,export,dried_apricot,Egypt,2474317.0,9925714.0
+2021,export,dried_apricot,France,7487245.0,32602259.0
+2021,export,dried_apricot,Germany,6726188.0,30964246.0
+2021,export,dried_apricot,Netherlands,3461388.0,14753556.0
+2021,export,dried_apricot,Other,32298032.0,118464530.0
+2021,export,dried_apricot,Russian Federation,4009350.0,11194592.0
+2021,export,dried_apricot,USA,14913174.0,60916083.0
+2021,export,dried_apricot,United Kingdom,5459267.0,19551459.0
+2021,export,dried_apricot,World,87740507.0,338348805.0
+2021,import,dried_apricot,Afghanistan,246000.0,756900.0
+2021,import,dried_apricot,Algeria,80050.0,218480.0
+2021,import,dried_apricot,France,183138.0,1033993.0
+2021,import,dried_apricot,Germany,601899.0,3232657.0
+2021,import,dried_apricot,Iran,60210.0,218312.0
+2021,import,dried_apricot,Latvia,84875.0,305920.0
+2021,import,dried_apricot,Morocco,60000.0,226143.0
+2021,import,dried_apricot,Netherlands,93396.0,415811.0
+2021,import,dried_apricot,Other,444086.0,1536089.0
+2021,import,dried_apricot,Slovakia,75614.0,311201.0
+2021,import,dried_apricot,Spain,65309.0,302150.0
+2021,import,dried_apricot,World,1994577.0,8557656.0
+2022,export,dried_apricot,Australia,3293093.0,18010080.0
+2022,export,dried_apricot,Brazil,3069110.0,19919776.0
+2022,export,dried_apricot,Canada,2280384.0,14403005.0
+2022,export,dried_apricot,China,3738223.0,12770132.0
+2022,export,dried_apricot,France,6157331.0,36763953.0
+2022,export,dried_apricot,Germany,5225531.0,27959971.0
+2022,export,dried_apricot,Netherlands,2812739.0,15463409.0
+2022,export,dried_apricot,Other,25940769.0,133821757.0
+2022,export,dried_apricot,Russian Federation,4499870.0,17036386.0
+2022,export,dried_apricot,USA,12809841.0,73190178.0
+2022,export,dried_apricot,United Kingdom,4737004.0,24517070.0
+2022,export,dried_apricot,World,74563895.0,393855717.0
+2022,import,dried_apricot,Afghanistan,255998.0,832939.0
+2022,import,dried_apricot,Brazil,41250.0,298320.0
+2022,import,dried_apricot,"China, Hong Kong SAR",36864.0,184295.0
+2022,import,dried_apricot,France,87565.0,451571.0
+2022,import,dried_apricot,Germany,373584.0,1530799.0
+2022,import,dried_apricot,Iran,45370.0,273088.0
+2022,import,dried_apricot,Netherlands,134754.0,782832.0
+2022,import,dried_apricot,Other,237678.0,1148215.0
+2022,import,dried_apricot,Switzerland,45751.0,255892.0
+2022,import,dried_apricot,USA,181434.0,731855.0
+2022,import,dried_apricot,Uzbekistan,113399.0,613613.0
+2022,import,dried_apricot,World,1553647.0,7103419.0
+2023,export,dried_apricot,Australia,3317357.0,19695979.0
+2023,export,dried_apricot,Brazil,3031455.0,18737991.0
+2023,export,dried_apricot,Canada,1756294.0,11317492.0
+2023,export,dried_apricot,France,6252468.0,38828035.0
+2023,export,dried_apricot,Germany,6050515.0,38138094.0
+2023,export,dried_apricot,Netherlands,2860038.0,16862587.0
+2023,export,dried_apricot,Other,26156005.0,131647141.0
+2023,export,dried_apricot,Russian Federation,4231004.0,22051621.0
+2023,export,dried_apricot,Spain,1566958.0,10909825.0
+2023,export,dried_apricot,USA,10855596.0,67879425.0
+2023,export,dried_apricot,United Kingdom,3775967.0,19465220.0
+2023,export,dried_apricot,World,69853657.0,395533410.0
+2023,import,dried_apricot,Afghanistan,2884926.0,7487638.0
+2023,import,dried_apricot,Germany,339623.0,2349323.0
+2023,import,dried_apricot,Iran,512667.0,2093697.0
+2023,import,dried_apricot,Lithuania,80000.0,546888.0
+2023,import,dried_apricot,Other,646133.0,3857413.0
+2023,import,dried_apricot,Poland,112120.0,583114.0
+2023,import,dried_apricot,Spain,112216.0,928286.0
+2023,import,dried_apricot,Tajikistan,997437.0,3259137.0
+2023,import,dried_apricot,USA,251356.0,1638955.0
+2023,import,dried_apricot,United Kingdom,81415.0,468028.0
+2023,import,dried_apricot,Uzbekistan,2805854.0,10475594.0
+2023,import,dried_apricot,World,8823747.0,33688073.0
+2024,export,dried_apricot,Algeria,2957565.0,13416086.0
+2024,export,dried_apricot,Australia,3802633.0,20866967.0
+2024,export,dried_apricot,Brazil,3188925.0,15828857.0
+2024,export,dried_apricot,Canada,2110204.0,12151833.0
+2024,export,dried_apricot,France,6600959.0,37466236.0
+2024,export,dried_apricot,Germany,6097174.0,35882689.0
+2024,export,dried_apricot,Netherlands,2672593.0,14702493.0
+2024,export,dried_apricot,Other,28471710.0,142663950.0
+2024,export,dried_apricot,Russian Federation,2663265.0,14164234.0
+2024,export,dried_apricot,USA,13714214.0,76601323.0
+2024,export,dried_apricot,United Kingdom,4159863.0,20746705.0
+2024,export,dried_apricot,World,76439105.0,404491373.0
+2024,import,dried_apricot,Afghanistan,1020405.0,3501919.0
+2024,import,dried_apricot,Bosnia Herzegovina,53726.0,345617.0
+2024,import,dried_apricot,Germany,452664.0,3339797.0
+2024,import,dried_apricot,Iran,198920.0,1025276.0
+2024,import,dried_apricot,Netherlands,141771.0,825005.0
+2024,import,dried_apricot,Other,351437.0,1761176.0
+2024,import,dried_apricot,Spain,47716.0,407815.0
+2024,import,dried_apricot,Tajikistan,788222.0,2129389.0
+2024,import,dried_apricot,USA,145856.0,752177.0
+2024,import,dried_apricot,United Arab Emirates,39751.0,290338.0
+2024,import,dried_apricot,Uzbekistan,1761877.0,6519888.0
+2024,import,dried_apricot,World,5002345.0,20898397.0
+2025,export,dried_apricot,Algeria,1290788.0,8599785.0
+2025,export,dried_apricot,Australia,2898402.0,15187250.0
+2025,export,dried_apricot,Brazil,1990511.0,15440928.0
+2025,export,dried_apricot,Canada,1582787.0,10419947.0
+2025,export,dried_apricot,France,5400836.0,32876974.0
+2025,export,dried_apricot,Germany,4458045.0,26813479.0
+2025,export,dried_apricot,Netherlands,1961276.0,12176895.0
+2025,export,dried_apricot,Other,16855171.0,101978036.0
+2025,export,dried_apricot,Russian Federation,1352679.0,7776717.0
+2025,export,dried_apricot,USA,11654551.0,81390164.0
+2025,export,dried_apricot,United Kingdom,3193830.0,16443992.0
+2025,export,dried_apricot,World,52638876.0,329104167.0
+2025,import,dried_apricot,Afghanistan,2029510.0,10623299.0
+2025,import,dried_apricot,China,45000.0,353125.0
+2025,import,dried_apricot,Germany,109055.0,592553.0
+2025,import,dried_apricot,Iran,1430797.0,9601426.0
+2025,import,dried_apricot,Netherlands,75590.0,377955.0
+2025,import,dried_apricot,Other,313886.0,1694271.0
+2025,import,dried_apricot,Poland,62010.0,369263.0
+2025,import,dried_apricot,Portugal,48000.0,244181.0
+2025,import,dried_apricot,Tajikistan,4090289.0,15543600.0
+2025,import,dried_apricot,USA,56760.0,367078.0
+2025,import,dried_apricot,Uzbekistan,6160973.0,26109122.0
+2025,import,dried_apricot,World,14421870.0,65875873.0
