@@ -20,6 +20,12 @@ def big_years(d: pd.DataFrame) -> list[int]:
     return d.loc[d["durum_change"].abs() >= BIG, "year"].astype(int).tolist()
 
 
+def one_wave(years: list[int]) -> tuple[int, int] | None:
+    """The first and last year of the longest run of at least three big years in a row."""
+    runs = [(y, z) for y in years for z in years if z - y >= 2 and set(range(y, z + 1)) <= set(years)]
+    return max(runs, key=lambda r: r[1] - r[0], default=None)
+
+
 def correlation_text(d: pd.DataFrame) -> str:
     """The correlation of the yearly changes over all years, and without the years of big wheat swings."""
     d = d.dropna(subset=["pasta_change", "durum_change"])
@@ -45,6 +51,8 @@ def durum_found(d: pd.DataFrame) -> str | None:
     page = "pasta.analyses.durum"
     first = an.say(page, "found" if k == n else "found_some" if 2 * k > n else "found_not", n=n, k=k,
                    limit=ph.fmt_pct(BIG), years=i18n.join_names([str(y) for y in big_years(d)]))
+    if wave := one_wave(big_years(d)):
+        first += " " + an.say(page, "wave", first=wave[0], last=wave[1])
     second = an.say(page, "calm_same" if _chance(calm_same, calm) <= op.CLEAR else "calm_unclear", n=calm, k=calm_same)
     return f"{first} {second}"
 
@@ -77,6 +85,7 @@ def growth_found(yearly: pd.DataFrame, added: pd.DataFrame, monthly: pd.DataFram
     grew = added[added["added_t"] > 0]
     if len(grew) > 2 and y[last] > y[first]:
         text.append(an.say(page, "africa", share=ph.fmt_pct(grew["added_t"].sum() / (y[last] - y[first])), n=len(grew),
+                           last_year=last,
                            names=i18n.join_names([i18n.country_name(p) for p in grew["partner"][:2]])))
     return " ".join(text)
 

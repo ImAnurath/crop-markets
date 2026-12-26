@@ -111,7 +111,7 @@ AS_OF = ct.as_of_overrides(SPEC) | {"growth_yearly": _YEARLY, "africa_added": _Y
 
 # The first full month under each rule.
 EFFECTS = (
-    ot.Effect("pasta_import_first", "export", "pasta", "2022-08"),
+    ot.Effect("pasta_export_first", "export", "pasta", "2023-06"),
     ot.Effect("pasta_wheat_stop", "export", "pasta", "2024-07"),
 )
 

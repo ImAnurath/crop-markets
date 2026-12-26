@@ -21,7 +21,7 @@ page.head(None if effects is None else own.rules_found(effects))
 
 ::: {#panel-first .panel .span-6}
 ```{python}
-op.effect_panel("pasta", "export", "pasta", title=w("first_title"), event="pasta_import_first")
+op.effect_panel("pasta", "export", "pasta", title=w("first_title"), event="pasta_export_first")
 ```
 :::
 

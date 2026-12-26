@@ -65,7 +65,7 @@ CALM = [(0.05, 0.01)] * 5 + [(0.05, -0.01)] * 5
 
 
 @pytest.mark.parametrize("big, words", [
-    ([(0.3, 0.4), (-0.3, -0.2)], "In big swings, yes: in all 2 years"),
+    ([(0.3, 0.4), (-0.3, -0.2)], "In big swings it has so far: in all 2 years"),
     ([(0.3, 0.4), (-0.3, -0.2), (0.4, -0.1)], "in 2 of them"),
     ([(0.3, -0.4), (-0.3, 0.2), (0.4, 0.1)], "No: durum wheat"),
 ])
@@ -80,6 +80,13 @@ def test_durum_sentence_says_when_calm_years_may_be_chance():
     assert own.durum_found(changes(*big)) is None
 
 
+def test_big_years_in_a_row_are_named_as_one_wave():
+    assert own.one_wave([2007, 2008, 2009, 2022]) == (2007, 2009)
+    assert own.one_wave([2007, 2008, 2022]) is None
+    d = changes((0.3, 0.4), (0.4, 0.2), (-0.3, -0.2), *CALM)
+    assert "2000 to 2002 was one price wave" in own.durum_found(d)
+
+
 def test_running_year_is_compared_with_the_same_months():
     def months(year, n, kg):
         return [{"month": f"{year}-{m:02d}", "flow": "export", "product": "pasta", "partner": "World", "net_kg": kg}
@@ -88,7 +95,7 @@ def test_running_year_is_compared_with_the_same_months():
     assert own.running_change(pd.DataFrame(months(2020, 12, 10.0))) is None
 
 
-@pytest.mark.parametrize("shares, words", [((0.8, 0.9), "neither change"), ((0.8, 0.01), "1 of the two")])
+@pytest.mark.parametrize("shares, words", [((0.8, 0.9), "neither of the two"), ((0.8, 0.01), "1 of the two")])
 def test_rules_sentence_counts_the_unusual_years(shares, words):
     assert words in own.rules_found(pd.DataFrame({"share_as_big": shares}))
 

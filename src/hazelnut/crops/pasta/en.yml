@@ -34,10 +34,11 @@ crop_data:
 
 # Dated events with a source (events.csv).
 event:
-  pasta_import_first: "Import, then export"
+  pasta_export_first: "Export, then import"
   pasta_wheat_stop: "Wheat imports halted"
   pasta_wheat_15: "15% imports allowed"
   pasta_wheat_25: "25% imports allowed"
+  pasta_wheat_free: "Import limit lifted"
 
 pasta:
   # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
@@ -54,9 +55,10 @@ pasta:
       title: "Pasta and durum wheat"
       summary: "Does pasta follow the price of durum wheat?"
       h1: "Does pasta follow the price of durum wheat?"
-      found: "In big swings, yes: in all {n} years when durum wheat moved by {limit} or more ({years}), pasta moved the same way."
+      found: "In big swings it has so far: in all {n} years when durum wheat moved by {limit} or more ({years}), pasta moved the same way."
       found_some: "In big swings, mostly: durum wheat moved by {limit} or more in {n} years ({years}), and pasta moved the same way in {k} of them."
       found_not: "No: durum wheat moved by {limit} or more in {n} years ({years}), and pasta moved the same way in only {k} of them."
+      wave: "{first} to {last} was one price wave, so there are few separate cases."
       calm_same: "In the other {n} years they moved the same way {k} times, more than chance would give."
       calm_unclear: "In the other {n} years they moved the same way only {k} times, which can be chance."
       changes_title: "Change from the year before"
@@ -68,7 +70,7 @@ pasta:
       pasta: "Pasta, export value"
       durum: "Durum wheat, farm price"
       levels_foot: "Export value = dollars ÷ kilograms."
-      limits: "The durum price is TÜİK's average of what farmers get. Some pasta is made from imported wheat, which this price leaves out. TÜİK's price of other wheat moved almost the same way, so the link may be with wheat in general. Moving together does not prove a cause."
+      limits: "The durum price is TÜİK's average of what farmers get. Some pasta is made from imported wheat, and pasta for Africa may contain ordinary wheat. TÜİK's price of other wheat moved almost the same way, so the link may be with wheat in general. Moving together does not prove a cause."
     growth:
       title: "Twenty years of growth"
       summary: "How much did pasta exports grow, and where did the pasta go?"
@@ -78,7 +80,7 @@ pasta:
       peak: "The most so far was {peak} tonnes in {peak_year}."
       now_more: "In the first {months} months of {year} they were {change} higher than a year before."
       now_less: "In the first {months} months of {year} they were {change} lower than a year before."
-      africa: "At least {share} of the added tonnes went to {n} African countries, led by {names}."
+      africa: "At least {share} of the growth went to {n} African countries that were among {last_year}'s ten largest buyers, led by {names}."
       total_title: "Exports by year"
       total_sub: "The two are not added up."
       pasta: "Pasta"
@@ -87,16 +89,16 @@ pasta:
       africa_sub: "African countries among each year's ten largest buyers."
       africa_name: "Large African buyers"
       all: "All pasta exports"
-      limits: "Only each year's ten largest buyers are known by name, so Africa's real share is higher. A country not named in 2005 is counted with the most it can have bought then. With 2022, 2023 or 2024 as the last year, the share is 42% to 45%."
+      limits: "Only each year's ten largest buyers are known by name, so the share is a minimum. The UN's full lists for 2005 and 2025 give 71% for all of Africa. A country not named in 2005 is counted with the most it can have bought then. With 2022, 2023 or 2024 as the last year, the share is 42% to 45%."
     wheat_rules:
       title: "Rules for imported wheat"
       summary: "Did pasta exports change when the rules for imported wheat changed?"
       h1: "Did pasta exports change when the rules for imported wheat changed?"
-      found_none: "Not visibly: neither change was followed by an unusual year of exports."
+      found_none: "Not visibly: neither of the two changes was followed by an unusual year of exports."
       found_some: "In part: {n} of the two changes came before an unusual year of exports."
-      first_title: "August 2022: import first, then export"
+      first_title: "May 2023: export first, then import"
       stop_title: "June 2024: wheat imports halted"
-      limits: "Exporters may import wheat at a low or zero duty to make pasta. Since August 2022 they must import it before they export. In June 2024 these imports were halted; 15% was allowed again from 15 October, 25% from January 2025, and all of it from 19 March 2025. The year after the halt includes these steps. The rules come from the ministry and the press, not from the official text."
+      limits: "Exporters may import wheat at a low or zero duty to make pasta. Since 9 May 2023 they must export first and import afterwards; before that, imports came first. In June 2024 these imports were halted. From mid-October exporters could import 15% of the wheat they needed, from January 2025 25%, and from 18 March 2025 all of it. The year after the halt includes these steps. The 15% and 25% come from the press; no official text was found for them."
   overview:
     h1: "Only Italy exports more pasta than Turkey."
     h1_em: "Mills make it all year, so there is no harvest here."

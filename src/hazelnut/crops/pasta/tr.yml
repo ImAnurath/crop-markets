@@ -34,10 +34,11 @@ crop_data:
 
 # Dated events with a source (events.csv).
 event:
-  pasta_import_first: "Önce ithalat şartı"
-  pasta_wheat_stop: "Buğday ithalatı durdu"
+  pasta_export_first: "Önce ihracat şartı"
+  pasta_wheat_stop: "İthalat durduruldu"
   pasta_wheat_15: "%15 ithalat izni"
   pasta_wheat_25: "%25 ithalat izni"
+  pasta_wheat_free: "İthalat serbest"
 
 pasta:
   # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
@@ -54,9 +55,10 @@ pasta:
       title: "Makarna ve makarnalık buğday"
       summary: "Makarna, makarnalık buğdayın fiyatını izliyor mu?"
       h1: "Makarna, makarnalık buğdayın fiyatını izliyor mu?"
-      found: "Büyük dalgalanmalarda evet: makarnalık buğdayın {limit} veya daha fazla oynadığı {n} yılın hepsinde ({years}) makarna da aynı yöne gitti."
+      found: "Büyük dalgalanmalarda şimdiye kadar evet: makarnalık buğdayın {limit} veya daha fazla oynadığı {n} yılın hepsinde ({years}) makarna da aynı yöne gitti."
       found_some: "Büyük dalgalanmalarda çoğunlukla: makarnalık buğday {n} yılda ({years}) {limit} veya daha fazla oynadı, makarna bunların {k} tanesinde aynı yöne gitti."
       found_not: "Hayır: makarnalık buğday {n} yılda ({years}) {limit} veya daha fazla oynadı, makarna bunların yalnızca {k} tanesinde aynı yöne gitti."
+      wave: "{first}-{last} tek bir fiyat dalgasıydı; yani birbirinden bağımsız örnek az."
       calm_same: "Diğer {n} yılın {k} tanesinde aynı yöne gittiler; bu, tesadüfle açıklanamayacak kadar çok."
       calm_unclear: "Diğer {n} yılın yalnızca {k} tanesinde aynı yöne gittiler; bu tesadüf de olabilir."
       changes_title: "Bir önceki yıla göre değişim"
@@ -68,7 +70,7 @@ pasta:
       pasta: "Makarna, ihracat değeri"
       durum: "Makarnalık buğday, çiftçi fiyatı"
       levels_foot: "İhracat değeri = dolar ÷ kilogram."
-      limits: "Buğday fiyatı, TÜİK'in çiftçinin eline geçen ortalama fiyatıdır. Makarnanın bir kısmı ithal buğdaydan yapılır; bu fiyat onu kapsamaz. TÜİK'in diğer buğday fiyatı da neredeyse aynı şekilde değişti; bağ genel olarak buğdayla da olabilir. Birlikte hareket etmeleri neden-sonuç ilişkisini kanıtlamaz."
+      limits: "Buğday fiyatı, TÜİK'in yayımladığı ortalama çiftçi fiyatıdır. Makarnanın bir kısmı ithal buğdaydan yapılır; Afrika'ya giden makarnada ekmeklik buğday da kullanılabilir. TÜİK'in diğer buğday fiyatı da neredeyse aynı şekilde değişti; bağ genel olarak buğdayla da olabilir. Birlikte hareket etmeleri neden-sonuç ilişkisini kanıtlamaz."
     growth:
       title: "Yirmi yıllık büyüme"
       summary: "Makarna ihracatı ne kadar arttı, makarna nereye gitti?"
@@ -78,7 +80,7 @@ pasta:
       peak: "En yüksek yıl, {peak} tonla {peak_year} oldu."
       now_more: "{year} yılının ilk {months} ayında ihracat bir yıl öncesine göre {change} daha yüksekti."
       now_less: "{year} yılının ilk {months} ayında ihracat bir yıl öncesine göre {change} daha düşüktü."
-      africa: "Artışın en az {share:'i}, başta {names} olmak üzere {n} Afrika ülkesine gitti."
+      africa: "Artışın en az {share:'i}, {last_year} yılının en büyük on alıcısı arasında yer alan {n} Afrika ülkesine gitti; başı {names} çekiyor."
       total_title: "Yıllara göre ihracat"
       total_sub: "İkisi birbirine eklenmedi."
       pasta: "Makarna"
@@ -87,16 +89,16 @@ pasta:
       africa_sub: "Her yılın en büyük on alıcısı arasındaki Afrika ülkeleri."
       africa_name: "Büyük Afrikalı alıcılar"
       all: "Toplam makarna ihracatı"
-      limits: "Her yılın yalnızca en büyük on alıcısı adıyla biliniyor; bu yüzden Afrika'nın gerçek payı daha yüksek. 2005'te adı geçmeyen ülke, o yıl alabileceği en yüksek miktarla hesaba katıldı. Son yıl olarak 2022, 2023 veya 2024 alınırsa pay %42 ile %45 arasında."
+      limits: "Her yılın yalnızca en büyük on alıcısı adıyla biliniyor; bu yüzden bu pay alt sınırdır. BM'nin 2005 ve 2025 tam listelerine göre bütün Afrika'nın payı %71. 2005'te adı geçmeyen ülke, o yıl alabileceği en yüksek miktarla hesaba katıldı. Son yıl olarak 2022, 2023 veya 2024 alınırsa pay %42 ile %45 arasında."
     wheat_rules:
       title: "İthal buğday kuralları"
       summary: "İthal buğday kuralları değişince makarna ihracatı değişti mi?"
       h1: "İthal buğday kuralları değişince makarna ihracatı değişti mi?"
       found_none: "Görünür bir değişiklik yok: iki kural değişikliğinden sonra da ihracatta olağan dışı bir yıl yaşanmadı."
       found_some: "Kısmen: iki kural değişikliğinin {n} tanesinden sonra ihracatta olağan dışı bir yıl yaşandı."
-      first_title: "Ağustos 2022: önce ithalat, sonra ihracat"
+      first_title: "Mayıs 2023: önce ihracat, sonra ithalat"
       stop_title: "Haziran 2024: buğday ithalatı durduruldu"
-      limits: "İhracatçılar makarna yapmak için düşük veya sıfır gümrükle buğday ithal edebiliyor. Ağustos 2022'den beri önce ithalatı, sonra ihracatı yapmaları gerekiyor. Haziran 2024'te bu ithalat durduruldu; 15 Ekim'de %15'ine, Ocak 2025'te %25'ine, 19 Mart 2025'te tamamına yeniden izin verildi. Durdurmadan sonraki bir yıl bu adımları da içeriyor. Kurallar bakanlık açıklamasından ve basından alındı, resmî metinden değil."
+      limits: "İhracatçılar makarna yapmak için düşük veya sıfır gümrükle buğday ithal edebiliyor. 9 Mayıs 2023'ten beri önce ihracatı, sonra ithalatı yapmaları gerekiyor; daha önce sıra tersiydi. Haziran 2024'te bu ithalat durduruldu. İhracatçılar Ekim ortasından itibaren ihtiyaçları olan buğdayın %15'ini, Ocak 2025'ten itibaren %25'ini, 18 Mart 2025'ten itibaren tamamını ithal edebildi. Durdurmadan sonraki bir yıl bu adımları da içeriyor. %15 ve %25 oranları basından alındı; resmî metni bulunamadı."
   overview:
     h1: "Türkiye'den daha çok makarna ihraç eden tek ülke İtalya."
     h1_em: "Makarna yıl boyu fabrikada üretilir; bu yüzden burada hasat yok."
