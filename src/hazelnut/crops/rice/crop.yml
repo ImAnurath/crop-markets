@@ -14,10 +14,10 @@ left_out:
 range_currencies: []
 local_currency: {label: TL, column: try_kg}
 photo:
-  author: TODO
-  licence: CC BY-SA 4.0
-  licence_url: https://creativecommons.org/licenses/by-sa/4.0/
-  page: https://commons.wikimedia.org/wiki/File:TODO.jpg
+  author: Paradogsia lal
+  licence: CC BY 2.5
+  licence_url: https://creativecommons.org/licenses/by/2.5/
+  page: https://commons.wikimedia.org/wiki/File:Rice_Osmancık97.jpg
   change: photo_cropped
 outlook: {export: rice, clue: clue_past}
 fetch:
