@@ -8,7 +8,7 @@ Downloads
 [title] Toggle dark mode
 [aria-label] Toggle dark mode
 Wheat and flour trade
-Who buys wheat and flour from Turkey, who sells it to Turkey, and at what price per kg.
+Who buys wheat and flour from Turkey, who sells it to Turkey, and at what value per kg.
 [aria-label] Wheat + flour
 Wheat + flourOverviewDashboardAnalysesData explorer
 [aria-label] Download the full Excel workbook: Wheat + flour
@@ -17,13 +17,13 @@ Crops / Wheat + flour / Analyses / Trade
 Who buys from Turkey, and who sells to it?
 Data as of November 2026 · refreshed weekly
 What we found
-Syria bought 29% of the flour exports and Russian Federation supplied 91% of the wheat imports in the 12 months to August 2026.
+Syria bought 29% of the flour exports and Russia supplied 91% of the wheat imports in the 12 months to August 2026.
 Biggest buyers of Turkish flour
 Share of each complete year's weight, for the five largest partners of the latest year.
-Share of export weight. Source: UN Comtrade.
+Source: UN Comtrade.
 Biggest sellers of wheat to Turkey
 Share of each complete year's weight, for the five largest partners of the latest year.
-Share of import weight. Source: UN Comtrade.
+Source: UN Comtrade.
 What a kilogram is worth at the border
 Trade value divided by weight, in US dollars per kg.
 This is a unit value, not a market price: it mixes qualities and contracts. A month without a reported weight is left empty.

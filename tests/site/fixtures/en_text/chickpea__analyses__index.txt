@@ -1,0 +1,33 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Chickpeas analyses
+What the data says about the Turkish chickpea market, one question per page.
+[aria-label] Chickpeas
+ChickpeasOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Chickpeas
+Excel
+Crops / Chickpeas / Analyses
+What the data says, and how sure we are
+Data as of November 2026 · refreshed weekly
+Each analysis opens with what we found in plain words, then shows the charts and tables behind it. Every number on these pages is computed from the same data the dashboard uses.
+[aria-label] Analyses
+Seasonality
+Does the price follow the harvest calendar?
+Trade
+Who buys, who sells, and at what value per kilo?
+Farm, exchange, export
+What is a kilogram worth at the farm, the exchange and the border?
+Imports against exports
+Does Turkey sell more chickpeas than it buys?
+Unusual months
+Which months were far from normal for the season?
+Outlook
+What may come next for exports and the harvest?
+Crop Markets · data refreshed weekly from public sources · Sources and credits

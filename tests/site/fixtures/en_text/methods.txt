@@ -76,7 +76,7 @@ Hazelnut forecasting analysis: every table behind these lines.
 From source to page
 How the data is made
 Six steps, every week
-Wheat, olive oil and sunflower. The history is kept, so only new data is fetched.
+For every crop except hazelnut. The history is kept, so only new data is fetched.
 FetchNew prices, trade and weather from the public sources
 StoreAdded to the history; a revised figure replaces the old one
 CleanUnit mistakes fixed, impossible prices dropped
@@ -84,12 +84,13 @@ TablesMonthly prices, trade and production per crop
 ChecksA crop that fails keeps its last good data
 PagesThe site and the Excel files are rebuilt
 The cleaning rules
-Applied to the daily exchange prices, before anything is drawn.
+Applied to the daily exchange prices and the monthly trade figures, before anything is drawn.
 Some rows give the price per tonne instead of per kg. They are about 1,000 times too high, so they are divided by 1,000.
 A sale below 60% or above 167% of its month's middle price is dropped. In a month with fewer than 3 sales, the months around it are used instead.
 Each exchange gets one price a month, weighted by the quantity sold. The crop's price is the middle one of the exchanges, so one odd exchange cannot move it far.
 A month without sales stays empty and is drawn as a gap. Filling it would invent a price nobody paid.
 Dollar and euro prices use the European Central Bank's average rate of the same month.
+June 2016 and December 2018 are counted twice in the UN's monthly trade figures; its own yearly totals confirm it. This site halves them, so its figures for those two months differ from the UN's.
 What cleaning did
 Daily price rows since 2005.
 [data-scroll-hint] Scroll for more →
@@ -136,12 +137,46 @@ Oilseed sunflower
 21
 0.04%
 40
+Pistachios in shell, split open
+115
+0
+0
+0.00%
+200
+Pistachio kernel
+790
+0
+0
+0.00%
+188
+Pistachios in shell
+679
+0
+1
+0.01%
+201
+Pistachio kernel, green
+113
+0
+1
+11.84%
+242
+Chickpeas
+4,243
+17
+18
+0.14%
+22
 Unit value
 The value of a shipment divided by its weight. It is the closest thing to a price for flour and sunflower oil, which the Turkish exchanges hardly trade. It mixes qualities and contracts, so it is not a market price.
 Import price (c.i.f.)
 C.i.f. includes freight and insurance to the port of arrival. It is normally higher than the f.o.b. export price of the same goods.
 Median price
 Put the exchanges' prices in order and take the middle one. Unlike an average, it barely moves when a single exchange reports something odd.
+Wholesale price
+The price at the İzmir wholesale market, where shops and street markets buy. Each market day counts as the middle of its lowest and highest price, and the month is the average of its days. It includes transport and traders' margins. A month with fewer than five market days is left empty.
+Farm price
+What farmers were paid, from the Turkish statistics office (TÜİK). It goes far back but is added here only about once a year, so its last month is always named.
 Weekly refresh
 How the data stays current
 Every week, in four steps
@@ -153,6 +188,6 @@ Publish. The pages, charts and Excel workbook are rebuilt from the checked data.
 The as-of stamp
 How fresh the numbers are, on every page.
 Data as of <month> · refreshed weekly
-The month is the latest month of the crop's exchange price series.
+The month is the latest month of the crop's price series.
 If a table is running on an older copy because its source failed, the stamp adds "(some sources from <month>)", naming the oldest such month, or "(some sources unavailable)" if a table has no earlier copy yet. The workbook's README sheet lists each stale table and its date.
 Crop Markets · data refreshed weekly from public sources · Sources and credits

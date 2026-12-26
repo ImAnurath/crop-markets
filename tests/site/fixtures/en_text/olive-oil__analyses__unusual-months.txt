@@ -27,10 +27,10 @@ The newest first, up to six each.
 Exports, against the expected amount
 March 2026: −59%
 November 2025: −57%
-February 2025: −55%
-May 2023: +131%
-January 2023: +150%
-January 2021: −61%
+February 2025: −54%
+May 2023: +130%
+January 2023: +142%
+December 2022: +98%
 Price, against the month before
 July 2023: +35%
 June 2016: −28%

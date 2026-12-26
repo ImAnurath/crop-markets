@@ -1,0 +1,42 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Chickpeas: unusual months
+Chickpeas. Which months were far from normal for the season?
+[aria-label] Chickpeas
+ChickpeasOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Chickpeas
+Excel
+Crops / Chickpeas / Analyses / Unusual months
+Which months were far from normal?
+Data as of November 2026 · refreshed weekly
+What we found
+In August 2026, chickpea exports were in their normal range. Since January 2012, 5 of 176 months were unusual.
+Chickpea exports and their normal range
+The band is where a month should fall, judging by the season and the months before it.
+Monthly price changes and their normal range
+Change in the US dollar price from one month to the next.
+The latest unusual months
+The newest first, up to six each.
+Exports, against the expected amount
+April 2020: +157%
+October 2015: +166%
+May 2014: +239%
+March 2014: +160%
+November 2013: +153%
+Price, against the month before
+June 2023: −26%
+March 2022: +38%
+August 2021: +40%
+March 2020: −25%
+March 2018: −26%
+February 2018: +53%
+What this cannot show: A month is marked when it falls outside the range that held 95% of the earlier months, so a few are marked by chance alone. The mark says that a month was unusual, not why.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

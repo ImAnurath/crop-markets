@@ -19,7 +19,6 @@ Data as of November 2026 · refreshed weekly
 What we found
 Over 21 complete seasons, October was the cheapest month on average (−3.9% from the season's mean) and April the dearest (+3.7%).
 Average price by month of the season
-Across 21 complete seasons, the average month sits between −3.9% (October) and +3.7% (April) from its season's mean; the middle half of seasons spans 8 points in a typical month.
 In US dollars, as a change from each season's mean. The thin lines cover the middle half of the seasons: where they are long, the month is hard to predict. Some months between harvests have no trades in some years, so their averages rest on fewer seasons.
 All analyses
 Crop Markets · data refreshed weekly from public sources · Sources and credits

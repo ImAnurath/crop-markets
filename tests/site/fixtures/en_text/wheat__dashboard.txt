@@ -22,13 +22,13 @@ Solid: the median of the Turkish exchanges. Dotted: Russian wheat (export price)
 Turkish price against the world price
 In November 2026 the Turkish price was 78% above the Russian export price. Since October 2006 the median month was 1.27 times that price.
 1× means the same price in US dollars.
-Where the exports go
+Where the flour exports go
 Syria and Somalia took 39% of the flour exports in the 12 months to August 2026.
 Share of export weight. Source: UN Comtrade.
 Where the imports come from
-Russian Federation and Ukraine supplied 95% of the wheat imports in the 12 months to August 2026.
+Russia and Ukraine supplied 95% of the wheat imports in the 12 months to August 2026.
 Share of import weight. Source: UN Comtrade.
 Bigger harvest, lower price?
-Over 22 seasons, bigger crops have usually come with lower prices (correlation −0.40).
-Production in Turkey against the season's average price in US dollars. The newest years can be estimates. 2026/27 is season to date (June to November 2026), so its average is provisional.
+A bigger harvest than the year before has usually come with a lower price (correlation −0.60 over 20 yearly changes).
+Each dot is one year: how Turkey's production and the season's average price in US dollars changed from the year before. Seasons with fewer than 8 monthly prices are left out. The newest years can be estimates.
 Crop Markets · data refreshed weekly from public sources · Sources and credits

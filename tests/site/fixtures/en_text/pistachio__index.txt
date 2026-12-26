@@ -1,0 +1,48 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Pistachio overview
+Turkish pistachio market: exchange prices, trade, production and what drives them, updated every week.
+[aria-label] Pistachio
+PistachioOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Pistachio
+Excel
+Crops / Pistachio / Gaziantep exchange
+A big harvest one year, a small one the next.
+Turkey's pistachio prices, trade and harvest since 2005, with exchange prices only for 2008–2009 and from March 2023.
+Open the dashboard What we found
+Built by Ozan Berk Gultegin Data analysis of Turkish crop markets. · GitHub · LinkedIn
+Sources 6 public datasets TOBB exchanges, TÜİK farm prices, UN Comtrade, FAOSTAT, Turkey’s agriculture ministry and TurkStat, European Central Bank
+[alt] Red pistachios spread out to dry in front of an orchard in Gölbaşı, Turkey
+Pistachios drying, Gölbaşı, Adıyaman. Photo: Uslmz, CC BY-SA 3.0, via Wikimedia Commons (cropped)
+The market this monthData as of November 2026 · refreshed weekly
+Price, USD
+$12.35 /kg
+−3.8% on October
+Price, TL
+621.91 TL/kg
+−2.0% on October
+From the peak
+−19.5%
+since February 2026 ($15.33)
+Production, 2026 (estimate)
+210,000 t
++42.6% on 2025
+Explore
+Four ways into the data
+[aria-label] Explore the data
+Dashboard
+The price, trade and production, all on one page.
+Analyses
+Good and bad years, imported nuts, unusual months.
+Data explorer
+Monthly prices from the Gaziantep exchange. Filter them, then take them with you in Excel.
+Methods
+How each number is made, in plain words, with no jargon left unexplained.
+Crop Markets · data refreshed weekly from public sources · Sources and credits

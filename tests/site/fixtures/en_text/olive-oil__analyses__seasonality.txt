@@ -19,7 +19,6 @@ Data as of November 2026 · refreshed weekly
 What we found
 Over 15 complete seasons, June was the cheapest month on average (−2.9% from the season's mean) and October the dearest (+5.9%).
 Average price by month of the season
-Across 15 complete seasons, the average month sits between −2.9% (June) and +5.9% (October) from its season's mean; the middle half of seasons spans 10 points in a typical month.
 In US dollars, as a change from each season's mean. The thin lines cover the middle half of the seasons: where they are long, the month is hard to predict.
 All analyses
 Crop Markets · data refreshed weekly from public sources · Sources and credits

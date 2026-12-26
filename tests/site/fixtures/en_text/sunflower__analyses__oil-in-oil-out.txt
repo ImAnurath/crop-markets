@@ -17,7 +17,7 @@ Crops / Sunflower / Analyses / Oil in, oil out
 How much oil comes in, and how much goes out?
 Data as of November 2026 · refreshed weekly
 What we found
-In 2025 exports equalled 82% of imports: 1,034,113 t of sunflower oil sold abroad, 1,265,873 t bought. Over the latest 12 months of data, the largest supplier: Russian Federation; the largest buyer: Iraq.
+In 2025 exports equalled 82% of imports: 1,034,113 t of sunflower oil sold abroad, 1,265,873 t bought. Over the latest 12 months of data, the largest supplier: Russia; the largest buyer: Iraq.
 Bought and sold by year
 Sunflower oil in tonnes, crude and refined together.
 Source: UN Comtrade.

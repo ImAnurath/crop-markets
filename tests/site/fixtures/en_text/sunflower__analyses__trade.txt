@@ -8,7 +8,7 @@ Downloads
 [title] Toggle dark mode
 [aria-label] Toggle dark mode
 Sunflower trade
-Who buys sunflower seed and oil from Turkey, who sells it to Turkey, and at what price per kg.
+Who buys sunflower seed and oil from Turkey, who sells it to Turkey, and at what value per kg.
 [aria-label] Sunflower
 SunflowerOverviewDashboardAnalysesData explorer
 [aria-label] Download the full Excel workbook: Sunflower
@@ -17,13 +17,13 @@ Crops / Sunflower / Analyses / Trade
 Who buys from Turkey, and who sells to it?
 Data as of November 2026 · refreshed weekly
 What we found
-Iraq bought 23% of the sunflower oil exports and Russian Federation supplied 66% of the sunflower oil imports in the 12 months to August 2026.
+Iraq bought 23% of the sunflower oil exports and Russia supplied 66% of the sunflower oil imports in the 12 months to August 2026.
 Biggest buyers of Turkish sunflower oil
 Share of each complete year's weight, for the five largest partners of the latest year.
-Share of export weight. Source: UN Comtrade.
+Source: UN Comtrade.
 Biggest sellers of sunflower oil to Turkey
 Share of each complete year's weight, for the five largest partners of the latest year.
-Share of import weight. Source: UN Comtrade.
+Source: UN Comtrade.
 What a kilogram is worth at the border
 Trade value divided by weight, in US dollars per kg.
 This is a unit value, not a market price: it mixes qualities and contracts. A month without a reported weight is left empty.

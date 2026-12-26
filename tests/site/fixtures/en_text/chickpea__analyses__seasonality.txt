@@ -1,0 +1,24 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Chickpeas seasonality
+Does the Turkish chickpea price follow the harvest calendar? Average price by month of the season.
+[aria-label] Chickpeas
+ChickpeasOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Chickpeas
+Excel
+Crops / Chickpeas / Analyses / Seasonality
+Does the price follow the harvest calendar?
+Data as of November 2026 · refreshed weekly
+What we found
+Over 18 complete seasons, July was the cheapest month on average (−10.6% from the season's mean) and December the dearest (+5.6%).
+Average price by month of the season
+In US dollars, as a change from each season's mean. The thin lines cover the middle half of the seasons: where they are long, the month is hard to predict. Some months between harvests have no trades in some years, so their averages rest on fewer seasons.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

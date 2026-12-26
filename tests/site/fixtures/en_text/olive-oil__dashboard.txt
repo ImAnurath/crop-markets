@@ -29,6 +29,6 @@ Where the imports come from
 Tunisia and Syria supplied 89% of the olive oil imports in the 12 months to August 2026.
 Share of import weight. Source: UN Comtrade.
 Bigger harvest, lower price?
-Over 22 seasons, bigger crops have not come with lower prices (correlation 0.23).
-Production in Turkey against the season's average price in US dollars. The newest years can be estimates. Figures from 2024 on come from the International Olive Council, which counts higher than FAOSTAT, the source for earlier years (for 2022: 451,000 t against 302,400 t). They cannot be compared directly with earlier years.
+How much the harvest changed says little about how the price changed (correlation 0.09 over 19 yearly changes).
+Each dot is one year: how Turkey's production and the season's average price in US dollars changed from the year before. Seasons with fewer than 8 monthly prices are left out. The newest years can be estimates. Figures from 2024 on come from the International Olive Council, which counts higher than FAOSTAT, the source for earlier years (for 2022: 451,000 t against 302,400 t). They cannot be compared directly with earlier years.
 Crop Markets · data refreshed weekly from public sources · Sources and credits

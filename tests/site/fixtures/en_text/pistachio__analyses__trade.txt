@@ -1,0 +1,31 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Pistachio trade
+Who buys pistachios from Turkey, who sells them to Turkey, and at what value per kg.
+[aria-label] Pistachio
+PistachioOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Pistachio
+Excel
+Crops / Pistachio / Analyses / Trade
+Who buys from Turkey, and who sells to it?
+Data as of November 2026 · refreshed weekly
+What we found
+Italy bought 31% of the pistachio kernel exports and USA supplied 53% of the in-shell pistachio imports in 2025.
+Biggest buyers of Turkish pistachio kernels
+Share of each complete year's weight, for the five largest partners of the latest year.
+Source: UN Comtrade. Only each year's ten largest countries are kept, so a line has a gap in a year when its country was not among them.
+Biggest sellers of in-shell pistachios to Turkey
+Share of each complete year's weight, for the five largest partners of the latest year.
+Source: UN Comtrade. Only each year's ten largest countries are kept, so a line has a gap in a year when its country was not among them.
+What a kilogram is worth at the border
+Trade value divided by weight, in US dollars per kg.
+This is a unit value, not a market price: it mixes qualities and contracts. A month without a reported weight is left empty.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

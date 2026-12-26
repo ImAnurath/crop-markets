@@ -1,0 +1,24 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Tomato and paste seasonality
+Does the Turkish tomato price follow the harvest calendar? Average price by month of the season.
+[aria-label] Tomato + paste
+Tomato + pasteOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Tomato + paste
+Excel
+Crops / Tomato + paste / Analyses / Seasonality
+Does the price follow the harvest calendar?
+Data as of November 2026 · refreshed weekly
+What we found
+Over 19 complete seasons, August was the cheapest month on average (−29.9% from the season's mean) and April the dearest (+32.5%).
+Average price by month of the season
+In US dollars, as a change from each season's mean. The thin lines cover the middle half of the seasons: where they are long, the month is hard to predict.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

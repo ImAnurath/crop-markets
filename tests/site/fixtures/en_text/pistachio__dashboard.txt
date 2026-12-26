@@ -1,0 +1,31 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Pistachio dashboard
+Turkish pistachio: the price since 2005, trade partners and production.
+[aria-label] Pistachio
+PistachioOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Pistachio
+Excel
+Crops / Pistachio / Dashboard
+The price, and what we can honestly say about it
+Data as of November 2026 · refreshed weekly
+Price at the Gaziantep exchange
+$12.35 per kg in November 2026. The highest month was February 2026, at $15.33.
+Solid: the price at the Gaziantep exchange. Dashed: TÜİK farm price, until December 2025. A month without trades is left empty. The TL view uses a log scale.
+Where the pistachio kernel exports go
+Italy and Germany took 43% of the pistachio kernel exports in 2025.
+Share of export weight. Source: UN Comtrade.
+Where the imports come from
+USA and Iran supplied 99% of the in-shell pistachio imports in 2025.
+Share of import weight. Source: UN Comtrade.
+Bigger harvest, lower price?
+Too few seasons to compare: only 3 yearly changes have at least 8 priced months in both seasons.
+Each dot is one year: how Turkey's production and the season's average price in US dollars changed from the year before. Seasons with fewer than 8 monthly prices are left out. The newest years can be estimates.
+Crop Markets · data refreshed weekly from public sources · Sources and credits

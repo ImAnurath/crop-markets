@@ -1,0 +1,33 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Tomato and paste analyses
+What the data says about the Turkish tomato market, one question per page.
+[aria-label] Tomato + paste
+Tomato + pasteOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Tomato + paste
+Excel
+Crops / Tomato + paste / Analyses
+What the data says, and how sure we are
+Data as of November 2026 · refreshed weekly
+Each analysis opens with what we found in plain words, then shows the charts and tables behind it. Every number on these pages is computed from the same data the dashboard uses.
+[aria-label] Analyses
+Seasonality
+Does the price follow the harvest calendar?
+Trade
+Who buys, who sells, and at what value per kilo?
+Farm and market prices
+How far is the farm price from the market price?
+The Russian ban
+Where did the tomatoes go when Russia closed its door in 2016?
+Unusual months
+Which months were far from normal for the season?
+Outlook
+What may come next for exports and the harvest?
+Crop Markets · data refreshed weekly from public sources · Sources and credits
