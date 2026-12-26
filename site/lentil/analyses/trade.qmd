@@ -1,0 +1,12 @@
+---
+title: "Lentils trade"
+title-tr: "Mercimek: dış ticaret"
+description: "Who buys lentils from Turkey, who sells them to Turkey, and what a kilogram is worth."
+description-tr: "Türkiye'den mercimek alanlar, Türkiye'ye satanlar ve kilogram başına değer."
+---
+
+```{python}
+SLUG = "lentil"
+```
+
+{{< include ../../_shared/trade.qmd >}}

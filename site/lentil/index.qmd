@@ -1,0 +1,12 @@
+---
+title: "Lentils overview"
+title-tr: "Mercimek: genel bakış"
+description: "Turkish lentil market: export value, trade, production and what drives them, updated every week."
+description-tr: "Türkiye mercimek piyasası: ihracat değeri, dış ticaret, üretim ve bunların arkasındaki etkenler; her hafta güncellenir."
+---
+
+```{python}
+SLUG = "lentil"
+```
+
+{{< include ../_shared/overview.qmd >}}

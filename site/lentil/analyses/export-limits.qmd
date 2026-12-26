@@ -1,0 +1,58 @@
+---
+title: "Lentils: Export limits"
+title-tr: "Mercimek: İhracat kısıtlamaları"
+description: "Did Turkey's limits on lentil exports show in the trade?"
+description-tr: "Mercimek ihracatına getirilen kısıtlamalar ticarette görüldü mü?"
+---
+
+```{python}
+from hazelnut.crops.lentil import analyses as own
+from hazelnut.site import analyses as an
+from hazelnut.site import charts
+from hazelnut.site import core_pages as cp
+from hazelnut.site import outlook_pages as op
+from hazelnut.site import page_helpers as ph
+from hazelnut.site.i18n import t
+
+page = an.open_page("lentil", "export-limits")
+w = page.words
+trade = page.table("trade_monthly", "month", "flow", "product", "partner", "net_kg")
+effects = page.table("event_effects", "event_key", "gap", "months", "share_as_big")
+after = page.table("after_notice", "year", "exported_t", "last_month")
+found = [None if effects is None else own.ban_found(effects), None if after is None else own.notice_found(after)]
+page.head(" ".join(filter(None, found)) or None)
+recent = None if trade is None else own.monthly_exports(trade, "2021-01")
+```
+
+::: {.dash}
+
+::: {#panel-exports .panel .span-12}
+```{python}
+cp.panel(w("month_title"), "", None if recent is None else charts.monthly_bars(
+    recent["month"], recent["exported_t"], page.events), t("core.dashboard.trade_source"))
+ph.raw_html(an.events_html(page.events))
+```
+:::
+
+::: {#panel-ban .panel .span-6}
+```{python}
+op.effect_panel("lentil", "export", "lentil", w("ban_title"))
+```
+:::
+
+::: {#panel-notice .panel .span-6}
+```{python}
+cp.panel(w("notice_title"), "" if after is None else own.notice_sub(after), None if after is None else charts.yearly_lines(
+    after[["year", "exported_t"]], {"exported_t": w("out_name")}), t("core.dashboard.trade_source"))
+```
+:::
+
+
+:::
+
+```{python}
+ph.raw_html(f'<p class="foot">{w("rules")}</p>')
+page.limits()
+```
+
+{{< include ../../_shared/back.qmd >}}

@@ -1,0 +1,12 @@
+---
+title: "Lentils analyses"
+title-tr: "Mercimek analizleri"
+description: "What the data says about the Turkish lentil market, one question per page."
+description-tr: "Verinin Türkiye mercimek piyasası hakkında söyledikleri, her sayfada bir soru."
+---
+
+```{python}
+SLUG = "lentil"
+```
+
+{{< include ../../_shared/analyses-index.qmd >}}

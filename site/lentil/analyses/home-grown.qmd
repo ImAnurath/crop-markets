@@ -1,0 +1,48 @@
+---
+title: "Lentils: Home-grown or imported?"
+title-tr: "Mercimek: Yerli mi, ithal mi?"
+description: "Could Turkey's harvest fill its lentil exports?"
+description-tr: "Türkiye'nin hasadı mercimek ihracatına yeter mi?"
+---
+
+```{python}
+from hazelnut.crops.lentil import analyses as own
+from hazelnut.site import analyses as an
+from hazelnut.site import charts
+from hazelnut.site import core_pages as cp
+from hazelnut.site import page_helpers as ph
+from hazelnut.site.i18n import t
+
+page = an.open_page("lentil", "home-grown")
+w = page.words
+flows = page.table("season_flows", "year", "harvest_t", "imported_t", "exported_t")
+balance = page.table("red_balance", "year", "harvest_t", "exported_t")
+page.head(None if flows is None else own.home_grown_found(flows))
+```
+
+::: {.dash}
+
+::: {#panel-harvest .panel .span-12}
+```{python}
+cp.panel(w("grown_title"), w("grown_sub"), None if flows is None else charts.yearly_lines(
+    flows, {"harvest_t": w("harvest_name"), "exported_t": w("out_name")}), t("core.dashboard.trade_source"))
+```
+:::
+
+::: {#panel-trade .panel .span-12}
+```{python}
+cp.panel(w("trade_title"), "" if flows is None else own.imports_larger(flows), None if flows is None else charts.yearly_lines(
+    flows, {"imported_t": w("in_name"), "exported_t": w("out_name")}), t("core.dashboard.trade_source"))
+```
+:::
+
+
+:::
+
+```{python}
+checks = None if flows is None or balance is None else own.home_grown_checks(flows, balance)
+ph.raw_html(f'<p class="foot">{checks}</p>' if checks else "")
+page.limits()
+```
+
+{{< include ../../_shared/back.qmd >}}
