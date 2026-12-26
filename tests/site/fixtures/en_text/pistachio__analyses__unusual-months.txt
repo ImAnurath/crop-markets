@@ -1,0 +1,34 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Pistachio: unusual months
+Pistachio. Which months were far from normal for the season?
+[aria-label] Pistachio
+PistachioOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Pistachio
+Excel
+Crops / Pistachio / Analyses / Unusual months
+Which months were far from normal?
+Data as of November 2026 · refreshed weekly
+What we found
+In August 2026, pistachio kernel exports were in their normal range. Since January 2019, 2 of 92 months were unusual.
+Pistachio kernel exports and their normal range
+The band is where a month should fall, judging by the season and the months before it.
+Monthly price changes and their normal range
+Change in the US dollar price from one month to the next.
+The latest unusual months
+The newest first, up to six each.
+Exports, against the expected amount
+August 2020: +112%
+May 2020: −50%
+Price, against the month before
+September 2025: +28%
+What this cannot show: A month is marked when it falls outside the range that held 95% of the earlier months, so a few are marked by chance alone. The mark says that a month was unusual, not why.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

@@ -1,0 +1,27 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Chickpeas: Farm, exchange, export
+What is a kilogram worth at the farm, the exchange and the border?
+[aria-label] Chickpeas
+ChickpeasOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Chickpeas
+Excel
+Crops / Chickpeas / Analyses / Farm, exchange, export
+What is a kilogram worth on its way out?
+Data as of November 2026 · refreshed weekly
+What we found
+Typically since 2005 (median month), the exchange price was 88% of the farm price and the export value 95%. In 2025: 93% and 86%.
+The three side by side
+Solid: exchanges. Dashed: farm price, until December 2025. Dotted: export value, which is dollars divided by kilos, not a market price.
+Against the farm price
+Median month of each year. At 100% it equals the farm price.
+What this cannot show: Each covers a different mix of sizes and qualities, and exports can include imported chickpeas. The gaps are not anyone's profit. Denizli and Bandırma are left out: they sold a dearer grade.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits
