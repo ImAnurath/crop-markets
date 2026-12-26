@@ -13,6 +13,8 @@ core:
     product:
       pasta: "Pasta"
       semolina: "Semolina"
+    harvest:  # not shown, pasta has no harvest; a shared test asks for it
+      pasta: "Durum wheat"
   effect:
     product:
       pasta: "Pasta"

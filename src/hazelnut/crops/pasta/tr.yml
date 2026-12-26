@@ -13,6 +13,8 @@ core:
     product:
       pasta: "Makarna"
       semolina: "İrmik"
+    harvest:  # not shown, pasta has no harvest; a shared test asks for it
+      pasta: "Makarnalık buğday"
   effect:
     product:
       pasta: "Makarna"
@@ -90,7 +92,7 @@ pasta:
       title: "İthal buğday kuralları"
       summary: "İthal buğday kuralları değişince makarna ihracatı değişti mi?"
       h1: "İthal buğday kuralları değişince makarna ihracatı değişti mi?"
-      found_none: "Görünür bir değişiklik yok: iki kural değişikliğinin ikisinden de sonra ihracatta olağan dışı bir yıl yaşanmadı."
+      found_none: "Görünür bir değişiklik yok: iki kural değişikliğinden sonra da ihracatta olağan dışı bir yıl yaşanmadı."
       found_some: "Kısmen: iki kural değişikliğinin {n} tanesinden sonra ihracatta olağan dışı bir yıl yaşandı."
       first_title: "Ağustos 2022: önce ithalat, sonra ihracat"
       stop_title: "Haziran 2024: buğday ithalatı durduruldu"
