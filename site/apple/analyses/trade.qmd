@@ -1,7 +1,7 @@
 ---
 title: "Apple and juice trade"
 title-tr: "Elma ve elma suyu: dış ticaret"
-description: "Who buys apple from Turkey, who sells it to Turkey, and at what price per kg."
+description: "Who buys apples from Turkey, who sells them to Turkey, and at what price per kg."
 description-tr: "Türkiye'den elma alanlar, Türkiye'ye satanlar ve kilogram başına değer."
 ---
 

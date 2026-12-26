@@ -17,7 +17,7 @@ from hazelnut.site import page_helpers as ph
 
 page = an.open_page("apple", "harvest-use")
 w = page.words
-use = page.table("harvest_use", "year", "fresh", "juice", "rest")
+use = page.table("harvest_use", "year", "fresh", "juice", "rest", "juice_low", "juice_high", "juice_gross")
 trade = page.table("season_trade", "year", "juice_t", "juice_import_t")
 page.head(None if use is None or trade is None else own.harvest_use_found(use, trade))
 ```
@@ -31,7 +31,8 @@ if use is not None:
     names = {part: w(part) for part in ("fresh", "juice", "rest")}
     fig = charts.share_lines(use.set_index("year")[list(names)].rename(columns=names), highlight=names["juice"], spread_labels=True)
     fig.update_xaxes(range=[use["year"].min(), use["year"].max()])  # else the labels squeeze the lines on a phone
-cp.panel(w("share_title"), w("share_sub"), fig, own.factor_text())
+cp.panel(w("share_title"), w("share_sub"), fig,
+         own.factor_text() + ("" if use is None else " " + own.juice_range(use)))
 ```
 :::
 

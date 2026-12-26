@@ -6,18 +6,25 @@ description-tr: "Nisan 2025 donundan sonra Türkiye'nin elma ve elma suyu ihraca
 ---
 
 ```{python}
+from html import escape
+
 from hazelnut.crops.apple import analyses as own
+from hazelnut.crops.apple.data import DROUGHT_SOURCE
 from hazelnut.site import analyses as an
 from hazelnut.site import charts
 from hazelnut.site import core_pages as cp
 from hazelnut.site import outlook_pages as op
 from hazelnut.site import page_helpers as ph
+from hazelnut.site.i18n import t
 
 page = an.open_page("apple", "frost-2025")
 w = page.words
 trade = page.table("season_trade", "year", "fresh_t", "juice_t")
 harvests = page.table("production_by_year", "year", "production_t", "season_avg_usd")
 page.head(None if trade is None or harvests is None else own.frost_found(trade, harvests))
+effects = page.table("event_effects", "event_key", "share_as_big")
+if effects is not None:
+    ph.raw_html(f'<p class="foot">{escape(own.frost_compared(effects))}</p>')
 ```
 
 ::: {.dash}
@@ -31,21 +38,22 @@ cp.panel(w("seasons_title"), w("seasons_sub"), None if trade is None else charts
 
 ::: {#panel-effect-fresh .panel .span-6}
 ```{python}
-op.effect_panel("apple", "export", "apple_fresh")
+op.effect_panel("apple", "export", "apple_fresh", w("effect_fresh"))
 ```
 :::
 
 ::: {#panel-effect-juice .panel .span-6}
 ```{python}
-op.effect_panel("apple", "export", "apple_juice")
+op.effect_panel("apple", "export", "apple_juice", w("effect_juice"))
 ```
 :::
 
 :::
 
 ```{python}
-ph.raw_html(an.events_html([e for e in page.events if e.start.startswith("2025")]))
+ph.raw_html(an.events_html(page.events))
 page.limits()
+ph.raw_html(f'<p class="foot">{escape(w("drought"))} (<a href="{escape(DROUGHT_SOURCE)}">{escape(t("core.source"))}</a>).</p>')
 ```
 
 {{< include ../../_shared/back.qmd >}}
