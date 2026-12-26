@@ -28,6 +28,9 @@ event:
   dried_apricot_frost_2025: "Malatya'da don"
 
 dried-apricot:
+  # Replaces the shared sentence on what the harvest estimate uses.
+  outlook:
+    clue_past: "Yukarıdaki ihracat beklentisi, 2026 hasadının 2025'in üç katı olarak tahmin edildiğini bilmez. Hasat tahmini yalnızca geçmiş hasatlarla denendi."
   # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
   page:
     name: "Kuru kayısı"
@@ -42,7 +45,7 @@ dried-apricot:
       title: "İki bahar donu"
       summary: "Bahar donu bir yıllık ihracatı nasıl etkiler?"
       h1: "Bahar donu bir yıllık ihracatı nasıl etkiler?"
-      found: "2014 donunu izleyen sezonda ihracat ağırlıkta {weight_2014}, dolar olarak {dollars_2014} azaldı. 2025 donundan sonra bu düşüşler {weight_2025} ve {dollars_2025} oldu. Kilogram başına ihracat değeri ise sırasıyla {kilo_2014} ve {kilo_2025} arttı."
+      found: "2014 donunu izleyen sezonda ihracat miktarda {weight_2014}, dolar bazında {dollars_2014} azaldı. 2025 donundan sonra bu düşüşler {weight_2025} ve {dollars_2025} oldu. Kilogram başına ihracat değeri ise sırasıyla {kilo_2014} ve {kilo_2025} arttı. İhracat yalnızca bu iki dondan sonra bu kadar düştü. Hasadın zayıf olduğu 2006 ve 2010'dan sonra düşüş {weight_2006} ve {weight_2010} düzeyinde kaldı."
       weight_title: "Sezonlara göre kuru kayısı ihracatı"
       weight_sub: "Sezon ağustosta başlar, temmuzda biter. 2025, Ağustos 2025'te başlayan sezondur."
       exported: "İhracat"
@@ -54,19 +57,23 @@ dried-apricot:
       harvest_sub: "Taze tüketilenler dahil bütün kayısılar."
       harvest_estimate: "{year} rakamı tahmindir."
       harvest: "Yaş kayısı"
-      stock: "Önceki hasatlardan kalan stok ihracatı taşıyabilir: sektör Ağustos 2025'te yaklaşık 35.000 tonluk stoka güveniyordu."
-      limits: "Çiftçinin ne kadar kaybettiği. Veri yalnızca yurt dışına satılanı gösterir; ihracat değeri ihracatçının masraflarını da içerir. İki dondan sonra ithalat da arttı; yani ihraç edilen ürünün bir kısmı başka ülkelerde yetişmiş olabilir."
+      stock: "Eski stok ihracatı ayakta tutabilir: Ağustos 2025'te yaklaşık 35.000 ton stok vardı."
+      limits: "Çiftçinin ne kadar kaybettiği. Veri yalnızca yurt dışına satılanı gösterir; ihracat değeri ihracatçının masraflarını da içerir. 2025 donundan sonra ithalat 6.000 tondan 16.400 tona çıktı; ihraç edilen ürünün bir kısmı muhtemelen başka ülkelerde yetişti. İhracatçı birliklerinin rakamlarına göre düşüş daha büyük: ağırlıkta yaklaşık %61."
+      exporters: "Birliklerin rakamları, Malatya Turgut Özal Üniversitesi raporlarında:"
+      report_2025: "Aralık 2025"
+      report_2026: "Temmuz 2026"
+      report_season: "2024/25 sezonu"
     world_share:
       title: "Türkiye'nin dünyadaki payı"
       summary: "Dünya kuru kayısı ticaretinin ne kadarı Türkiye'nin?"
       h1: "Dünya kuru kayısı ticaretinin ne kadarı Türkiye'nin?"
-      found: "{year} yılında Türkiye'nin bildirilen ihracattaki payı dolar olarak {share}, ağırlık olarak {weight} oldu. {before} yılında bu paylar {share_before} ve {weight_before} idi. Özbekistan {before} yılında {uzbek_before} t, {year} yılında {uzbek} t ihraç etti."
+      found: "Türkiye'nin bildirilen ihracattaki payı {before} yılında dolar bazında {share_before}, ağırlıkta {weight_before} oldu; {year} yılında {share} ve {weight} düzeyine indi. İran, Tacikistan ve Afganistan veri bildirmiyor. Bu ülkelerden yapılan alımlar da sayılırsa Türkiye'nin {before} payı dolar olarak yaklaşık {wide_share}, ağırlık olarak {wide_weight} olur. Özbekistan {before} yılında {uzbek_before} t, {year} yılında {uzbek} t ihraç etti."
       year_title: "Kuru kayısı ihracatçıları, {year}"
       year_sub: "{countries} ülkenin bildirdiği toplam dolar içindeki pay."
-      limits: "BM'ye veri bildirmeyen ülkelerin ihracatı. İran, Tacikistan ve Afganistan bu verilerde yok; oysa üçü de Türkiye'ye satıyor. Bu yüzden Türkiye'nin gerçek payı daha düşüktür. İthal edilip yeniden satılan ürün iki kez sayılır."
+      limits: "BM'ye veri bildirmeyen ülkelerin ihracatı grafiklerde yok. İthal edilip yeniden satılan ürün iki kez sayılır."
   overview:
-    h1: "En çok kuru kayısı ihraç eden ülke Türkiye."
-    h1_em: "Bir bahar donu ihracatı yarıya indirebilir."
+    h1: "Değer olarak en çok kuru kayısı ihraç eden ülke Türkiye."
+    h1_em: "Şiddetli bir bahar donu ihracatı yarıya indirebilir."
     lede: "Bir kilogram kuru kayısı yurt dışında ne kazandırıyor, kim alıyor, don bir sezonu nasıl etkiliyor?"
     analyses_text: "İki bahar donu, Türkiye'nin dünyadaki payı, dış ticaret ve ihracatta beklentiler."
     photo_alt: "Güneşte kuruması için yere serilmiş kayısılar, arkada açık renkli kaya oluşumları"

@@ -48,6 +48,7 @@ cp.panel(w("harvest_title"), "" if harvest is None else own.harvest_note(harvest
 ph.raw_html(own.stock_html())
 ph.raw_html(an.events_html(page.events))
 page.limits()
+ph.raw_html(own.exporters_html())
 ```
 
 {{< include ../../_shared/back.qmd >}}

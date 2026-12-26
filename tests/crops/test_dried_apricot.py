@@ -64,8 +64,11 @@ def test_world_shares_are_of_the_dollars_and_name_the_largest():
 
 # --- what the analysis pages say ---
 
-SEASONS = pd.DataFrame({"year": [2013, 2014, 2024, 2025], "exported_t": [100.0, 50.0, 100.0, 60.0],
-                        "export_usd": [200.0, 180.0, 400.0, 360.0], "usd_kg": [2.0, 3.6, 4.0, 6.0]})
+SEASONS = pd.DataFrame({"year": [2005, 2006, 2009, 2010, 2013, 2014, 2024, 2025],
+                        "exported_t": [100.0, 95.0, 100.0, 90.0, 100.0, 50.0, 100.0, 60.0],
+                        "export_usd": [200.0, 200.0, 200.0, 200.0, 200.0, 180.0, 400.0, 360.0],
+                        "usd_kg": [2.0, 2.1, 2.0, 2.2, 2.0, 3.6, 4.0, 6.0]})
+WIDER = pd.DataFrame({"year": [2024], "share": [0.74], "weight_share": [0.53]})
 WORLD = pd.DataFrame({"year": [2024, 2024, 2025, 2025], "partner": ["Türkiye", "Uzbekistan"] * 2,
                       "net_kg": [7e6, 3e6, 5e6, 5e6], "share": [0.8, 0.2, 0.7, 0.3], "weight_share": [0.7, 0.3, 0.5, 0.5]})
 
@@ -73,20 +76,32 @@ WORLD = pd.DataFrame({"year": [2024, 2024, 2025, 2025], "partner": ["Türkiye", 
 def test_frost_names_each_change(monkeypatch):
     text = own.frost_found(SEASONS)
     assert "fell 50% in weight but 10% in dollars" in text and "fell 40% and 10%" in text and "rose 80% and 50%" in text
+    assert "2006 and 2010 they fell 5% and 10%" in text
     monkeypatch.setattr(i18n, "LANG", "tr")
-    assert "ağırlıkta %50, dolar olarak %10 azaldı" in own.frost_found(SEASONS)
+    assert "miktarda %50, dolar bazında %10 azaldı" in own.frost_found(SEASONS)
 
 
 def test_frost_says_nothing_when_a_season_is_missing_or_the_pattern_is_gone():
     assert own.frost_found(SEASONS[SEASONS["year"] != 2013]) is None
-    assert own.frost_found(SEASONS.assign(export_usd=[200.0, 220.0, 400.0, 360.0])) is None
+    assert own.frost_found(SEASONS.assign(export_usd=SEASONS["export_usd"].replace(180.0, 220.0))) is None
+    assert own.frost_found(SEASONS.assign(exported_t=SEASONS["exported_t"].replace(90.0, 60.0))) is None
 
 
 def test_world_share_compares_the_last_two_years():
-    text = own.world_share_found(WORLD)
-    assert "In 2025 Turkey had 70% of the reported exports in dollars and 50% in weight" in text
-    assert "80% and 70%" in text and "exported 3,000 t in 2024 and 5,000 t in 2025" in text
-    assert own.world_share_found(WORLD[WORLD["year"] == 2025]) is None
+    text = own.world_share_found(WORLD, WIDER)
+    assert "80% in dollars and 70% in weight in 2024. In 2025 it fell to 70% and 50%" in text
+    assert "about 74% in dollars and 53% in weight" in text and "exported 3,000 t in 2024 and 5,000 t in 2025" in text
+    assert own.world_share_found(WORLD[WORLD["year"] == 2025], WIDER) is None
+    assert own.world_share_found(WORLD, WIDER[:0]) is None
+    assert own.world_share_found(WORLD.assign(share=0.5), WIDER) is None
+
+
+def test_the_wider_share_adds_what_others_bought():
+    columns = ["year", "partner", "net_kg", "usd"]
+    out = apricot.wider_share({
+        "world_exports": pd.DataFrame([(2024, "Türkiye", 60, 80), (2024, "France", 20, 10), (2025, "Türkiye", 1, 1)], columns=columns),
+        "not_reporting": pd.DataFrame([(2024, "Iran", 20, 10)], columns=columns)})
+    assert out.to_dict("records") == [{"year": 2024, "share": 0.8, "weight_share": 0.6}]
 
 
 # --- the committed data ---
@@ -131,3 +146,18 @@ def test_the_countries_named_as_not_reporting_do_not_report_but_sell_to_turkey(t
     assert not names & set(tables["world_exports"]["partner"])
     t = ct.trade_yearly(tables, apricot.SPEC.products)
     assert names <= set(t[(t["year"] == 2025) & (t["flow"] == "import") & (t["net_kg"] > 1e6)]["partner"])
+
+
+@pytest.mark.committed_data
+def test_the_figures_written_in_the_texts_match_the_stored_ones(tables):
+    """The texts name them as plain words, so a new figure must fail here."""
+    e = own.exporters().set_index("period")["exported_t"]
+    season = e["2025-01/2025-12"] - e["2025-01/2025-07"] + e["2026-01/2026-07"]
+    assert season == 29_158 and round(1 - season / e["2024-08/2025-07"], 2) == 0.61
+    t = ct.trade_monthly(tables, apricot.SPEC.products)
+    t = t[(t["partner"] == "World") & (t["flow"] == "import")].set_index("month")["net_kg"] / 1000
+    assert round(t["2024-08":"2025-07"].sum(), -3) == 6_000 and round(t["2025-08":"2026-07"].sum(), -2) == 16_400
+    h = tables["fresh_harvest"].set_index("year")["fresh_t"]
+    assert h.index.max() == 2026 and h[2026] / h[2025] == pytest.approx(3, abs=0.25)
+    wide = apricot.wider_share(tables).iloc[0]
+    assert (round(wide["share"], 2), round(wide["weight_share"], 2)) == (0.74, 0.53)

@@ -35,10 +35,11 @@ SHOWN = 8  # exporting countries named in the world chart
 
 
 def load_store(slug: str, root: Path = store.STORE, today: dt.date | None = None) -> ct.Tables:
-    """The shared tables, and two copied by hand: every reporting country's yearly exports (UN Comtrade, 081310)
-    and the newest fresh harvests, which FAOSTAT does not have yet."""
+    """The shared tables, and three copied by hand: every reporting country's yearly exports (UN Comtrade, 081310),
+    what all countries bought from the sellers that do not report, and the newest fresh harvests, which FAOSTAT
+    does not have yet."""
     return ct.load_store(slug, root, today) | {
-        name: pd.read_csv(FOLDER / f"{name}.csv") for name in ("world_exports", "fresh_harvest")}
+        name: pd.read_csv(FOLDER / f"{name}.csv") for name in ("world_exports", "not_reporting", "fresh_harvest")}
 
 
 def season_trade(tables: ct.Tables) -> pd.DataFrame:
@@ -87,10 +88,20 @@ def world_shares(tables: ct.Tables) -> pd.DataFrame:
     return pd.concat(parts, ignore_index=True)[["year", "partner", "net_kg", "usd", "share", "weight_share", "countries"]]
 
 
+def wider_share(tables: ct.Tables) -> pd.DataFrame:
+    """Turkey's share if what others bought from the sellers that do not report counts as their exports."""
+    more = tables["not_reporting"].groupby("year")[["net_kg", "usd"]].sum()
+    w = tables["world_exports"][tables["world_exports"]["year"].isin(more.index)]
+    turkey = w[w["partner"] == "Türkiye"].set_index("year")[["net_kg", "usd"]]
+    out = turkey / (w.groupby("year")[["net_kg", "usd"]].sum() + more)
+    return out.rename(columns={"usd": "share", "net_kg": "weight_share"})[["share", "weight_share"]].reset_index()
+
+
 BUILDERS = ct.core_builders(CROP, SPEC) | {
     "season_trade": (season_trade, (*TRADED, "farm", "fx_daily")),
     "fresh_harvest": (recent_harvest, ("faostat_crops", "fresh_harvest")),
     "world_shares": (world_shares, ("world_exports",)),
+    "wider_share": (wider_share, ("world_exports", "not_reporting")),
 }
 AS_OF = ct.as_of_overrides(SPEC)
 

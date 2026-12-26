@@ -14,7 +14,8 @@ from hazelnut.site import core_pages as cp
 page = an.open_page("dried-apricot", "world-share")
 w = page.words
 shares = page.table("world_shares", "year", "partner", "net_kg", "usd", "share", "weight_share", "countries")
-page.head(None if shares is None else own.world_share_found(shares))
+wider = page.table("wider_share", "year", "share", "weight_share")
+page.head(None if shares is None or wider is None else own.world_share_found(shares, wider))
 
 
 def panel(nth):
