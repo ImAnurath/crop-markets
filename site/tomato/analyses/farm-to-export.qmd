@@ -1,8 +1,8 @@
 ---
-title: "Tomato and paste: from farm to market to export"
-title-tr: "Domates ve salça: tarladan hale, halden ihracata"
-description: "How much of the tomato's market price does the farmer get? Farm price, wholesale price and export value side by side."
-description-tr: "Domatesin hal fiyatının ne kadarı çiftçinin eline geçiyor? Çiftçi fiyatı, toptan fiyat ve ihracat değeri yan yana."
+title: "Tomato and paste: farm and market prices"
+title-tr: "Domates ve salça: çiftçi ve hal fiyatları"
+description: "How far is the tomato's farm price from its market price? Farm price, wholesale price and export value side by side."
+description-tr: "Domateste çiftçi fiyatı hal fiyatının ne kadar altında? Çiftçi fiyatı, toptan fiyat ve ihracat değeri yan yana."
 ---
 
 ```{python}
