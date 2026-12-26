@@ -22,7 +22,7 @@ crop_data:
 
 # Dated events with a source (events.csv).
 event:
-  cherry_frost_2014: "Frost, worst in Isparta"
+  cherry_frost_2014: "Frost in Isparta"
   cherry_frost_2016: "Frost in Sultandağı"
   cherry_frost_2021: "Frost around İzmir"
   cherry_frost_2025: "Frost across Turkey"
@@ -35,6 +35,7 @@ cherry:
     goods: "cherries"
   source:
     izmir: "Daily prices at the İzmir wholesale market, May to August, for the market's general cherry listing. The dearer Salihli cherries are listed apart and are not included"
+    comtrade_totals: "Monthly imports and exports, and yearly figures by country. Until 2011 sour cherries are included. Values per kg leave out months with less than 5 tonnes"
   analyses:
     frost_2025:
       title: "The 2025 frost"
@@ -72,13 +73,12 @@ cherry:
       harvest_axis: "Harvest, change on the year"
       exports_axis: "Exports, change on the year"
       share_title: "Exported share of the harvest"
-      share_sub: "Between {low} and {high} in every other year."
-      share_frost: "In {year} it was {share}."
+      share_sub: "Between {low} and {high} in all years but {year}, when it was {share}."
       share_line: "exported"
       limits: "Exports are those of April to August. Until 2011 they include sour cherries, which the harvest does not. The harvest of the newest year can be an estimate."
   overview:
-    h1: "Turkey is the world's largest cherry grower."
-    h1_em: "About 10% of the harvest goes abroad, nearly all of it from May to August."
+    h1: "Turkey's cherry exports fit into four months."
+    h1_em: "From May to August, about 10% of the harvest goes abroad."
     lede: "The İzmir wholesale price in season, exports by season, and the harvest."
     analyses_text: "The 2025 frost, harvest and exports, and who buys."
     photo_alt: "Dark red cherries seen from above, with a twig of green leaves on top"

@@ -98,11 +98,11 @@ def scatter_text(d: pd.DataFrame) -> str:
                   chance=round(chance), r=an.r_text(r), frost=FROST, next=FROST + 1)
 
 
-def share_text(d: pd.DataFrame) -> str:
-    """The lowest and highest exported share without the frost year, then the frost year's."""
+def share_text(d: pd.DataFrame) -> str | None:
+    """The lowest and highest exported share without the frost year, and the frost year's."""
     y = d.set_index("year")["share"]
-    usual = y.drop(FROST, errors="ignore")
-    text = an.say("cherry.analyses.harvest_and_exports", "share_sub", low=ph.fmt_pct(usual.min()), high=ph.fmt_pct(usual.max()))
-    if FROST in y.index:
-        text += " " + an.say("cherry.analyses.harvest_and_exports", "share_frost", year=FROST, share=ph.fmt_pct(y[FROST]))
-    return text
+    if FROST not in y.index:
+        return None
+    usual = y.drop(FROST)
+    return an.say("cherry.analyses.harvest_and_exports", "share_sub", low=ph.fmt_pct(usual.min()),
+                  high=ph.fmt_pct(usual.max()), year=FROST, share=ph.fmt_pct(y[FROST]))

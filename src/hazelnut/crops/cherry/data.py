@@ -80,8 +80,15 @@ def harvest_exports(tables: ct.Tables) -> pd.DataFrame:
                       export_change=out["export_t"].pct_change().where(after)).reset_index(drop=True)
 
 
+def unit_values(tables: ct.Tables) -> pd.DataFrame:
+    """Dollars per kilo of the months with real trade: a few parcels out of season say nothing about the value."""
+    trade = _trade(tables)
+    return ct.unit_values(trade[trade["net_kg"] >= SPEC.min_tonnes * 1000])
+
+
 NEEDS_HARVEST = ("faostat_crops", *PRICED, *TRADED)
 BUILDERS = ct.core_builders(CROP, SPEC) | {
+    "unit_values": (unit_values, TRADED),
     "season_values": (season_values, (*PRICED, *TRADED)),
     "harvest_exports": (harvest_exports, NEEDS_HARVEST),
 }

@@ -55,6 +55,12 @@ def test_a_market_season_without_june_has_no_average(tables):
     assert s[2011] == pytest.approx(2) and np.isnan(s[2012])
 
 
+def test_unit_values_leave_out_a_few_parcels(tables):
+    tables["comtrade"].loc[0, ["net_kg", "usd"]] = [100.0, 900.0]
+    months = cherry.unit_values(tables)["month"]
+    assert "2011-04" not in set(months) and "2011-05" in set(months)
+
+
 def test_harvest_exports_gives_share_and_changes(tables):
     d = cherry.harvest_exports(tables).set_index("year")
     assert d["share"].tolist() == pytest.approx([0.1, 0.1])
@@ -118,7 +124,7 @@ def test_published_figures(committed):
 
 @pytest.mark.committed_data
 def test_the_typed_claims_hold(committed):
-    """The overview says "about 10%" and "nearly all from May to August"; crop.yml says 99% of each year."""
+    """The overview says "about 10%" and "four months, May to August"; crop.yml says 99% of each year."""
     ordinary = committed[committed["year"].between(2015, 2024) | (committed["year"] == 2026)]
     assert ordinary["share"].mean() == pytest.approx(0.10, abs=0.015)
     trade = ct.trade_monthly(cherry.load_store("cherry", store.STORE), cherry.SPEC.products)
@@ -133,4 +139,5 @@ def test_the_typed_claims_hold(committed):
 def test_what_the_pages_say_today(committed):
     assert "fell 91%" in own.frost_found(committed) and "above the" in own.frost_found(committed)
     assert own.harvest_found(committed).startswith("Usually")
+    assert own.share_text(committed) == "Between 8% and 17% in all years but 2025, when it was 3%."
     assert "no clear mark" in own.local_frosts(committed)[0]

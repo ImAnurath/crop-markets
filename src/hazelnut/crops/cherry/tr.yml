@@ -22,7 +22,7 @@ crop_data:
 
 # Dated events with a source (events.csv).
 event:
-  cherry_frost_2014: "Don, en çok Isparta'da"
+  cherry_frost_2014: "Isparta'da don"
   cherry_frost_2016: "Sultandağı'nda don"
   cherry_frost_2021: "İzmir çevresinde don"
   cherry_frost_2025: "Türkiye genelinde don"
@@ -35,6 +35,7 @@ cherry:
     goods: "kiraz"
   source:
     izmir: "İzmir toptancı halinin günlük kiraz fiyatları, mayıs-ağustos. Daha pahalı olan Salihli kirazı halde ayrı listelenir ve bu fiyata dahil değildir"
+    comtrade_totals: "Aylık ithalat ve ihracat, ülkelere göre yıllık rakamlar. 2011'e kadar vişne de dahildir. Kilogram başına değerlerde 5 tonun altındaki aylar yer almaz"
   analyses:
     frost_2025:
       title: "2025 donu"
@@ -72,13 +73,12 @@ cherry:
       harvest_axis: "Hasat, yıllık değişim"
       exports_axis: "İhracat, yıllık değişim"
       share_title: "Hasadın ihraç edilen payı"
-      share_sub: "Diğer bütün yıllarda {low} ile {high} arasında."
-      share_frost: "{year} yılında {share} oldu."
+      share_sub: "{year} dışındaki bütün yıllarda {low} ile {high} arasında; {year} yılında {share}."
       share_line: "ihraç edilen"
       limits: "İhracat, nisan-ağustos dönemini kapsar. 2011'e kadar vişneyi de içerir; hasat rakamı ise içermez. En yeni yılın hasadı tahmin olabilir."
   overview:
-    h1: "Dünyada en çok kiraz Türkiye'de yetişir."
-    h1_em: "Hasadın yaklaşık %10'u, neredeyse tamamı mayıs-ağustos arasında, yurt dışına gider."
+    h1: "Türkiye'nin kiraz ihracatı dört aya sığar."
+    h1_em: "Hasadın yaklaşık %10'u mayıstan ağustosa kadar yurt dışına gider."
     lede: "Sezonda İzmir toptan fiyatı, sezonlara göre ihracat ve hasat."
     analyses_text: "2025 donu, hasat ve ihracat, en büyük alıcılar."
     photo_alt: "Üstten görünen koyu kırmızı kirazlar ve üzerlerinde yeşil yapraklı bir dal"
