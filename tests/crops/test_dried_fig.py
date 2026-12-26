@@ -3,6 +3,7 @@ import pytest
 
 from hazelnut.crops.dried_fig import analyses as own
 from hazelnut.crops.dried_fig import data as fig_data
+from hazelnut.site import i18n
 from hazelnut.site.config import SITE_DIR
 
 COUNTRIES = {0: "World", 1: "Germany", 2: "France", 3: "Italy", 4: "Netherlands", 5: "USA"}
@@ -19,7 +20,7 @@ def trade(date, kg, usd=1.0, partner=0):
     return {"date": date, "flow": "X", "hs_code": "080420", "partner": partner, "net_kg": kg, "usd": usd}
 
 
-def test_each_exchange_keeps_only_natural_figs_from_2010():
+def test_only_one_exchange_and_natural_figs_from_2010():
     tobb = pd.DataFrame([sale("2009-12-30", "AYDIN", 1.5), sale("2010-01-04", "AYDIN", 1.2),
                          sale("2010-01-04", "AYDIN", 5.0, "processed"), sale("2018-01-04", "NAZILLI", 12.0)])
     assert fig_data.natural(tobb, "AYDIN")["price_avg"].tolist() == [1.2]
@@ -43,13 +44,12 @@ def test_quiet_spell_counts_the_same_days_one_year_before():
 def test_exchange_and_export_leaves_unknown_months_empty():
     tables = {"tobb": pd.DataFrame([sale("2024-01-05", "AYDIN", 60.0), sale("2024-02-05", "AYDIN", 90.0)])
               .assign(product="dried_fig"),
-              "nazilli": pd.DataFrame([sale("2024-01-05", "NAZILLI", 120.0)]).assign(product="dried_fig"),
               "comtrade": pd.DataFrame([trade("2024-01", 1_000_000.0, 5_000_000.0), trade("2024-02", 0.0, 500.0)]),
               "partners": PARTNERS, "fx_daily": FX}
     d = fig_data.exchange_and_export(tables).set_index("month")
-    assert d.loc["2024-01", ["aydin_usd", "nazilli_usd", "export_usd", "of_export"]].tolist() == pytest.approx([2, 4, 5, 0.4])
+    assert d.loc["2024-01", ["aydin_usd", "export_usd", "of_export"]].tolist() == pytest.approx([2, 5, 0.4])
     assert d.loc["2024-02", "aydin_usd"] == pytest.approx(3.0)
-    assert d.loc["2024-02", ["nazilli_usd", "export_usd", "of_export"]].isna().all()
+    assert d.loc["2024-02", ["export_usd", "of_export"]].isna().all()
 
 
 def test_a_missing_eu_buyer_makes_the_year_unknown():
@@ -71,38 +71,52 @@ def test_exchange_sentence_leaves_out_fresh_figs_and_names_a_quiet_aydin():
     trading = pd.Series({"since": None, "days": 0, "days_before": 0})
     text = own.exchange_and_export_found(d, trading)  # 2017 has three months only and does not count
     assert "40% to 50%" in text and "in 2014–2016" in text and "20% to 30% in 2010–2012" in text
-    assert "hardly traded" not in text
+    assert "almost no sales" not in text
     quiet = pd.Series({"since": "2026-10", "days": 1, "days_before": 23})
-    assert "hardly traded since October 2026: its days with sales fell from 23 to 1" in own.exchange_and_export_found(d, quiet)
+    assert "no sales at Aydın since October 2026: 1 day, against 23 a year before." in own.exchange_and_export_found(d, quiet)
     lull = pd.Series({"since": "2026-07", "days": 2, "days_before": 3})
-    assert "hardly traded" not in own.exchange_and_export_found(d, lull)
+    assert "almost no sales" not in own.exchange_and_export_found(d, lull)
     assert own.exchange_and_export_found(d.head(30), trading) is None
 
 
-def buyers(shares):
-    d = pd.DataFrame({"year": range(2014, 2014 + len(shares)), "eu4_share": shares, "total_t": 100.0})
-    return d.assign(eu4_t=d["eu4_share"] * 100)
+def test_turkish_exchange_sentence_takes_the_endings_of_its_years(monkeypatch):
+    monkeypatch.setattr(i18n, "LANG", "tr")
+    d = pd.DataFrame({"month": [f"{y}-{m:02}" for y in range(2010, 2016) for m in range(1, 8)]})
+    d["of_export"] = 0.2 + 0.05 * (d["month"].str[:4].astype(int) - 2010)
+    text = own.exchange_and_export_found(d, pd.Series({"since": "2026-10", "days": 1, "days_before": 23}))
+    assert text.startswith("Aydın fiyatı 2013-2015'te ihracat değerinin %35-45'i, 2010-2012'de %20-30'u düzeyindeydi.")
+    assert "Ekim 2026'dan beri" in text
 
 
-def test_eu_sentence_says_whether_any_change_was_visible():
-    quiet = own.eu_checks_found(pd.DataFrame({"share_as_big": [0.2, 0.3]}), buyers([0.5] * 3 + [0.35] * 3 + [0.3] * 3))
-    assert quiet.startswith("Not visibly. After none of the 2 changes")
-    assert "50% of the weight in 2014–2016, 40% in 2016–2018 and 30% in 2020–2022. The fall began before" in quiet
-    flat = own.eu_checks_found(pd.DataFrame({"share_as_big": [0.01, 0.3]}), buyers([0.4] * 9))
-    assert flat.startswith("After 1 of the 2 changes") and "began before" not in flat
+def buyers(four, others):
+    return pd.DataFrame({"year": range(2019, 2019 + len(four)), "eu4_t": four, "others_t": others})
+
+
+@pytest.mark.parametrize("four, others, words", [
+    ([80, 90, 100, 69], [50, 50, 50, 51], "bought 31% less in 2022 than in 2021, while other countries bought about the same"),
+    ([80, 90, 100, 69], [50, 50, 50, 60], "while other countries bought 20% more"),
+    ([80, 90, 100, 69], [50, 50, 50, 40], "and other countries 20% less"),
+    ([80, 90, 100, 95], [50, 50, 50, 40], "almost as much in 2022 (5% less) as in 2021"),
+    ([80, 90, 100, 120], [50, 50, 50, 40], "more in 2022 than in any other year"),
+])
+def test_eu_sentence_compares_the_four_buyers_with_their_highest_year(four, others, words):
+    text = own.eu_checks_found(pd.DataFrame({"share_as_big": [0.2, 0.3]}), buyers(four, others))
+    assert text.startswith("Not in total exports: none of the 2 changes") and words in text
+
+
+def test_eu_sentence_counts_the_unusual_years():
+    text = own.eu_checks_found(pd.DataFrame({"share_as_big": [0.01, 0.3]}), buyers([1, 1], [1, 1]))
+    assert text.startswith("In part: 1 of the 2 changes")
 
 
 # --- the committed data ---
 
 @pytest.mark.committed_data
-def test_harvest_and_exchange_gap_match_the_checked_figures():
+def test_harvest_matches_the_checked_figures():
     data = SITE_DIR / "data" / "dried-fig"
     crop = pd.read_csv(data / "production_by_year.csv").set_index("year")
     # TÜİK, crop production statistics 2025 and the second estimate for 2026.
     assert crop["production_t"][[2024, 2025, 2026]].tolist() == [375_000, 367_720, 440_690] and crop["rank"][2024] == 1
-    # The reason Nazilli is not joined, as data.py states it.
-    times, months = own.nazilli_times(pd.read_csv(data / "exchange_and_export.csv"))
-    assert times == pytest.approx(1.92, abs=0.05) and months >= 27
 
 
 @pytest.mark.committed_data
@@ -115,4 +129,4 @@ def test_no_change_of_the_eu_checks_is_visible():
 def test_the_export_value_jumps_only_when_fresh_figs_come_and_go():
     moves = pd.read_csv(SITE_DIR / "data" / "dried-fig" / "price_moves.csv")
     flagged = moves[moves["flag"].isin(["low", "high"])]
-    assert set(flagged["month"].str[5:]) <= {"08", "09", "10"}  # the unusual exports page says so
+    assert set(flagged["month"].str[5:]) <= {"08", "09", "10"}  # crop.yml's reason for having no page of unusual months

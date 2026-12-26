@@ -7,8 +7,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from hazelnut.ingest import prices as px
-from hazelnut.ingest import store, world
+from hazelnut.ingest import store
 from hazelnut.site import crop_tables as ct
 from hazelnut.site import outlook as ol
 from hazelnut.site import outlook_tables as ot
@@ -16,7 +15,7 @@ from hazelnut.site.config import load_crops
 
 CROP = load_crops()["dried-fig"]
 SPEC = ct.TableSpec(
-    price="export_value",                 # Aydın has hardly any sales left; Nazilli sells another quality
+    price="export_value",                 # Aydın has hardly any sales left
     headline="dried_fig",
     products={"080420": "dried_fig"},     # fresh and dried figs share this code
     top_export="dried_fig",
@@ -34,9 +33,9 @@ PRICED, TRADED = ct.PRICE_KINDS[SPEC.price], ct.TRADED
 
 # Until 2009 "natural" also holds sales at the processed price: 1.5 and 9 lira in one month.
 FIRST_DAY = "2010-01-01"
-# Not joined: in the 27 months both have, Nazilli's natural figs cost 1.92 times Aydın's in the middle
-# month, and it has no sales from 2020 to 2023.
-EXCHANGES = ("AYDIN", "NAZILLI")
+# Nazilli is left out: the filter for outliers drops its largest sales and keeps small dear lots, so its
+# monthly price is not known.
+EXCHANGE = "AYDIN"
 MIN_DAYS = 3  # a month with fewer trading days has no price
 EU_BUYERS = ("Germany", "France", "Italy", "Netherlands")  # among the ten largest buyers in every year
 
@@ -69,34 +68,25 @@ def quiet_spell(sales: pd.DataFrame, until: str) -> pd.DataFrame:
 
 
 def load_store(slug: str, root: Path = store.STORE, today: dt.date | None = None) -> ct.Tables:
-    """The shared tables, with one table of natural figs per exchange, holding only months with enough
-    trading days, and how long Aydın has been quiet."""
+    """The shared tables, with Aydın's natural figs in the months with enough trading days, and how long
+    Aydın has been quiet."""
     tables = ct.load_store(slug, root, today)
     if "tobb" in tables:
         tobb = tables["tobb"]
-        aydin, nazilli = (natural(tobb, exchange) for exchange in EXCHANGES)
-        tables["tobb"], tables["nazilli"] = priced(aydin), priced(nazilli)
+        aydin = natural(tobb, EXCHANGE)
+        tables["tobb"] = priced(aydin)
         tables["aydin_quiet"] = quiet_spell(aydin, tobb["date"].max())
     return tables
 
 
 def exchange_and_export(tables: ct.Tables) -> pd.DataFrame:
-    """The export value, Aydın's price and Nazilli's price of each month, and Aydın's price as a share of
-    the export value. A month without one of them stays empty there."""
+    """The export value and Aydın's price of each month, and Aydın's price as a share of the export value.
+    A month without one of them stays empty there."""
     money = ["try_kg", "usd_kg", "eur_kg"]
     aydin = ct.prices_monthly(tables, SPEC.headline, CROP.season_start).set_index("month")[money]
-    nazilli = px.exchange_monthly(px.clean_daily(tables["nazilli"])[0]).set_index("month")["try_kg"]
     export = ct.headline_monthly(tables, CROP, SPEC).set_index("month")[money]
-    months = pd.period_range(aydin.index.min(), max(aydin.index.max(), nazilli.index.max(), export.index.max()),
-                             freq="M").astype(str)
-    fx = world.fx_monthly(tables["fx_daily"]).set_index("month").reindex(months)
-    out = pd.DataFrame({"usd_try": fx["usd_try"]})
-    for name, prices in (("aydin", aydin), ("export", export)):
-        for column in money:
-            out[f"{name}_{column[:3]}"] = prices[column].reindex(months)
-    out["nazilli_try"] = nazilli.reindex(months)
-    out["nazilli_usd"] = out["nazilli_try"] / fx["usd_try"]
-    out["nazilli_eur"] = out["nazilli_try"] / fx["eur_try"]
+    out = pd.concat({"aydin": aydin, "export": export}, axis=1).sort_index()
+    out.columns = [f"{name}_{column[:3]}" for name, column in out.columns]
     out["of_export"] = out["aydin_usd"] / out["export_usd"]
     return out.rename_axis("month").reset_index()
 
@@ -112,7 +102,7 @@ def eu_buyers(tables: ct.Tables) -> pd.DataFrame:
 
 
 BUILDERS = ct.core_builders(CROP, SPEC) | {
-    "exchange_and_export": (exchange_and_export, ("tobb", "nazilli", "fx_daily", *TRADED)),
+    "exchange_and_export": (exchange_and_export, ("tobb", "fx_daily", *TRADED)),
     "aydin_quiet": (lambda tables: tables["aydin_quiet"], ("tobb",)),
     "eu_buyers": (eu_buyers, TRADED),
 }

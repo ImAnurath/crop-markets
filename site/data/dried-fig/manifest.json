@@ -1,6 +1,6 @@
 {
   "crop": "dried-fig",
-  "built_at": "2026-12-26T06:24:15.050339+00:00",
+  "built_at": "2026-12-26T06:43:01.148958+00:00",
   "as_of": "2026-08",
   "outputs": {
     "prices_monthly": {
@@ -39,8 +39,8 @@
       "stale": false
     },
     "exchange_and_export": {
-      "as_of": "2026-11",
-      "rows": 263,
+      "as_of": "2026-09",
+      "rows": 261,
       "stale": false
     },
     "aydin_quiet": {
