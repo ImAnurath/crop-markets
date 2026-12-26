@@ -34,6 +34,8 @@ quality = ct.quality
 PRICED, TRADED = ct.PRICE_KINDS[SPEC.price], ct.TRADED
 # The market's name for its ordinary lemons, one at a time: DIGER in 2005 and since 2024, DOKME 2006-2021, LIMON
 # 2022-2023. At each change the quoted range was the same on both sides, so the join makes no jump (the crop's test).
+# The market's own service (openapi.izmir.bel.tr) lists all of them as LİMON DİĞER: 12 of 12 days from 2007 to 2026,
+# looked up on 27 December 2026, gave our figures under that name.
 ORDINARY = ("LIMON DOKME", "LIMON", "LIMON DIGER")
 # Until July 2007 the quote hardly moved (0.35 to 0.40 TL for most of 2006 and 2007) and stood at half the farm price;
 # in September 2007, after a month without quotes, it was 1.07 TL and level with the farm price.

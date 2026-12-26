@@ -80,7 +80,7 @@ def flows(rule_t, normal_t=100.0):
 def test_the_permit_sentence_follows_the_numbers():
     assert own.permit_found(flows(10_000, 100_000)).startswith("They almost stopped")
     assert "90% below" in own.permit_found(flows(10_000, 100_000))
-    assert "the average September of the five years before had 100,000 t" in own.permit_found(flows(10_000, 100_000))
+    assert "the five Septembers before averaged 100,000 t" in own.permit_found(flows(10_000, 100_000))
     assert own.permit_found(flows(200_000, 100_000)).startswith("They did not fall")
     lower_once = flows(50_000, 100_000)
     lower_once.loc[lower_once["month"].between("2014-04", "2014-07"), "export_t"] = 10_000
