@@ -101,6 +101,13 @@ def production_label(stats: Mapping, production: pd.DataFrame | None) -> str:
     return t("core.overview.production_estimate" if estimate else "core.overview.production", year=year)
 
 
+def harvest_changes(slug: str, production: pd.DataFrame, prices: pd.DataFrame | None) -> pd.DataFrame:
+    """``page_helpers.yearly_changes`` of the production. Where two sources that count differently meet
+    (the crop has a ``production_break`` text), the change between them is no change of the harvest."""
+    changes = ph.yearly_changes(production, "production_t", prices)
+    return changes[changes["year"] != source_change_year(production)] if has(f"{slug}.production_break") else changes
+
+
 def production_foot(slug: str, production: pd.DataFrame, kind: str = "exchange") -> str:
     """The production chart's note, naming the year its source changes if the two sources differ."""
     foot = words("core.dashboard.production_foot", kind, months=ph.MIN_PRICED_MONTHS)

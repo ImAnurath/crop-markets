@@ -92,7 +92,7 @@ if not ct.has_production(crop, spec):
 elif production is None:
     cp.panel(words(f"{W}.production_title", spec.price), words("crop_price.fallback", spec.price))
 else:
-    changes = ph.yearly_changes(production, "production_t", prices)
+    changes = cp.harvest_changes(crop.slug, production, prices)
     value = t(f"{P}.name") if spec.price in VALUE_FLOWS else ""
     cp.panel(words(f"{W}.production_title", spec.price), ph.crop_price_subtitle(changes, spec.price),
              charts.harvest_vs_price(changes, value), cp.production_foot(crop.slug, production, spec.price))

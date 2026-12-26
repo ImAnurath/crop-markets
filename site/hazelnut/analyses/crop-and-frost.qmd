@@ -20,7 +20,7 @@ K = f"{crop.slug}.analyses.crop_and_frost"  # this page's strings in site/i18n
 
 SOURCE = crop.exchanges[0]  # whose crop estimate is plotted (the Giresun exchange's)
 CROP_COL = "giresun_estimate_t"  # the crop size plotted: Giresun exchange's estimate
-FROST_YEARS = (2004, 2014)       # the two frost years that carry the crop/price link
+FROST_YEARS = (2004, 2014)       # the two extreme frost years, also left out as a check
 FROST_LAST_MONTH = 4             # frost days are counted over March and April
 
 prices = ph.read_csv_or_none(data_dir / "prices_monthly.csv", required=("month", "season", "usd_kg"))

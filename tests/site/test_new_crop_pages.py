@@ -178,3 +178,14 @@ def test_no_text_file_has_a_key_twice(path):
             for _, value in node.value:
                 walk(value)
     walk(yaml.compose(path.read_text(encoding="utf-8")))
+
+
+def test_no_harvest_change_across_two_sources_that_count_differently():
+    years = list(range(2018, 2026))
+    seasons = [f"{y}/{y - 1999}" for y in years]
+    production = pd.DataFrame({"year": years, "season": seasons, "production_t": range(100, 108), "season_avg_usd": 1.0,
+                               "rank": [3.0] * 6 + [None] * 2})
+    prices = pd.DataFrame([{"month": str(m), "season": s, "usd_kg": 1.0} for y, s in zip(years, seasons)
+                           for m in pd.period_range(f"{y}-09", periods=12, freq="M")])
+    assert 2024 not in set(cp.harvest_changes("olive-oil", production, prices)["year"])
+    assert 2024 in set(cp.harvest_changes("wheat", production, prices)["year"])
