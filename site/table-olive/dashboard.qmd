@@ -1,0 +1,12 @@
+---
+title: "Table olives dashboard"
+title-tr: "Sofralık zeytin: gösterge paneli"
+description: "Turkish table olive: the export value per kilogram since 2005, trade partners and production."
+description-tr: "Türkiye sofralık zeytin: 2005'ten bu yana kilogram başına ihracat değeri, ticaret ortakları ve üretim."
+---
+
+```{python}
+SLUG = "table-olive"
+```
+
+{{< include ../_shared/dashboard.qmd >}}

@@ -1,0 +1,61 @@
+crop:
+  table-olive:
+    name: "Table olives"
+    country: "Turkey"
+    local_name: "TL"
+
+core:
+  outlook:
+    product:
+      table_olive: "Table olive"
+    harvest:
+      table-olive: "Table olives"
+
+data_made:
+  product:
+    table-olive:
+      green_table_olive: "Green table olives"
+
+crop_data:
+  product:
+    table_olive: "table olive"
+  goods:
+    table_olive: "table olives"
+
+event:
+  table_olive_crop_warning: "Poor crop warning"
+  table_olive_oil_ban: "Bulk oil export stop"
+
+table-olive:
+  # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
+  page:
+    name: "Table olives"
+    thing: "table olive"
+    goods: "table olives"
+  source:
+    tobb: "Daily prices of green table olives at the Edremit exchange. Months with one or two trading days are dropped. Aydın, cheaper and not on sale every month, is left out"
+    tuik: "Table olive harvest. Olives pressed for oil are not in it"
+    comtrade_totals: "Prepared olives (code 200570) and olives in brine (071120), added up"
+  analyses:
+    harvest_2023:
+      title: "The harvest of 2023"
+      summary: "The crop fell sharply. What happened to prices and exports?"
+      h1: "What followed the harvest drop of 2023?"
+      found: "The harvest fell from {before} t to {small} t ({harvest}). The season after it, against the one before: farm price {farm} in dollars and {farm_try} in lira, export value {value} in dollars, exported tonnes {tonnes}."
+      after: "After the record crop of 2024, against 2022/23: export value {value}, exported tonnes {tonnes}."
+      harvest_title: "Harvest and exports"
+      harvest_foot: "A drop from a record, not a poor crop: {change} on the 2008–2021 average. TÜİK's figures. The Olive Council counts less in big years: 750,000 t in 2024."
+      harvest_name: "Table olive harvest"
+      export_name: "Exports, October to September"
+      price_title: "Export value, farm and exchange price"
+      price_foot: "Solid: export value, which is dollars divided by kilos. Dashed: farm price, until {month}. Dotted: green olives at the Edremit exchange, only months with three or more trading days."
+      exchange_name: "Green, Edremit"
+      value_name: "Export value"
+      limits: "Timing is not proof of cause. Olive oil also became dearer, and the export stop covered bulk oil, not table olives."
+  overview:
+    h1: "Turkey's olives for the table."
+    h1_em: "What they earn abroad, and who buys them."
+    lede: "Export value and farm price since 2005; the export code counts green and black olives together."
+    analyses_text: "Trade, the harvest drop of 2023, unusual months."
+    photo_alt: "Tubs of green, purple and black olives side by side on a market stall in Ankara, Turkey"
+    photo_caption: "Olives at a market in Ankara, 2018."
