@@ -2,7 +2,7 @@
 title: "Cherry dashboard"
 title-tr: "Kiraz: gösterge paneli"
 description: "Turkish cherry: the wholesale price in İzmir since 2005, and trade partners."
-description-tr: "Türkiye kiraz: 2005'ten bu yana İzmir'deki toptan fiyat ve ticaret ortakları."
+description-tr: "Türkiye'de kiraz: 2005'ten bu yana İzmir'deki toptan fiyat ve ticaret ortakları."
 ---
 
 ```{python}

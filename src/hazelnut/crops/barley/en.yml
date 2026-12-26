@@ -39,6 +39,7 @@ event:
 barley:
   # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
   page:
+    world_price: "French price"
     name: "Barley"
     thing: "barley"
     goods: "barley"

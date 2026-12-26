@@ -1,8 +1,8 @@
 ---
 title: "Barley dashboard"
 title-tr: "Arpa: gösterge paneli"
-description: "Turkish barley: the price since 2005, the gap to the world price, trade partners and production."
-description-tr: "Türkiye'de arpa: 2005'ten bu yana fiyat, dünya fiyatıyla fark, ticaret ortakları ve üretim."
+description: "Turkish barley: the price since 2005, the gap to the French price, trade partners and production."
+description-tr: "Türkiye'de arpa: 2005'ten bu yana fiyat, Fransa fiyatı ile fark, ticaret ortakları ve üretim."
 ---
 
 ```{python}
