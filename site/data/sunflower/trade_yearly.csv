@@ -1,0 +1,2104 @@
+year,flow,product,partner,net_kg,usd
+2005,export,oil,Afghanistan,8100.0,13401.0
+2005,export,oil,Azerbaijan,81956.0,76112.0
+2005,export,oil,Bulgaria,4560.0,4137.0
+2005,export,oil,Cyprus,1429444.0,1363296.0
+2005,export,oil,Georgia,133938.0,130117.0
+2005,export,oil,Germany,98171.0,91792.0
+2005,export,oil,Iran,116.0,188.0
+2005,export,oil,Iraq,11389360.0,10445310.0
+2005,export,oil,Israel,1987349.0,1743839.0
+2005,export,oil,Jordan,423605.0,373615.0
+2005,export,oil,Lebanon,863441.0,789529.0
+2005,export,oil,Libya,78980.0,60198.0
+2005,export,oil,Netherlands,75591.0,69894.0
+2005,export,oil,Other,2381834.0,2576305.0
+2005,export,oil,Qatar,28406.0,26997.0
+2005,export,oil,Rep. of Korea,60800.0,64792.0
+2005,export,oil,Saudi Arabia,452731.0,415990.0
+2005,export,oil,Syria,1843242.0,1717452.0
+2005,export,oil,USA,8372.0,7861.0
+2005,export,oil,United Arab Emirates,475748.0,437466.0
+2005,export,oil,World,23172967.0,21569467.0
+2005,export,oil,Yemen,1347223.0,1161176.0
+2005,export,seed,Austria,11294.0,14641.0
+2005,export,seed,Azerbaijan,1338844.0,1199708.0
+2005,export,seed,Bulgaria,269633.0,1018449.0
+2005,export,seed,France,367927.0,1264837.0
+2005,export,seed,Germany,370793.0,494729.0
+2005,export,seed,Hungary,335435.0,1200031.0
+2005,export,seed,Iraq,904341.0,301867.0
+2005,export,seed,Italy,86814.0,407904.0
+2005,export,seed,Kazakhstan,1100.0,2802.0
+2005,export,seed,Lebanon,100.0,291.0
+2005,export,seed,Netherlands,9374.0,19381.0
+2005,export,seed,Other,528617.0,948310.0
+2005,export,seed,Poland,450150.0,450952.0
+2005,export,seed,Rep. of Moldova,153638.0,550697.0
+2005,export,seed,Romania,76460.0,258830.0
+2005,export,seed,Russian Federation,838572.0,2810521.0
+2005,export,seed,Spain,1302569.0,2380127.0
+2005,export,seed,USA,18550.0,26619.0
+2005,export,seed,Ukraine,1059100.0,3550519.0
+2005,export,seed,United Kingdom,5139.0,13064.0
+2005,export,seed,World,8128450.0,16914279.0
+2005,import,oil,Argentina,4456510.0,2952097.0
+2005,import,oil,Belarus,2301300.0,1546474.0
+2005,import,oil,Brazil,500000.0,330000.0
+2005,import,oil,Bulgaria,8880076.0,5889080.0
+2005,import,oil,France,113230.0,168321.0
+2005,import,oil,Germany,3040.0,8743.0
+2005,import,oil,Hungary,6026799.0,4557672.0
+2005,import,oil,Italy,89420.0,134242.0
+2005,import,oil,Netherlands,1900.0,4435.0
+2005,import,oil,Rep. of Moldova,2765240.0,1809826.0
+2005,import,oil,Romania,37695497.0,26303758.0
+2005,import,oil,Russian Federation,56037428.0,36473518.0
+2005,import,oil,Spain,1275000.0,977925.0
+2005,import,oil,Ukraine,83373245.0,53773725.0
+2005,import,oil,World,203518685.0,134929816.0
+2005,import,seed,Argentina,1333044.0,1195482.0
+2005,import,seed,Bulgaria,364895980.0,115744962.0
+2005,import,seed,Chile,750.0,67087.0
+2005,import,seed,China,259890.0,232148.0
+2005,import,seed,Egypt,384.0,1009.0
+2005,import,seed,France,60431.0,2058010.0
+2005,import,seed,Hungary,31230900.0,10216458.0
+2005,import,seed,Kazakhstan,46000.0,23593.0
+2005,import,seed,Kyrgyzstan,852932.0,365534.0
+2005,import,seed,Other,768223.0,804023.0
+2005,import,seed,Rep. of Moldova,18357290.0,6150975.0
+2005,import,seed,Romania,29544922.0,9646294.0
+2005,import,seed,Russian Federation,38724850.0,11189809.0
+2005,import,seed,South Africa,1004.0,3821.0
+2005,import,seed,Spain,12927.0,404351.0
+2005,import,seed,USA,3890578.0,3219797.0
+2005,import,seed,Ukraine,1276122.0,424899.0
+2005,import,seed,Uzbekistan,69000.0,10809.0
+2005,import,seed,World,491325227.0,161759061.0
+2006,export,oil,Afghanistan,13923.0,13977.0
+2006,export,oil,Albania,121977.0,106304.0
+2006,export,oil,Azerbaijan,99827.0,87356.0
+2006,export,oil,Bulgaria,21294.0,18388.0
+2006,export,oil,Cyprus,1393788.0,1241255.0
+2006,export,oil,Georgia,47712.0,45129.0
+2006,export,oil,Germany,166951.0,151332.0
+2006,export,oil,Ghana,13250.0,11059.0
+2006,export,oil,Iraq,67606329.0,59090396.0
+2006,export,oil,Israel,5668516.0,4691039.0
+2006,export,oil,Jordan,102994.0,87887.0
+2006,export,oil,Lebanon,800516.0,728924.0
+2006,export,oil,Netherlands,52434.0,47425.0
+2006,export,oil,Other,3981877.0,3339411.0
+2006,export,oil,Qatar,41296.0,35214.0
+2006,export,oil,Rep. of Korea,834009.0,963104.0
+2006,export,oil,Russian Federation,15561.0,16245.0
+2006,export,oil,Saudi Arabia,416636.0,344948.0
+2006,export,oil,Syria,15119441.0,12252858.0
+2006,export,oil,Thailand,271.0,696.0
+2006,export,oil,USA,139741.0,123850.0
+2006,export,oil,United Arab Emirates,441059.0,385561.0
+2006,export,oil,United Rep. of Tanzania,126368.0,106044.0
+2006,export,oil,World,99173745.0,85495107.0
+2006,export,oil,Yemen,1947975.0,1606705.0
+2006,export,seed,Austria,21921.0,58413.0
+2006,export,seed,Azerbaijan,1964220.0,1616057.0
+2006,export,seed,Bulgaria,316480.0,1322993.0
+2006,export,seed,France,164144.0,854409.0
+2006,export,seed,Germany,277658.0,493794.0
+2006,export,seed,Hungary,1223842.0,3521323.0
+2006,export,seed,Iraq,1670590.0,1621285.0
+2006,export,seed,Lebanon,2572.0,4919.0
+2006,export,seed,Netherlands,17846.0,42874.0
+2006,export,seed,Other,571654.0,796609.0
+2006,export,seed,Poland,356620.0,386710.0
+2006,export,seed,Rep. of Moldova,14495.0,44383.0
+2006,export,seed,Romania,171263.0,630606.0
+2006,export,seed,Russian Federation,1414017.0,5181140.0
+2006,export,seed,Spain,1169689.0,2532195.0
+2006,export,seed,Tunisia,1000.0,770.0
+2006,export,seed,Ukraine,889574.0,3701071.0
+2006,export,seed,United Kingdom,6589.0,16039.0
+2006,export,seed,World,10254174.0,22825590.0
+2006,import,oil,Argentina,116276320.0,68530844.0
+2006,import,oil,Belgium,21660.0,26914.0
+2006,import,oil,Bulgaria,6942126.0,4396458.0
+2006,import,oil,France,252080.0,384472.0
+2006,import,oil,Germany,17115.0,22463.0
+2006,import,oil,Iraq,939596.0,990628.0
+2006,import,oil,Paraguay,6929508.0,4042359.0
+2006,import,oil,Romania,16891372.0,10710125.0
+2006,import,oil,Russian Federation,91902110.0,53270275.0
+2006,import,oil,Ukraine,159528806.0,94230207.0
+2006,import,oil,United Kingdom,297.0,777.0
+2006,import,oil,World,399700990.0,236605522.0
+2006,import,seed,Argentina,538829.0,354792.0
+2006,import,seed,Bulgaria,158425660.0,44424397.0
+2006,import,seed,Chile,66034.0,735812.0
+2006,import,seed,China,507091.0,286594.0
+2006,import,seed,Croatia,18.0,404.0
+2006,import,seed,Egypt,485.0,2842.0
+2006,import,seed,France,48343.0,1840066.0
+2006,import,seed,Iran,34600.0,5190.0
+2006,import,seed,Kazakhstan,250513.0,115306.0
+2006,import,seed,Kyrgyzstan,207536.0,113189.0
+2006,import,seed,Other,221821.0,231591.0
+2006,import,seed,Rep. of Moldova,32716410.0,9363356.0
+2006,import,seed,Romania,96548322.0,28674141.0
+2006,import,seed,Russian Federation,59915900.0,15468305.0
+2006,import,seed,South Africa,87.0,1125.0
+2006,import,seed,Spain,13253.0,493028.0
+2006,import,seed,USA,15190320.0,12236359.0
+2006,import,seed,Ukraine,7723160.0,2173841.0
+2006,import,seed,World,372408382.0,116520338.0
+2007,export,oil,Afghanistan,37346.0,36866.0
+2007,export,oil,Algeria,111821.0,109025.0
+2007,export,oil,Azerbaijan,109900.0,132731.0
+2007,export,oil,Bulgaria,238067.0,335134.0
+2007,export,oil,Cyprus,1566087.0,1919677.0
+2007,export,oil,Georgia,333172.0,516904.0
+2007,export,oil,Germany,247198.0,257036.0
+2007,export,oil,Ghana,44331.0,44338.0
+2007,export,oil,India,123636.0,118094.0
+2007,export,oil,Iraq,11775678.0,11449425.0
+2007,export,oil,Israel,5270927.0,5582946.0
+2007,export,oil,Jordan,696343.0,874157.0
+2007,export,oil,Lebanon,682025.0,788867.0
+2007,export,oil,Libya,1123486.0,1273338.0
+2007,export,oil,Netherlands,27646.0,29458.0
+2007,export,oil,Oman,14316.0,13338.0
+2007,export,oil,Other,6034277.0,6998235.0
+2007,export,oil,Qatar,25444.0,24237.0
+2007,export,oil,Rep. of Korea,1884513.0,3065637.0
+2007,export,oil,Russian Federation,2538.0,4200.0
+2007,export,oil,Saudi Arabia,133296.0,120549.0
+2007,export,oil,Syria,463577.0,672348.0
+2007,export,oil,USA,62739.0,79407.0
+2007,export,oil,United Arab Emirates,326943.0,335420.0
+2007,export,oil,United Rep. of Tanzania,79335.0,94065.0
+2007,export,oil,World,32856795.0,36738543.0
+2007,export,oil,Yemen,1442154.0,1863111.0
+2007,export,seed,Austria,24595.0,48564.0
+2007,export,seed,Azerbaijan,1856320.0,1986029.0
+2007,export,seed,Bulgaria,257974.0,1488931.0
+2007,export,seed,France,170293.0,947212.0
+2007,export,seed,Germany,728778.0,1521138.0
+2007,export,seed,Hungary,335383.0,1467559.0
+2007,export,seed,Iran,10010.0,18848.0
+2007,export,seed,Iraq,864770.0,1957625.0
+2007,export,seed,Lebanon,500.0,1448.0
+2007,export,seed,Libya,5342.0,13622.0
+2007,export,seed,Netherlands,26999.0,74621.0
+2007,export,seed,Other,1046665.0,2217521.0
+2007,export,seed,Poland,252810.0,349564.0
+2007,export,seed,Rep. of Moldova,138736.0,548063.0
+2007,export,seed,Romania,152436.0,613566.0
+2007,export,seed,Russian Federation,1406946.0,4795979.0
+2007,export,seed,Spain,1430982.0,3230636.0
+2007,export,seed,USA,2843.0,6937.0
+2007,export,seed,Ukraine,1326828.0,5268640.0
+2007,export,seed,United Kingdom,13007.0,41317.0
+2007,export,seed,World,10052217.0,26597820.0
+2007,import,oil,Argentina,48161910.0,40052275.0
+2007,import,oil,Belgium,21340.0,27024.0
+2007,import,oil,Bolivia (Plurinational State of),2159480.0,1490041.0
+2007,import,oil,Bosnia Herzegovina,570.0,2139.0
+2007,import,oil,Bulgaria,4426410.0,3722842.0
+2007,import,oil,France,2198140.0,2528673.0
+2007,import,oil,Germany,6532.0,12185.0
+2007,import,oil,Netherlands,4700.0,11864.0
+2007,import,oil,Other,18133.0,17178.0
+2007,import,oil,Rep. of Moldova,5839650.0,4245989.0
+2007,import,oil,Romania,10740665.0,9066343.0
+2007,import,oil,Russian Federation,34414955.0,26692001.0
+2007,import,oil,USA,1281.0,6121.0
+2007,import,oil,Ukraine,55122710.0,50163993.0
+2007,import,oil,World,163116476.0,138038668.0
+2007,import,seed,Argentina,1803193.0,1348746.0
+2007,import,seed,Bulgaria,238980140.0,91719636.0
+2007,import,seed,Chile,2586.0,110031.0
+2007,import,seed,China,487538.0,517172.0
+2007,import,seed,Croatia,23.0,1352.0
+2007,import,seed,Egypt,290.0,1433.0
+2007,import,seed,France,34924.0,1722342.0
+2007,import,seed,Greece,64588.0,34549.0
+2007,import,seed,Hungary,1963378.0,1364331.0
+2007,import,seed,Iran,55000.0,14575.0
+2007,import,seed,Kazakhstan,457727.0,135629.0
+2007,import,seed,Kyrgyzstan,687138.0,432233.0
+2007,import,seed,Other,1840695.0,1120107.0
+2007,import,seed,Rep. of Moldova,48612584.0,15881073.0
+2007,import,seed,Romania,222886459.0,93837185.0
+2007,import,seed,Russian Federation,52887.0,523010.0
+2007,import,seed,Serbia,3275.0,15434.0
+2007,import,seed,South Africa,150.0,7835.0
+2007,import,seed,Spain,137414.0,446947.0
+2007,import,seed,USA,18930470.0,15820558.0
+2007,import,seed,Ukraine,58764420.0,35005761.0
+2007,import,seed,Uzbekistan,382516.0,106549.0
+2007,import,seed,World,596147395.0,260166488.0
+2008,export,oil,Afghanistan,54054.0,100085.0
+2008,export,oil,Albania,24024.0,28185.0
+2008,export,oil,Azerbaijan,308305.0,542011.0
+2008,export,oil,Bulgaria,47589.0,93137.0
+2008,export,oil,Cyprus,1423151.0,2976173.0
+2008,export,oil,Djibouti,239.0,285.0
+2008,export,oil,Georgia,1465414.0,2144707.0
+2008,export,oil,Germany,133488.0,278572.0
+2008,export,oil,Ghana,14902.0,32237.0
+2008,export,oil,Iran,207917.0,330174.0
+2008,export,oil,Iraq,23660513.0,35260026.0
+2008,export,oil,Israel,4112708.0,7314292.0
+2008,export,oil,Jordan,1209536.0,1839872.0
+2008,export,oil,Lebanon,629095.0,949256.0
+2008,export,oil,Libya,163276.0,356087.0
+2008,export,oil,Netherlands,14797.0,20876.0
+2008,export,oil,Other,6836678.0,13252431.0
+2008,export,oil,Qatar,101756.0,175109.0
+2008,export,oil,Rep. of Korea,1365009.0,2640940.0
+2008,export,oil,Russian Federation,9933.0,20275.0
+2008,export,oil,State of Palestine,71735.0,148439.0
+2008,export,oil,Syria,48579373.0,80113088.0
+2008,export,oil,Thailand,4651124.0,8937553.0
+2008,export,oil,USA,168371.0,335431.0
+2008,export,oil,United Arab Emirates,855850.0,1483353.0
+2008,export,oil,United Rep. of Tanzania,189535.0,336577.0
+2008,export,oil,World,98793527.0,164751965.0
+2008,export,oil,Yemen,2495155.0,5042794.0
+2008,export,seed,Austria,381656.0,1830891.0
+2008,export,seed,Azerbaijan,553305.0,817315.0
+2008,export,seed,Bulgaria,139365.0,1029132.0
+2008,export,seed,France,693028.0,2969701.0
+2008,export,seed,Germany,627543.0,1626444.0
+2008,export,seed,Hungary,206479.0,783226.0
+2008,export,seed,Iraq,219807.0,208483.0
+2008,export,seed,Italy,23193.0,138687.0
+2008,export,seed,Kazakhstan,20.0,134.0
+2008,export,seed,Lebanon,250.0,786.0
+2008,export,seed,Netherlands,246396.0,134391.0
+2008,export,seed,Other,633750.0,2584925.0
+2008,export,seed,Poland,273000.0,559573.0
+2008,export,seed,Rep. of Moldova,70456.0,355667.0
+2008,export,seed,Romania,178865.0,930227.0
+2008,export,seed,Russian Federation,1640108.0,7859760.0
+2008,export,seed,Spain,1015418.0,3789236.0
+2008,export,seed,USA,5050.0,21758.0
+2008,export,seed,Ukraine,887828.0,4533962.0
+2008,export,seed,United Kingdom,30358.0,102851.0
+2008,export,seed,World,7825875.0,30277149.0
+2008,import,oil,Argentina,107477074.0,170255440.0
+2008,import,oil,Bosnia Herzegovina,1150.0,7575.0
+2008,import,oil,Bulgaria,2346830.0,4171491.0
+2008,import,oil,France,124540.0,276551.0
+2008,import,oil,Germany,10392.0,28168.0
+2008,import,oil,Italy,60.0,102.0
+2008,import,oil,Other,575.0,4426.0
+2008,import,oil,Paraguay,4612470.0,6414614.0
+2008,import,oil,Rep. of Korea,48048.0,61248.0
+2008,import,oil,Rep. of Moldova,1887570.0,3133891.0
+2008,import,oil,Romania,96960.0,161438.0
+2008,import,oil,Russian Federation,73023879.0,117705112.0
+2008,import,oil,Ukraine,222130094.0,344875586.0
+2008,import,oil,World,411759642.0,647095642.0
+2008,import,seed,Argentina,264319.0,230361.0
+2008,import,seed,Bulgaria,225571515.0,183999703.0
+2008,import,seed,Chile,35560.0,495792.0
+2008,import,seed,China,3430883.0,3610478.0
+2008,import,seed,Croatia,708230.0,653609.0
+2008,import,seed,Egypt,332.0,2437.0
+2008,import,seed,France,49708.0,1662636.0
+2008,import,seed,Greece,75049.0,39406.0
+2008,import,seed,Hungary,19834974.0,16229105.0
+2008,import,seed,Iran,22500.0,6048.0
+2008,import,seed,Kazakhstan,298750.0,77675.0
+2008,import,seed,Kyrgyzstan,319636.0,188378.0
+2008,import,seed,Other,139423.0,181494.0
+2008,import,seed,Rep. of Moldova,27516320.0,17941733.0
+2008,import,seed,Romania,122368474.0,93723572.0
+2008,import,seed,Russian Federation,3979730.0,3010618.0
+2008,import,seed,Serbia,1460.0,7386.0
+2008,import,seed,South Africa,18094996.0,14911494.0
+2008,import,seed,Spain,236812.0,1230382.0
+2008,import,seed,USA,13445955.0,14080281.0
+2008,import,seed,Ukraine,19053390.0,12719282.0
+2008,import,seed,Uzbekistan,546540.0,143259.0
+2008,import,seed,World,455994556.0,365145129.0
+2009,export,oil,Afghanistan,931858.0,1015055.0
+2009,export,oil,Albania,449240.0,394262.0
+2009,export,oil,Algeria,115898.0,132703.0
+2009,export,oil,Azerbaijan,100115.0,125579.0
+2009,export,oil,Bulgaria,7644.0,9240.0
+2009,export,oil,China,7707480.0,7353715.0
+2009,export,oil,Cyprus,2649304.0,3186329.0
+2009,export,oil,Djibouti,47212.0,58347.0
+2009,export,oil,Georgia,1153658.0,1237862.0
+2009,export,oil,Germany,813934.0,985513.0
+2009,export,oil,Ghana,29942.0,40878.0
+2009,export,oil,India,41642.0,48170.0
+2009,export,oil,Iran,184111.0,188903.0
+2009,export,oil,Iraq,28639711.0,31992929.0
+2009,export,oil,Israel,7850302.0,8226022.0
+2009,export,oil,Jordan,566681.0,699882.0
+2009,export,oil,Lebanon,1767184.0,1944585.0
+2009,export,oil,Libya,100956.0,93431.0
+2009,export,oil,Netherlands,221537.0,294293.0
+2009,export,oil,Oman,28025.0,33985.0
+2009,export,oil,Other,13137694.0,14432602.0
+2009,export,oil,Qatar,276947.0,309323.0
+2009,export,oil,Rep. of Korea,2124512.0,3365214.0
+2009,export,oil,Saudi Arabia,809668.0,900851.0
+2009,export,oil,State of Palestine,1277165.0,1537003.0
+2009,export,oil,Syria,19845118.0,20232730.0
+2009,export,oil,Thailand,3904424.0,4268258.0
+2009,export,oil,USA,179827.0,215427.0
+2009,export,oil,United Arab Emirates,2568634.0,2881573.0
+2009,export,oil,United Rep. of Tanzania,126362.0,144164.0
+2009,export,oil,World,101662586.0,110829179.0
+2009,export,oil,Yemen,4005801.0,4480351.0
+2009,export,seed,Austria,231398.0,979367.0
+2009,export,seed,Azerbaijan,1289417.0,1511170.0
+2009,export,seed,Bulgaria,168426.0,946223.0
+2009,export,seed,France,468323.0,2127854.0
+2009,export,seed,Germany,762094.0,1899126.0
+2009,export,seed,Hungary,433504.0,1651511.0
+2009,export,seed,Iran,43340.0,24264.0
+2009,export,seed,Iraq,1238366.0,727804.0
+2009,export,seed,Italy,17279.0,110709.0
+2009,export,seed,Lebanon,800.0,1486.0
+2009,export,seed,Netherlands,140098.0,149755.0
+2009,export,seed,Other,1187427.0,2321817.0
+2009,export,seed,Poland,167000.0,255714.0
+2009,export,seed,Rep. of Moldova,85619.0,382727.0
+2009,export,seed,Romania,295546.0,1456203.0
+2009,export,seed,Russian Federation,3905272.0,10879253.0
+2009,export,seed,Spain,850552.0,3049833.0
+2009,export,seed,Syria,4072374.0,2239976.0
+2009,export,seed,USA,17588.0,42023.0
+2009,export,seed,Ukraine,763139.0,4166548.0
+2009,export,seed,United Kingdom,51602.0,124693.0
+2009,export,seed,World,16189164.0,35048056.0
+2009,import,oil,Argentina,15554811.0,20829980.0
+2009,import,oil,Bosnia Herzegovina,2050.0,10279.0
+2009,import,oil,China,1.0,199.0
+2009,import,oil,Egypt,84810.0,59367.0
+2009,import,oil,France,1800.0,6302.0
+2009,import,oil,Germany,13589.0,30732.0
+2009,import,oil,Other,575.0,3559.0
+2009,import,oil,Romania,5153442.0,6694616.0
+2009,import,oil,Russian Federation,124623873.0,185043727.0
+2009,import,oil,USA,775.0,36258.0
+2009,import,oil,Ukraine,178160884.0,255589781.0
+2009,import,oil,World,323596610.0,468304800.0
+2009,import,seed,Argentina,1352331.0,1376177.0
+2009,import,seed,Bulgaria,217066642.0,106522299.0
+2009,import,seed,Chile,37035.0,443429.0
+2009,import,seed,China,1765203.0,1604511.0
+2009,import,seed,Egypt,445.0,1127.0
+2009,import,seed,France,60558.0,1746524.0
+2009,import,seed,Greece,9660.0,6690.0
+2009,import,seed,Hungary,348300.0,133230.0
+2009,import,seed,Iran,65000.0,14700.0
+2009,import,seed,Kazakhstan,45500.0,11830.0
+2009,import,seed,Kyrgyzstan,160996.0,82636.0
+2009,import,seed,Other,231208.0,262774.0
+2009,import,seed,Rep. of Moldova,57160630.0,29204084.0
+2009,import,seed,Romania,50285465.0,23814357.0
+2009,import,seed,Russian Federation,3992730.0,2995221.0
+2009,import,seed,Serbia,200.0,1943.0
+2009,import,seed,Spain,4748826.0,2080398.0
+2009,import,seed,USA,9587073.0,10659596.0
+2009,import,seed,Ukraine,121336966.0,59652178.0
+2009,import,seed,Uzbekistan,22500.0,5850.0
+2009,import,seed,World,468277268.0,240619554.0
+2010,export,oil,Afghanistan,411409.0,501965.0
+2010,export,oil,Albania,11100.0,21705.0
+2010,export,oil,Azerbaijan,341595.0,450007.0
+2010,export,oil,Bulgaria,133400.0,120634.0
+2010,export,oil,China,3871600.0,4252450.0
+2010,export,oil,Cyprus,1894413.0,2663704.0
+2010,export,oil,Djibouti,57638.0,80141.0
+2010,export,oil,Georgia,310953.0,424576.0
+2010,export,oil,Germany,542825.0,664939.0
+2010,export,oil,Ghana,77827.0,103723.0
+2010,export,oil,Iran,10649.0,16618.0
+2010,export,oil,Iraq,29380666.0,43102207.0
+2010,export,oil,Israel,5685408.0,6782997.0
+2010,export,oil,Jordan,329100.0,365578.0
+2010,export,oil,Lebanon,1418984.0,1733398.0
+2010,export,oil,Libya,304148.0,325347.0
+2010,export,oil,Netherlands,274840.0,354992.0
+2010,export,oil,Oman,78298.0,91433.0
+2010,export,oil,Other,9983511.0,12050636.0
+2010,export,oil,Qatar,126628.0,164596.0
+2010,export,oil,Rep. of Korea,1893958.0,3145841.0
+2010,export,oil,Saudi Arabia,515272.0,665114.0
+2010,export,oil,Senegal,173846.0,193839.0
+2010,export,oil,State of Palestine,2478404.0,3071446.0
+2010,export,oil,Syria,5792007.0,7607538.0
+2010,export,oil,Thailand,2851200.0,3033720.0
+2010,export,oil,USA,223809.0,306279.0
+2010,export,oil,United Arab Emirates,1612491.0,1981444.0
+2010,export,oil,United Rep. of Tanzania,149203.0,184932.0
+2010,export,oil,World,75754373.0,100300445.0
+2010,export,oil,Yemen,4819191.0,5838646.0
+2010,export,seed,Austria,991541.0,4369497.0
+2010,export,seed,Azerbaijan,1365786.0,1690974.0
+2010,export,seed,Bulgaria,108051.0,509563.0
+2010,export,seed,France,512073.0,2844955.0
+2010,export,seed,Germany,249541.0,567353.0
+2010,export,seed,Hungary,1011202.0,5182532.0
+2010,export,seed,Iran,8000.0,45680.0
+2010,export,seed,Iraq,64093.0,136211.0
+2010,export,seed,Kazakhstan,83145.0,545325.0
+2010,export,seed,Lebanon,500.0,1220.0
+2010,export,seed,Libya,150.0,892.0
+2010,export,seed,Netherlands,1286598.0,1500231.0
+2010,export,seed,Other,496813.0,1435484.0
+2010,export,seed,Poland,21027.0,31261.0
+2010,export,seed,Rep. of Moldova,15383.0,106472.0
+2010,export,seed,Romania,409018.0,2178252.0
+2010,export,seed,Russian Federation,9653942.0,26044871.0
+2010,export,seed,Spain,1304337.0,3933747.0
+2010,export,seed,Syria,2799631.0,1767147.0
+2010,export,seed,USA,35629.0,79542.0
+2010,export,seed,Ukraine,1108026.0,5662353.0
+2010,export,seed,United Kingdom,91956.0,258169.0
+2010,export,seed,World,21616442.0,58891731.0
+2010,import,oil,Argentina,6865892.0,8725132.0
+2010,import,oil,Belarus,2976950.0,3750000.0
+2010,import,oil,Brazil,120000.0,150029.0
+2010,import,oil,Bulgaria,21740.0,27250.0
+2010,import,oil,France,3600.0,11852.0
+2010,import,oil,Germany,10399.0,25643.0
+2010,import,oil,Rep. of Moldova,2905957.0,3682199.0
+2010,import,oil,Russian Federation,79135218.0,91142858.0
+2010,import,oil,Syria,90.0,134.0
+2010,import,oil,USA,2103.0,174620.0
+2010,import,oil,Ukraine,132468546.0,163986555.0
+2010,import,oil,World,224510495.0,271676272.0
+2010,import,seed,Argentina,858025.0,1061878.0
+2010,import,seed,Bulgaria,250245189.0,131314053.0
+2010,import,seed,Chile,2748.0,138443.0
+2010,import,seed,China,2358866.0,2670016.0
+2010,import,seed,Egypt,13307.0,21159.0
+2010,import,seed,France,287534.0,3484757.0
+2010,import,seed,Hungary,20461717.0,10781263.0
+2010,import,seed,Kazakhstan,3102471.0,879552.0
+2010,import,seed,Kyrgyzstan,403488.0,173584.0
+2010,import,seed,Other,165484.0,190660.0
+2010,import,seed,Rep. of Moldova,50583773.0,26499396.0
+2010,import,seed,Romania,75037164.0,39601077.0
+2010,import,seed,Serbia,4.0,312.0
+2010,import,seed,South Africa,9.0,198.0
+2010,import,seed,Spain,20239.0,88091.0
+2010,import,seed,USA,6956079.0,6712447.0
+2010,import,seed,Ukraine,234666341.0,124371613.0
+2010,import,seed,Uzbekistan,443750.0,124016.0
+2010,import,seed,World,645606188.0,348112515.0
+2011,export,oil,Afghanistan,869992.0,1407388.0
+2011,export,oil,Azerbaijan,435092.0,755854.0
+2011,export,oil,Bulgaria,7972.0,13900.0
+2011,export,oil,China,3341453.0,4705483.0
+2011,export,oil,Cyprus,3106880.0,5434333.0
+2011,export,oil,Djibouti,95662.0,162769.0
+2011,export,oil,Georgia,139592.0,222249.0
+2011,export,oil,Germany,523629.0,904605.0
+2011,export,oil,Ghana,179773.0,295763.0
+2011,export,oil,India,15379.0,24388.0
+2011,export,oil,Iran,365263.0,583831.0
+2011,export,oil,Iraq,151415429.0,252600572.0
+2011,export,oil,Israel,6950131.0,10992918.0
+2011,export,oil,Jordan,1440852.0,2317229.0
+2011,export,oil,Lebanon,4530843.0,7251553.0
+2011,export,oil,Libya,3007323.0,5277241.0
+2011,export,oil,Myanmar,19656.0,31795.0
+2011,export,oil,Netherlands,240090.0,380963.0
+2011,export,oil,Oman,12886.0,18280.0
+2011,export,oil,Other,12417670.0,20184662.0
+2011,export,oil,Qatar,216192.0,368091.0
+2011,export,oil,Rep. of Korea,760085.0,1587673.0
+2011,export,oil,Saudi Arabia,301958.0,499123.0
+2011,export,oil,Somalia,68010.0,117114.0
+2011,export,oil,State of Palestine,400670.0,596092.0
+2011,export,oil,Syria,10110954.0,15542513.0
+2011,export,oil,Thailand,1872020.0,2777533.0
+2011,export,oil,USA,201221.0,361517.0
+2011,export,oil,United Arab Emirates,731777.0,1214329.0
+2011,export,oil,United Rep. of Tanzania,526595.0,845272.0
+2011,export,oil,World,205216494.0,338939322.0
+2011,export,oil,Yemen,911445.0,1464289.0
+2011,export,seed,Austria,497943.0,2008082.0
+2011,export,seed,Azerbaijan,1199545.0,1496580.0
+2011,export,seed,Bulgaria,50906.0,509324.0
+2011,export,seed,France,831231.0,3786234.0
+2011,export,seed,Germany,1493080.0,3596690.0
+2011,export,seed,Hungary,978401.0,4225824.0
+2011,export,seed,Iran,13000.0,80559.0
+2011,export,seed,Iraq,2281178.0,2734439.0
+2011,export,seed,Italy,400584.0,1669456.0
+2011,export,seed,Kazakhstan,115303.0,466847.0
+2011,export,seed,Lebanon,600.0,2301.0
+2011,export,seed,Libya,1500.0,3449.0
+2011,export,seed,Netherlands,357406.0,484132.0
+2011,export,seed,Other,1115138.0,2294234.0
+2011,export,seed,Poland,385700.0,612449.0
+2011,export,seed,Rep. of Moldova,28050.0,272319.0
+2011,export,seed,Romania,1409753.0,6397783.0
+2011,export,seed,Russian Federation,11814205.0,30540768.0
+2011,export,seed,Spain,1044942.0,3536662.0
+2011,export,seed,Syria,5436559.0,2887250.0
+2011,export,seed,USA,35080.0,91407.0
+2011,export,seed,Ukraine,2712019.0,12886855.0
+2011,export,seed,United Kingdom,173672.0,538720.0
+2011,export,seed,World,32375795.0,81122364.0
+2011,import,oil,Argentina,48579701.0,66488190.0
+2011,import,oil,Bulgaria,24360.0,34348.0
+2011,import,oil,France,9078.0,30384.0
+2011,import,oil,Germany,7125.0,25363.0
+2011,import,oil,Netherlands,9640.0,39621.0
+2011,import,oil,Rep. of Moldova,3081421.0,4265610.0
+2011,import,oil,Romania,2986460.0,3742338.0
+2011,import,oil,Russian Federation,78328690.0,101003774.0
+2011,import,oil,Sweden,74740.0,251088.0
+2011,import,oil,Switzerland,3040.0,11374.0
+2011,import,oil,USA,505.0,32067.0
+2011,import,oil,Ukraine,336858070.0,453529500.0
+2011,import,oil,World,469962830.0,629453657.0
+2011,import,seed,Argentina,702263.0,868386.0
+2011,import,seed,Bulgaria,254644354.0,167435625.0
+2011,import,seed,Chile,10851.0,602983.0
+2011,import,seed,China,1680009.0,2363210.0
+2011,import,seed,Egypt,294.0,1637.0
+2011,import,seed,France,43826.0,1627965.0
+2011,import,seed,Greece,4703620.0,3092302.0
+2011,import,seed,Hungary,20.0,410.0
+2011,import,seed,Other,35111.0,158634.0
+2011,import,seed,Portugal,12134.0,124536.0
+2011,import,seed,Rep. of Moldova,197882062.0,125772612.0
+2011,import,seed,Romania,136847403.0,87131960.0
+2011,import,seed,Russian Federation,45997037.0,24509281.0
+2011,import,seed,Serbia,7261.0,46813.0
+2011,import,seed,Spain,2153.0,65811.0
+2011,import,seed,USA,2070460.0,3277322.0
+2011,import,seed,Ukraine,261021555.0,172490177.0
+2011,import,seed,Uzbekistan,25692.0,7194.0
+2011,import,seed,World,905686105.0,589576858.0
+2012,export,oil,Afghanistan,1415163.0,2161742.0
+2012,export,oil,Albania,14098.0,20585.0
+2012,export,oil,Azerbaijan,631191.0,1017833.0
+2012,export,oil,Bulgaria,22918.0,36162.0
+2012,export,oil,China,234223.0,325483.0
+2012,export,oil,Cyprus,3306331.0,5253512.0
+2012,export,oil,Djibouti,106560.0,169138.0
+2012,export,oil,Georgia,100195.0,153252.0
+2012,export,oil,Germany,875034.0,1353480.0
+2012,export,oil,Ghana,207955.0,324356.0
+2012,export,oil,India,48048.0,60146.0
+2012,export,oil,Iran,367002.0,540349.0
+2012,export,oil,Iraq,197047662.0,304115016.0
+2012,export,oil,Israel,7496813.0,11035950.0
+2012,export,oil,Jordan,423093.0,643910.0
+2012,export,oil,Lebanon,11295785.0,17035815.0
+2012,export,oil,Libya,394940.0,723330.0
+2012,export,oil,Myanmar,418928.0,653964.0
+2012,export,oil,Netherlands,562088.0,888088.0
+2012,export,oil,Oman,37073.0,62554.0
+2012,export,oil,Other,17070738.0,25761473.0
+2012,export,oil,Qatar,229517.0,375452.0
+2012,export,oil,Rep. of Korea,809854.0,1347313.0
+2012,export,oil,Russian Federation,73.0,123.0
+2012,export,oil,Saudi Arabia,1011241.0,1505137.0
+2012,export,oil,Senegal,1027845.0,1534400.0
+2012,export,oil,Somalia,32536.0,57167.0
+2012,export,oil,State of Palestine,645543.0,918632.0
+2012,export,oil,Sudan,303521.0,465442.0
+2012,export,oil,Syria,12689118.0,19967067.0
+2012,export,oil,Thailand,3332030.0,4753921.0
+2012,export,oil,USA,331207.0,555177.0
+2012,export,oil,United Arab Emirates,1047263.0,1638430.0
+2012,export,oil,United Rep. of Tanzania,408611.0,656547.0
+2012,export,oil,World,271032606.0,416572135.0
+2012,export,oil,Yemen,7088409.0,10461189.0
+2012,export,seed,Austria,1497500.0,7698742.0
+2012,export,seed,Azerbaijan,987785.0,1118511.0
+2012,export,seed,Bulgaria,154192.0,864180.0
+2012,export,seed,France,1558951.0,7042450.0
+2012,export,seed,Germany,2204166.0,5347143.0
+2012,export,seed,Hungary,1552253.0,7654934.0
+2012,export,seed,Iran,12400.0,21520.0
+2012,export,seed,Iraq,6795532.0,8306865.0
+2012,export,seed,Italy,122910.0,604321.0
+2012,export,seed,Kazakhstan,272132.0,1278917.0
+2012,export,seed,Lebanon,850.0,1448.0
+2012,export,seed,Libya,941403.0,2293709.0
+2012,export,seed,Netherlands,21310.0,33601.0
+2012,export,seed,Other,3032146.0,5362249.0
+2012,export,seed,Poland,823000.0,1240059.0
+2012,export,seed,Rep. of Moldova,80679.0,590645.0
+2012,export,seed,Romania,900697.0,4064134.0
+2012,export,seed,Russian Federation,13169636.0,29470178.0
+2012,export,seed,Spain,141533.0,617855.0
+2012,export,seed,Sudan,35920.0,222881.0
+2012,export,seed,Syria,2676277.0,1809328.0
+2012,export,seed,Tunisia,209658.0,357147.0
+2012,export,seed,USA,29370.0,51838.0
+2012,export,seed,Ukraine,2796078.0,14553716.0
+2012,export,seed,United Kingdom,131529.0,475632.0
+2012,export,seed,World,40147907.0,101082003.0
+2012,import,oil,Argentina,5803324.0,7834488.0
+2012,import,oil,Bosnia Herzegovina,453810.0,800622.0
+2012,import,oil,China,200.0,126.0
+2012,import,oil,France,100.0,1881.0
+2012,import,oil,Germany,19488.0,65730.0
+2012,import,oil,Other,4.0,155.0
+2012,import,oil,Romania,1004200.0,1356591.0
+2012,import,oil,Russian Federation,484999410.0,644173550.0
+2012,import,oil,Sweden,80105.0,247714.0
+2012,import,oil,Switzerland,4560.0,15730.0
+2012,import,oil,Ukraine,251069528.0,333930511.0
+2012,import,oil,United Kingdom,250.0,951.0
+2012,import,oil,World,743434979.0,988428049.0
+2012,import,seed,Argentina,487669.0,687389.0
+2012,import,seed,Bulgaria,148845031.0,84913884.0
+2012,import,seed,Chile,12059.0,577864.0
+2012,import,seed,China,1264461.0,1904457.0
+2012,import,seed,Egypt,470.0,2633.0
+2012,import,seed,France,73155.0,3074404.0
+2012,import,seed,Iran,125350.0,83165.0
+2012,import,seed,Italy,6586.0,20933.0
+2012,import,seed,Other,35422.0,65426.0
+2012,import,seed,Rep. of Moldova,101781934.0,59249695.0
+2012,import,seed,Romania,78987509.0,46367575.0
+2012,import,seed,Russian Federation,243041902.0,138178642.0
+2012,import,seed,Serbia,200.0,2671.0
+2012,import,seed,Spain,21998.0,593860.0
+2012,import,seed,USA,977236.0,2305985.0
+2012,import,seed,Ukraine,178501010.0,105930354.0
+2012,import,seed,World,754161992.0,443958937.0
+2013,export,oil,Afghanistan,4213339.0,5823200.0
+2013,export,oil,Albania,212378.0,246290.0
+2013,export,oil,Azerbaijan,604404.0,927627.0
+2013,export,oil,Bulgaria,183652.0,267066.0
+2013,export,oil,China,1401230.0,1987704.0
+2013,export,oil,Cyprus,3495182.0,5052748.0
+2013,export,oil,Djibouti,486488.0,714162.0
+2013,export,oil,Georgia,109071.0,166200.0
+2013,export,oil,Germany,1160733.0,1762065.0
+2013,export,oil,Ghana,697725.0,1092303.0
+2013,export,oil,Iran,1639111.0,2366638.0
+2013,export,oil,Iraq,197679123.0,286777344.0
+2013,export,oil,Israel,6590969.0,9122841.0
+2013,export,oil,Jordan,1251928.0,1872802.0
+2013,export,oil,Lebanon,18940544.0,26654143.0
+2013,export,oil,Myanmar,904148.0,1342094.0
+2013,export,oil,Netherlands,438207.0,693137.0
+2013,export,oil,Oman,645872.0,848387.0
+2013,export,oil,Other,14956905.0,21873909.0
+2013,export,oil,Qatar,659423.0,968062.0
+2013,export,oil,Rep. of Korea,321883.0,548653.0
+2013,export,oil,Russian Federation,48.0,144.0
+2013,export,oil,Saudi Arabia,1071433.0,1557356.0
+2013,export,oil,Senegal,181463.0,257381.0
+2013,export,oil,Somalia,233732.0,357939.0
+2013,export,oil,State of Palestine,2193834.0,2834184.0
+2013,export,oil,Sudan,712671.0,1023707.0
+2013,export,oil,Syria,73945003.0,101763792.0
+2013,export,oil,Thailand,5084700.0,7220319.0
+2013,export,oil,USA,503635.0,813816.0
+2013,export,oil,United Arab Emirates,1504983.0,2226579.0
+2013,export,oil,United Rep. of Tanzania,618161.0,956931.0
+2013,export,oil,World,346568591.0,495964178.0
+2013,export,oil,Yemen,3926613.0,5844655.0
+2013,export,seed,Austria,480580.0,1903701.0
+2013,export,seed,Azerbaijan,642549.0,1027659.0
+2013,export,seed,Bulgaria,830290.0,3454021.0
+2013,export,seed,France,692254.0,2958342.0
+2013,export,seed,Germany,1329171.0,3873515.0
+2013,export,seed,Hungary,1238686.0,5580410.0
+2013,export,seed,Iran,294500.0,272070.0
+2013,export,seed,Iraq,10011116.0,14296177.0
+2013,export,seed,Kazakhstan,409700.0,2346147.0
+2013,export,seed,Lebanon,91637.0,124791.0
+2013,export,seed,Libya,352006.0,535775.0
+2013,export,seed,Netherlands,3000.0,7824.0
+2013,export,seed,Other,12408099.0,12604411.0
+2013,export,seed,Poland,626010.0,1447788.0
+2013,export,seed,Rep. of Moldova,25473.0,221595.0
+2013,export,seed,Romania,503610.0,2530871.0
+2013,export,seed,Russian Federation,11971329.0,37681618.0
+2013,export,seed,Spain,665025.0,3208102.0
+2013,export,seed,Sudan,99425.0,841770.0
+2013,export,seed,Syria,2424593.0,2861795.0
+2013,export,seed,Tunisia,3971750.0,8725005.0
+2013,export,seed,USA,18469.0,36734.0
+2013,export,seed,Ukraine,2167437.0,12553925.0
+2013,export,seed,United Kingdom,16917.0,63051.0
+2013,export,seed,World,51273626.0,119157097.0
+2013,import,oil,Argentina,700.0,3315.0
+2013,import,oil,Belgium,6071.0,51758.0
+2013,import,oil,Bosnia Herzegovina,10535092.0,16610566.0
+2013,import,oil,France,6280.0,30609.0
+2013,import,oil,Germany,13495.0,45825.0
+2013,import,oil,Iraq,25480.0,53596.0
+2013,import,oil,Italy,25.0,129.0
+2013,import,oil,Malaysia,1496620.0,1437000.0
+2013,import,oil,Netherlands,14470.0,50592.0
+2013,import,oil,Rep. of Korea,12230.0,29941.0
+2013,import,oil,Russian Federation,362386360.0,489900805.0
+2013,import,oil,Spain,126.0,454.0
+2013,import,oil,Sweden,99345.0,293330.0
+2013,import,oil,Ukraine,236238196.0,323678784.0
+2013,import,oil,United Kingdom,250.0,828.0
+2013,import,oil,World,610834740.0,832187532.0
+2013,import,seed,Argentina,3587336.0,4826742.0
+2013,import,seed,Bulgaria,207628351.0,132282462.0
+2013,import,seed,Chile,13509.0,465170.0
+2013,import,seed,China,4747130.0,6964930.0
+2013,import,seed,Croatia,7230100.0,4730334.0
+2013,import,seed,Egypt,527.0,4246.0
+2013,import,seed,France,88090.0,4381323.0
+2013,import,seed,Greece,4300.0,23442.0
+2013,import,seed,Hungary,42.0,2029.0
+2013,import,seed,Iran,137300.0,35664.0
+2013,import,seed,Italy,17857.0,51562.0
+2013,import,seed,Kazakhstan,588875.0,148152.0
+2013,import,seed,Kyrgyzstan,893957.0,370118.0
+2013,import,seed,Other,1201386.0,1419732.0
+2013,import,seed,Rep. of Moldova,207020340.0,131787022.0
+2013,import,seed,Romania,186246524.0,116679881.0
+2013,import,seed,Russian Federation,31067000.0,19737975.0
+2013,import,seed,Serbia,819833.0,558760.0
+2013,import,seed,South Africa,10.0,210.0
+2013,import,seed,Spain,38338.0,764033.0
+2013,import,seed,USA,13437049.0,20313951.0
+2013,import,seed,Ukraine,47795122.0,31470653.0
+2013,import,seed,Uzbekistan,459920.0,55761.0
+2013,import,seed,World,713022896.0,477074152.0
+2014,export,oil,Afghanistan,3949106.0,4643765.0
+2014,export,oil,Albania,528182.0,508219.0
+2014,export,oil,Azerbaijan,420794.0,598241.0
+2014,export,oil,Bulgaria,104344.0,127265.0
+2014,export,oil,China,2924851.0,3227211.0
+2014,export,oil,Cyprus,4850426.0,5868860.0
+2014,export,oil,Djibouti,1257568.0,1538036.0
+2014,export,oil,Georgia,141495.0,179313.0
+2014,export,oil,Germany,778766.0,976382.0
+2014,export,oil,Ghana,442824.0,564276.0
+2014,export,oil,India,18193.0,22163.0
+2014,export,oil,Iran,1679079.0,2024445.0
+2014,export,oil,Iraq,425797707.0,504555776.0
+2014,export,oil,Israel,4884599.0,5936070.0
+2014,export,oil,Jordan,894940.0,1140298.0
+2014,export,oil,Lebanon,23816555.0,28288049.0
+2014,export,oil,Libya,302506.0,358450.0
+2014,export,oil,Myanmar,1918028.0,2495627.0
+2014,export,oil,Netherlands,407321.0,509199.0
+2014,export,oil,Oman,291431.0,334320.0
+2014,export,oil,Other,21529140.0,26282748.0
+2014,export,oil,Qatar,1395872.0,1786886.0
+2014,export,oil,Rep. of Korea,927369.0,1588356.0
+2014,export,oil,Russian Federation,191.0,348.0
+2014,export,oil,Saudi Arabia,2589196.0,3245748.0
+2014,export,oil,Senegal,359682.0,443158.0
+2014,export,oil,Somalia,911303.0,1145492.0
+2014,export,oil,State of Palestine,3553303.0,4030162.0
+2014,export,oil,Sudan,427400.0,499906.0
+2014,export,oil,Syria,140312485.0,163527060.0
+2014,export,oil,Thailand,8531505.0,10003640.0
+2014,export,oil,Tunisia,18200.0,21240.0
+2014,export,oil,USA,758742.0,1095072.0
+2014,export,oil,United Arab Emirates,2955186.0,3745339.0
+2014,export,oil,United Rep. of Tanzania,647992.0,828562.0
+2014,export,oil,World,669599423.0,793517625.0
+2014,export,oil,Yemen,9273142.0,11377943.0
+2014,export,seed,Algeria,31520.0,60906.0
+2014,export,seed,Austria,1781877.0,7162700.0
+2014,export,seed,Azerbaijan,929169.0,1731595.0
+2014,export,seed,Bulgaria,521634.0,1966206.0
+2014,export,seed,France,593451.0,2424944.0
+2014,export,seed,Germany,1862158.0,5881312.0
+2014,export,seed,Hungary,1097137.0,4287129.0
+2014,export,seed,Iran,19994.0,30644.0
+2014,export,seed,Iraq,11695059.0,16914860.0
+2014,export,seed,Italy,700.0,2679.0
+2014,export,seed,Kazakhstan,511096.0,2277938.0
+2014,export,seed,Lebanon,167982.0,155702.0
+2014,export,seed,Libya,146941.0,218198.0
+2014,export,seed,Netherlands,5103553.0,2795614.0
+2014,export,seed,Other,2014545.0,5147847.0
+2014,export,seed,Poland,321030.0,761886.0
+2014,export,seed,Rep. of Moldova,46817.0,340448.0
+2014,export,seed,Romania,2286064.0,9309047.0
+2014,export,seed,Russian Federation,10953997.0,37724309.0
+2014,export,seed,Spain,474351.0,1845847.0
+2014,export,seed,Sudan,328931.0,2285619.0
+2014,export,seed,Syria,5669257.0,7289844.0
+2014,export,seed,Tunisia,3960742.0,6496938.0
+2014,export,seed,Ukraine,3956329.0,18754898.0
+2014,export,seed,United Kingdom,152878.0,556482.0
+2014,export,seed,World,54627212.0,136423592.0
+2014,import,oil,Belgium,53187.0,163915.0
+2014,import,oil,Bosnia Herzegovina,31600567.0,43553129.0
+2014,import,oil,Bulgaria,14062330.0,17127759.0
+2014,import,oil,France,1605.0,5774.0
+2014,import,oil,Germany,14997.0,52153.0
+2014,import,oil,Iraq,21731.0,34461.0
+2014,import,oil,Italy,34671.0,71694.0
+2014,import,oil,Netherlands,20825.0,69913.0
+2014,import,oil,Other,100.0,228.0
+2014,import,oil,Romania,12287580.0,16487054.0
+2014,import,oil,Russian Federation,592830490.0,810690959.0
+2014,import,oil,Sweden,100851.0,319557.0
+2014,import,oil,Syria,4874.0,10068.0
+2014,import,oil,Ukraine,183385680.0,235925588.0
+2014,import,oil,United Kingdom,800.0,3610.0
+2014,import,oil,World,834420288.0,1124515862.0
+2014,import,seed,Argentina,7940860.0,10619962.0
+2014,import,seed,Bulgaria,97908241.0,66743187.0
+2014,import,seed,Chile,30951.0,1125969.0
+2014,import,seed,China,7986072.0,11446408.0
+2014,import,seed,Croatia,1350610.0,911662.0
+2014,import,seed,Egypt,391.0,2284.0
+2014,import,seed,France,44010.0,3240164.0
+2014,import,seed,Hungary,67096.0,848964.0
+2014,import,seed,Italy,27320.0,266050.0
+2014,import,seed,Kazakhstan,1548025.0,842377.0
+2014,import,seed,Kyrgyzstan,396438.0,101378.0
+2014,import,seed,Other,668288.0,695004.0
+2014,import,seed,Portugal,4650.0,91058.0
+2014,import,seed,Rep. of Moldova,212596599.0,141076515.0
+2014,import,seed,Romania,147716496.0,100625445.0
+2014,import,seed,Russian Federation,50843750.0,33882292.0
+2014,import,seed,Serbia,891903.0,614793.0
+2014,import,seed,South Africa,40.0,345.0
+2014,import,seed,Spain,21933.0,937102.0
+2014,import,seed,USA,11519987.0,18170981.0
+2014,import,seed,Ukraine,19252083.0,12546631.0
+2014,import,seed,Uzbekistan,232937.0,27352.0
+2014,import,seed,World,561048680.0,404815923.0
+2015,export,oil,Afghanistan,3976202.0,4446891.0
+2015,export,oil,Albania,25935.0,33796.0
+2015,export,oil,Azerbaijan,535125.0,673816.0
+2015,export,oil,Bulgaria,86368.0,99867.0
+2015,export,oil,China,3386075.0,3579465.0
+2015,export,oil,Cyprus,3713525.0,4190298.0
+2015,export,oil,Djibouti,7891706.0,8854384.0
+2015,export,oil,Georgia,1403381.0,745310.0
+2015,export,oil,Germany,459850.0,497436.0
+2015,export,oil,Ghana,1944107.0,2432125.0
+2015,export,oil,India,109.0,107.0
+2015,export,oil,Iran,2338328.0,2615858.0
+2015,export,oil,Iraq,407241243.0,442502371.0
+2015,export,oil,Israel,7258865.0,7825830.0
+2015,export,oil,Jordan,743793.0,873930.0
+2015,export,oil,Lebanon,19615753.0,21433335.0
+2015,export,oil,Libya,2445932.0,2784392.0
+2015,export,oil,Myanmar,2872346.0,3504422.0
+2015,export,oil,Netherlands,74201.0,88384.0
+2015,export,oil,Oman,319620.0,393182.0
+2015,export,oil,Other,20621173.0,24016603.0
+2015,export,oil,Qatar,1340458.0,1607836.0
+2015,export,oil,Rep. of Korea,620605.0,972630.0
+2015,export,oil,Russian Federation,1496.0,2738.0
+2015,export,oil,Saudi Arabia,1983719.0,2351673.0
+2015,export,oil,Senegal,359942.0,431329.0
+2015,export,oil,Somalia,3575033.0,4033328.0
+2015,export,oil,State of Palestine,1976383.0,2255842.0
+2015,export,oil,Sudan,7182278.0,6546359.0
+2015,export,oil,Syria,118860995.0,129205051.0
+2015,export,oil,Thailand,4614981.0,4777516.0
+2015,export,oil,Tunisia,122304.0,152650.0
+2015,export,oil,USA,1172289.0,1521123.0
+2015,export,oil,United Arab Emirates,3138052.0,3730006.0
+2015,export,oil,United Rep. of Tanzania,753309.0,891642.0
+2015,export,oil,World,638348890.0,696482286.0
+2015,export,oil,Yemen,5693409.0,6410761.0
+2015,export,seed,Algeria,1197776.0,1736915.0
+2015,export,seed,Austria,389514.0,1254413.0
+2015,export,seed,Azerbaijan,1098345.0,1317530.0
+2015,export,seed,Bulgaria,902266.0,1957773.0
+2015,export,seed,France,771853.0,2716440.0
+2015,export,seed,Germany,1310966.0,3310864.0
+2015,export,seed,Hungary,1742937.0,6615657.0
+2015,export,seed,Iran,23995.0,25525.0
+2015,export,seed,Iraq,5452728.0,6484916.0
+2015,export,seed,Italy,17850.0,89263.0
+2015,export,seed,Kazakhstan,284114.0,1613931.0
+2015,export,seed,Lebanon,27783.0,29519.0
+2015,export,seed,Libya,119523.0,175505.0
+2015,export,seed,Netherlands,16156179.0,9598300.0
+2015,export,seed,Other,3912059.0,4717474.0
+2015,export,seed,Poland,753880.0,1247055.0
+2015,export,seed,Rep. of Moldova,30280.0,222800.0
+2015,export,seed,Romania,1523102.0,6190921.0
+2015,export,seed,Russian Federation,5763043.0,15557087.0
+2015,export,seed,Spain,472372.0,1646036.0
+2015,export,seed,Sudan,492368.0,3249080.0
+2015,export,seed,Syria,8715809.0,8909955.0
+2015,export,seed,Tunisia,6025095.0,6830516.0
+2015,export,seed,USA,44250.0,126859.0
+2015,export,seed,Ukraine,3189801.0,15153215.0
+2015,export,seed,United Kingdom,87214.0,296295.0
+2015,export,seed,World,60505102.0,101073844.0
+2015,import,oil,Belgium,17405.0,33189.0
+2015,import,oil,Bosnia Herzegovina,48821338.0,63238908.0
+2015,import,oil,Bulgaria,4598769.0,5664737.0
+2015,import,oil,Canada,1656.0,2596.0
+2015,import,oil,France,2523.0,8854.0
+2015,import,oil,Germany,19597.0,55518.0
+2015,import,oil,Iraq,42317.0,56919.0
+2015,import,oil,Italy,2363.0,5668.0
+2015,import,oil,Japan,507.0,1662.0
+2015,import,oil,Jordan,85308.0,137774.0
+2015,import,oil,Lebanon,12230.0,13741.0
+2015,import,oil,Netherlands,22115.0,50033.0
+2015,import,oil,Other,887.0,1372.0
+2015,import,oil,Romania,12250380.0,15441472.0
+2015,import,oil,Russian Federation,573905509.0,669849057.0
+2015,import,oil,Sweden,131954.0,362350.0
+2015,import,oil,Syria,23200.0,23896.0
+2015,import,oil,Ukraine,145135840.0,180492007.0
+2015,import,oil,United Arab Emirates,4000.0,2060.0
+2015,import,oil,United Kingdom,4135.0,8547.0
+2015,import,oil,World,785082033.0,935450360.0
+2015,import,seed,Argentina,2981912.0,3123946.0
+2015,import,seed,Bosnia Herzegovina,182180.0,178185.0
+2015,import,seed,Bulgaria,59250130.0,41587441.0
+2015,import,seed,Chile,303422.0,1688932.0
+2015,import,seed,China,6807750.0,9169932.0
+2015,import,seed,Egypt,63172.0,43318.0
+2015,import,seed,France,118875.0,2248130.0
+2015,import,seed,Greece,20010.0,33003.0
+2015,import,seed,Hungary,54.0,9366.0
+2015,import,seed,Iran,81610.0,27295.0
+2015,import,seed,Italy,23966.0,235095.0
+2015,import,seed,Kazakhstan,306000.0,112022.0
+2015,import,seed,Kyrgyzstan,128765.0,14900.0
+2015,import,seed,Other,158660.0,131314.0
+2015,import,seed,Portugal,15400.0,200008.0
+2015,import,seed,Rep. of Moldova,223072984.0,142415238.0
+2015,import,seed,Romania,39161450.0,23072190.0
+2015,import,seed,Russian Federation,18055703.0,12631121.0
+2015,import,seed,Serbia,40.0,160.0
+2015,import,seed,South Africa,165.0,2990.0
+2015,import,seed,Spain,19264.0,558236.0
+2015,import,seed,USA,5408190.0,9024452.0
+2015,import,seed,Ukraine,2666359.0,1983931.0
+2015,import,seed,World,358826061.0,248491205.0
+2016,export,oil,Afghanistan,3535546.0,3779684.0
+2016,export,oil,Albania,5504.0,5999.0
+2016,export,oil,Azerbaijan,491667.0,554351.0
+2016,export,oil,Bulgaria,93640.0,108831.0
+2016,export,oil,China,2573047.0,2984768.0
+2016,export,oil,Cyprus,4278124.0,5299367.0
+2016,export,oil,Djibouti,10062943.0,10844000.0
+2016,export,oil,Georgia,1684967.0,1321573.0
+2016,export,oil,Germany,509750.0,569179.0
+2016,export,oil,Ghana,913729.0,1003749.0
+2016,export,oil,Iran,2697928.0,2964109.0
+2016,export,oil,Iraq,388918039.0,399002133.0
+2016,export,oil,Israel,6317331.0,6737018.0
+2016,export,oil,Jordan,712063.0,815207.0
+2016,export,oil,Lebanon,15785791.0,17125859.0
+2016,export,oil,Libya,9425523.0,10625366.0
+2016,export,oil,Myanmar,3240045.0,3722142.0
+2016,export,oil,Netherlands,1985635.0,2536076.0
+2016,export,oil,Oman,872515.0,921252.0
+2016,export,oil,Other,23677289.0,26584460.0
+2016,export,oil,Qatar,1960358.0,2283395.0
+2016,export,oil,Rep. of Korea,1170060.0,1813901.0
+2016,export,oil,Russian Federation,3072.0,5232.0
+2016,export,oil,Saudi Arabia,2450330.0,2825667.0
+2016,export,oil,Senegal,675278.0,741692.0
+2016,export,oil,Somalia,6185040.0,6684018.0
+2016,export,oil,State of Palestine,2332745.0,2588966.0
+2016,export,oil,Sudan,167322.0,180964.0
+2016,export,oil,Syria,119770826.0,125637327.0
+2016,export,oil,Thailand,9593472.0,9633464.0
+2016,export,oil,Tunisia,326053.0,393912.0
+2016,export,oil,USA,1437192.0,1819821.0
+2016,export,oil,United Arab Emirates,4369713.0,4892919.0
+2016,export,oil,United Rep. of Tanzania,1321086.0,1469349.0
+2016,export,oil,Venezuela,48492.0,49513.0
+2016,export,oil,World,635506214.0,664983848.0
+2016,export,oil,Yemen,5914099.0,6458585.0
+2016,export,seed,Algeria,6414415.0,9844241.0
+2016,export,seed,Austria,114461.0,455334.0
+2016,export,seed,Azerbaijan,695475.0,865157.0
+2016,export,seed,Bulgaria,1251760.0,2710550.0
+2016,export,seed,France,2896252.0,3252331.0
+2016,export,seed,Germany,3856821.0,9320065.0
+2016,export,seed,Hungary,3254753.0,12633279.0
+2016,export,seed,Iran,52658.0,182985.0
+2016,export,seed,Iraq,1794519.0,2250279.0
+2016,export,seed,Italy,3827148.0,3767307.0
+2016,export,seed,Kazakhstan,495726.0,2337986.0
+2016,export,seed,Lebanon,66250.0,75983.0
+2016,export,seed,Libya,250800.0,231593.0
+2016,export,seed,Netherlands,44788420.0,26406581.0
+2016,export,seed,Other,7043736.0,5332745.0
+2016,export,seed,Poland,1339140.0,2059170.0
+2016,export,seed,Rep. of Moldova,47967.0,372447.0
+2016,export,seed,Romania,3416517.0,12719867.0
+2016,export,seed,Russian Federation,5003877.0,16426294.0
+2016,export,seed,Spain,312789.0,1018152.0
+2016,export,seed,Sudan,243860.0,4549616.0
+2016,export,seed,Syria,12137194.0,10386520.0
+2016,export,seed,Tunisia,10299170.0,13472811.0
+2016,export,seed,USA,2850.0,16585.0
+2016,export,seed,Ukraine,5548657.0,23679047.0
+2016,export,seed,United Kingdom,3402.0,7875.0
+2016,export,seed,World,115158617.0,164374800.0
+2016,import,oil,Austria,3603.0,6042.0
+2016,import,oil,Belgium,17480.0,54989.0
+2016,import,oil,Bosnia Herzegovina,62052026.0,79357417.0
+2016,import,oil,Bulgaria,8534854.0,6382462.0
+2016,import,oil,China,48266.0,55560.0
+2016,import,oil,Egypt,48969.0,42874.0
+2016,import,oil,France,2345.0,8287.0
+2016,import,oil,Germany,15713.0,40419.0
+2016,import,oil,Iraq,49595.0,68983.0
+2016,import,oil,Japan,20.0,1329.0
+2016,import,oil,Netherlands,22024.0,41517.0
+2016,import,oil,Other,41651.0,64156.0
+2016,import,oil,Romania,9913.0,36976.0
+2016,import,oil,Russian Federation,552866144.0,629282577.0
+2016,import,oil,Sweden,29600.0,77192.0
+2016,import,oil,Switzerland,2196155.0,3247733.0
+2016,import,oil,Syria,301632.0,341955.0
+2016,import,oil,Ukraine,148743666.0,177065057.0
+2016,import,oil,United Arab Emirates,146437.0,180409.0
+2016,import,oil,United Kingdom,1049.0,3839.0
+2016,import,oil,World,775131142.0,896359773.0
+2016,import,seed,Argentina,34282782.0,22970897.0
+2016,import,seed,Bosnia Herzegovina,21000.0,20905.0
+2016,import,seed,Bulgaria,52299253.0,34647628.0
+2016,import,seed,Chile,72822.0,1096600.0
+2016,import,seed,China,4508366.0,5643872.0
+2016,import,seed,Egypt,136.0,797.0
+2016,import,seed,France,185217.0,3324921.0
+2016,import,seed,Iran,40000.0,4000.0
+2016,import,seed,Italy,36.0,166.0
+2016,import,seed,Kazakhstan,809100.0,295166.0
+2016,import,seed,Other,158906.0,183860.0
+2016,import,seed,Portugal,47700.0,273795.0
+2016,import,seed,Rep. of Moldova,247580708.0,135230940.0
+2016,import,seed,Romania,55782222.0,39645004.0
+2016,import,seed,Russian Federation,62960669.0,40394370.0
+2016,import,seed,Serbia,6932459.0,4613262.0
+2016,import,seed,South Africa,10.0,170.0
+2016,import,seed,Spain,137262.0,2479872.0
+2016,import,seed,Sudan,454000.0,3239335.0
+2016,import,seed,USA,4518209.0,6267844.0
+2016,import,seed,Ukraine,37813552.0,18855623.0
+2016,import,seed,World,508604409.0,319189027.0
+2017,export,oil,Afghanistan,2258549.0,2347451.0
+2017,export,oil,Albania,2350086.0,1873349.0
+2017,export,oil,Azerbaijan,361705.0,410017.0
+2017,export,oil,Bulgaria,6080751.0,4285988.0
+2017,export,oil,China,2335712.0,2563814.0
+2017,export,oil,Cyprus,4971952.0,5182800.0
+2017,export,oil,Djibouti,27291848.0,28010809.0
+2017,export,oil,Georgia,614366.0,473987.0
+2017,export,oil,Germany,480199.0,529862.0
+2017,export,oil,Ghana,1046857.0,1110294.0
+2017,export,oil,India,84.0,193.0
+2017,export,oil,Iran,451781.0,478565.0
+2017,export,oil,Iraq,288783449.0,281289127.0
+2017,export,oil,Israel,10266269.0,10525658.0
+2017,export,oil,Jordan,660303.0,738824.0
+2017,export,oil,Lebanon,11812042.0,12241166.0
+2017,export,oil,Libya,9627458.0,12487417.0
+2017,export,oil,Myanmar,2809244.0,2955544.0
+2017,export,oil,Netherlands,317984.0,350333.0
+2017,export,oil,Oman,1550050.0,1680995.0
+2017,export,oil,Other,28492220.0,30941189.0
+2017,export,oil,Qatar,9376698.0,10555506.0
+2017,export,oil,Rep. of Korea,1468144.0,2443142.0
+2017,export,oil,Russian Federation,4608.0,7272.0
+2017,export,oil,Saudi Arabia,3347896.0,3660679.0
+2017,export,oil,Senegal,7652390.0,7814780.0
+2017,export,oil,Somalia,9637474.0,9908691.0
+2017,export,oil,State of Palestine,3779929.0,3743185.0
+2017,export,oil,Sudan,641141.0,609725.0
+2017,export,oil,Syria,112362284.0,113300354.0
+2017,export,oil,Thailand,6007440.0,5742222.0
+2017,export,oil,Tunisia,359632.0,412985.0
+2017,export,oil,USA,2831523.0,3257847.0
+2017,export,oil,Ukraine,608.0,818.0
+2017,export,oil,United Arab Emirates,4163409.0,4413686.0
+2017,export,oil,United Rep. of Tanzania,2022925.0,2145763.0
+2017,export,oil,Venezuela,592056.0,582480.0
+2017,export,oil,World,577410706.0,580177690.0
+2017,export,oil,Yemen,10599640.0,11101173.0
+2017,export,seed,Algeria,18329780.0,29147047.0
+2017,export,seed,Austria,1285337.0,5169930.0
+2017,export,seed,Azerbaijan,969640.0,1315615.0
+2017,export,seed,Bulgaria,1188778.0,2330156.0
+2017,export,seed,France,2713479.0,1905307.0
+2017,export,seed,Germany,5417860.0,12724920.0
+2017,export,seed,Hungary,1909021.0,6421279.0
+2017,export,seed,Iran,138472.0,203266.0
+2017,export,seed,Iraq,3656052.0,3045925.0
+2017,export,seed,Italy,16162012.0,13915800.0
+2017,export,seed,Kazakhstan,567090.0,2241689.0
+2017,export,seed,Lebanon,950.0,1744.0
+2017,export,seed,Libya,363310.0,391670.0
+2017,export,seed,Netherlands,65497346.0,31860299.0
+2017,export,seed,Other,1080963.0,2362222.0
+2017,export,seed,Poland,1146000.0,1950406.0
+2017,export,seed,Rep. of Moldova,158433.0,835265.0
+2017,export,seed,Romania,4522972.0,15495780.0
+2017,export,seed,Russian Federation,5433344.0,17308098.0
+2017,export,seed,Spain,218884.0,535274.0
+2017,export,seed,Sudan,425072.0,3606248.0
+2017,export,seed,Syria,10502075.0,8339564.0
+2017,export,seed,Tunisia,3717960.0,3554823.0
+2017,export,seed,USA,4782096.0,2179490.0
+2017,export,seed,Ukraine,6216735.0,23235235.0
+2017,export,seed,United Kingdom,6452.0,20518.0
+2017,export,seed,World,156410113.0,190097570.0
+2017,import,oil,Austria,355037.0,417344.0
+2017,import,oil,Belgium,39528.0,106586.0
+2017,import,oil,Bosnia Herzegovina,84796615.0,94994959.0
+2017,import,oil,Bulgaria,28657728.0,27087402.0
+2017,import,oil,China,61956.0,72098.0
+2017,import,oil,France,14750.0,43447.0
+2017,import,oil,Germany,15975.0,33547.0
+2017,import,oil,Iraq,75020.0,92831.0
+2017,import,oil,Italy,14190.0,52457.0
+2017,import,oil,Netherlands,35865.0,74217.0
+2017,import,oil,Other,730.0,1094.0
+2017,import,oil,Romania,5382440.0,5920866.0
+2017,import,oil,Russian Federation,,405481076.0
+2017,import,oil,Sweden,127835.0,311976.0
+2017,import,oil,Switzerland,150.0,1288.0
+2017,import,oil,Syria,90080.0,88625.0
+2017,import,oil,Ukraine,133759859.0,123427983.0
+2017,import,oil,United Kingdom,27914.0,75583.0
+2017,import,oil,World,,658283379.0
+2017,import,seed,Argentina,4983420.0,4640962.0
+2017,import,seed,Bosnia Herzegovina,3159120.0,1792656.0
+2017,import,seed,Bulgaria,94342305.0,49889285.0
+2017,import,seed,Chile,72603.0,1201102.0
+2017,import,seed,China,24502363.0,33462251.0
+2017,import,seed,France,299068.0,4792052.0
+2017,import,seed,Iran,76700.0,78107.0
+2017,import,seed,Italy,1267.0,17613.0
+2017,import,seed,Kazakhstan,330000.0,131710.0
+2017,import,seed,Kyrgyzstan,21000.0,17560.0
+2017,import,seed,Other,66000.0,72119.0
+2017,import,seed,Portugal,128795.0,1575946.0
+2017,import,seed,Rep. of Moldova,279629990.0,134012139.0
+2017,import,seed,Romania,29828400.0,13767512.0
+2017,import,seed,Russian Federation,211841652.0,103541096.0
+2017,import,seed,Serbia,204.0,6770.0
+2017,import,seed,South Africa,81.0,1419.0
+2017,import,seed,Spain,90084.0,1420553.0
+2017,import,seed,Sudan,31720.0,239300.0
+2017,import,seed,USA,2098164.0,5625742.0
+2017,import,seed,Ukraine,20328545.0,11355914.0
+2017,import,seed,Uzbekistan,40942.0,64457.0
+2017,import,seed,World,671872423.0,367706265.0
+2018,export,oil,Afghanistan,2567906.0,2534599.0
+2018,export,oil,Albania,27053.0,29287.0
+2018,export,oil,Azerbaijan,388466.0,433141.0
+2018,export,oil,Bulgaria,6810464.0,4742363.0
+2018,export,oil,China,2379356.0,2553916.0
+2018,export,oil,Cyprus,6077080.0,6049832.0
+2018,export,oil,Djibouti,34838003.0,34302061.0
+2018,export,oil,Georgia,129839.0,165168.0
+2018,export,oil,Germany,1160309.0,1285741.0
+2018,export,oil,Ghana,1524801.0,1570768.0
+2018,export,oil,India,722412.0,665966.0
+2018,export,oil,Iran,256349.0,266135.0
+2018,export,oil,Iraq,124091263.735,120366677.0
+2018,export,oil,Israel,13464181.0,13010931.0
+2018,export,oil,Jordan,540496.0,572110.0
+2018,export,oil,Lebanon,9867638.0,10090976.0
+2018,export,oil,Libya,19963969.0,21436003.0
+2018,export,oil,Myanmar,5402934.0,5698384.0
+2018,export,oil,Netherlands,1003361.0,972060.0
+2018,export,oil,Oman,6155571.0,5985419.0
+2018,export,oil,Other,31224223.0,31889042.0
+2018,export,oil,Qatar,7994494.0,9493032.0
+2018,export,oil,Rep. of Korea,1748651.0,2860325.0
+2018,export,oil,Russian Federation,4403669.0,3043646.0
+2018,export,oil,Saudi Arabia,3762921.0,3973560.0
+2018,export,oil,Senegal,11921831.0,11622631.0
+2018,export,oil,Somalia,7856418.0,7719982.0
+2018,export,oil,State of Palestine,2057359.0,2098003.0
+2018,export,oil,Sudan,256456.0,256200.0
+2018,export,oil,Syria,75408871.0,75072751.0
+2018,export,oil,Thailand,5082885.0,4698173.0
+2018,export,oil,Tunisia,505118.0,524209.0
+2018,export,oil,USA,4655888.0,5016903.0
+2018,export,oil,Ukraine,15192.0,18307.0
+2018,export,oil,United Arab Emirates,5391194.0,5507663.0
+2018,export,oil,United Rep. of Tanzania,2230514.0,2282602.0
+2018,export,oil,Venezuela,12410865.0,13817195.0
+2018,export,oil,World,450672885.735,447568897.0
+2018,export,oil,Yemen,36374885.0,34943136.0
+2018,export,seed,Algeria,5813920.0,8069857.0
+2018,export,seed,Austria,2906315.0,9943585.0
+2018,export,seed,Azerbaijan,1198422.0,1377176.0
+2018,export,seed,Bulgaria,2789618.0,5213088.0
+2018,export,seed,France,2252324.0,2313701.0
+2018,export,seed,Germany,5357872.0,11438465.0
+2018,export,seed,Hungary,1829955.0,6094815.0
+2018,export,seed,Iran,477045.0,658731.0
+2018,export,seed,Iraq,2515845.0,2304786.0
+2018,export,seed,Italy,1933565.0,4622335.0
+2018,export,seed,Kazakhstan,752034.0,3040084.0
+2018,export,seed,Lebanon,750.0,1350.0
+2018,export,seed,Libya,37200.0,47579.0
+2018,export,seed,Netherlands,54818369.0,26358459.0
+2018,export,seed,Other,1170809.0,2113657.0
+2018,export,seed,Poland,1664955.0,2515492.0
+2018,export,seed,Rep. of Moldova,504380.0,1218529.0
+2018,export,seed,Romania,11345630.0,14488025.0
+2018,export,seed,Russian Federation,6993412.0,23111851.0
+2018,export,seed,Spain,282430.0,588688.0
+2018,export,seed,Sudan,300000.0,1800000.0
+2018,export,seed,Syria,8065054.0,8854646.0
+2018,export,seed,Tunisia,2689000.0,1346488.0
+2018,export,seed,USA,421599.0,712355.0
+2018,export,seed,Ukraine,4549061.0,18199307.0
+2018,export,seed,United Kingdom,72066.0,279953.0
+2018,export,seed,World,120741630.0,156713002.0
+2018,import,oil,Austria,639135.0,710534.0
+2018,import,oil,Belgium,44160.0,115474.0
+2018,import,oil,Bosnia Herzegovina,64436286.0,60874140.0
+2018,import,oil,Bulgaria,22301203.0,17731893.0
+2018,import,oil,France,3220.0,9038.0
+2018,import,oil,Germany,,24230.0
+2018,import,oil,Hungary,1852.0,2052.0
+2018,import,oil,Iraq,273451.0,350569.0
+2018,import,oil,Italy,3040.0,9438.0
+2018,import,oil,Jordan,12286.0,14006.0
+2018,import,oil,Netherlands,,37576.0
+2018,import,oil,Other,27580.0,35215.0
+2018,import,oil,Rep. of Moldova,1499720.0,1342500.0
+2018,import,oil,Romania,12264760.0,9609900.0
+2018,import,oil,Russian Federation,348825060.0,268380246.0
+2018,import,oil,Sweden,94458.0,223782.0
+2018,import,oil,Switzerland,65520.0,81367.0
+2018,import,oil,Syria,329920.0,311034.0
+2018,import,oil,USA,90.0,100.0
+2018,import,oil,Ukraine,73841200.0,56682044.0
+2018,import,oil,United Kingdom,26063.0,75365.0
+2018,import,oil,World,524715996.0,416620503.0
+2018,import,seed,Argentina,526000.0,380268.0
+2018,import,seed,Bosnia Herzegovina,326710.0,189814.0
+2018,import,seed,Bulgaria,87155042.0,36613252.0
+2018,import,seed,Chile,15164.0,543261.0
+2018,import,seed,China,88662760.0,102081080.0
+2018,import,seed,Croatia,3899140.0,1649335.0
+2018,import,seed,Egypt,44000.0,66660.0
+2018,import,seed,France,207590.0,5086722.0
+2018,import,seed,Hungary,16410695.0,6943416.0
+2018,import,seed,Iran,1237340.0,532317.0
+2018,import,seed,Italy,15.0,318.0
+2018,import,seed,Kazakhstan,786947.0,330295.0
+2018,import,seed,Kyrgyzstan,156451.0,126513.0
+2018,import,seed,Other,261970.0,478220.0
+2018,import,seed,Portugal,109281.0,1143689.0
+2018,import,seed,Rep. of Moldova,318727195.0,128123029.0
+2018,import,seed,Romania,223598186.0,88404932.0
+2018,import,seed,Russian Federation,3328800.0,1487987.0
+2018,import,seed,Serbia,173700.0,81263.0
+2018,import,seed,South Africa,20.0,120.0
+2018,import,seed,Spain,131381.0,2048661.0
+2018,import,seed,USA,1296633.0,3119647.0
+2018,import,seed,Ukraine,30314140.0,16189133.0
+2018,import,seed,Uzbekistan,21000.0,9900.0
+2018,import,seed,World,777390160.0,395629832.0
+2019,export,oil,Afghanistan,4011914.0,3672178.0
+2019,export,oil,Albania,5203.0,5363.0
+2019,export,oil,Azerbaijan,891627.0,921032.0
+2019,export,oil,Bulgaria,734790.0,558790.0
+2019,export,oil,China,4543268.0,4480394.0
+2019,export,oil,Cyprus,6302984.0,5917573.0
+2019,export,oil,Djibouti,98051794.0,90376647.0
+2019,export,oil,Georgia,180317.0,211398.0
+2019,export,oil,Germany,951171.0,978217.0
+2019,export,oil,Ghana,2313222.0,2154579.0
+2019,export,oil,India,1859040.0,2111172.0
+2019,export,oil,Iran,5860802.0,6882957.0
+2019,export,oil,Iraq,122510434.0,94731960.0
+2019,export,oil,Israel,11506978.0,10553168.0
+2019,export,oil,Jordan,290928.0,265346.0
+2019,export,oil,Lebanon,8104445.0,7913852.0
+2019,export,oil,Libya,17305981.0,15952251.0
+2019,export,oil,Myanmar,8459546.0,8676775.0
+2019,export,oil,Netherlands,1291235.0,1387438.0
+2019,export,oil,Oman,8106101.0,7664008.0
+2019,export,oil,Other,34394028.0,34422076.0
+2019,export,oil,Qatar,6895702.0,7010362.0
+2019,export,oil,Rep. of Korea,1884912.0,2848830.0
+2019,export,oil,Russian Federation,27227.0,32495.0
+2019,export,oil,Saudi Arabia,4479095.0,4393524.0
+2019,export,oil,Senegal,5519023.0,5146299.0
+2019,export,oil,Somalia,25765884.0,23945210.0
+2019,export,oil,State of Palestine,8025243.0,7176702.0
+2019,export,oil,Sudan,1047133.0,965343.0
+2019,export,oil,Syria,65767936.0,59394440.0
+2019,export,oil,Thailand,7237896.0,6253199.0
+2019,export,oil,USA,7486578.0,7949184.0
+2019,export,oil,Ukraine,4364.0,5418.0
+2019,export,oil,United Arab Emirates,8778049.0,8417701.0
+2019,export,oil,United Rep. of Tanzania,4009172.0,3949388.0
+2019,export,oil,Venezuela,2220861.0,2100245.0
+2019,export,oil,World,544676591.0,492684030.0
+2019,export,oil,Yemen,57851708.0,53258516.0
+2019,export,seed,Algeria,7536300.0,9305059.0
+2019,export,seed,Austria,1804269.0,6465914.0
+2019,export,seed,Azerbaijan,1672841.0,2074174.0
+2019,export,seed,Bulgaria,4867722.0,9177833.0
+2019,export,seed,France,958932.0,3332521.0
+2019,export,seed,Germany,6144460.0,14711933.0
+2019,export,seed,Hungary,2555600.0,7741457.0
+2019,export,seed,Iran,1082613.0,1211670.0
+2019,export,seed,Iraq,5381068.0,5500202.0
+2019,export,seed,Italy,1349551.0,4053026.0
+2019,export,seed,Kazakhstan,455655.0,1584978.0
+2019,export,seed,Lebanon,348590.0,738533.0
+2019,export,seed,Libya,224166.0,310616.0
+2019,export,seed,Netherlands,46933013.0,27475796.0
+2019,export,seed,Other,1587017.0,2809509.0
+2019,export,seed,Poland,2301505.0,3079178.0
+2019,export,seed,Rep. of Moldova,719596.0,1089288.0
+2019,export,seed,Romania,3938061.0,9946993.0
+2019,export,seed,Russian Federation,8087844.0,26582574.0
+2019,export,seed,Spain,756794.0,2965473.0
+2019,export,seed,Sudan,2000.0,218400.0
+2019,export,seed,Syria,7245931.0,9011849.0
+2019,export,seed,Tunisia,2759840.0,1885180.0
+2019,export,seed,USA,2401910.0,2690880.0
+2019,export,seed,Ukraine,4253738.0,18161852.0
+2019,export,seed,United Kingdom,57532.0,242003.0
+2019,export,seed,World,115426548.0,172366891.0
+2019,import,oil,Austria,595074.0,678776.0
+2019,import,oil,Belgium,99360.0,253909.0
+2019,import,oil,Bosnia Herzegovina,74112550.0,65928843.0
+2019,import,oil,Bulgaria,23545438.0,17019864.0
+2019,import,oil,France,5484.0,16415.0
+2019,import,oil,Germany,7779.0,11142.0
+2019,import,oil,Iraq,10920.0,16066.0
+2019,import,oil,Italy,10230.0,35303.0
+2019,import,oil,Japan,111295.0,127091.0
+2019,import,oil,Netherlands,9524.0,25117.0
+2019,import,oil,Other,52334.0,59412.0
+2019,import,oil,Romania,1440.0,1730.0
+2019,import,oil,Russian Federation,474673513.0,328096825.0
+2019,import,oil,Serbia,15612380.0,13867641.0
+2019,import,oil,Spain,301682.0,313336.0
+2019,import,oil,Sweden,4289.0,4718.0
+2019,import,oil,Switzerland,159.0,175.0
+2019,import,oil,Syria,199440.0,181771.0
+2019,import,oil,USA,36107.0,39701.0
+2019,import,oil,Ukraine,16523839.0,11420686.0
+2019,import,oil,United Kingdom,6241.0,15339.0
+2019,import,oil,World,605919078.0,438113860.0
+2019,import,seed,Argentina,31742450.0,11963364.0
+2019,import,seed,Bulgaria,83938727.0,34333904.0
+2019,import,seed,Chile,75493.0,1529008.0
+2019,import,seed,China,92060738.0,106239933.0
+2019,import,seed,Croatia,7551140.0,2878595.0
+2019,import,seed,France,119549.0,4541629.0
+2019,import,seed,Hungary,19427110.0,7507407.0
+2019,import,seed,Iran,2426181.0,912430.0
+2019,import,seed,Italy,75.0,1788.0
+2019,import,seed,Kazakhstan,20000.0,22050.0
+2019,import,seed,Other,4845610.0,2033022.0
+2019,import,seed,Rep. of Moldova,394004223.0,158394407.0
+2019,import,seed,Romania,260937956.0,96640851.0
+2019,import,seed,Russian Federation,295191641.0,114977578.0
+2019,import,seed,Serbia,18280660.0,7094538.0
+2019,import,seed,Spain,42898.0,1235876.0
+2019,import,seed,USA,740569.0,2902247.0
+2019,import,seed,Ukraine,27894524.0,15072809.0
+2019,import,seed,Uzbekistan,192260.0,24994.0
+2019,import,seed,World,1239491804.0,568306430.0
+2020,export,oil,Afghanistan,3246787.0,3334224.0
+2020,export,oil,Albania,24952.0,29971.0
+2020,export,oil,Algeria,1878.0,2224.0
+2020,export,oil,Azerbaijan,1067502.0,1170398.0
+2020,export,oil,Bulgaria,159272.0,189796.0
+2020,export,oil,China,8836952.0,9111851.0
+2020,export,oil,Cyprus,5810631.0,6046279.0
+2020,export,oil,Djibouti,190000580.0,183068280.0
+2020,export,oil,Georgia,193699.0,235655.0
+2020,export,oil,Germany,1396463.0,1617837.0
+2020,export,oil,Ghana,8361828.0,8244426.0
+2020,export,oil,India,305.0,314.0
+2020,export,oil,Iran,30836749.0,37706164.0
+2020,export,oil,Iraq,113224539.0,97426891.0
+2020,export,oil,Israel,16399105.0,16236586.0
+2020,export,oil,Jordan,1671515.0,1718732.0
+2020,export,oil,Lebanon,12428486.0,12664338.0
+2020,export,oil,Libya,48890280.0,49233690.0
+2020,export,oil,Myanmar,12978038.0,13857520.0
+2020,export,oil,Netherlands,2292973.0,2622759.0
+2020,export,oil,Oman,10746398.0,10164149.0
+2020,export,oil,Other,61820550.0,64479682.0
+2020,export,oil,Qatar,5962250.0,6435304.0
+2020,export,oil,Rep. of Korea,2395158.0,3497662.0
+2020,export,oil,Russian Federation,7139.0,8013.0
+2020,export,oil,Saudi Arabia,4106549.0,4142392.0
+2020,export,oil,Senegal,13876307.0,13654557.0
+2020,export,oil,Somalia,24647162.0,23544090.0
+2020,export,oil,State of Palestine,7511500.0,7158479.0
+2020,export,oil,Sudan,5407581.0,5097578.0
+2020,export,oil,Syria,57438120.0,55494272.0
+2020,export,oil,Thailand,8441707.0,7772561.0
+2020,export,oil,Tunisia,517228.0,513758.0
+2020,export,oil,USA,11877477.0,14349416.0
+2020,export,oil,Ukraine,1345.0,1913.0
+2020,export,oil,United Arab Emirates,12376672.0,12585367.0
+2020,export,oil,United Rep. of Tanzania,2376288.0,2449130.0
+2020,export,oil,Venezuela,3590492.0,4028140.0
+2020,export,oil,World,740620325.0,728297672.0
+2020,export,oil,Yemen,49697868.0,48403274.0
+2020,export,seed,Algeria,6439670.0,11257561.0
+2020,export,seed,Austria,2094124.0,6577090.0
+2020,export,seed,Azerbaijan,2423571.0,3967848.0
+2020,export,seed,Bulgaria,2764548.0,5989439.0
+2020,export,seed,France,830881.0,2879430.0
+2020,export,seed,Germany,7000968.0,17682917.0
+2020,export,seed,Hungary,3265207.0,9958891.0
+2020,export,seed,Iran,22000.0,11000.0
+2020,export,seed,Iraq,6581560.0,5977361.0
+2020,export,seed,Italy,1405078.0,4105416.0
+2020,export,seed,Kazakhstan,434763.0,1944646.0
+2020,export,seed,Lebanon,2281999.0,3184897.0
+2020,export,seed,Libya,754570.0,839812.0
+2020,export,seed,Netherlands,838839.0,2824441.0
+2020,export,seed,Other,3211250.0,5967871.0
+2020,export,seed,Poland,2328995.0,4720447.0
+2020,export,seed,Rep. of Moldova,1025040.0,2362101.0
+2020,export,seed,Romania,24871658.0,22540403.0
+2020,export,seed,Russian Federation,10113682.0,35171860.0
+2020,export,seed,Spain,147388.0,428587.0
+2020,export,seed,Sudan,6000.0,46800.0
+2020,export,seed,Syria,4821320.0,5943903.0
+2020,export,seed,Tunisia,2756100.0,1831766.0
+2020,export,seed,USA,4555133.0,5160954.0
+2020,export,seed,Ukraine,4313934.0,18001747.0
+2020,export,seed,United Kingdom,20072973.0,14217428.0
+2020,export,seed,World,115361251.0,193594616.0
+2020,import,oil,Austria,64978.0,73129.0
+2020,import,oil,Belgium,83712.0,217905.0
+2020,import,oil,Bosnia Herzegovina,52692313.0,51142737.0
+2020,import,oil,Bulgaria,26708544.0,21381876.0
+2020,import,oil,China,,299.0
+2020,import,oil,Egypt,15.0,18.0
+2020,import,oil,France,1514.0,5647.0
+2020,import,oil,Germany,8340.0,24394.0
+2020,import,oil,Hungary,47840.0,75586.0
+2020,import,oil,Iraq,59078.0,68426.0
+2020,import,oil,Italy,48.0,153.0
+2020,import,oil,Netherlands,39611.0,78029.0
+2020,import,oil,Other,24912.0,26374.0
+2020,import,oil,Rep. of Moldova,18875040.0,14608305.0
+2020,import,oil,Romania,6009860.0,4490857.0
+2020,import,oil,Russian Federation,685493020.0,537234462.0
+2020,import,oil,Serbia,6756988.0,6615952.0
+2020,import,oil,Spain,2474.0,11852.0
+2020,import,oil,Sweden,12419.0,13630.0
+2020,import,oil,Switzerland,4619570.0,3083565.0
+2020,import,oil,USA,169.0,183.0
+2020,import,oil,Ukraine,90518667.0,68141809.0
+2020,import,oil,United Kingdom,7935.0,22291.0
+2020,import,oil,World,892027047.0,707317479.0
+2020,import,seed,Argentina,56687510.0,24767650.0
+2020,import,seed,Bosnia Herzegovina,3519600.0,1706316.0
+2020,import,seed,Bulgaria,93079470.0,41254805.0
+2020,import,seed,Chile,234932.0,3146059.0
+2020,import,seed,China,106314824.0,120380675.0
+2020,import,seed,Egypt,93370.0,82860.0
+2020,import,seed,France,25344110.0,16400504.0
+2020,import,seed,Hungary,33.0,138.0
+2020,import,seed,Iran,687919.0,332144.0
+2020,import,seed,Italy,5.0,54.0
+2020,import,seed,Kazakhstan,5473740.0,2349617.0
+2020,import,seed,Kyrgyzstan,31894.0,31894.0
+2020,import,seed,Other,189155.0,412253.0
+2020,import,seed,Rep. of Moldova,115773980.0,57842791.0
+2020,import,seed,Romania,47304472.0,22534288.0
+2020,import,seed,Russian Federation,694835234.0,303932452.0
+2020,import,seed,Serbia,12787830.0,5868557.0
+2020,import,seed,South Africa,5.0,11.0
+2020,import,seed,Spain,119948.0,1552262.0
+2020,import,seed,USA,212083.0,2476498.0
+2020,import,seed,Ukraine,43796837.0,23201510.0
+2020,import,seed,Uzbekistan,103162.0,99530.0
+2020,import,seed,World,1206590113.0,628372868.0
+2021,export,oil,Afghanistan,11288115.0,17400781.0
+2021,export,oil,Albania,24985.0,40224.0
+2021,export,oil,Algeria,3421.0,4739.0
+2021,export,oil,Azerbaijan,643002.0,1141301.0
+2021,export,oil,Bulgaria,132496.0,244024.0
+2021,export,oil,China,8074512.0,10146786.0
+2021,export,oil,Cyprus,5621148.0,9413871.0
+2021,export,oil,Djibouti,96719927.0,147434762.0
+2021,export,oil,Georgia,225826.0,382321.0
+2021,export,oil,Germany,1041051.0,1608268.0
+2021,export,oil,Ghana,4100044.0,6387202.0
+2021,export,oil,India,80.0,106.0
+2021,export,oil,Iran,64927171.0,86735627.0
+2021,export,oil,Iraq,101534326.0,137438904.0
+2021,export,oil,Israel,22313799.0,33714014.0
+2021,export,oil,Jordan,1200290.0,1922238.0
+2021,export,oil,Lebanon,24261673.0,36009703.0
+2021,export,oil,Libya,24611675.0,38942203.0
+2021,export,oil,Myanmar,5622180.0,8654106.0
+2021,export,oil,Netherlands,1752098.0,2187937.0
+2021,export,oil,Oman,6875829.0,10744413.0
+2021,export,oil,Other,43331445.0,67614561.0
+2021,export,oil,Qatar,5018396.0,8032933.0
+2021,export,oil,Rep. of Korea,1258492.0,2657403.0
+2021,export,oil,Russian Federation,280497.0,361896.0
+2021,export,oil,Saudi Arabia,73705.0,113937.0
+2021,export,oil,Senegal,8535426.0,12837148.0
+2021,export,oil,Somalia,7860359.0,12182741.0
+2021,export,oil,State of Palestine,5226149.0,7776037.0
+2021,export,oil,Sudan,1000935.0,1464838.0
+2021,export,oil,Syria,56872008.0,84692017.0
+2021,export,oil,Thailand,5243410.0,7647232.0
+2021,export,oil,Tunisia,196.0,296.0
+2021,export,oil,USA,13454371.0,21217113.0
+2021,export,oil,United Arab Emirates,9449885.0,14160707.0
+2021,export,oil,United Rep. of Tanzania,5409299.0,8787375.0
+2021,export,oil,Venezuela,3636061.0,6007258.0
+2021,export,oil,World,623106295.0,920281739.0
+2021,export,oil,Yemen,75482013.0,114174717.0
+2021,export,seed,Algeria,7690437.0,10294660.0
+2021,export,seed,Austria,3372032.0,12376551.0
+2021,export,seed,Azerbaijan,2415807.0,3856131.0
+2021,export,seed,Bulgaria,4052106.0,5757940.0
+2021,export,seed,France,2373849.0,8209583.0
+2021,export,seed,Germany,6773282.0,16030655.0
+2021,export,seed,Hungary,2942595.0,9545299.0
+2021,export,seed,Iran,524631.0,514892.0
+2021,export,seed,Iraq,5419138.0,5455443.0
+2021,export,seed,Italy,2163398.0,7110073.0
+2021,export,seed,Kazakhstan,502384.0,1807762.0
+2021,export,seed,Lebanon,1616467.0,2080898.0
+2021,export,seed,Libya,1462333.0,2039172.0
+2021,export,seed,Netherlands,340911.0,1164548.0
+2021,export,seed,Other,5404814.0,8063002.0
+2021,export,seed,Poland,2446684.0,3855824.0
+2021,export,seed,Rep. of Moldova,1037696.0,1857409.0
+2021,export,seed,Romania,21122721.0,40694811.0
+2021,export,seed,Russian Federation,11287483.0,34397144.0
+2021,export,seed,Spain,892556.0,1722441.0
+2021,export,seed,Sudan,132502.0,676892.0
+2021,export,seed,Syria,9826934.0,10625966.0
+2021,export,seed,Tunisia,4293714.0,2910157.0
+2021,export,seed,USA,2497514.0,8586370.0
+2021,export,seed,Ukraine,5063789.0,21542881.0
+2021,export,seed,United Kingdom,7775335.0,5409973.0
+2021,export,seed,World,113431112.0,226586477.0
+2021,import,oil,Austria,254411.0,445435.0
+2021,import,oil,Belgium,119602.0,349551.0
+2021,import,oil,Bosnia Herzegovina,11346185.0,15780684.0
+2021,import,oil,Bulgaria,42360507.0,59284218.0
+2021,import,oil,France,9751.0,23322.0
+2021,import,oil,Germany,8969.0,28975.0
+2021,import,oil,Hungary,126960.0,221218.0
+2021,import,oil,Italy,7.0,21.0
+2021,import,oil,Japan,43680.0,59616.0
+2021,import,oil,Netherlands,123646.0,404472.0
+2021,import,oil,Other,78436.0,98913.0
+2021,import,oil,Rep. of Korea,5.0,10.0
+2021,import,oil,Romania,417215.0,656759.0
+2021,import,oil,Russian Federation,803981836.0,1060279857.0
+2021,import,oil,Serbia,5807930.0,7183584.0
+2021,import,oil,Spain,82590.0,168819.0
+2021,import,oil,Sweden,2607.0,7394.0
+2021,import,oil,USA,672.0,737.0
+2021,import,oil,Ukraine,45183912.0,58647023.0
+2021,import,oil,United Kingdom,24943.0,77753.0
+2021,import,oil,World,909973864.0,1203718361.0
+2021,import,seed,Argentina,39403943.0,29230233.0
+2021,import,seed,Bulgaria,176025216.0,131048281.0
+2021,import,seed,Chile,25006.0,975101.0
+2021,import,seed,China,82972759.0,72614750.0
+2021,import,seed,Egypt,108300.0,80456.0
+2021,import,seed,France,14689432.0,16655087.0
+2021,import,seed,Hungary,19248.0,43125.0
+2021,import,seed,Iran,1170995.0,491042.0
+2021,import,seed,Italy,22.0,216.0
+2021,import,seed,Kazakhstan,16245080.0,11136675.0
+2021,import,seed,Kyrgyzstan,20769.0,20769.0
+2021,import,seed,Other,120273.0,267342.0
+2021,import,seed,Rep. of Moldova,171556720.0,118082347.0
+2021,import,seed,Romania,156460565.0,106100407.0
+2021,import,seed,Russian Federation,9771533.0,5247383.0
+2021,import,seed,Serbia,6796440.0,4757957.0
+2021,import,seed,South Africa,20.0,22.0
+2021,import,seed,Spain,72634.0,1600599.0
+2021,import,seed,USA,165510.0,2393132.0
+2021,import,seed,Ukraine,58514416.0,41320781.0
+2021,import,seed,Uzbekistan,40540.0,23913.0
+2021,import,seed,World,734179421.0,542089618.0
+2022,export,oil,Afghanistan,24291975.0,44808981.0
+2022,export,oil,Albania,84575.0,193154.0
+2022,export,oil,Algeria,2000000.0,2660000.0
+2022,export,oil,Azerbaijan,4409388.0,8000480.0
+2022,export,oil,Bulgaria,256212.0,417851.0
+2022,export,oil,China,1185557.0,2027746.0
+2022,export,oil,Cyprus,6819081.0,13051135.0
+2022,export,oil,Djibouti,149766028.0,267593670.0
+2022,export,oil,Georgia,335638.0,654781.0
+2022,export,oil,Germany,2454577.0,5311887.0
+2022,export,oil,Ghana,9426397.0,18044593.0
+2022,export,oil,India,123158400.0,210208572.0
+2022,export,oil,Iran,11427125.0,16759480.0
+2022,export,oil,Iraq,302845194.0,490403233.0
+2022,export,oil,Israel,22953557.0,40706559.0
+2022,export,oil,Jordan,6183691.0,10617843.0
+2022,export,oil,Lebanon,50290121.0,91131516.0
+2022,export,oil,Libya,63393770.0,121033331.0
+2022,export,oil,Myanmar,2890469.0,5806419.0
+2022,export,oil,Netherlands,4417018.0,7940278.0
+2022,export,oil,Oman,5336244.0,9163237.0
+2022,export,oil,Other,58786461.0,114092203.0
+2022,export,oil,Qatar,10855515.0,20979934.0
+2022,export,oil,Rep. of Korea,3497762.0,7940618.0
+2022,export,oil,Russian Federation,1211.0,2596.0
+2022,export,oil,Saudi Arabia,24573511.0,41964264.0
+2022,export,oil,Senegal,10708151.0,18741861.0
+2022,export,oil,Somalia,7812321.0,14144054.0
+2022,export,oil,State of Palestine,15755605.0,29078928.0
+2022,export,oil,Sudan,424506.0,726433.0
+2022,export,oil,Syria,62143244.0,104620797.0
+2022,export,oil,Thailand,5464256.0,10290274.0
+2022,export,oil,Tunisia,1080000.0,1227470.0
+2022,export,oil,USA,25244178.0,48232423.0
+2022,export,oil,Ukraine,1714740.0,4213469.0
+2022,export,oil,United Arab Emirates,24916739.0,44649784.0
+2022,export,oil,United Rep. of Tanzania,4789836.0,8343193.0
+2022,export,oil,Venezuela,2613186.0,4976511.0
+2022,export,oil,World,1079381820.0,1888409747.0
+2022,export,oil,Yemen,25075581.0,47650189.0
+2022,export,seed,Algeria,9462051.0,11291573.0
+2022,export,seed,Austria,3322779.0,12677286.0
+2022,export,seed,Azerbaijan,2546542.0,3775651.0
+2022,export,seed,Bulgaria,3581174.0,6843749.0
+2022,export,seed,France,1475363.0,5302816.0
+2022,export,seed,Germany,5680226.0,11851580.0
+2022,export,seed,Hungary,1234026.0,5709907.0
+2022,export,seed,Iran,2022780.0,1693313.0
+2022,export,seed,Iraq,11132619.0,13320264.0
+2022,export,seed,Italy,,11874554.0
+2022,export,seed,Kazakhstan,1711612.0,6930138.0
+2022,export,seed,Lebanon,2126130.0,3209491.0
+2022,export,seed,Libya,2028649.0,3238513.0
+2022,export,seed,Netherlands,19198.0,52658.0
+2022,export,seed,Other,8127067.0,10829715.0
+2022,export,seed,Poland,4169543.0,5509873.0
+2022,export,seed,Rep. of Moldova,1345315.0,1448349.0
+2022,export,seed,Romania,5559386.0,18713690.0
+2022,export,seed,Russian Federation,18326386.0,49615183.0
+2022,export,seed,Spain,192431.0,864308.0
+2022,export,seed,Syria,13807338.0,13562270.0
+2022,export,seed,Tunisia,4491796.0,3453152.0
+2022,export,seed,USA,3848363.0,6795894.0
+2022,export,seed,Ukraine,4742438.0,19024849.0
+2022,export,seed,United Kingdom,235871.0,459632.0
+2022,export,seed,World,114359234.0,228048408.0
+2022,import,oil,Austria,97150.0,181290.0
+2022,import,oil,Belgium,73604.0,257780.0
+2022,import,oil,Bosnia Herzegovina,5094325.0,7688613.0
+2022,import,oil,Bulgaria,17641030.0,25719567.0
+2022,import,oil,China,77787.0,100843.0
+2022,import,oil,Egypt,3.0,7.0
+2022,import,oil,France,2898.0,9341.0
+2022,import,oil,Germany,20787.0,76832.0
+2022,import,oil,Hungary,6.0,9.0
+2022,import,oil,Italy,15.0,83.0
+2022,import,oil,Kazakhstan,1658270.0,2718574.0
+2022,import,oil,Lebanon,6.0,14.0
+2022,import,oil,Malaysia,10.0,8.0
+2022,import,oil,Netherlands,227167.0,1014823.0
+2022,import,oil,Other,173.0,445.0
+2022,import,oil,Rep. of Moldova,3883310.0,5300714.0
+2022,import,oil,Romania,1.0,5.0
+2022,import,oil,Russian Federation,764329892.0,1187824164.0
+2022,import,oil,Serbia,1865380.0,2650917.0
+2022,import,oil,Spain,3440.0,14222.0
+2022,import,oil,Sweden,4560.0,14901.0
+2022,import,oil,Switzerland,6370.0,11735.0
+2022,import,oil,Syria,24588.0,48054.0
+2022,import,oil,USA,891.0,1325.0
+2022,import,oil,Ukraine,657764947.0,970453707.0
+2022,import,oil,United Arab Emirates,1.0,2.0
+2022,import,oil,United Kingdom,13286.0,58404.0
+2022,import,oil,World,1452789897.0,2204146379.0
+2022,import,seed,Argentina,2906733.0,3178403.0
+2022,import,seed,Bosnia Herzegovina,84940.0,69241.0
+2022,import,seed,Bulgaria,29317756.0,24039164.0
+2022,import,seed,Chile,56231.0,1357070.0
+2022,import,seed,China,17959601.0,29937270.0
+2022,import,seed,Egypt,244032.0,326781.0
+2022,import,seed,France,128867.0,5450166.0
+2022,import,seed,Hungary,56626.0,249817.0
+2022,import,seed,Iran,63000.0,80500.0
+2022,import,seed,Italy,52772.0,359137.0
+2022,import,seed,Kazakhstan,6465803.0,5488322.0
+2022,import,seed,Other,57616.0,128255.0
+2022,import,seed,Portugal,39467.0,244923.0
+2022,import,seed,Rep. of Moldova,115471456.0,88317977.0
+2022,import,seed,Romania,96315576.0,68704182.0
+2022,import,seed,Russian Federation,54707.0,97399.0
+2022,import,seed,Serbia,1895.0,53191.0
+2022,import,seed,Spain,85930.0,1761990.0
+2022,import,seed,USA,106330.0,1640751.0
+2022,import,seed,Ukraine,556956494.0,416146149.0
+2022,import,seed,Uzbekistan,10000.0,58590.0
+2022,import,seed,World,826435832.0,647689278.0
+2023,export,oil,Afghanistan,13778765.0,19928964.0
+2023,export,oil,Albania,1133.0,1906.0
+2023,export,oil,Algeria,706917.0,767004.0
+2023,export,oil,Azerbaijan,619198.0,879734.0
+2023,export,oil,Bulgaria,69342.0,100298.0
+2023,export,oil,China,1580623.0,2176881.0
+2023,export,oil,Cyprus,5984453.0,8089990.0
+2023,export,oil,Djibouti,186437409.0,244626028.0
+2023,export,oil,Georgia,91787.0,135922.0
+2023,export,oil,Germany,703316.0,1016502.0
+2023,export,oil,Ghana,7141769.0,9672572.0
+2023,export,oil,India,153183072.0,144685794.0
+2023,export,oil,Iran,1043812.0,1274415.0
+2023,export,oil,Iraq,196144791.0,223708107.0
+2023,export,oil,Israel,33985770.0,44634547.0
+2023,export,oil,Jordan,5598183.0,6131188.0
+2023,export,oil,Lebanon,57950265.0,73627096.0
+2023,export,oil,Libya,49164251.0,68233635.0
+2023,export,oil,Myanmar,2972383.0,3980685.0
+2023,export,oil,Netherlands,1010149.0,1546794.0
+2023,export,oil,Oman,3814001.0,5071738.0
+2023,export,oil,Other,73458657.0,100409964.0
+2023,export,oil,Qatar,12000862.0,16379358.0
+2023,export,oil,Rep. of Korea,4243845.0,6535255.0
+2023,export,oil,Russian Federation,232370.0,480316.0
+2023,export,oil,Saudi Arabia,33643287.0,41604111.0
+2023,export,oil,Senegal,15519008.0,22079615.0
+2023,export,oil,Somalia,4803283.0,6282467.0
+2023,export,oil,State of Palestine,14271129.0,19246703.0
+2023,export,oil,Sudan,24245012.0,29788939.0
+2023,export,oil,Syria,60613193.0,79878965.0
+2023,export,oil,Thailand,9211194.0,11151455.0
+2023,export,oil,Tunisia,218400.0,269710.0
+2023,export,oil,USA,26673980.0,43595720.0
+2023,export,oil,Ukraine,482795.0,924736.0
+2023,export,oil,United Arab Emirates,28124097.0,37545017.0
+2023,export,oil,United Rep. of Tanzania,12564927.0,16579773.0
+2023,export,oil,Venezuela,6231247.0,6837158.0
+2023,export,oil,World,1090125985.0,1355087939.0
+2023,export,oil,Yemen,41607310.0,55208877.0
+2023,export,seed,Algeria,1933219.0,3349359.0
+2023,export,seed,Austria,3749825.0,17260697.0
+2023,export,seed,Azerbaijan,2087767.0,3615896.0
+2023,export,seed,Bulgaria,3005376.0,7622931.0
+2023,export,seed,France,1929175.0,9611955.0
+2023,export,seed,Germany,4179735.0,12666108.0
+2023,export,seed,Hungary,1368686.0,8111031.0
+2023,export,seed,Iran,2377565.0,2849366.0
+2023,export,seed,Iraq,12245368.0,18234420.0
+2023,export,seed,Italy,1464272.0,5783765.0
+2023,export,seed,Kazakhstan,1446265.0,7315911.0
+2023,export,seed,Lebanon,1091570.0,1751370.0
+2023,export,seed,Libya,1447713.0,2936096.0
+2023,export,seed,Netherlands,180144.0,326935.0
+2023,export,seed,Other,6670461.0,12998585.0
+2023,export,seed,Poland,2483414.0,5619374.0
+2023,export,seed,Rep. of Moldova,805655.0,1767520.0
+2023,export,seed,Romania,6379324.0,26193828.0
+2023,export,seed,Russian Federation,15240269.0,77370281.0
+2023,export,seed,Spain,816324.0,3401053.0
+2023,export,seed,Sudan,1800.0,900.0
+2023,export,seed,Syria,11261198.0,15081460.0
+2023,export,seed,Tunisia,4487869.0,4175268.0
+2023,export,seed,USA,2486727.0,3216136.0
+2023,export,seed,Ukraine,3935620.0,24694440.0
+2023,export,seed,United Kingdom,152882.0,253005.0
+2023,export,seed,World,93228223.0,276207690.0
+2023,import,oil,Austria,505180.0,752106.0
+2023,import,oil,Belgium,90164.0,297289.0
+2023,import,oil,Bosnia Herzegovina,3597598.0,3860983.0
+2023,import,oil,Bulgaria,15276732.0,16034458.0
+2023,import,oil,Canada,20.0,901.0
+2023,import,oil,China,1.0,2.0
+2023,import,oil,Egypt,2.0,2.0
+2023,import,oil,France,1762.0,6634.0
+2023,import,oil,Georgia,390110.0,333926.0
+2023,import,oil,Germany,12799.0,39026.0
+2023,import,oil,Hungary,3.0,9.0
+2023,import,oil,Italy,10730.0,37680.0
+2023,import,oil,Lebanon,196586.0,398470.0
+2023,import,oil,Malaysia,2.0,2.0
+2023,import,oil,Netherlands,126405.0,590030.0
+2023,import,oil,Other,1787.0,2839.0
+2023,import,oil,Qatar,1.0,3.0
+2023,import,oil,Rep. of Korea,1.0,4.0
+2023,import,oil,Romania,434386.0,469137.0
+2023,import,oil,Russian Federation,477616670.0,491597486.0
+2023,import,oil,Serbia,15619340.0,14932481.0
+2023,import,oil,Spain,758.0,2614.0
+2023,import,oil,Sweden,760.0,2164.0
+2023,import,oil,Ukraine,1134547840.0,1156722596.0
+2023,import,oil,United Kingdom,15641.0,44241.0
+2023,import,oil,World,1648445278.0,1686125083.0
+2023,import,seed,Argentina,3804781.0,4331824.0
+2023,import,seed,Bosnia Herzegovina,500000.0,261688.0
+2023,import,seed,Bulgaria,73752536.0,42077252.0
+2023,import,seed,Chile,70026.0,3257800.0
+2023,import,seed,China,30199966.0,57923809.0
+2023,import,seed,Egypt,5331265.0,6133275.0
+2023,import,seed,France,168041.0,10472997.0
+2023,import,seed,Hungary,1.0,12.0
+2023,import,seed,Iran,277970.0,67814.0
+2023,import,seed,Italy,1018.0,5518.0
+2023,import,seed,Kazakhstan,1318891.0,1372339.0
+2023,import,seed,Kyrgyzstan,153008.0,232372.0
+2023,import,seed,Other,160921.0,399596.0
+2023,import,seed,Portugal,52316.0,757775.0
+2023,import,seed,Rep. of Moldova,32344079.0,17097196.0
+2023,import,seed,Romania,206398298.0,115568448.0
+2023,import,seed,Russian Federation,21049785.0,10105186.0
+2023,import,seed,Serbia,716230.0,428078.0
+2023,import,seed,South Africa,1.0,11.0
+2023,import,seed,Spain,104819.0,3413924.0
+2023,import,seed,USA,199282.0,2720633.0
+2023,import,seed,Ukraine,368472742.0,202917941.0
+2023,import,seed,Uzbekistan,872160.0,991642.0
+2023,import,seed,World,745948136.0,480537130.0
+2024,export,oil,Afghanistan,5531878.0,6860041.0
+2024,export,oil,Albania,1474.0,1844.0
+2024,export,oil,Algeria,1649357.0,2002501.0
+2024,export,oil,Azerbaijan,1191654.0,1715836.0
+2024,export,oil,Bulgaria,143328.0,183999.0
+2024,export,oil,China,1171614.0,1438323.0
+2024,export,oil,Cyprus,6900637.0,8868965.0
+2024,export,oil,Djibouti,180692177.0,225175577.0
+2024,export,oil,Georgia,48520.0,65066.0
+2024,export,oil,Germany,641912.0,903799.0
+2024,export,oil,Ghana,9498093.0,11941519.0
+2024,export,oil,India,12682500.0,10615023.0
+2024,export,oil,Iran,131520351.0,133186582.0
+2024,export,oil,Iraq,213400064.0,228182745.0
+2024,export,oil,Israel,10784064.0,12191957.0
+2024,export,oil,Jordan,7841425.0,9585765.0
+2024,export,oil,Lebanon,25317835.0,32216708.0
+2024,export,oil,Libya,54571978.0,68513049.0
+2024,export,oil,Myanmar,2029677.0,2577523.0
+2024,export,oil,Netherlands,2996030.0,3761235.0
+2024,export,oil,Oman,3771753.0,4651622.0
+2024,export,oil,Other,83641909.0,105064585.0
+2024,export,oil,Qatar,5937629.0,7280137.0
+2024,export,oil,Rep. of Korea,4544796.0,6240804.0
+2024,export,oil,Russian Federation,468.0,628.0
+2024,export,oil,Saudi Arabia,33865367.0,42148867.0
+2024,export,oil,Senegal,20545132.0,25459204.0
+2024,export,oil,Somalia,6031666.0,7736610.0
+2024,export,oil,State of Palestine,20534436.0,25551788.0
+2024,export,oil,Sudan,36629928.0,46119633.0
+2024,export,oil,Syria,86508002.0,111471613.0
+2024,export,oil,Thailand,5475698.0,6204416.0
+2024,export,oil,Tunisia,4067900.0,3751719.0
+2024,export,oil,USA,29013828.0,38907084.0
+2024,export,oil,Ukraine,5026670.0,4782733.0
+2024,export,oil,United Arab Emirates,20617168.0,25677891.0
+2024,export,oil,United Rep. of Tanzania,6512558.0,8617401.0
+2024,export,oil,Venezuela,4450812.0,5435523.0
+2024,export,oil,World,1079118160.0,1275142028.0
+2024,export,oil,Yemen,33327872.0,40051713.0
+2024,export,seed,Algeria,12259634.0,18754820.0
+2024,export,seed,Austria,2183754.0,11641376.0
+2024,export,seed,Azerbaijan,2950063.0,4867706.0
+2024,export,seed,Bulgaria,9906978.0,20272053.0
+2024,export,seed,France,2639467.0,15577534.0
+2024,export,seed,Germany,4297260.0,10130413.0
+2024,export,seed,Hungary,676897.0,4941806.0
+2024,export,seed,Iran,4197075.0,3429863.0
+2024,export,seed,Iraq,21846958.0,28582141.0
+2024,export,seed,Italy,1166793.0,4610301.0
+2024,export,seed,Kazakhstan,2603001.0,13076126.0
+2024,export,seed,Lebanon,1742774.0,2279847.0
+2024,export,seed,Libya,1487488.0,2447047.0
+2024,export,seed,Netherlands,69140.0,157431.0
+2024,export,seed,Other,14977476.0,23416999.0
+2024,export,seed,Poland,5275035.0,7922937.0
+2024,export,seed,Rep. of Moldova,1416997.0,3539165.0
+2024,export,seed,Romania,9351099.0,50133066.0
+2024,export,seed,Russian Federation,9884067.0,37450965.0
+2024,export,seed,Spain,1343336.0,5070734.0
+2024,export,seed,Syria,18465804.0,19737546.0
+2024,export,seed,Tunisia,4977860.0,4633505.0
+2024,export,seed,USA,2708714.0,4019689.0
+2024,export,seed,Ukraine,7850522.0,48111918.0
+2024,export,seed,United Kingdom,460978.0,849726.0
+2024,export,seed,World,144739170.0,345654714.0
+2024,import,oil,Austria,97150.0,129465.0
+2024,import,oil,Belgium,8290.0,22517.0
+2024,import,oil,Bosnia Herzegovina,21332706.0,24255303.0
+2024,import,oil,Bulgaria,15858207.0,15791481.0
+2024,import,oil,Canada,700.0,24044.0
+2024,import,oil,China,3.0,19.0
+2024,import,oil,Egypt,2.0,2.0
+2024,import,oil,France,1377.0,6247.0
+2024,import,oil,Germany,20068.0,52245.0
+2024,import,oil,Hungary,3603.0,10794.0
+2024,import,oil,Italy,1491.0,2694.0
+2024,import,oil,Lebanon,3.0,6.0
+2024,import,oil,Netherlands,169400.0,756630.0
+2024,import,oil,Other,60327.0,83487.0
+2024,import,oil,Rep. of Korea,75480.0,141469.0
+2024,import,oil,Romania,10016900.0,9468460.0
+2024,import,oil,Russian Federation,796895703.0,757773892.0
+2024,import,oil,Serbia,35713800.0,38317262.0
+2024,import,oil,Spain,1499.0,4038.0
+2024,import,oil,Sweden,3142.0,8179.0
+2024,import,oil,USA,,230.0
+2024,import,oil,Ukraine,525859414.0,484362575.0
+2024,import,oil,United Kingdom,11044.0,24217.0
+2024,import,oil,World,1406130309.0,1331235256.0
+2024,import,seed,Argentina,2500432.0,3606896.0
+2024,import,seed,Azerbaijan,756920.0,431391.0
+2024,import,seed,Bosnia Herzegovina,924700.0,541736.0
+2024,import,seed,Bulgaria,12766816.0,7865781.0
+2024,import,seed,Chile,23796.0,1215818.0
+2024,import,seed,China,33098490.0,57435353.0
+2024,import,seed,Croatia,6.0,54.0
+2024,import,seed,Egypt,476745.0,544776.0
+2024,import,seed,France,12132647.0,10885562.0
+2024,import,seed,Hungary,94037.0,744271.0
+2024,import,seed,Iran,237193.0,189176.0
+2024,import,seed,Italy,60056.0,184710.0
+2024,import,seed,Kazakhstan,194000.0,184488.0
+2024,import,seed,Kyrgyzstan,112000.0,74866.0
+2024,import,seed,Other,173366.0,842267.0
+2024,import,seed,Portugal,14279.0,246442.0
+2024,import,seed,Rep. of Moldova,114812691.0,59668743.0
+2024,import,seed,Romania,45675066.0,23582692.0
+2024,import,seed,Russian Federation,9310511.0,8853662.0
+2024,import,seed,Serbia,8545833.0,4686711.0
+2024,import,seed,Spain,55344.0,1646796.0
+2024,import,seed,USA,81539.0,1647464.0
+2024,import,seed,Ukraine,45195644.0,22148821.0
+2024,import,seed,Uzbekistan,474730.0,763070.0
+2024,import,seed,World,287716841.0,207991546.0
+2025,export,oil,Afghanistan,3084764.0,4741957.0
+2025,export,oil,Albania,19000.0,30596.0
+2025,export,oil,Algeria,838729.0,1273193.0
+2025,export,oil,Azerbaijan,1167399.0,1869783.0
+2025,export,oil,Bulgaria,148548.0,222372.0
+2025,export,oil,China,5265961.0,7052382.0
+2025,export,oil,Cyprus,8359721.0,12822695.0
+2025,export,oil,Djibouti,207244159.0,309817785.0
+2025,export,oil,Georgia,83809.0,133004.0
+2025,export,oil,Germany,294642.0,516154.0
+2025,export,oil,Ghana,21807724.0,32946444.0
+2025,export,oil,India,195.0,405.0
+2025,export,oil,Iran,85396630.0,120709093.0
+2025,export,oil,Iraq,205698216.0,284380131.0
+2025,export,oil,Jordan,7679743.0,11003067.0
+2025,export,oil,Lebanon,20070654.0,31046569.0
+2025,export,oil,Libya,54588287.0,83128217.0
+2025,export,oil,Myanmar,404704.0,608663.0
+2025,export,oil,Netherlands,499111.0,791355.0
+2025,export,oil,Oman,3004988.0,4619198.0
+2025,export,oil,Other,76693204.0,116360764.0
+2025,export,oil,Qatar,3311193.0,5053365.0
+2025,export,oil,Rep. of Korea,4305710.0,6736515.0
+2025,export,oil,Saudi Arabia,42703809.0,64868098.0
+2025,export,oil,Senegal,21955237.0,33457124.0
+2025,export,oil,Somalia,4100316.0,6127275.0
+2025,export,oil,State of Palestine,15512088.0,23804807.0
+2025,export,oil,Sudan,77702206.0,117777262.0
+2025,export,oil,Syria,82267410.0,124942726.0
+2025,export,oil,Thailand,6411464.0,8845964.0
+2025,export,oil,Tunisia,982820.0,1371561.0
+2025,export,oil,USA,20542701.0,33411792.0
+2025,export,oil,United Arab Emirates,21745618.0,31341665.0
+2025,export,oil,United Rep. of Tanzania,7313690.0,10775845.0
+2025,export,oil,Venezuela,3069349.0,4333309.0
+2025,export,oil,World,1034112764.0,1526727268.0
+2025,export,oil,Yemen,19838965.0,29806133.0
+2025,export,seed,Algeria,11321901.0,18988638.0
+2025,export,seed,Austria,834065.0,4716009.0
+2025,export,seed,Azerbaijan,4001866.0,6237154.0
+2025,export,seed,Bulgaria,12630118.0,28813756.0
+2025,export,seed,France,1236128.0,7869517.0
+2025,export,seed,Germany,3357817.0,6742391.0
+2025,export,seed,Hungary,3774253.0,24724145.0
+2025,export,seed,Iran,1762794.0,2095194.0
+2025,export,seed,Iraq,16618203.0,21727834.0
+2025,export,seed,Italy,1281176.0,6350423.0
+2025,export,seed,Kazakhstan,914225.0,6376016.0
+2025,export,seed,Lebanon,2137120.0,5035340.0
+2025,export,seed,Libya,1246621.0,1997245.0
+2025,export,seed,Netherlands,207128.0,334754.0
+2025,export,seed,Other,8930771.0,15809160.0
+2025,export,seed,Poland,4812507.0,8303486.0
+2025,export,seed,Rep. of Moldova,1523940.0,3059105.0
+2025,export,seed,Romania,8281743.0,39344783.0
+2025,export,seed,Russian Federation,14933449.0,28145733.0
+2025,export,seed,Spain,1619151.0,8783369.0
+2025,export,seed,Sudan,212.0,375.0
+2025,export,seed,Syria,22520607.0,18415627.0
+2025,export,seed,Tunisia,5731602.0,5367441.0
+2025,export,seed,USA,2947794.0,5556272.0
+2025,export,seed,Ukraine,13252721.0,84853275.0
+2025,export,seed,United Kingdom,383503.0,719417.0
+2025,export,seed,World,146261415.0,360366459.0
+2025,import,oil,Belgium,570.0,2171.0
+2025,import,oil,Bosnia Herzegovina,53981600.0,83717571.0
+2025,import,oil,Bulgaria,44644401.0,53766046.0
+2025,import,oil,Canada,5321.0,34222.0
+2025,import,oil,China,3002482.0,3916101.0
+2025,import,oil,France,59496.0,107978.0
+2025,import,oil,Germany,7667.59,24825.0
+2025,import,oil,Hungary,12.0,27.0
+2025,import,oil,Italy,8581.0,35736.0
+2025,import,oil,Lebanon,1.0,3.0
+2025,import,oil,Malaysia,10.0,10.0
+2025,import,oil,Netherlands,87537.0,294357.0
+2025,import,oil,Other,56511.0,111862.0
+2025,import,oil,Romania,8813100.0,10494920.0
+2025,import,oil,Russian Federation,804807671.0,985982829.0
+2025,import,oil,Serbia,35520833.0,48496660.0
+2025,import,oil,Spain,97117.0,276175.0
+2025,import,oil,Syria,23878.0,35951.0
+2025,import,oil,USA,5.0,28.0
+2025,import,oil,Ukraine,308789899.0,374028629.0
+2025,import,oil,United Arab Emirates,5957590.0,7518479.0
+2025,import,oil,United Kingdom,8255.0,20779.0
+2025,import,oil,World,1265872537.59,1568865359.0
+2025,import,seed,Argentina,2063896.0,1839389.0
+2025,import,seed,Azerbaijan,2168720.0,1135646.0
+2025,import,seed,Bosnia Herzegovina,356830.0,236165.0
+2025,import,seed,Bulgaria,211557233.0,137327457.0
+2025,import,seed,Chile,42572.0,2446469.0
+2025,import,seed,China,12012185.0,23044307.0
+2025,import,seed,Croatia,5.0,117.0
+2025,import,seed,France,108688.0,4150259.0
+2025,import,seed,Hungary,4442104.0,2896316.0
+2025,import,seed,Iran,10000.0,18743.0
+2025,import,seed,Italy,8460.0,107519.0
+2025,import,seed,Kazakhstan,889988.0,852577.0
+2025,import,seed,Kyrgyzstan,157872.0,155611.0
+2025,import,seed,Other,87452.0,193262.0
+2025,import,seed,Portugal,24616.0,245647.0
+2025,import,seed,Rep. of Moldova,398862349.0,259395738.0
+2025,import,seed,Romania,648391354.0,425064946.0
+2025,import,seed,Russian Federation,130523.0,127723.0
+2025,import,seed,Serbia,34489281.0,22162490.0
+2025,import,seed,Spain,77675.0,1509381.0
+2025,import,seed,USA,39746.0,2026028.0
+2025,import,seed,Ukraine,874539.0,955770.0
+2025,import,seed,Uzbekistan,117500.0,176690.0
+2025,import,seed,World,1316913588.0,886068250.0

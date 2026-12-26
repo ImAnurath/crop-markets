@@ -1,6 +1,6 @@
 {
   "crop": "sunflower",
-  "built_at": "2026-12-25T16:49:29.445152+00:00",
+  "built_at": "2026-12-26T06:09:32.277413+00:00",
   "as_of": "2026-11",
   "outputs": {
     "prices_monthly": {
@@ -20,7 +20,12 @@
     },
     "trade_monthly": {
       "as_of": "2026-08",
-      "rows": 28975,
+      "rows": 16938,
+      "stale": false
+    },
+    "trade_yearly": {
+      "as_of": "2025",
+      "rows": 2103,
       "stale": false
     },
     "exports_top": {

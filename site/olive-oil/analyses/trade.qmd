@@ -1,7 +1,7 @@
 ---
 title: "Olive oil trade"
 title-tr: "Zeytinyağı: dış ticaret"
-description: "Who buys olive oil from Turkey, who sells it to Turkey, and at what price per kg."
+description: "Who buys olive oil from Turkey, who sells it to Turkey, and at what value per kg."
 description-tr: "Türkiye'den zeytinyağı alanlar, Türkiye'ye satanlar ve kilogram başına değer."
 ---
 
