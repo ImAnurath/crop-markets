@@ -1,8 +1,8 @@
 ---
 title: "Dried figs dashboard"
 title-tr: "Kuru incir: gösterge paneli"
-description: "Turkish dried fig: the price since 2005, the gap to the world price, trade partners and production."
-description-tr: "Türkiye kuru incir: 2005'ten bu yana fiyat, dünya fiyatıyla fark, ticaret ortakları ve üretim."
+description: "Turkish dried fig: the export value per kilogram since 2005, trade partners and production."
+description-tr: "Türkiye kuru incir: 2005'ten bu yana kilogram başına ihracat değeri, ticaret ortakları ve üretim."
 ---
 
 ```{python}

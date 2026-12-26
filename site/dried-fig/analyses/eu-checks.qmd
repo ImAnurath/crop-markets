@@ -1,8 +1,8 @@
 ---
 title: "Dried figs: The EU's checks"
 title-tr: "Kuru incir: AB kontrolleri"
-description: "Did exports change when the EU checked more figs for mould poison?"
-description-tr: "AB küf zehri için daha çok incir kontrol edince ihracat değişti mi?"
+description: "Did exports change when the EU checked more figs for aflatoxin, a mould poison?"
+description-tr: "AB aflatoksin (küf zehri) için daha çok incir kontrol edince ihracat değişti mi?"
 ---
 
 ```{python}

@@ -14,25 +14,27 @@ from hazelnut.site import i18n
 
 page = an.open_page("dried-fig", "exchange-and-export")
 w = page.words
-both = page.table("exchange_and_export", "month", "aydin_usd", "nazilli_try", "nazilli_usd", "nazilli_eur",
-                  "export_usd", "export_eur", "of_export")
-prices = page.table("prices_monthly", "month", "try_kg", "usd_kg", "eur_kg", "usd_try")
-ready = both is not None and prices is not None
-page.head(None if both is None else own.exchange_and_export_found(both))
+both = page.table("exchange_and_export", "month", "usd_try", "aydin_try", "aydin_usd", "aydin_eur", "nazilli_try",
+                  "nazilli_usd", "nazilli_eur", "export_try", "export_usd", "export_eur", "of_export")
+quiet = page.table("aydin_quiet", "since", "days", "days_before")
+page.head(None if both is None or quiet is None else own.exchange_and_export_found(both, quiet.iloc[0]))
+
+
+def as_price(name):
+    """One of the three prices in the columns the chart reads."""
+    return both.rename(columns={f"{name}_{c}": f"{c}_kg" for c in ("try", "usd", "eur")})
 ```
 
 ::: {.dash}
 
 ::: {#panel-prices .panel .span-12}
 ```{python}
-if ready:
-    prices = prices[prices["month"] >= both["month"].min()]
+if both is not None:
     times, months = own.nazilli_times(both)
-cp.panel(w("price_title"), "", None if not ready else charts.price_lines(
-    prices, ("usd", "eur", "try"), both.rename(columns={"export_usd": "usd_kg", "export_eur": "eur_kg"}),
-    w("export_name"), name=w("aydin"),
-    farm=both.rename(columns={f"nazilli_{c}": f"{c}_kg" for c in ("try", "usd", "eur")}), farm_name=w("nazilli")),
-    "" if not ready else w("price_foot", times=i18n.fmt_number(times, 1), n=months))
+cp.panel(w("price_title"), "", None if both is None else charts.price_lines(
+    as_price("export"), ("usd", "eur", "try"), as_price("nazilli"), w("nazilli"), name=w("export_name"),
+    farm=as_price("aydin"), farm_name=w("aydin")),
+    "" if both is None else w("price_foot", times=i18n.fmt_number(times, 1), n=months))
 ```
 :::
 

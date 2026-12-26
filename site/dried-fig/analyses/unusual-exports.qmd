@@ -1,0 +1,36 @@
+---
+title: "Dried figs: Unusual exports"
+title-tr: "Kuru incir: Olağan dışı ihracat"
+description: "Which months of fig exports were far from normal?"
+description-tr: "İncir ihracatı hangi aylarda olağanın dışına çıktı?"
+---
+
+```{python}
+from hazelnut.site import analyses as an
+from hazelnut.site import charts
+from hazelnut.site import core_pages as cp
+from hazelnut.site import outlook_pages as op
+from hazelnut.site.i18n import t
+
+page = an.open_page("dried-fig", "unusual-exports")
+normal = page.table("export_normal", "month", "export_t", "expected_t", "low_t", "high_t", "flag")
+page.head(None if normal is None else op.unusual_found("dried-fig", normal))
+```
+
+::: {.dash}
+
+::: {#panel-exports .panel .span-12}
+```{python}
+cp.panel(t("core.unusual_months.export_title", product=op.product("dried-fig")), t("core.unusual_months.export_sub"),
+         None if normal is None else charts.normal_band(normal["month"], normal["export_t"], normal["low_t"],
+                                                        normal["high_t"], flagged=normal["flag"].isin(["low", "high"])))
+```
+:::
+
+:::
+
+```{python}
+page.limits()
+```
+
+{{< include ../../_shared/back.qmd >}}

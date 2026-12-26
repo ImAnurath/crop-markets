@@ -1,8 +1,8 @@
 ---
 title: "Dried figs overview"
 title-tr: "Kuru incir: genel bakış"
-description: "Turkish dried fig market: exchange prices, trade, production and what drives them, updated every week."
-description-tr: "Türkiye kuru incir piyasası: borsa fiyatları, dış ticaret, üretim ve bunların arkasındaki etkenler; her hafta güncellenir."
+description: "Turkish dried fig market: export value, trade, production and what drives them, updated every week."
+description-tr: "Türkiye kuru incir piyasası: ihracat değeri, dış ticaret, üretim ve bunların arkasındaki etkenler; her hafta güncellenir."
 ---
 
 ```{python}

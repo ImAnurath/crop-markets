@@ -16,10 +16,11 @@ from hazelnut.site.config import load_crops
 
 CROP = load_crops()["dried-fig"]
 SPEC = ct.TableSpec(
-    headline="dried_fig",             # natural dried figs in Aydın
-    products={"080420": "fig"},       # fresh and dried figs share this code
-    top_export="fig",
-    top_import="fig",
+    price="export_value",                 # Aydın has hardly any sales left; Nazilli sells another quality
+    headline="dried_fig",
+    products={"080420": "dried_fig"},     # fresh and dried figs share this code
+    top_export="dried_fig",
+    top_import="dried_fig",
     fao_item="Figs",
 )
 
@@ -29,11 +30,14 @@ PRICE_COLUMNS = ct.PRICE_COLUMNS
 STATS_CROP_TABLE, STATS_CROP_COL = "production_by_year", "production_t"
 quality = ct.quality
 
+PRICED, TRADED = ct.PRICE_KINDS[SPEC.price], ct.TRADED
+
 # Until 2009 "natural" also holds sales at the processed price: 1.5 and 9 lira in one month.
 FIRST_DAY = "2010-01-01"
-# Not joined: in the 37 months both have (2017 to 2026), Nazilli's natural figs cost 1.85 times Aydın's
-# in the middle month, and it has no sales from 2020 to 2023.
-HEADLINE_EXCHANGE, OTHER_EXCHANGE = "AYDIN", "NAZILLI"
+# Not joined: in the 27 months both have, Nazilli's natural figs cost 1.92 times Aydın's in the middle
+# month, and it has no sales from 2020 to 2023.
+EXCHANGES = ("AYDIN", "NAZILLI")
+MIN_DAYS = 3  # a month with fewer trading days has no price
 EU_BUYERS = ("Germany", "France", "Italy", "Netherlands")  # among the ten largest buyers in every year
 
 
@@ -43,28 +47,56 @@ def natural(tobb: pd.DataFrame, exchange: str) -> pd.DataFrame:
     return tobb[keep].assign(product=SPEC.headline).reset_index(drop=True)
 
 
+def priced(sales: pd.DataFrame) -> pd.DataFrame:
+    """The sales of the months with at least MIN_DAYS trading days."""
+    days = sales.groupby(sales["date"].str[:7])["date"].transform("nunique")
+    return sales[days >= MIN_DAYS].reset_index(drop=True)
+
+
+def quiet_spell(sales: pd.DataFrame, until: str) -> pd.DataFrame:
+    """The latest months in a row with too few trading days for a price: the first of them, its trading days
+    until ``until``, and those of the same days one year before. ``since`` is empty if the last month has a price."""
+    days = pd.PeriodIndex(sales["date"].drop_duplicates().sort_values(), freq="D")
+    counts = pd.Series(1, index=days.asfreq("M")).groupby(level=0).sum()
+    month = last = pd.Period(until, freq="M")
+    while month > pd.Period(FIRST_DAY, freq="M") and counts.get(month, 0) < MIN_DAYS:
+        month -= 1
+    start = (month + 1).strftime("%Y-%m")
+    before = sales["date"].between(f"{int(start[:4]) - 1}{start[4:]}-01", f"{int(until[:4]) - 1}{until[4:]}")
+    return pd.DataFrame({"since": [start if month < last else None], "until": [until],
+                         "days": [sales.loc[sales["date"] >= f"{start}-01", "date"].nunique()],
+                         "days_before": [sales.loc[before, "date"].nunique()]})
+
+
 def load_store(slug: str, root: Path = store.STORE, today: dt.date | None = None) -> ct.Tables:
-    """The shared tables: Aydın as the crop's price, Nazilli beside it as a table of its own."""
+    """The shared tables, with one table of natural figs per exchange, holding only months with enough
+    trading days, and how long Aydın has been quiet."""
     tables = ct.load_store(slug, root, today)
     if "tobb" in tables:
         tobb = tables["tobb"]
-        tables["tobb"], tables["nazilli"] = natural(tobb, HEADLINE_EXCHANGE), natural(tobb, OTHER_EXCHANGE)
+        aydin, nazilli = (natural(tobb, exchange) for exchange in EXCHANGES)
+        tables["tobb"], tables["nazilli"] = priced(aydin), priced(nazilli)
+        tables["aydin_quiet"] = quiet_spell(aydin, tobb["date"].max())
     return tables
 
 
 def exchange_and_export(tables: ct.Tables) -> pd.DataFrame:
-    """Aydın's price, Nazilli's price and the export value of each month, and Aydın's price as a share of
+    """The export value, Aydın's price and Nazilli's price of each month, and Aydın's price as a share of
     the export value. A month without one of them stays empty there."""
-    aydin = ct.prices_monthly(tables, SPEC.headline, CROP.season_start).set_index("month")["usd_kg"].dropna()
+    money = ["try_kg", "usd_kg", "eur_kg"]
+    aydin = ct.prices_monthly(tables, SPEC.headline, CROP.season_start).set_index("month")[money]
     nazilli = px.exchange_monthly(px.clean_daily(tables["nazilli"])[0]).set_index("month")["try_kg"]
-    units = ct.unit_values(ct.trade_monthly(tables, SPEC.products))
-    export = units[units["flow"] == "export"].set_index("month")["usd_per_kg"]
-    months = pd.period_range(aydin.index.min(), max(aydin.index.max(), nazilli.index.max()), freq="M").astype(str)
-    out = pd.DataFrame({"aydin_usd": aydin, "nazilli_try": nazilli, "export_usd": export}).reindex(months)
+    export = ct.headline_monthly(tables, CROP, SPEC).set_index("month")[money]
+    months = pd.period_range(aydin.index.min(), max(aydin.index.max(), nazilli.index.max(), export.index.max()),
+                             freq="M").astype(str)
     fx = world.fx_monthly(tables["fx_daily"]).set_index("month").reindex(months)
+    out = pd.DataFrame({"usd_try": fx["usd_try"]})
+    for name, prices in (("aydin", aydin), ("export", export)):
+        for column in money:
+            out[f"{name}_{column[:3]}"] = prices[column].reindex(months)
+    out["nazilli_try"] = nazilli.reindex(months)
     out["nazilli_usd"] = out["nazilli_try"] / fx["usd_try"]
     out["nazilli_eur"] = out["nazilli_try"] / fx["eur_try"]
-    out["export_eur"] = out["export_usd"] / fx["eur_usd"]
     out["of_export"] = out["aydin_usd"] / out["export_usd"]
     return out.rename_axis("month").reset_index()
 
@@ -80,18 +112,20 @@ def eu_buyers(tables: ct.Tables) -> pd.DataFrame:
 
 
 BUILDERS = ct.core_builders(CROP, SPEC) | {
-    "exchange_and_export": (exchange_and_export, ("tobb", "nazilli", "fx_daily", *ct.TRADED)),
-    "eu_buyers": (eu_buyers, ct.TRADED),
+    "exchange_and_export": (exchange_and_export, ("tobb", "nazilli", "fx_daily", *TRADED)),
+    "aydin_quiet": (lambda tables: tables["aydin_quiet"], ("tobb",)),
+    "eu_buyers": (eu_buyers, TRADED),
 }
 
 AS_OF = ct.as_of_overrides(SPEC) | {"eu_buyers": ct.as_of_overrides(SPEC)["exports_top"]}
 
-# The first full month under each new share of consignments the EU checks.
+# The first full month under each new share of consignments the EU checks. 2023 started from 20%: Annex II
+# of 2019/1793 as in force on 26 October 2020 (legislation.gov.uk) lists Turkish dried figs at 20.
 EFFECTS = (
-    ot.Effect("fig_eu_checks_2019", "export", "fig", "2019-07"),
-    ot.Effect("fig_eu_checks_2023", "export", "fig", "2023-03"),
-    ot.Effect("fig_eu_checks_2024", "export", "fig", "2024-08"),
-    ot.Effect("fig_eu_checks_2025", "export", "fig", "2025-09"),
+    ot.Effect("fig_eu_checks_2019", "export", "dried_fig", "2019-07"),
+    ot.Effect("fig_eu_checks_2023", "export", "dried_fig", "2023-03"),
+    ot.Effect("fig_eu_checks_2024", "export", "dried_fig", "2024-08"),
+    ot.Effect("fig_eu_checks_2025", "export", "dried_fig", "2025-09"),
 )
 
 
@@ -101,14 +135,14 @@ def harvest_estimate(tables: ct.Tables) -> pd.DataFrame:
 
 
 OUTLOOK_BUILDERS = ot.builders(
-    lambda tables: ct.prices_monthly(tables, SPEC.headline, CROP.season_start),
+    lambda tables: ct.headline_monthly(tables, CROP, SPEC),
     lambda tables: ct.trade_monthly(tables, SPEC.products),
-    ("tobb", "fx_daily"), ct.TRADED, ("export", "fig"),
-    (harvest_estimate, ("faostat_crops", "tobb", "fx_daily")), EFFECTS)
+    PRICED, TRADED, ("export", "dried_fig"),
+    (harvest_estimate, ("faostat_crops", *PRICED)), EFFECTS)
 
-SOURCES = ("tobb", "comtrade_totals", "faostat", "tuik", "ecb")
+SOURCES = ("comtrade_totals", "tobb", "faostat", "tuik", "ecb")
 # The trade page's unit values: (flow, product), at most two lines.
-UNIT_VALUE_LINES = (("export", "fig"), ("import", "fig"))
+UNIT_VALUE_LINES = (("export", "dried_fig"), ("import", "dried_fig"))
 workbook_values = ct.workbook_values
 
 

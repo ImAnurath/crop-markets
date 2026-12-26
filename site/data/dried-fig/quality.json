@@ -1,9 +1,9 @@
 {
   "dried_fig": {
-    "rows": 1066,
+    "rows": 1012,
     "unit_fixed": 0,
-    "dropped": 22,
-    "dropped_kg_share": 0.014617948304275003,
-    "months_missing": 96
+    "dropped": 21,
+    "dropped_kg_share": 0.014669826916840052,
+    "months_missing": 129
   }
 }

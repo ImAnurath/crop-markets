@@ -1,8 +1,8 @@
 ---
 title: "Dried figs data explorer"
 title-tr: "Kuru incir: veri gezgini"
-description: "Monthly dried fig prices from each Turkish exchange, filtered in the browser and downloadable as Excel."
-description-tr: "Türkiye borsalarının aylık kuru incir fiyatları; tarayıcıda filtreleyip Excel olarak indirebilirsiniz."
+description: "Monthly dried fig figures (export value per kilogram), filtered in the browser and downloadable as Excel."
+description-tr: "Aylık kuru incir rakamları (kilogram başına ihracat değeri); tarayıcıda filtreleyip Excel olarak indirebilirsiniz."
 ---
 
 ```{python}
@@ -19,7 +19,7 @@ ph.raw_html(cp.explorer_lede_html(crop))
 //| output: false
 // FileAttachment takes only literal paths, so this page names its files here.
 attachments = new Map([
-  ["../data/dried-fig/ex_aydin.csv", FileAttachment("../data/dried-fig/ex_aydin.csv")],
+  ["../data/dried-fig/prices_monthly.csv", FileAttachment("../data/dried-fig/prices_monthly.csv")],
 ])
 ```
 

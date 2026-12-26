@@ -7,21 +7,20 @@ crop:
 core:
   outlook:
     product:
-      fig: "İncir"
+      dried_fig: "İncir"
     harvest:
       dried-fig: "İncir"
   effect:
     product:
-      fig: "İncir"
+      dried_fig: "İncir"
 
 data_made:
   product:
-    dried_fig: "Kuru incir"
+    dried_fig: "Taze ve kuru incir"
 
 crop_data:
   product:
-    dried_fig: "kuru incir"
-    fig: "incir"
+    dried_fig: "incir"
 
 event:
   fig_eu_checks_2019: "AB kontrolü %10 → %20"
@@ -35,25 +34,26 @@ dried-fig:
     name: "Kuru incir"
     thing: "kuru incir"
   source:
-    tobb: "Aydın borsasında natürel kuru incirin günlük fiyatı, 2010'dan bu yana. Daha eski satışlara pahalı işlenmiş incir karışmış. Daha pahalı partiler satan Nazilli fiyata katılmadı"
-    comtrade_totals: "Türkiye'nin aylık ihracatı ve ithalatı, her yılın en büyük on ortak ülkesiyle. Taze ve kuru incir aynı gümrük kodunda"
+    tobb: "Aydın ve Nazilli borsalarında natürel kuru incirin günlük fiyatı, 2010'dan bu yana; borsa sayfası için. Üçten az işlem günü olan aylar alınmadı"
+    comtrade_totals: "Türkiye'nin aylık ihracatı ve ithalatı, her yılın en büyük on ortak ülkesiyle. Taze ve kuru incir aynı gümrük kodunda: ihracatçıların verisine göre 2025'te ihraç edilen ağırlığın %25'i tazeydi"
   analyses:
     exchange_and_export:
       title: "Borsa ve ihracat"
       summary: "Borsa fiyatı ile ihracat değeri birbirinden ne kadar uzak?"
       h1: "Borsa fiyatı ile ihracat değeri birbirinden ne kadar uzak?"
       found: "Aydın fiyatının ihracat değerine oranı {last} yıllarında {last_low} ile {last_high}, {first} yıllarında {first_low} ile {first_high} arasındaydı."
+      quiet: "Aydın'da {since} ayından bu yana neredeyse hiç satış yok: satış yapılan gün sayısı bir yıl önce aynı dönemde {before} iken bu yıl {days} oldu."
       price_title: "İki borsa ve sınır"
-      price_foot: "Düz çizgi: Aydın. Kesikli çizgi: Nazilli; ikisinin de satış yaptığı {n} ayın ortancasında Aydın'ın {times} katı. Noktalı çizgi: ihracat değeri, yani doların kiloya bölümü."
+      price_foot: "Düz çizgi: ihracat değeri, yani doların kiloya bölümü. Kesikli çizgi: Aydın. Noktalı çizgi: Nazilli; ikisinin de fiyatı olan {n} ayın ortancasında Aydın'ın {times} katı. Borsada üçten az işlem günü olan aylar boş bırakıldı."
       aydin: "Aydın"
       nazilli: "Nazilli"
       export_name: "İhracat değeri"
       share_title: "Aydın fiyatının ihracat değerine oranı"
-      share_sub: "Her yılın ortanca ayı; en az dokuz ay fiyatı olan yıllar."
-      limits: "İhraç edilen incir ayıklanmış ve paketlenmiştir; ihracat kodunda taze incir de vardır. İhracat değeri çoğu yıl taze incir mevsimi olan ağustos ve eylülde düşer. Aydın'da farklı kalitede partiler satılır; yıllar içinde kalitenin değişip değişmediği veride görünmez. Aradaki fark kimsenin kârı değildir."
+      share_sub: "Ağustos ve eylül dışında her yılın ortanca ayı; en az beş ay fiyatı olan yıllar."
+      limits: "İhraç edilen incir ayıklanmış ve paketlenmiştir; ihracat kodunda taze incir de vardır (2025'te ağırlığın %25'i). Taze incir ağustos ve eylülde ihracat değerini düşürür; ikinci grafikte bu aylar bu yüzden yok. Aydın'da farklı kalitede partiler satılır; yıllar içinde kalitenin değişip değişmediği veride görünmez. Aradaki fark kimsenin kârı değildir."
     eu_checks:
       title: "AB kontrolleri"
-      summary: "AB küf zehri için daha çok incir kontrol edince ihracat değişti mi?"
+      summary: "AB aflatoksin (küf zehri) için daha çok incir kontrol edince ihracat değişti mi?"
       h1: "AB daha çok incir kontrol edince ihracat değişti mi?"
       found_none: "Gözle görülür biçimde değişmedi. {total} değişikliğin hiçbirinden sonra Türkiye'nin incir ihracatında olağan dışı bir yıl yaşanmadı."
       found_some: "{total} değişikliğin {n} tanesinden sonra Türkiye'nin incir ihracatında olağan dışı bir yıl yaşandı."
@@ -64,12 +64,16 @@ dried-fig:
       eu4: "Almanya, Fransa, İtalya, Hollanda"
       others: "Diğer bütün ülkeler"
       foot: "Çizgi: gerçekleşen ihracat. Bant: önceki yıllara göre olağan aralık."
-      limits: "Yüzdeler, AB sınırında kontrol edilen kuru incir sevkiyatlarının payıdır. AB, küfün ürettiği aflatoksin zehrini arıyor. Yalnızca kuru incir kontrol ediliyor, ama kodda taze incir de var. Aylık veri yalnız AB'yi değil bütün ülkeleri kapsar ve kontrollerin maliyetini göstermez."
+      limits: "Yüzdeler, AB sınırında aflatoksin (küf zehri) için kontrol edilen kuru incir sevkiyatlarının payıdır. Yalnızca kuru incir kontrol ediliyor, ama kodda taze incir de var. Aylık veri yalnız AB'yi değil bütün ülkeleri kapsar ve kontrollerin maliyetini göstermez."
+    unusual_exports:
+      title: "Olağan dışı ihracat"
+      summary: "İncir ihracatı hangi aylarda olağanın dışına çıktı?"
+      h1: "İncir ihracatı hangi aylarda olağanın dışına çıktı?"
+      limits: "Bir ay, önceki ayların %95'inin içinde kaldığı aralığın dışına çıkınca işaretlenir; birkaçı yalnızca rastlantıdır. Taze ve kuru incir birlikte sayılır. İhracat değeri burada sınanmaz: en büyük sıçramaları taze incirin başlayıp bittiği ağustos-ekim aylarındadır."
   overview:
     h1: "Dünyada en çok incir Türkiye'de yetişiyor."
-    h1_em: "Kurusunun fiyatı Aydın'da belli oluyor."
-    lede: "2010'dan bu yana Aydın borsasındaki fiyat, ihracat ve hasatla yan yana."
-    analyses_text: "Borsa fiyatı ve ihracat değeri, AB kontrolleri, olağan dışı aylar."
-    photo_alt: "Renkli eski kartpostal: İzmir'de taş döşeli kalabalık bir sokakta incir küfeleriyle satıcılar"
-    photo_caption: "Eski bir kartpostalda İzmir'in incir pazarı."
-    exchanges: "Türkiye borsası"
+    h1_em: "İhraç ettiğinin çoğu kuru."
+    lede: "Bir kilo incirin yurt dışında kazandırdığı; taze incir de dahil ve ağustos ile eylülde değeri düşürüyor."
+    analyses_text: "Borsa fiyatı ve ihracat değeri, AB kontrolleri, ihracatta olağan dışı aylar."
+    photo_alt: "Yakından çekilmiş bir yığın açık kahverengi kuru incir"
+    photo_caption: "Kuru incir."

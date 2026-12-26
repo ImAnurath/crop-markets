@@ -1,11 +1,11 @@
 {
   "crop": "dried-fig",
-  "built_at": "2026-12-26T01:30:33.447560+00:00",
-  "as_of": "2026-11",
+  "built_at": "2026-12-26T06:05:29.876774+00:00",
+  "as_of": "2026-08",
   "outputs": {
     "prices_monthly": {
-      "as_of": "2026-11",
-      "rows": 263,
+      "as_of": "2026-08",
+      "rows": 260,
       "stale": false
     },
     "trade_monthly": {
@@ -38,14 +38,14 @@
       "rows": 66,
       "stale": false
     },
-    "ex_aydin": {
-      "as_of": "2026-11",
-      "rows": 167,
-      "stale": false
-    },
     "exchange_and_export": {
       "as_of": "2026-11",
-      "rows": 203,
+      "rows": 263,
+      "stale": false
+    },
+    "aydin_quiet": {
+      "as_of": null,
+      "rows": 1,
       "stale": false
     },
     "eu_buyers": {
@@ -54,8 +54,8 @@
       "stale": false
     },
     "price_moves": {
-      "as_of": "2026-11",
-      "rows": 202,
+      "as_of": "2026-08",
+      "rows": 259,
       "stale": false
     },
     "export_normal": {
@@ -89,7 +89,7 @@
       "stale": false
     },
     "stats": {
-      "as_of": "2026-11",
+      "as_of": "2026-08",
       "rows": 1,
       "stale": false
     }
