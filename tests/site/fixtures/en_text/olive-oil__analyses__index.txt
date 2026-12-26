@@ -21,7 +21,7 @@ Each analysis opens with what we found in plain words, then shows the charts and
 Seasonality
 Does the price follow the harvest calendar?
 Trade
-Who buys, who sells, and at what price?
+Who buys, who sells, and at what value per kilo?
 Turkey vs Spain
 Is Turkish extra virgin cheaper than Spain's?
 The two-year cycle

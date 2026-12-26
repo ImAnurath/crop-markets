@@ -1,6 +1,6 @@
 {
   "crop": "wheat",
-  "built_at": "2026-12-25T16:48:19.861440+00:00",
+  "built_at": "2026-12-26T06:08:10.531590+00:00",
   "as_of": "2026-11",
   "outputs": {
     "prices_monthly": {
@@ -20,7 +20,12 @@
     },
     "trade_monthly": {
       "as_of": "2026-08",
-      "rows": 23448,
+      "rows": 10531,
+      "stale": false
+    },
+    "trade_yearly": {
+      "as_of": "2025",
+      "rows": 1497,
       "stale": false
     },
     "exports_top": {

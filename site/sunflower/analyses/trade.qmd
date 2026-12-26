@@ -1,7 +1,7 @@
 ---
 title: "Sunflower trade"
 title-tr: "Ayçiçeği: dış ticaret"
-description: "Who buys sunflower seed and oil from Turkey, who sells it to Turkey, and at what price per kg."
+description: "Who buys sunflower seed and oil from Turkey, who sells it to Turkey, and at what value per kg."
 description-tr: "Türkiye'den ayçiçeği tohumu ve yağı alanlar, Türkiye'ye satanlar ve kilogram başına değer."
 ---
 

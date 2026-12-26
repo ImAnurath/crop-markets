@@ -1,0 +1,49 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Tomato and paste overview
+Turkish tomato market: wholesale prices in İzmir, trade, production and what drives them, updated every week.
+[aria-label] Tomato + paste
+Tomato + pasteOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Tomato + paste
+Excel
+Crops / Tomato + paste / İzmir wholesale price
+Most Turkish tomatoes never leave Turkey. The rest go abroad fresh, or as paste.
+The İzmir wholesale price beside the farm price, the exports of fresh tomatoes and paste, and the harvest.
+Open the dashboard What we found
+Built by Ozan Berk Gultegin Data analysis of Turkish crop markets. · GitHub · LinkedIn
+Sources 6 public datasets İzmir Metropolitan Municipality open data, TÜİK farm prices, UN Comtrade, FAOSTAT, Turkey’s agriculture ministry and TurkStat, European Central Bank
+[alt] Tomatoes ripening on the vine, orange and still green, among large leaves
+Tomatoes on the vine. Photo: Vikiçizer, CC BY-SA 4.0, via Wikimedia Commons (cropped)
+The market this monthData as of November 2026 · refreshed weekly
+Price, USD
+$1.26 /kg
++16.6% on October
+Price, TL
+63.30 TL/kg
++18.7% on October
+From the peak
+−38.8%
+since October 2010 ($2.05)
+Production, 2026 (estimate)
+13,506,830 t
++0.1% on 2025
+This is the price at the city wholesale market in İzmir. It includes transport and traders' margins, so it is not what the farmer gets.
+Explore
+Four ways into the data
+[aria-label] Explore the data
+Dashboard
+The price, trade and production, all on one page.
+Analyses
+Farm and market prices, the Russian ban, trade and the outlook for paste.
+Data explorer
+Monthly wholesale prices in İzmir. Filter them, then take them with you in Excel.
+Methods
+How each number is made, in plain words, with no jargon left unexplained.
+Crop Markets · data refreshed weekly from public sources · Sources and credits

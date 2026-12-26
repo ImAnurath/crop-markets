@@ -46,7 +46,7 @@ PAGES = {
         "Türkiye {thing} fiyatı hasat takvimini izliyor mu? Sezonun aylarına göre ortalama fiyat."),
     "analyses/trade": (
         "{name} trade", "{name}: dış ticaret",
-        "Who buys {goods} from Turkey, who sells {it} to Turkey, and at what price per kg.",
+        "Who buys {goods} from Turkey, who sells {it} to Turkey, and at what value per kg.",
         "Türkiye'den {thing} alanlar, Türkiye'ye satanlar ve kilogram başına değer."),
     "analyses/unusual-months": (
         "{name}: unusual months", "{name}: olağan dışı aylar",

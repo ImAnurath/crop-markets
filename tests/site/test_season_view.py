@@ -36,6 +36,17 @@ def trade_rows(series: pd.Series, flow="export") -> pd.DataFrame:
 
 # --- settings ---------------------------------------------------------------------------------
 
+def test_a_standard_page_is_left_out_only_for_a_reason():
+    entry = {**ENTRY, "analyses": ["trade"]}
+    for page in ("seasonality", "unusual-months", "outlook"):
+        assert _crop("fig", {**entry, "left_out": {page: "a reason"}}).left_out[page] == "a reason"
+    for wrong, message in (({"seasonality": ""}, "a reason"), ({"trade": "no"}, "can only name")):
+        with pytest.raises(ValueError, match=message):
+            _crop("fig", {**entry, "left_out": wrong})
+    with pytest.raises(ValueError, match="in 'analyses' and in 'left_out'"):
+        _crop("fig", {**entry, "analyses": ["seasonality"], "left_out": {"seasonality": "no"}})
+
+
 def test_a_crop_is_shown_by_month_unless_it_says_otherwise():
     plain = _crop("fig", {k: v for k, v in ENTRY.items() if k not in ("export_view", "season_months")})
     assert (plain.export_view, plain.season_months) == ("month", ())

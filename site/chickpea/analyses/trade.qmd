@@ -1,7 +1,7 @@
 ---
 title: "Chickpeas trade"
 title-tr: "Nohut: dış ticaret"
-description: "Who buys chickpeas from Turkey, who sells them to Turkey, and at what price per kg."
+description: "Who buys chickpeas from Turkey, who sells them to Turkey, and at what value per kg."
 description-tr: "Türkiye'den nohut alanlar, Türkiye'ye satanlar ve kilogram başına değer."
 ---
 

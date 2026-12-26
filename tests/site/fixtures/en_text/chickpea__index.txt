@@ -1,0 +1,48 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Chickpeas overview
+Turkish chickpea market: exchange prices, trade, production and what drives them, updated every week.
+[aria-label] Chickpeas
+ChickpeasOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Chickpeas
+Excel
+Crops / Chickpeas / Turkish exchanges
+Turkey grows chickpeas, buys them and sells them. In 2025 it bought more than it sold.
+Exchange and farm prices since 2005, beside the trade and the harvest.
+Open the dashboard What we found
+Built by Ozan Berk Gultegin Data analysis of Turkish crop markets. · GitHub · LinkedIn
+Sources 6 public datasets TOBB exchanges, TÜİK farm prices, UN Comtrade, FAOSTAT, Turkey’s agriculture ministry and TurkStat, European Central Bank
+[alt] A man in rubber boots walks across chickpeas spread out to dry beside a road in Çorum, Turkey
+Chickpeas drying in Çorum, 2004. Photo: Dosseman, CC BY-SA 4.0, via Wikimedia Commons (cropped)
+The market this monthData as of November 2026 · refreshed weekly
+Price, USD
+$0.711 /kg
++8.1% on October
+Price, TL
+35.81 TL/kg
++10.0% on October
+From the peak
+−61.3%
+since September 2017 ($1.84)
+Production, 2026 (estimate)
+525,000 t
++27.2% on 2025
+Explore
+Four ways into the data
+[aria-label] Explore the data
+Dashboard
+The price, trade and production, all on one page.
+Analyses
+Farm to border prices, imports against exports, unusual months.
+Data explorer
+Monthly prices from each exchange. Filter them, then take them with you in Excel.
+Methods
+How each number is made, in plain words, with no jargon left unexplained.
+Crop Markets · data refreshed weekly from public sources · Sources and credits

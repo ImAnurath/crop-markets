@@ -35,8 +35,8 @@ Where the exports go
 Germany and Italy took 48% of export volume in the 12 months to August 2026.
 Share of export volume (net weight). Source: UN Comtrade.
 Bigger crop, lower price?
-Over 32 seasons, bigger crops have usually come with lower prices (correlation −0.56).
-Giresun exchange crop estimate against the season's average USD price. 2026/27 is season to date (September to November 2026), so its average is provisional.
+A bigger harvest than the year before has usually come with a lower price (correlation −0.46 over 31 yearly changes).
+Each dot is one year: how the Giresun exchange's crop estimate and the season's average USD price changed from the year before.
 Forecast scoreboard
 Each method's error divided by naive's (the price stays where it is): above 1 is worse. None beat naive at any horizon.
 Forecast error relative to naive, by months ahead
