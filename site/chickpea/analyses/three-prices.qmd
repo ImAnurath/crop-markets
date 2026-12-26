@@ -35,10 +35,9 @@ cp.panel(w("price_title"), "", None if not ready else charts.price_lines(
 
 ::: {#panel-ratio .panel .span-12}
 ```{python}
-ratios = None if three is None else three.dropna(subset=["export_ratio"])
-cp.panel(w("ratio_title"), w("ratio_sub"), None if ratios is None else charts.compare_lines(
-    ratios["month"], ratios["exchange_ratio"], ratios["export_ratio"], w("exchange_name"), w("export_name"),
-    prefix="", suffix="×"))
+ratios = None if three is None else own.yearly_ratios(three)
+cp.panel(w("ratio_title"), w("ratio_sub"), None if ratios is None or ratios.empty else own.ratio_lines(
+    ratios, {"exchange_ratio": w("exchange_name"), "export_ratio": w("export_name")}))
 ```
 :::
 

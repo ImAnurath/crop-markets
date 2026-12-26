@@ -1,8 +1,11 @@
+import re
+
 import pandas as pd
 import pytest
 
 from hazelnut.crops.chickpea import analyses as own
 from hazelnut.crops.chickpea import data as chickpea_data
+from hazelnut.site import i18n
 from hazelnut.site.config import SITE_DIR
 
 PARTNERS = pd.DataFrame({"partner": [0, 1], "name": ["World", "Iraq"]})
@@ -62,7 +65,7 @@ def test_three_prices_sentence_uses_the_last_full_year():
     d.loc[d["month"] >= "2024-01", "exchange_ratio"] = 0.8
     d.loc[d["month"] >= "2025-01", "exchange_ratio"] = 0.1
     text = own.three_prices_found(d)
-    assert "since 2023" in text and "In 2024 they were 80% and 110%" in text
+    assert "since 2023" in text and "In 2024: 80% and 110%" in text
 
 
 def test_a_short_table_gives_no_sentence():
@@ -70,11 +73,32 @@ def test_a_short_table_gives_no_sentence():
     assert own.in_and_out_found(pd.DataFrame({"year": [], "imported_t": [], "exported_t": [], "import_export_ratio": []})) is None
 
 
-def test_in_and_out_sentence_names_the_first_and_last_year():
-    d = pd.DataFrame({"year": [2005, 2024], "imported_t": [10.0, 900.0], "exported_t": [1000.0, 1000.0],
-                      "import_export_ratio": [0.01, 0.9]})
-    text = own.in_and_out_found(d)
-    assert "In 2024" in text and "90% of exports, up from 1% in 2005" in text
+@pytest.mark.parametrize("lang", ["en", "tr"])
+def test_the_ratio_chart_is_in_percent(monkeypatch, lang):
+    monkeypatch.setattr(i18n, "LANG", lang)
+    ratios = pd.DataFrame({"exchange_ratio": [0.8, 1.1], "export_ratio": [0.9, 1.2]}, index=pd.Index([2024, 2025], name="year"))
+    fig = own.ratio_lines(ratios, {"exchange_ratio": "a", "export_ratio": "b"})
+    assert not fig.layout.yaxis.ticksuffix
+    assert fig.layout.yaxis.tickformat == ".0%" if lang == "en" else "%100" in fig.layout.yaxis.ticktext
+
+
+def flows(first, *imported):
+    """One year per import figure, against exports of 1,000 t."""
+    return pd.DataFrame({"year": range(first, first + len(imported)), "imported_t": [float(v) for v in imported],
+                         "exported_t": 1000.0, "import_export_ratio": [v / 1000 for v in imported]})
+
+
+@pytest.mark.parametrize("imported, says", [
+    ((10, 1200, 900, 1060), "imports were 106% of exports. Imports were larger in 2 of the 3 years since 2006, and in none before."),
+    ((1200, 900), "Imports were larger in 1 of the 2 years since 2005."),
+    ((10, 900), "Exports have been larger every year since 2005.")])
+def test_in_and_out_counts_the_years_with_larger_imports(imported, says):
+    assert own.in_and_out_found(flows(2005, *imported)).endswith(says)
+
+
+def test_turkish_counts_and_shares_carry_their_endings(turkish):
+    text = own.in_and_out_found(flows(2005, 10, 1200, 900, 1060))
+    assert "ihracatın %106'sı düzeyindeydi" in text and "3 yılın 2'sinde ithalat" in text
 
 
 # --- the committed data ---
@@ -87,3 +111,13 @@ def test_harvest_and_trade_match_the_published_figures():
     # UN Comtrade's own total for the year, asked for separately from the months.
     assert flows.loc[2018, ["imported_t", "exported_t"]].tolist() == pytest.approx([120_981, 164_092], rel=1e-4)
     assert flows["import_export_ratio"][[2023, 2024, 2025]].round(2).tolist() == [1.09, 0.78, 1.06]
+    text = own.in_and_out_found(flows.loc[:2025].reset_index())
+    assert "larger in 7 of the 14 years since 2012, and in none before" in text
+
+
+@pytest.mark.committed_data
+def test_the_headline_is_true_for_the_year_it_names():
+    flows = pd.read_csv(SITE_DIR / "data" / "chickpea" / "in_and_out.csv").set_index("year")
+    for lang in ("en", "tr"):
+        year = int(re.search(r"\d{4}", i18n.strings(lang)["chickpea.overview.h1_em"])[0])
+        assert flows.loc[year, "imported_t"] > flows.loc[year, "exported_t"]

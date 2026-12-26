@@ -1,0 +1,12 @@
+---
+title: "Pistachio dashboard"
+title-tr: "Antep fıstığı: gösterge paneli"
+description: "Turkish pistachio: the price since 2005, trade partners and production."
+description-tr: "Türkiye Antep fıstığı: 2005'ten bu yana fiyat, ticaret ortakları ve üretim."
+---
+
+```{python}
+SLUG = "pistachio"
+```
+
+{{< include ../_shared/dashboard.qmd >}}

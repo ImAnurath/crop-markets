@@ -19,6 +19,7 @@ SPEC = ct.TableSpec(
     # 200290 is every preserved tomato except whole ones and pieces: paste and purée.
     products={"070200": "tomato_fresh", "200290": "tomato_paste"},
     top_export="tomato_fresh",
+    second_export="tomato_paste",
     top_import="tomato_fresh",  # the pages set imports beside exports, so both are the same product
     fao_item="Tomatoes",
 )
@@ -32,6 +33,7 @@ quality = ct.quality
 
 PRICED, TRADED = ct.PRICE_KINDS[SPEC.price], ct.TRADED
 RUSSIA = "Russian Federation"
+VINE = "DOMATES SALKIM"  # the kind İzmir lists in almost every month; the others come and go
 
 
 def headline(tables: ct.Tables) -> pd.DataFrame:
@@ -39,10 +41,12 @@ def headline(tables: ct.Tables) -> pd.DataFrame:
 
 
 def price_chain(tables: ct.Tables) -> pd.DataFrame:
-    """The table tomato in USD per kg at three points: farm, İzmir market, border (the export value of
-    fresh tomatoes). A month one of them lacks is empty there."""
+    """The table tomato in USD per kg at three points: farm, İzmir market (vine tomatoes only), border (the
+    export value of fresh tomatoes). A month one of them lacks is empty there."""
+    market = tables["izmir"]
+    vine = headline({**tables, "izmir": market[market["name"] == VINE]})
     export = ct.headline_monthly(tables, CROP, replace(SPEC, price="export_value", headline="tomato_fresh"))
-    points = {"farm_usd": ct.farm_monthly(tables, SPEC.farm), "market_usd": headline(tables), "export_usd": export}
+    points = {"farm_usd": ct.farm_monthly(tables, SPEC.farm), "vine_usd": vine, "export_usd": export}
     joined = pd.concat({name: df.set_index("month")["usd_kg"] for name, df in points.items()}, axis=1)
     return joined.sort_index().rename_axis("month").reset_index()
 
@@ -52,10 +56,10 @@ def farm_shares(tables: ct.Tables) -> pd.DataFrame:
     every month: tomatoes cost far less in summer, so half a year is not comparable."""
     full = price_chain(tables).dropna()
     years = full.groupby(full["month"].str[:4].astype(int))
-    mean = years[["farm_usd", "market_usd", "export_usd"]].mean()[years.size() == 12]
+    mean = years[["farm_usd", "vine_usd", "export_usd"]].mean()[years.size() == 12]
     if mean.empty:
         raise ValueError("no year has all three prices in every month")
-    return pd.DataFrame({"of_market": mean["farm_usd"] / mean["market_usd"],
+    return pd.DataFrame({"of_market": mean["farm_usd"] / mean["vine_usd"],
                          "of_export": mean["farm_usd"] / mean["export_usd"]}).rename_axis("year").reset_index()
 
 
