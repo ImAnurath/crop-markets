@@ -139,7 +139,7 @@ def collect_keys(en: dict[str, str], tr: dict[str, str]) -> list[dict]:
             for n, (k, v) in enumerate(en.items(), 1)]
 
 
-_FIELD = re.compile(r"\{(\w+)\}")
+_FIELD = re.compile(r"\{(\w+)(?::'\w+)?\}")
 
 
 def _parts(template: str) -> list[str] | None:

@@ -65,7 +65,8 @@ def site_url() -> str:
 
 # --- strings ----------------------------------------------------------------------------
 
-_FIELD = re.compile(r"\{(\w+)\}")
+# A field, in Turkish texts with an optional ending: "{share:'i}" gives "%33'ü" (see ``ending``).
+_FIELD = re.compile(r"\{(\w+)(?::'(\w+))?\}")
 
 
 def _flatten(node: Mapping, prefix: str, out: dict[str, str], source: str) -> None:
@@ -107,7 +108,7 @@ def strings(code: str) -> dict[str, str]:
 def fields(template: str) -> set[str]:
     """The ``{field}`` names in a template (Plotly's ``%{x}`` counts; ``%{y:.2f}`` does
     not, it has a format)."""
-    return set(_FIELD.findall(template))
+    return {m[1] for m in _FIELD.finditer(template)}
 
 
 def has(key: str) -> bool:
@@ -118,7 +119,8 @@ def t(key: str, **values) -> str:
     """The active language's template for ``key`` with its ``{fields}`` filled in.
 
     A Turkish entry still marked ``TODO`` falls back to English. Placeholders not given
-    in ``values`` (Plotly's ``%{x}``, ``%{text}``) are left as they are."""
+    in ``values`` (Plotly's ``%{x}``, ``%{text}``) are left as they are. In Turkish texts a field can
+    carry the ending of its number: ``{share:'inde}`` (see ``ending``)."""
     template = strings(LANG).get(key)
     if template is None or template == TODO:
         template = strings(DEFAULT).get(key)
@@ -126,7 +128,41 @@ def t(key: str, **values) -> str:
             raise KeyError(f"no string {key!r} in site/i18n/{DEFAULT}.yml or a crop's {DEFAULT}.yml")
     if not values:
         return template
-    return _FIELD.sub(lambda m: str(values[m[1]]) if m[1] in values else m[0], template)
+
+
+    def fill(m: re.Match) -> str:
+        if m[1] not in values:
+            return m[0]
+        return str(values[m[1]]) + (ending(values[m[1]], m[2]) if m[2] else "")
+
+    return _FIELD.sub(fill, template)
+
+
+# How each Turkish number word takes the possessive: "üç" -> "üçü", "yedi" -> "yedisi".
+_POSSESSIVE = {0: "ı", 1: "i", 2: "si", 3: "ü", 4: "ü", 5: "i", 6: "sı", 7: "si", 8: "i", 9: "u",
+               10: "u", 20: "si", 30: "u", 40: "ı", 50: "si", 60: "ı", 70: "i", 80: "i", 90: "ı",
+               100: "ü", 1000: "i", 10**6: "u", 10**9: "ı"}
+_CASES = {"i": "", "ini": "n{i}", "ine": "n{e}", "inde": "nd{e}", "inden": "nd{e}n", "inin": "n{i}n"}
+
+
+def ending(number, case: str = "i") -> str:
+    """The Turkish possessive ending of a formatted number, apostrophe included, chosen by its last
+    word: "%33" -> "'ü", "%57" -> "'si", "%6,1" -> "'i". ``case`` is the ending as "bir" would take it:
+    i, ini, ine, inde, inden or inin ("%57'sinde"). Text without a number gets none."""
+    found = re.search(r"\d[\d.]*(?:,(\d+))?(?=\D*$)", str(number))
+    if not found:
+        return ""
+    n = int(found[1] or found[0].rstrip(".,").replace(".", ""))  # after a comma, the decimals are said last
+    word = next((p for p in (1, 10) if n % (p * 10)), None)
+    if n == 0:
+        last = 0
+    elif word:
+        last = n % (word * 10)
+    else:
+        last = next(p for p in (10**9, 10**6, 1000, 100) if n % p == 0)
+    own = _POSSESSIVE[last]
+    vowel = own[-1]
+    return f"'{own}" + _CASES[case].format(i=vowel, e="a" if vowel in "ıu" else "e")
 
 
 def crop_name(crop) -> str:
