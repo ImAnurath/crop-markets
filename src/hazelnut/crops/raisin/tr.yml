@@ -4,10 +4,16 @@ crop:
     country: "Türkiye"
     local_name: "TL"
 
+catalogue:
+  role:
+    raisin_grape_producer: "Üzüm üretiminde (tüm üzümler) {rank} sırada, {year}"
+
 core:
   outlook:
     product:
       raisin: "Kuru üzüm"
+    harvest:
+      raisin: "Kurutmalık üzüm"
 
 data_made:
   product:
@@ -28,8 +34,10 @@ raisin:
   page:
     name: "Kuru üzüm"
     thing: "kuru üzüm"
+    goods: "kuru üzüm"
   source:
     tobb: "İzmir borsasında çekirdeksiz kuru üzümün Ağustos 2017'ye kadarki günlük fiyatları. Üçten az işlem günü olan aylar dahil değildir"
+    faostat: "Türkiye'nin, yalnızca kurutmalık değil bütün üzümlerdeki dünya sırası"
     tuik: "Kurutmalık çekirdeksiz üzümün yıllık hasadı"
   analyses:
     harvest_and_exports:

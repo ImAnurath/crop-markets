@@ -7,6 +7,7 @@ season_start: 9  # dried in August and September
 exchanges: []
 sections: [overview, dashboard, analyses, explorer]
 analyses: [trade, harvest-and-exports, exchange-price, unusual-months, outlook]
+left_out: {seasonality: "the seasons disagree: September, the lowest month, is only 4% below the average and lowest in 9 of 21 seasons"}
 range_currencies: []
 local_currency: {label: TL, column: try_kg}
 photo:
@@ -21,4 +22,4 @@ fetch:
     seedless: {group: 9, codes: [912]}   # sales end in August 2017; for the exchange-price page only
     seeded: {group: 9, codes: [301, 916]}
   trade: {codes: ["080620"]}
-  faostat: [Grapes]   # all grapes, for the table, wine and drying: not shown
+  faostat: [Grapes]   # all grapes, for the table, wine and drying: for the world rank only

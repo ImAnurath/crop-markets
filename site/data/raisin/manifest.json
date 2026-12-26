@@ -1,6 +1,6 @@
 {
   "crop": "raisin",
-  "built_at": "2026-12-26T06:26:32.150208+00:00",
+  "built_at": "2026-12-26T06:39:46.080096+00:00",
   "as_of": "2026-08",
   "outputs": {
     "prices_monthly": {
@@ -66,6 +66,11 @@
     "export_test": {
       "as_of": null,
       "rows": 12,
+      "stale": false
+    },
+    "harvest_estimate": {
+      "as_of": "2025",
+      "rows": 6,
       "stale": false
     },
     "stats": {

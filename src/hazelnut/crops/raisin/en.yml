@@ -4,10 +4,16 @@ crop:
     country: "Turkey"
     local_name: "TL"
 
+catalogue:
+  role:
+    raisin_grape_producer: "{rank} grape producer (all grapes), {year}"
+
 core:
   outlook:
     product:
       raisin: "Raisin"
+    harvest:
+      raisin: "Grapes for drying"
 
 # Methods page: the product as the exchange store names it.
 data_made:
@@ -32,6 +38,7 @@ raisin:
     goods: "raisins"
   source:
     tobb: "Daily prices of seedless raisins at the İzmir exchange, until August 2017. Months with fewer than three trading days are left out"
+    faostat: "Turkey's world rank as a grower of all grapes, not only those for drying"
     tuik: "Yearly harvest of seedless grapes grown for drying"
   analyses:
     harvest_and_exports:

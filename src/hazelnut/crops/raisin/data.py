@@ -9,6 +9,7 @@ import pandas as pd
 
 from hazelnut.ingest import store
 from hazelnut.site import crop_tables as ct
+from hazelnut.site import outlook as ol
 from hazelnut.site import outlook_tables as ot
 from hazelnut.site.config import load_crops
 
@@ -90,11 +91,18 @@ BUILDERS = ct.core_builders(CROP, SPEC) | {
 }
 AS_OF = ct.as_of_overrides(SPEC)
 
+
+def harvest_estimate(tables: ct.Tables) -> pd.DataFrame:
+    """The harvest of seedless drying grapes from the harvests before it."""
+    return ol.harvest_estimate(tables["drying_grapes"].set_index("year")["fresh_t"].astype(float))
+
+
 OUTLOOK_BUILDERS = ot.builders(
     lambda tables: ct.headline_monthly(tables, CROP, SPEC), lambda tables: ct.trade_monthly(tables, SPEC.products),
-    PRICED, TRADED, ("export", "raisin"), None)
+    PRICED, TRADED, ("export", "raisin"),
+    (harvest_estimate, ("drying_grapes",)))
 
-SOURCES = ("comtrade_totals", "tobb", "tuik", "ecb")
+SOURCES = ("comtrade_totals", "tobb", "tuik", "faostat", "ecb")
 # The trade page's unit values: (flow, product), at most two lines.
 UNIT_VALUE_LINES = (("export", "raisin"), ("import", "raisin"))
 workbook_values = ct.workbook_values
