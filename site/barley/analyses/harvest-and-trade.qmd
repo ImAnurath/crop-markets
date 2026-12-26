@@ -1,0 +1,57 @@
+---
+title: "Barley: Harvest and trade"
+title-tr: "Arpa: Hasat ve ticaret"
+description: "Does Turkey buy more barley abroad after a short harvest?"
+description-tr: "Türkiye kötü hasattan sonra daha çok arpa ithal ediyor mu?"
+---
+
+```{python}
+from hazelnut.crops.barley import analyses as own
+from hazelnut.crops.barley.data import monthly_tonnes
+from hazelnut.site import analyses as an
+from hazelnut.site import charts
+from hazelnut.site import core_pages as cp
+from hazelnut.site import page_helpers as ph
+from hazelnut.site.i18n import t
+
+page = an.open_page("barley", "harvest-and-trade")
+w = page.words
+seasons = page.table("harvest_trade", "year", "harvest_t", "imported_t", "exported_t")
+trade = page.table("trade_monthly", "month", "flow", "partner", "net_kg")
+tender = [e for e in page.events if e.key == "barley_export_tender"]
+page.head(None if seasons is None else own.harvest_found(seasons))
+```
+
+::: {.dash}
+
+::: {#panel-lines .panel .span-6}
+```{python}
+cp.panel(w("lines_title"), w("lines_sub"), None if seasons is None else charts.yearly_lines(
+    seasons, {"harvest_t": w("harvest_name"), "imported_t": w("import_name")}), t("core.dashboard.trade_source"))
+```
+:::
+
+::: {#panel-scatter .panel .span-6}
+```{python}
+cp.panel(w("scatter_title"), "", None if seasons is None else charts.labeled_scatter(
+    seasons.assign(harvest_mt=seasons["harvest_t"] / 1e6), "harvest_mt", "imported_t", "year",
+    own.marked_harvests(seasons), x_title=w("x"), y_title=w("y"), y_suffix=" " + t("unit.tonnes")))
+```
+:::
+
+::: {#panel-exports .panel .span-12}
+```{python}
+sold = None if trade is None else monthly_tonnes(trade, "export")
+cp.panel(w("export_title"), "" if seasons is None else own.exports_peak(seasons), None if sold is None else charts.monthly_bars(
+    sold.index.astype(str), sold, tender), t("core.dashboard.trade_source"))
+ph.raw_html(an.events_html(tender))
+```
+:::
+
+:::
+
+```{python}
+page.limits()
+```
+
+{{< include ../../_shared/back.qmd >}}

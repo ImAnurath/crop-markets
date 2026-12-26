@@ -1,0 +1,89 @@
+crop:
+  barley:
+    name: "Barley"
+    country: "Turkey"
+    local_name: "TL"
+
+core:
+  outlook:
+    product:
+      barley: "Barley"
+    harvest:
+      barley: "Barley"
+  effect:
+    product:
+      barley: "Barley"
+
+data_made:
+  product:
+    barley:
+      barley: "Barley"
+
+crop_data:
+  product:
+    barley: "barley"
+  goods:
+    barley: "barley"
+  series:
+    rouen_barley: "Barley in Rouen, France"
+
+event:
+  barley_duty_35: "Duty 130% to 35%"
+  barley_duty_0_2018: "Duty 0%, 3 months"
+  barley_duty_0_2020: "Duty 35% to 0%"
+  barley_duty_0_2021: "Duty 0% again"
+  barley_duty_130: "Duty 0% to 130%"
+  barley_export_tender: "State export tender"
+  barley_import_quota: "Duty-free quota up"
+
+barley:
+  # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
+  page:
+    name: "Barley"
+    thing: "barley"
+    goods: "barley"
+  source:
+    tobb: "Daily prices at the Turkish commodity exchanges. Feed barley and white barley are joined: the same exchange usually sells them within 2% of each other"
+    ec_cereal_name: "European Commission cereal prices"
+    ec_cereal_what: "Weekly feed barley price at the port of Rouen, France, in euros"
+    ec_cereal_terms: "Reuse allowed with credit"
+  analyses:
+    import_duty:
+      title: "The import duty"
+      summary: "What happened to imports and prices when the duty went from 0% to 130%?"
+      h1: "What changed when the import duty went from 0% to 130%?"
+      found: "In the 12 months before the duty of May 2023 Turkey bought {before} t of barley abroad. Another {may} t arrived that May, then {after} t in the next 12 months."
+      found_price: "Since the duty, barley in Turkey has typically (median month) cost {since} of the price in Rouen, France; at 0% duty it was {zero}."
+      bars_title: "Barley bought abroad, by month"
+      effect_title: "Imports against what the months before pointed to"
+      ratio_title: "The Turkish price against Rouen"
+      ratio_sub: "At 1× both cost the same in US dollars. Rouen is one French port, not a world price."
+      limits: "The 2023 harvest was also large, so the duty is not the only possible reason. The lira and freight move the price gap too. The state grain board (TMO) may import duty-free within a quota, raised from 0.7 to 1 million t in November 2025."
+    harvest_and_trade:
+      title: "Harvest and trade"
+      summary: "Does Turkey buy more barley abroad after a short harvest?"
+      h1: "Does a short harvest bring more imports?"
+      most: "After the smallest harvest, {year} ({harvest} t), Turkey bought {bought} t in 12 months, the most since {first}."
+      not_most: "After the smallest harvest, {year} ({harvest} t), Turkey bought {bought} t in 12 months. That was not the most since {first}."
+      link: "Over {n} harvests, short ones tended to bring more imports, but the link is loose (rank correlation {r})."
+      no_link: "Over {n} harvests there is no clear link (rank correlation {r})."
+      link_other_way: "Over {n} harvests, short ones did not bring more imports (rank correlation {r})."
+      lines_title: "Harvest and imports"
+      lines_sub: "Imports in the 12 months from June of the harvest year."
+      harvest_name: "Harvest"
+      import_name: "Imports"
+      scatter_title: "Each harvest against the imports after it"
+      x: "Harvest, million tonnes"
+      y: "Imports"
+      export_title: "Exports come in bursts"
+      export_sub: "Largest: {sold} t in the 12 months from June {year}."
+      limits: "2021 was a drought year. Import duties changed too: they were 0% from September 2021 to April 2023, and imports stayed high after the good harvest of 2022. Seasons with a month of unknown weight are left out."
+  overview:
+    h1: "Turkey grows most of its barley."
+    h1_em: "What it buys abroad swings with drought and duty."
+    lede: "Exchange and farm prices since 2005, beside the price in Rouen, France, the trade and the harvest."
+    analyses_text: "The 130% import duty, short harvests and imports, unusual months."
+    photo_alt: "A combine harvester at the edge of a golden barley field under a cloudy evening sky in Gaziantep, Turkey"
+    photo_caption: "Barley harvest, Türkyurdu, Gaziantep, 2008."
+    exchanges: "Turkish exchanges"
+    world: "the price in Rouen, France"

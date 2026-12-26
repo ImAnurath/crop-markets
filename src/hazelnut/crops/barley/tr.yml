@@ -1,0 +1,89 @@
+crop:
+  barley:
+    name: "Arpa"
+    country: "Türkiye"
+    local_name: "TL"
+
+core:
+  outlook:
+    product:
+      barley: "Arpa"
+    harvest:
+      barley: "Arpa"
+  effect:
+    product:
+      barley: "Arpa"
+
+data_made:
+  product:
+    barley:
+      barley: "Arpa"
+
+crop_data:
+  product:
+    barley: "arpa"
+  goods:
+    barley: "arpa"
+  series:
+    rouen_barley: "Rouen (Fransa) arpası"
+
+event:
+  barley_duty_35: "Vergi %130'dan %35'e"
+  barley_duty_0_2018: "3 ay sıfır vergi"
+  barley_duty_0_2020: "Vergi %35'ten %0'a"
+  barley_duty_0_2021: "Vergi yeniden %0"
+  barley_duty_130: "Vergi %0'dan %130'a"
+  barley_export_tender: "TMO ihracat ihalesi"
+  barley_import_quota: "Vergisiz kota arttı"
+
+barley:
+  # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
+  page:
+    name: "Arpa"
+    thing: "arpa"
+    goods: "arpa"
+  source:
+    tobb: "Türkiye ticaret borsalarının günlük fiyatları. Yemlik ve beyaz arpa birleştirildi: aynı borsada fiyatları genellikle birbirine %2'den yakın"
+    ec_cereal_name: "Avrupa Komisyonu tahıl fiyatları"
+    ec_cereal_what: "Fransa'nın Rouen limanında haftalık yemlik arpa fiyatı, avro"
+    ec_cereal_terms: "Kaynak gösterilerek kullanılabilir"
+  analyses:
+    import_duty:
+      title: "Gümrük vergisi"
+      summary: "Vergi %0'dan %130'a çıkınca ithalat ve fiyat ne oldu?"
+      h1: "Gümrük vergisi %0'dan %130'a çıkınca ne değişti?"
+      found: "Türkiye, Mayıs 2023'teki vergiden önceki 12 ayda yurt dışından {before} t arpa aldı. O mayıs {may} t daha geldi, sonraki 12 ayda ise {after} t."
+      found_price: "Vergiden bu yana Türkiye'de arpa tipik olarak (ortanca ay) Fransa'nın Rouen limanındaki fiyatın {since:'i} düzeyinde; vergi sıfırken bu oran {zero} idi."
+      bars_title: "Aylara göre ithal edilen arpa"
+      effect_title: "Önceki ayların işaret ettiği düzeye göre ithalat"
+      ratio_title: "Rouen'e göre Türkiye fiyatı"
+      ratio_sub: "1×'te ikisi dolar olarak aynı fiyattadır. Rouen tek bir Fransız limanıdır, dünya fiyatı değildir."
+      limits: "2023 hasadı da büyüktü; yani tek olası neden vergi değil. Fiyat farkını lira ve navlun da etkiler. Toprak Mahsulleri Ofisi (TMO) kota içinde vergisiz ithalat yapabilir; kota Kasım 2025'te 0,7 milyon tondan 1 milyon tona çıkarıldı."
+    harvest_and_trade:
+      title: "Hasat ve ticaret"
+      summary: "Türkiye kötü hasattan sonra daha çok arpa ithal ediyor mu?"
+      h1: "Kötü hasat daha çok ithalat getiriyor mu?"
+      most: "Türkiye, en küçük hasat olan {year} hasadından ({harvest} t) sonraki 12 ayda {bought} t arpa aldı; bu, {first} yılından bu yana en yüksek miktar."
+      not_most: "Türkiye, en küçük hasat olan {year} hasadından ({harvest} t) sonraki 12 ayda {bought} t arpa aldı; {first} yılından bu yana en yüksek miktar bu değil."
+      link: "{n} hasada bakınca kötü hasatların ardından ithalat çoğunlukla daha fazla, ama bağ gevşek (sıra korelasyonu {r})."
+      no_link: "{n} hasatta belirgin bir bağ görünmüyor (sıra korelasyonu {r})."
+      link_other_way: "{n} hasatta kötü hasatlar daha çok ithalat getirmedi (sıra korelasyonu {r})."
+      lines_title: "Hasat ve ithalat"
+      lines_sub: "İthalat, hasat yılının haziranından başlayan 12 ayın toplamıdır."
+      harvest_name: "Hasat"
+      import_name: "İthalat"
+      scatter_title: "Her hasat ve ardından gelen ithalat"
+      x: "Hasat, milyon ton"
+      y: "İthalat"
+      export_title: "İhracat dalga dalga geliyor"
+      export_sub: "En yükseği: Haziran {year} ile başlayan 12 ayda {sold} t."
+      limits: "2021 kurak bir yıldı. Gümrük vergisi de değişti: Eylül 2021'den Nisan 2023'e kadar sıfırdı ve 2022'nin iyi hasadından sonra da ithalat yüksek kaldı. Bir ayının ağırlığı bilinmeyen sezonlar dışarıda bırakıldı."
+  overview:
+    h1: "Türkiye arpasının çoğunu kendi yetiştiriyor."
+    h1_em: "Dışarıdan aldığı ise kuraklığa ve vergiye göre değişiyor."
+    lede: "2005'ten bu yana borsa ve çiftçi fiyatları; Fransa'daki Rouen limanının fiyatı, dış ticaret ve hasatla yan yana."
+    analyses_text: "%130 gümrük vergisi, kötü hasat ve ithalat, olağan dışı aylar."
+    photo_alt: "Gaziantep'te bulutlu akşam göğü altında altın sarısı arpa tarlasının kenarında bir biçerdöver"
+    photo_caption: "Arpa hasadı, Türkyurdu, Gaziantep, 2008."
+    exchanges: "Türkiye borsaları"
+    world: "Rouen (Fransa) fiyatı"

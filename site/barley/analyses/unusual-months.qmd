@@ -1,0 +1,12 @@
+---
+title: "Barley: unusual months"
+title-tr: "Arpa: olağan dışı aylar"
+description: "Barley. Which months were far from normal for the season?"
+description-tr: "Arpa. Hangi aylar mevsim normallerinin çok dışında kaldı?"
+---
+
+```{python}
+SLUG = "barley"
+```
+
+{{< include ../../_shared/unusual-months.qmd >}}

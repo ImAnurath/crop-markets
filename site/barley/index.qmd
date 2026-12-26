@@ -1,0 +1,12 @@
+---
+title: "Barley overview"
+title-tr: "Arpa: genel bakış"
+description: "Turkish barley market: exchange prices, trade, production and what drives them, updated every week."
+description-tr: "Türkiye arpa piyasası: borsa fiyatları, dış ticaret, üretim ve bunların arkasındaki etkenler; her hafta güncellenir."
+---
+
+```{python}
+SLUG = "barley"
+```
+
+{{< include ../_shared/overview.qmd >}}

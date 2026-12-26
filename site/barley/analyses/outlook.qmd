@@ -1,0 +1,12 @@
+---
+title: "Barley: outlook"
+title-tr: "Arpa: beklentiler"
+description: "Barley. What may come next for exports and the harvest?"
+description-tr: "Arpa. İhracatta ve hasatta sırada ne olabilir?"
+---
+
+```{python}
+SLUG = "barley"
+```
+
+{{< include ../../_shared/outlook.qmd >}}
