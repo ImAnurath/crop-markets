@@ -1,0 +1,12 @@
+---
+title: "Tomato and paste: unusual months"
+title-tr: "Domates ve salça: olağan dışı aylar"
+description: "Tomato and paste. Which months were far from normal for the season?"
+description-tr: "Domates ve salça. Hangi aylar mevsim normallerinin çok dışında kaldı?"
+---
+
+```{python}
+SLUG = "tomato"
+```
+
+{{< include ../../_shared/unusual-months.qmd >}}

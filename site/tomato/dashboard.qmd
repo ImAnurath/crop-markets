@@ -1,0 +1,12 @@
+---
+title: "Tomato and paste dashboard"
+title-tr: "Domates ve salça: gösterge paneli"
+description: "Turkish tomato: the wholesale price in İzmir since 2005, trade partners and production."
+description-tr: "Türkiye domates: 2005'ten bu yana İzmir'deki toptan fiyat, ticaret ortakları ve üretim."
+---
+
+```{python}
+SLUG = "tomato"
+```
+
+{{< include ../_shared/dashboard.qmd >}}

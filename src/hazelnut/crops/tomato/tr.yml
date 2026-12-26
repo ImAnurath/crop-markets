@@ -1,0 +1,65 @@
+crop:
+  tomato:
+    name: "Domates + salça"
+    country: "Türkiye"
+    local_name: "TL"
+
+# Shared pages of the crops fed from the store (site/_shared).
+core:
+  outlook:
+    product:
+      tomato_paste: "Domates salçası"
+    harvest:
+      tomato: "Domates"
+  effect:
+    product:
+      tomato_fresh: "Taze domates"
+
+crop_data:
+  product:
+    tomato_fresh: "taze domates"
+    tomato_paste: "domates salçası"
+  series:
+    farm_tomato: "TÜİK çiftçi fiyatı (sofralık domates)"
+
+# Dated events with a source (events.csv).
+event:
+  tomato_russian_ban: "Rusya, Türk domatesini yasakladı"
+  tomato_russia_quota: "Rusya 50.000 t kotayla yeniden izin verdi"
+
+tomato:
+  # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
+  page:
+    name: "Domates ve salça"
+    thing: "domates"
+  analyses:
+    farm_to_export:
+      title: "Tarladan hale, halden ihracata"
+      summary: "Hal fiyatının ne kadarı çiftçinin eline geçiyor?"
+      h1: "Hal fiyatının ne kadarı çiftçinin eline geçiyor?"
+      found: "{year} yılında çiftçi fiyatının İzmir toptan fiyatına oranı {market}, ihracat değerine oranı {export} oldu. {first} yılında bu oranlar {first_market} ve {first_export} idi."
+      price_title: "Bir kilogram domates, üç aşama"
+      price_foot: "Düz çizgi: İzmir toptan fiyatı. Kesikli: çiftçi fiyatı. Noktalı: ihracat değeri; doların kilograma bölümüdür, piyasa fiyatı değildir."
+      share_title: "Çiftçi fiyatının diğer ikisine oranı"
+      share_sub: "ABD doları cinsinden yıllık ortalamalar. %100'ün üzerinde çiftçi fiyatı daha yüksektir."
+      of_market: "İzmir'e göre"
+      of_export: "ihracata göre"
+      limits: "Üçü aynı domates değildir. İzmir fiyatında tarla domatesi yoktur, çiftçi fiyatı bütün sofralık domatesleri kapsar, ihracat değeri ise ambalajı da içerir. Aradaki fark nakliyeyi ve fireyi de karşılar; yani tüccarın kârı değildir. Salçalık domates dahil değildir."
+    russian_ban:
+      title: "Rusya yasağı"
+      summary: "Rusya 2016'da kapıyı kapatınca domatesler nereye gitti?"
+      h1: "Rusya kapıyı kapatınca domatesler nereye gitti?"
+      found: "Rusya 2015'te taze domates ihracatının {share} kadarını alıyordu; 2016'da en büyük on alıcı arasında yoktu. Boşluğun çoğunu başka ülkeler doldurdu: toplam ihracat ağırlıkta {weight}, dolar olarak {value} azaldı."
+      found_now: "{year} yılında Rusya'nın payı {share} oldu."
+      yearly_title: "Alıcılara göre taze domates ihracatı"
+      yearly_sub: "Rusya'nın en büyük on alıcı arasında olmadığı yıllarda çizgisi boştur."
+      russia: "Rusya"
+      others: "Diğer bütün ülkeler"
+      limits: "Ticaret verisi malın hangi ülkeye beyan edildiğini gösterir, nerede tüketildiğini değil. Aynı yıllarda fiyatlar ve hasat da değişti."
+  overview:
+    h1: "Türkiye'nin domatesinin çoğu ülkede kalır."
+    h1_em: "Kalanı taze ya da salça olarak ihraç edilir."
+    lede: "İzmir toptan fiyatı ve çiftçi fiyatı, taze domates ve salça ihracatı, hasat."
+    analyses_text: "Çiftçinin fiyattaki payı, Rusya yasağı, dış ticaret ve salça ihracatında beklentiler."
+    photo_alt: "İri yapraklar arasında, dalında olgunlaşan turuncu ve henüz yeşil domatesler"
+    photo_caption: "Dalında domates."

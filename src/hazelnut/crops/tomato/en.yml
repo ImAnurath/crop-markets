@@ -1,0 +1,65 @@
+crop:
+  tomato:
+    name: "Tomato + paste"
+    country: "Turkey"
+    local_name: "TL"
+
+# Shared pages of the crops fed from the store (site/_shared).
+core:
+  outlook:
+    product:
+      tomato_paste: "Tomato paste"
+    harvest:
+      tomato: "Tomatoes"
+  effect:
+    product:
+      tomato_fresh: "Fresh tomato"
+
+crop_data:
+  product:
+    tomato_fresh: "fresh tomato"
+    tomato_paste: "tomato paste"
+  series:
+    farm_tomato: "TÜİK farm price (table tomatoes)"
+
+# Dated events with a source (events.csv).
+event:
+  tomato_russian_ban: "Russia bans Turkish tomatoes"
+  tomato_russia_quota: "Russia reopens with a 50,000 t quota"
+
+tomato:
+  # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
+  page:
+    name: "Tomato and paste"
+    thing: "tomato"
+  analyses:
+    farm_to_export:
+      title: "From farm to market to export"
+      summary: "How much of the market price does the farmer get?"
+      h1: "How much of the market price does the farmer get?"
+      found: "In {year} the farm price was {market} of the İzmir wholesale price and {export} of the export value. In {first} it was {first_market} and {first_export}."
+      price_title: "One kilogram at three points"
+      price_foot: "Solid: İzmir wholesale price. Dashed: farm price. Dotted: export value, which is dollars divided by kilos and not a market price."
+      share_title: "The farm price as a share of the other two"
+      share_sub: "Yearly averages in US dollars. Above 100%, the farm price was the higher one."
+      of_market: "of İzmir"
+      of_export: "of export"
+      limits: "These are not the same tomatoes. The İzmir price leaves out field tomatoes, the farm price covers all table tomatoes, and the export value includes packing. The gap also pays for transport and losses, so it is not the traders' profit. Tomatoes grown for paste are not included."
+    russian_ban:
+      title: "The Russian ban"
+      summary: "Where did the tomatoes go when Russia closed its door in 2016?"
+      h1: "Where did the tomatoes go when Russia closed its door?"
+      found: "Russia bought {share} of the fresh tomato exports in 2015 and dropped out of the ten largest buyers in 2016. Other countries took most of that: the total fell {weight} in weight, but {value} in dollars."
+      found_now: "In {year} Russia's share was {share}."
+      yearly_title: "Fresh tomato exports by buyer"
+      yearly_sub: "The line for Russia is empty in years when it was not among the ten largest buyers."
+      russia: "Russia"
+      others: "All other countries"
+      limits: "Trade data shows where a shipment was declared to go, not where it was eaten. Prices and harvests changed in the same years."
+  overview:
+    h1: "Most Turkish tomatoes never leave Turkey."
+    h1_em: "The rest go abroad fresh, or as paste."
+    lede: "The İzmir wholesale price beside the farm price, the exports of fresh tomatoes and paste, and the harvest."
+    analyses_text: "The farmer's part of the price, the Russian ban, trade and the outlook for paste."
+    photo_alt: "Tomatoes ripening on the vine, orange and still green, among large leaves"
+    photo_caption: "Tomatoes on the vine."

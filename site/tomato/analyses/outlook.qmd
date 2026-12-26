@@ -1,0 +1,12 @@
+---
+title: "Tomato and paste: outlook"
+title-tr: "Domates ve salça: beklentiler"
+description: "Tomato and paste. What may come next for exports and the harvest?"
+description-tr: "Domates ve salça. İhracatta ve hasatta sırada ne olabilir?"
+---
+
+```{python}
+SLUG = "tomato"
+```
+
+{{< include ../../_shared/outlook.qmd >}}

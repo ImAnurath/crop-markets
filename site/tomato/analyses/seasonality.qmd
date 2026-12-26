@@ -1,0 +1,12 @@
+---
+title: "Tomato and paste seasonality"
+title-tr: "Domates ve salça: mevsimsellik"
+description: "Does the Turkish tomato price follow the harvest calendar? Average price by month of the season."
+description-tr: "Türkiye domates fiyatı hasat takvimini izliyor mu? Sezonun aylarına göre ortalama fiyat."
+---
+
+```{python}
+SLUG = "tomato"
+```
+
+{{< include ../../_shared/seasonality.qmd >}}

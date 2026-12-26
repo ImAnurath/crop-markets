@@ -1,0 +1,12 @@
+---
+title: "Tomato and paste trade"
+title-tr: "Domates ve salça: dış ticaret"
+description: "Who buys tomato from Turkey, who sells it to Turkey, and at what price per kg."
+description-tr: "Türkiye'den domates alanlar, Türkiye'ye satanlar ve kilogram başına değer."
+---
+
+```{python}
+SLUG = "tomato"
+```
+
+{{< include ../../_shared/trade.qmd >}}

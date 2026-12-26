@@ -1,0 +1,12 @@
+---
+title: "Tomato and paste analyses"
+title-tr: "Domates ve salça analizleri"
+description: "What the data says about the Turkish tomato market, one question per page."
+description-tr: "Verinin Türkiye domates piyasası hakkında söyledikleri, her sayfada bir soru."
+---
+
+```{python}
+SLUG = "tomato"
+```
+
+{{< include ../../_shared/analyses-index.qmd >}}
