@@ -24,10 +24,7 @@ ph.raw_html(ph.crop_nav_html(crop, "analyses", depth=2))
 if profile is None:
     found = t(f"{K}.found_fallback")
 else:
-    solid = ph.well_covered(profile)
-    lo, hi = solid.loc[solid["mean"].idxmin()], solid.loc[solid["mean"].idxmax()]
-    found = t(f"{K}.found", seasons=int(profile["seasons"].max()), low_month=lo["label"],
-              low=ph.fmt_change(lo["mean"]), high_month=hi["label"], high=ph.fmt_change(hi["mean"]))
+    found = cp.seasonality_found(prices, profile, crop, KIND)
 ph.raw_html(ph.analysis_head_html(i18n.crop_name(crop), t(f"{K}.title"), t(f"{K}.h1"), found, stamp))
 ```
 

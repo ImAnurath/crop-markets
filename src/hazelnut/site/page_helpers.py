@@ -8,6 +8,7 @@ from ``site/i18n/{en,tr}.yml`` through ``hazelnut.site.i18n``, in the active lan
 from __future__ import annotations
 
 import json
+import re
 import math
 from collections.abc import Sequence
 from dataclasses import dataclass
@@ -22,7 +23,7 @@ from hazelnut import crops
 from hazelnut.site import i18n
 from hazelnut.site.config import CropConfig, LocalCurrency
 from hazelnut.site.i18n import MINUS, join_names, month_label, month_name, plural, t
-from hazelnut.site.price_words import words
+from hazelnut.site.price_words import VALUE_FLOWS, words
 from hazelnut.site.workbook import workbook_filename
 from hazelnut.site.labels import (OTHER_PARTNER, METHOD_ANCHORS, crop_estimate_label,
                                   method_name, scroll_hint, shock_span)
@@ -76,12 +77,13 @@ def previous_month_name(as_of: str) -> str:
     return month_name(12 if month == 1 else month - 1)
 
 
-def as_of_stamp(manifest: Mapping) -> str:
+def as_of_stamp(manifest: Mapping, month: str | None = None) -> str:
     """"Data as of <Month YYYY> · refreshed weekly", plus the oldest stale source if any.
 
-    A stale output with no date (it failed and had no earlier file) is "unavailable".
+    A stale output with no date (it failed and had no earlier file) is "unavailable". ``month`` (YYYY-MM or a
+    year) is for a page whose own data end before the crop's main price.
     """
-    return i18n.as_of(manifest)
+    return i18n.as_of(manifest if month is None else {**manifest, "as_of": month})
 
 
 def output_month_label(manifest: Mapping | None, name: str) -> str | None:
@@ -118,14 +120,22 @@ def _stat(label: str, value_html: str, sub_html: str) -> str:
 
 
 def market_strip_html(stats: Mapping, *, local_name: str, local: LocalCurrency, crop_source: str = "",
-                      crop_label: str | None = None, kind: str = "exchange", with_crop: bool = True) -> str:
+                      crop_label: str | None = None, kind: str = "exchange", with_crop: bool = True,
+                      year_before: bool = False) -> str:
     """The four-stat "market this month" strip.
 
     ``local_name`` names the local currency in the label ("Price, TL"), ``local`` is the
     crop's local currency (its label is the unit, "TL" -> "TL/kg", and its column names the
     stats keys), ``crop_source`` says whose crop estimate it is (named in the tile label), ``kind``
     is the crop's price kind. ``with_crop=False`` leaves the harvest out (a crop that has none).
+    ``year_before``: the harvest before is known, so a missing change was left out on purpose.
     """
+    def on_month(change) -> str:
+        if not _missing(change):
+            return t("strip.change_on_month", change=_change_span(change), month=prev)
+        return "" if _missing(stats.get("usd_kg")) else escape(
+            t(f"strip.no_month_before{'_value' if kind in VALUE_FLOWS else ''}", month=prev))
+
     prev = escape(previous_month_name(stats["as_of"]))
     missing = na()
 
@@ -142,7 +152,8 @@ def market_strip_html(stats: Mapping, *, local_name: str, local: LocalCurrency, 
     else:
         crop_value = f"{fmt_tonnes(estimate)}<small> {escape(t('unit.tonnes'))}</small>"
         if _missing(stats.get("crop_yoy")) or _missing(year):
-            crop_sub = escape(t("strip.no_earlier_year"))
+            crop_sub = escape(t("strip.not_comparable", year=int(year) - 1) if year_before and not _missing(year)
+                              else t("strip.no_earlier_year"))
         else:
             crop_sub = t("strip.change_on_year", change=_change_span(stats["crop_yoy"]),
                          year=int(year) - 1)
@@ -155,10 +166,10 @@ def market_strip_html(stats: Mapping, *, local_name: str, local: LocalCurrency, 
     stats_html = [
         _stat(escape(words("strip.price_usd", kind)),
               usd + ("" if usd == missing else f"<small> {per_kg}</small>"),
-              t("strip.change_on_month", change=_change_span(stats.get("usd_mom")), month=prev)),
+              on_month(stats.get("usd_mom"))),
         _stat(escape(words("strip.price_local", kind, name=local_name)),
               local_price + ("" if local_price == missing else f"<small> {local_per_kg}</small>"),
-              t("strip.change_on_month", change=_change_span(stats.get(local.mom_key)), month=prev)),
+              on_month(stats.get(local.mom_key))),
         _stat(escape(t("strip.from_peak")), fmt_change(stats.get("from_peak")), peak_sub),
     ]
     if with_crop:
@@ -214,7 +225,12 @@ def raw_html(html: str) -> None:
     ``charts.show``)."""
     import IPython.display
 
-    IPython.display.display(IPython.display.Markdown("```{=html}\n" + html + "\n```\n"))
+    IPython.display.display(IPython.display.Markdown("```{=html}\n" + _keep_signs(html) + "\n```\n"))
+
+
+def _keep_signs(html: str) -> str:
+    """No line break between a sign and a Turkish percent: "−%20,3" gets a word joiner after its sign."""
+    return re.sub(r"(?<=[−+])%(?=\d)", "\u2060%", html)
 
 
 # --- Dashboard --------------------------------------------------------------------------
@@ -555,6 +571,15 @@ def analysis_head_html(crop_name: str, page: str, h1: str, found: str,
 
 # Seasonality
 
+def _complete_seasons(prices: pd.DataFrame, col: str, gap_months: Sequence[int]) -> pd.DataFrame:
+    """The rows of the seasons with a price in every month outside ``gap_months``; ``number`` is the month's."""
+    df = prices[["month", "season", col]].copy()
+    df["month"] = df["month"].astype(str)
+    df["number"] = df["month"].str[5:].astype(int)
+    needed = df[~df["number"].isin(list(gap_months))].dropna(subset=[col]).groupby("season")[col].count()
+    return df[df["season"].isin(needed[needed == 12 - len(set(gap_months))].index)].sort_values("month")
+
+
 def seasonal_profile(prices: pd.DataFrame, col: str = "usd_kg", start: int = 9,
                      gap_months: Sequence[int] = ()) -> pd.DataFrame:
     """Each month's price as a change from its season's mean, over complete seasons (every
@@ -562,11 +587,7 @@ def seasonal_profile(prices: pd.DataFrame, col: str = "usd_kg", start: int = 9,
 
     Columns: ``month`` (calendar month number), ``label`` (month name), ``mean``, ``q25``,
     ``q75`` (fractions; the middle half of seasons) and ``seasons`` (how many)."""
-    df = prices[["month", "season", col]].copy()
-    df["month"] = df["month"].astype(str)
-    number = df["month"].str[5:].astype(int)
-    needed = df[~number.isin(list(gap_months))].dropna(subset=[col]).groupby("season")[col].count()
-    df = df[df["season"].isin(needed[needed == 12 - len(set(gap_months))].index)].sort_values("month")
+    df = _complete_seasons(prices, col, gap_months)
     cols = ["month", "label", "mean", "q25", "q75", "seasons"]
     if df.empty:
         return pd.DataFrame(columns=cols)
@@ -581,6 +602,15 @@ def seasonal_profile(prices: pd.DataFrame, col: str = "usd_kg", start: int = 9,
     out["month"] = [(start - 1 + p) % 12 + 1 for p in out.index]
     out["label"] = out["month"].map(month_name)
     return out.reset_index(drop=True)[cols]
+
+
+def season_held(prices: pd.DataFrame, low: int, high: int, gap_months: Sequence[int] = (),
+                col: str = "usd_kg") -> tuple[int, int]:
+    """In how many of the complete seasons with both months the month ``high`` was above the month ``low``:
+    (held, seasons)."""
+    df = _complete_seasons(prices, col, gap_months)
+    by_season = df.pivot(index="season", columns="number", values=col)[[low, high]].dropna()
+    return int((by_season[high] > by_season[low]).sum()), len(by_season)
 
 
 def well_covered(profile: pd.DataFrame, share: float = 0.75) -> pd.DataFrame:

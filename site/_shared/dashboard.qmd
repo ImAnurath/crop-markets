@@ -51,9 +51,9 @@ else:
 if not spec.world_series:
     cp.absent()
 elif premium is None:
-    cp.panel(t(f"{P}.premium_title"), t("panel.unavailable"))
+    cp.panel(cp.premium_title(crop.slug, spec.price), t("panel.unavailable"))
 else:
-    cp.panel(t(f"{P}.premium_title"), cp.premium_subtitle(premium, t(f"{crop.slug}.overview.world"), spec.price),
+    cp.panel(cp.premium_title(crop.slug, spec.price), cp.premium_subtitle(premium, t(f"{crop.slug}.overview.world"), spec.price),
              charts.premium_line(premium), words(f"{W}.premium_foot", spec.price))
 ```
 :::

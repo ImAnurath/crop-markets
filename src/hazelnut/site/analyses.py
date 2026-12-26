@@ -27,8 +27,9 @@ def open_page(slug: str, name: str) -> SimpleNamespace:
     words = lambda k, **kw: t(f"{key}.{k}", **kw)  # noqa: E731
     ph.raw_html(ph.crop_nav_html(crop, "analyses", depth=2))
 
-    def head(found: str | None) -> None:
-        stamp = ph.as_of_stamp(manifest) if manifest is not None else None
+    def head(found: str | None, as_of: str | None = None) -> None:
+        """``as_of`` (YYYY-MM) is for a page whose data end before the crop's main price."""
+        stamp = ph.as_of_stamp(manifest, as_of) if manifest is not None else None
         ph.raw_html(ph.analysis_head_html(i18n.crop_name(crop), words("title"), words("h1"),
                                           found or t("core.no_answer"), stamp))
 
