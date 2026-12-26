@@ -28,9 +28,9 @@ crop_data:
     maize_us: "US maize (export price)"
 
 event:
-  maize_duty_130: "Import duty to 130%"
+  maize_duty_130: "Duty up to 130%"
   maize_quota_2024: "1 Mt at 5% duty"
-  maize_quota_2025: "2.5 Mt at 5% or 0%"
+  maize_quota_2025: "2.5 Mt at 0–5%"
   maize_quota_tmo: "Grain board: 1 Mt"
   maize_quota_2026: "3 Mt at 5% duty"
 
@@ -57,7 +57,7 @@ maize:
       effect_title: "Imports after the duty rose, May 2023"
       export_title: "Exports by month"
       export_note: "August–December 2023: {now} million t, against {before} million t in the same months of 2022."
-      limits: "A few years are not proof: harvests and prices changed too. The full duty does not stop all imports: the state grain board (TMO) has a quota of its own. Before May 2023 the duty was 0%. We found no source we could open for a rule behind the export jump of 2023."
+      limits: "A few years are not proof: harvests and prices changed too. The full duty does not stop all imports: the state grain board (TMO) has a quota of its own. Just before May 2023 the duty was 0%. We found no source we could open for a rule behind the export jump of 2023."
     price_gap:
       title: "Turkey vs the US"
       summary: "How much more does maize cost in Turkey than in the US?"
@@ -77,3 +77,4 @@ maize:
     photo_alt: "Rows of young maize plants in stony red soil in Balcalı, Adana, Turkey"
     photo_caption: "Young maize in Balcalı, Adana, 2016."
     exchanges: "Turkish exchanges"
+    world: "the US export price, before freight and duty"

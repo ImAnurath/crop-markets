@@ -95,8 +95,9 @@ OUTLOOK_BUILDERS = ot.builders(
     (harvest_estimate, ("faostat_crops", "tobb", "fx_daily")), EFFECTS)
 
 SOURCES = ("tobb", "farm", "comtrade_totals", "worldbank", "faostat", "tuik", "ecb")
-# The trade page's unit values: (flow, product), at most two lines.
-UNIT_VALUE_LINES = (("export", "maize"), ("import", "maize"))
+# The trade page's unit values. The other line is the exchange price: exports were small before 2013 and
+# often worth $2 to $3 a kilo (code 1005 includes seed), far from a grain price.
+UNIT_VALUE_LINES = (("import", "maize"),)
 workbook_values = ct.workbook_values
 
 

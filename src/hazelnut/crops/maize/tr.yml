@@ -28,9 +28,9 @@ crop_data:
     maize_us: "ABD mısırı (ihracat fiyatı)"
 
 event:
-  maize_duty_130: "Gümrük vergisi %130"
+  maize_duty_130: "Vergi %130 oldu"
   maize_quota_2024: "1 Mt, %5 vergi"
-  maize_quota_2025: "2,5 Mt, %5 veya %0"
+  maize_quota_2025: "2,5 Mt, %0–5 vergi"
   maize_quota_tmo: "TMO kotası 1 Mt"
   maize_quota_2026: "3 Mt, %5 vergi"
 
@@ -57,7 +57,7 @@ maize:
       effect_title: "Mayıs 2023'te vergi yükseldikten sonra ithalat"
       export_title: "Aylara göre ihracat"
       export_note: "Ağustos–aralık 2023: {now} milyon t. 2022'nin aynı aylarında {before} milyon t."
-      limits: "Birkaç yıl kanıt sayılmaz; hasat ve fiyatlar da değişti. Tam vergi ithalatı bütünüyle durdurmuyor: Toprak Mahsulleri Ofisinin (TMO) kendi kotası var. Mayıs 2023'ten önce vergi %0'dı. 2023'teki ihracat sıçramasının ardındaki kural için açabildiğimiz bir kaynak bulamadık."
+      limits: "Birkaç yıl kanıt sayılmaz; hasat ve fiyatlar da değişti. Tam vergi ithalatı bütünüyle durdurmuyor: Toprak Mahsulleri Ofisinin (TMO) kendi kotası var. Mayıs 2023'ten hemen önce vergi %0'dı. 2023'teki ihracat sıçramasının ardındaki kural için açabildiğimiz bir kaynak bulamadık."
     price_gap:
       title: "Türkiye ve ABD"
       summary: "Mısır Türkiye'de ABD'dekinden ne kadar pahalı?"
@@ -77,3 +77,4 @@ maize:
     photo_alt: "Adana Balcalı'da taşlı kırmızı toprakta sıra sıra genç mısır bitkileri"
     photo_caption: "Balcalı'da genç mısır, Adana, 2016."
     exchanges: "Türkiye borsaları"
+    world: "ABD ihracat fiyatı (navlun ve vergi hariç)"
