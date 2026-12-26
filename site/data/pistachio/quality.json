@@ -1,0 +1,30 @@
+{
+  "inshell": {
+    "rows": 705,
+    "unit_fixed": 0,
+    "dropped": 1,
+    "dropped_kg_share": 8.972373622048975e-05,
+    "months_missing": 180
+  },
+  "inshell_open": {
+    "rows": 147,
+    "unit_fixed": 0,
+    "dropped": 0,
+    "dropped_kg_share": 0.0,
+    "months_missing": 216
+  },
+  "kernel": {
+    "rows": 805,
+    "unit_fixed": 0,
+    "dropped": 0,
+    "dropped_kg_share": 0.0,
+    "months_missing": 177
+  },
+  "kernel_green": {
+    "rows": 165,
+    "unit_fixed": 0,
+    "dropped": 1,
+    "dropped_kg_share": 0.09850608928859335,
+    "months_missing": 204
+  }
+}

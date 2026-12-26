@@ -59,7 +59,7 @@ jobs:
       pages: read # configure-pages reads the Pages settings (GET /repos/{owner}/{repo}/pages)
     outputs:
       held: ${{ steps.site-data.outputs.held }}
-    timeout-minutes: 120 # the fetch alone takes tens of minutes (rate-limited APIs)
+    timeout-minutes: 180 # 4 crops took 36 minutes; with 27 a slow source must not end the run
     steps:
       - uses: actions/checkout@v7
 
