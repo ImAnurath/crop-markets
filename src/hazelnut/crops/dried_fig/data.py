@@ -90,7 +90,7 @@ AS_OF = ct.as_of_overrides(SPEC) | {"eu_buyers": ct.as_of_overrides(SPEC)["expor
 EFFECTS = (
     ot.Effect("fig_eu_checks_2019", "export", "fig", "2019-07"),
     ot.Effect("fig_eu_checks_2023", "export", "fig", "2023-03"),
-    ot.Effect("fig_eu_checks_2024", "export", "fig", "2024-07"),
+    ot.Effect("fig_eu_checks_2024", "export", "fig", "2024-08"),
     ot.Effect("fig_eu_checks_2025", "export", "fig", "2025-09"),
 )
 

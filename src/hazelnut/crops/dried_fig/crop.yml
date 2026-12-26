@@ -14,7 +14,7 @@ local_currency: {label: TL, column: try_kg}
 photo:
   author: Nicholas Catsimpoolas Collection
   licence: Public domain
-  licence_url: http://rightsstatements.org/vocab/NoC-US/1.0/
+  licence_url: https://rightsstatements.org/vocab/NoC-US/1.0/
   page: https://commons.wikimedia.org/wiki/File:Smyrne._March%C3%A9_aux_figues_dans_les_Bazars_-_DPLA_-_1ae938db8e86338a49169a25992cca7d_(page_1).jpg
   change: photo_cropped
 outlook: {export: fig, clue: clue_past}
