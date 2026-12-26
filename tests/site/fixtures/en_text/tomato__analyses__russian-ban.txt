@@ -1,0 +1,31 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Tomato and paste: the Russian ban
+Where did Turkey’s fresh tomatoes go when Russia closed its door in 2016?
+[aria-label] Tomato + paste
+Tomato + pasteOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Tomato + paste
+Excel
+Crops / Tomato + paste / Analyses / The Russian ban
+Where did the tomatoes go when Russia closed its door?
+Data as of November 2026 · refreshed weekly
+What we found
+Russia bought 62% of the fresh tomato exports in 2015 and dropped out of the ten largest buyers in 2016. Other countries took most of that. Belarus, Iraq and Georgia took the largest part of it. The total fell 10% in weight, but 34% in dollars. In 2025 Russia's share was 15%.
+Fresh tomato exports by buyer
+The line for Russia is empty in years when it was not among the ten largest buyers.
+Fresh tomato exports without the Russian ban
+In the 12 months from January 2016 the total was 20% below the expected line. But 16% of ordinary periods had a gap at least this large, so the data cannot tell it apart from normal swings.
+The dotted line is what the months before the event pointed to. This is an estimate, not proof: other things changed at the same time.
+Marked dates:
+1 January 2016: Russia bans Turkish tomatoes (source)
+1 November 2017: Russia reopens with a 50,000 t quota (source)
+What this cannot show: Trade data shows where a shipment was declared to go, not where it was eaten. Prices and harvests changed in the same years.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

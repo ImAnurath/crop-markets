@@ -25,7 +25,7 @@ Does it beat repeating last year?
 Yes. Over the first six months ahead its typical miss was 33%, against 40% for repeating the same month last year.
 Every past forecast used only the months known at the time.
 Hazelnuts: an early estimate of the harvest
-No harvest estimate is shown, because it was not clearly better than a simple rule. It was tried with past harvests and spring frost. Over 14 past harvests its typical miss was 18%, against 18% for the better of two simple rules: last year's harvest, or the average of five years.
+No harvest estimate is shown, because it was not clearly better than a simple rule. It was tried with past harvests and spring frost. Over 14 past harvests its typical miss was 17.6%, against 18.0% for the better of two simple rules: last year's harvest, or the average of five years.
 What this cannot show: New rules, wars and sudden weather are not in the method, which only continues past patterns. It is not a forecast of prices.
 All analyses
 Crop Markets · data refreshed weekly from public sources · Sources and credits

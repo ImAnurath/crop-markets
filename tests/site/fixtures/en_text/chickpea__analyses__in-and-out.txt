@@ -1,0 +1,35 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Chickpeas: Imports against exports
+Does Turkey sell more chickpeas than it buys?
+[aria-label] Chickpeas
+ChickpeasOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Chickpeas
+Excel
+Crops / Chickpeas / Analyses / Imports against exports
+Does Turkey sell more chickpeas than it buys?
+Data as of November 2026 · refreshed weekly
+What we found
+In 2025 Turkey bought 330,737 t and sold 313,160 t: imports were 106% of exports. Imports were larger in 7 of the 14 years since 2012, and in none before.
+Bought and sold by year
+Source: UN Comtrade.
+Exports after registration began, October 2021
+In the 12 months from November 2021 the total was 21% below the expected line. But 57% of ordinary periods had a gap at least this large, so the data cannot tell it apart from normal swings.
+The dotted line is what the months before the event pointed to. This is an estimate, not proof: other things changed at the same time.
+Imports after the price check ended, November 2025
+In the 9 months from December 2025 the total was 22% below the expected line. But 66% of ordinary periods had a gap at least this large, so the data cannot tell it apart from normal swings.
+The dotted line is what the months before the event pointed to. This is an estimate, not proof: other things changed at the same time.
+Marked dates:
+16 October 2021: Exports must be registered (source)
+25 November 2025: Price check on imports lifted (source)
+18 March 2026: Ministry says exports are limited (source)
+What this cannot show: Trade data counts weight. It cannot tell whether an exported chickpea was grown in Turkey.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits
