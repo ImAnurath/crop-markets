@@ -41,8 +41,16 @@ def test_flows_are_world_totals_and_a_month_without_a_row_is_unknown():
     assert f.loc["2020-02"].isna().all() and pd.isna(f.loc["2020-01", "import_t"])
 
 
+def test_a_few_crates_have_no_value_per_kilo():
+    rows = [("2023-05", "X", "070310", 0, 4_999.0, 9000.0), ("2023-06", "X", "070310", 0, 5_000.0, 1000.0)]
+    trade = pd.DataFrame(rows, columns=["date", "flow", "hs_code", "partner", "net_kg", "usd"])
+    values = onion.unit_values({"comtrade": trade, "partners": PARTNERS})
+    assert values[["month", "usd_per_kg"]].values.tolist() == [["2023-06", 0.2]]
+
+
 def test_ban_compares_the_same_ten_months():
-    text = own.ban_found(flows(), prices())
+    text = own.ban_found(flows(), prices({"2023-01": 7.35}))
+    assert "It came closest in January 2023: 5.0% above, in dollars." in text
     assert "Not visibly" in text and "1,000 t" in text and "75% below" in text and "less than in any" in text
     assert "less than in any" not in own.ban_found(flows(before=(90.0, 300.0, 400.0, 500.0, 400.0)), prices())
     assert "were not below" in own.ban_found(flows(during=900.0), prices())

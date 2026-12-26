@@ -43,13 +43,14 @@ onion:
     thing: "kuru soğan"
     goods: "kuru soğan"
   source:
-    izmir: "İzmir toptancı halinde kuru soğanın günlük fiyatları. Kırmızı soğan ayrı listelenir ve dahil değildir"
+    izmir: "İzmir toptancı halinde kuru soğanın günlük fiyatları. Kırmızı soğan ayrı listelenir ve dahil değildir. Hal bazen aylarca aynı fiyat aralığını yineler; örneğin Eylül 2025 ile Ocak 2026 arasında"
+    comtrade_totals: "Aylık ithalat ve ihracat, ülkelere göre yıllık rakamlar. 5 tonun altındaki aylar için kilogram değeri verilmez"
   analyses:
     export_ban:
       title: "2022 ihracat yasağı"
       summary: "İhracat yasaklanınca soğan ucuzladı mı?"
       h1: "2022'deki ihracat yasağı soğanı ucuzlattı mı?"
-      found_above: "Fiyatlarda böyle bir düşüş görünmüyor. Aralık 2022'den Eylül 2023'e kadar İzmir fiyatı her ay Kasım 2022'deki düzeyinin üzerinde kaldı; hem lira hem dolar olarak."
+      found_above: "Fiyatlarda böyle bir düşüş görünmüyor. Aralık 2022'den Eylül 2023'e kadar İzmir fiyatı her ay Kasım 2022'deki düzeyinin üzerinde kaldı; hem lira hem dolar olarak. En çok {month} ayında yaklaştı: dolar olarak {gap} üzerindeydi."
       found_mixed: "Net değil. Aralık 2022 ile Eylül 2023 arasındaki {months} ayda İzmir fiyatının Kasım 2022'deki düzeyinin altında kaldığı ay sayısı lira olarak {lira}, dolar olarak {dollars}."
       found_exports_least: "Bu aylarda ihracat {exported} tona indi: önceki beş yılın ortalamasından {gap} az ve o yılların hepsinden düşük."
       found_exports: "Bu aylarda ihracat {exported} tona indi: önceki beş yılın ortalamasından {gap} az."
@@ -77,6 +78,6 @@ onion:
     h1: "Soğanın fiyatı birkaç ayda ikiye katlanabiliyor."
     h1_em: "2018, 2022 ve 2026'daki sıçramaların ardından dış ticaret kuralları değişti."
     lede: "İzmir toptan fiyatı ve çiftçi fiyatı, dış ticaret, hasat."
-    analyses_text: "2022 ihracat yasağı, ithalat dalgaları, mevsimler ve olağandışı aylar."
+    analyses_text: "2022 ihracat yasağı, ithalat dalgaları, mevsimler ve dış ticaret."
     photo_alt: "Yarısı toprağın üstünde, uzun yeşil yapraklı sarı soğan sıraları"
     photo_caption: "Tarlada soğan."

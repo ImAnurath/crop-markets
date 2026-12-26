@@ -43,13 +43,14 @@ onion:
     thing: "onion"
     goods: "onions"
   source:
-    izmir: "Daily prices of dry onions at the İzmir wholesale market. Red onions are listed apart and not included"
+    izmir: "Daily prices of dry onions at the İzmir wholesale market. Red onions are listed apart and not included. The market sometimes repeats the same price range for months, as from September 2025 to January 2026"
+    comtrade_totals: "Monthly imports and exports, and yearly figures by country. Months under 5 t get no value per kg"
   analyses:
     export_ban:
       title: "The 2022 export ban"
       summary: "Did closing the border make onions cheaper?"
       h1: "Did the 2022 export ban make onions cheaper?"
-      found_above: "Not visibly. From December 2022 to September 2023 the İzmir price stayed above its November 2022 level in every month, in lira and in dollars."
+      found_above: "Not visibly. From December 2022 to September 2023 the İzmir price stayed above its November 2022 level in every month, in lira and in dollars. It came closest in {month}: {gap} above, in dollars."
       found_mixed: "It is not clear. From December 2022 to September 2023 the İzmir price was below its November 2022 level in {lira} of {months} months in lira, and in {dollars} in dollars."
       found_exports_least: "Exports in those months fell to {exported} t: {gap} below the average of the five years before, and less than in any of them."
       found_exports: "Exports in those months fell to {exported} t, {gap} below the average of the five years before."
@@ -67,7 +68,7 @@ onion:
       year: "{tonnes} t in {year}"
       year_so_far: "{tonnes} t in the months up to {month}"
       found_duty: "In both years the government had cut the import duty from 49.5%."
-      found_harvest: "Both followed a smaller harvest: down {fall_2018} in 2018, and an estimated {fall_2026} in 2026."
+      found_harvest: "Both came with a smaller harvest: down {fall_2018} in 2018, and an estimated {fall_2026} in 2026."
       import_title: "Imports by month"
       origins: "In 2019, {share} came from {names}."
       price_title: "The İzmir price"
@@ -77,6 +78,6 @@ onion:
     h1: "The price of onions can double within months."
     h1_em: "After the jumps of 2018, 2022 and 2026, the trade rules changed."
     lede: "The İzmir wholesale price beside the farm price, the trade and the harvest."
-    analyses_text: "The export ban of 2022, the import waves, seasons and unusual months."
+    analyses_text: "The export ban of 2022, the import waves, the seasons and the trade."
     photo_alt: "Rows of yellow onions with tall green leaves, half out of the soil"
     photo_caption: "Onions in the field."

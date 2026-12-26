@@ -40,7 +40,12 @@ def ban_found(flows: pd.DataFrame, prices: pd.DataFrame) -> str | None:
     if lira is None or dollars is None or sold is None:
         return None
     say = lambda key, **values: an.say("onion.analyses.export_ban", key, **values)  # noqa: E731
-    price = say("found_above") if lira == dollars == 0 else say("found_mixed", lira=lira, dollars=dollars, months=len(SHUT))
+    if lira == dollars == 0:
+        usd = prices.set_index("month")["usd_kg"]
+        closest = usd.reindex(SHUT.astype(str)).idxmin()
+        price = say("found_above", month=i18n.month_label(closest), gap=i18n.fmt_pct(usd[closest] / usd[BAN] - 1, 1))
+    else:
+        price = say("found_mixed", lira=lira, dollars=dollars, months=len(SHUT))
     before, during = sold.iloc[:-1], sold.iloc[-1]
     gap = during / before.mean() - 1
     if gap >= 0:

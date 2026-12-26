@@ -6,7 +6,10 @@ group: vegetables
 season_start: 7
 exchanges: []
 sections: [overview, dashboard, analyses, explorer]
-analyses: [seasonality, trade, export-ban, import-waves, unusual-months, outlook]
+analyses: [seasonality, trade, export-ban, import-waves]
+left_out:
+  outlook: "over the first six months ahead its typical miss was 340%, too wide to be of use"
+  unusual-months: "monthly exports swing between almost nothing and 60,000 t, so the usual range is too wide to mark a month fairly"
 range_currencies: []
 local_currency: {label: TL, column: try_kg}
 photo:

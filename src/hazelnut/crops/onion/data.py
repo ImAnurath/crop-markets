@@ -43,7 +43,14 @@ def flows_monthly(tables: ct.Tables) -> pd.DataFrame:
     return (kg / 1000).reindex(months).set_axis(["export_t", "import_t"], axis=1).rename_axis("month").reset_index()
 
 
-BUILDERS = ct.core_builders(CROP, SPEC) | {"flows_monthly": (flows_monthly, TRADED)}
+def unit_values(tables: ct.Tables) -> pd.DataFrame:
+    """USD per kg of the trade, without months under 5 tonnes: a few crates are no border value
+    (June 2023: 130 kg at $2.94 per kg)."""
+    trade = ct.trade_monthly(tables, SPEC.products)
+    return ct.unit_values(trade[trade["net_kg"] >= SPEC.min_tonnes * 1000])
+
+
+BUILDERS = ct.core_builders(CROP, SPEC) | {"flows_monthly": (flows_monthly, TRADED), "unit_values": (unit_values, TRADED)}
 AS_OF = ct.as_of_overrides(SPEC)
 
 
