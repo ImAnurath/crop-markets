@@ -39,7 +39,7 @@ if profile is None:
     cp.panel(t(f"{K}.panel_title"), t(f"{K}.found_fallback"))
 else:
     foot = t(f"{K}.foot") + (" " + t(f"{K}.gap_foot") if crop.gap_months else "")
-    cp.panel(t(f"{K}.panel_title"), ph.seasonality_subtitle(solid), charts.season_profile(profile), foot)
+    cp.panel(t(f"{K}.panel_title"), "", charts.season_profile(profile), foot)
 ```
 :::
 

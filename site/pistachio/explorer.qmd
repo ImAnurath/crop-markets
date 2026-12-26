@@ -1,8 +1,8 @@
 ---
 title: "Pistachio data explorer"
 title-tr: "Antep fıstığı: veri gezgini"
-description: "Monthly pistachio prices from each Turkish exchange, filtered in the browser and downloadable as Excel."
-description-tr: "Türkiye borsalarının aylık Antep fıstığı fiyatları; tarayıcıda filtreleyip Excel olarak indirebilirsiniz."
+description: "Monthly pistachio prices from the Gaziantep exchange, filtered in the browser and downloadable as Excel."
+description-tr: "Gaziantep borsasının aylık Antep fıstığı fiyatları; tarayıcıda filtreleyip Excel olarak indirebilirsiniz."
 ---
 
 ```{python}

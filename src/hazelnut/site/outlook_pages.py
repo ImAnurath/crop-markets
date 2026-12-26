@@ -36,8 +36,15 @@ def table(slug: str, name: str, *columns: str) -> pd.DataFrame | None:
 
 def product(slug: str, start: bool = True) -> str:
     """The crop's main export; ``start`` is for the start of a sentence or title."""
-    name = t(f"{O}.product.{load_crops()[slug].outlook.export}")
-    return name if start else name.lower()
+    key = load_crops()[slug].outlook.export
+    return t(f"{O}.product.{key}") if start else product_inside(key, f"{O}.product.{key}")
+
+
+def product_inside(key: str, title_key: str) -> str:
+    """A product inside a sentence: ``crop_data.product.<key>`` is written that way ("iç Antep fıstığı").
+    Hazelnut has no such text, so its title loses its first capital."""
+    own = f"crop_data.product.{key}"
+    return t(own) if i18n.has(own) else i18n.lower_first(t(title_key))
 
 
 def clue_key(slug: str) -> str:
@@ -53,8 +60,9 @@ def about(tonnes: float, digits_kept: int = 2) -> str:
     return f"{i18n.fmt_tonnes(round(tonnes / step) * step)} {t('unit.tonnes')}"
 
 
-def miss(log_error: float) -> str:
-    return fmt_pct(np.expm1(log_error))
+def misses(*log_errors: float) -> list[str]:
+    """Typical misses to compare, as percents."""
+    return ph.fmt_pcts(*(float(np.expm1(e)) for e in log_errors))
 
 
 def _flagged(df: pd.DataFrame) -> pd.Series:
@@ -70,6 +78,18 @@ def unusual_found(slug: str, normal: pd.DataFrame) -> str:
     gap = fmt_pct(abs(last["export_t"] / last["expected_t"] - 1))
     return (t(f"{U}.found_{kind}", month=month_label(last["month"]), product=product(slug, False), gap=gap) + " "
             + t(f"{U}.found_count", first=month_label(d["month"].iloc[0]), n=int(_flagged(d).sum()), total=len(d)))
+
+
+LONG_GAP = 6  # months without a price, more than any closed season
+
+
+def price_band(moves: pd.DataFrame) -> pd.DataFrame:
+    """The monthly price changes without a normal range in a gap longer than ``LONG_GAP``: the range is
+    carried on from month to month, so it would run on through years without prices."""
+    empty = moves["change"].isna()
+    length = empty.groupby((~empty).cumsum()).transform("sum")
+    long = empty & (length > LONG_GAP)
+    return moves.assign(low=moves["low"].mask(long), high=moves["high"].mask(long))
 
 
 def unusual_list_html(normal: pd.DataFrame | None, moves: pd.DataFrame | None, kind: str = "exchange", *,
@@ -94,7 +114,7 @@ def unusual_list_html(normal: pd.DataFrame | None, moves: pd.DataFrame | None, k
 def season_span(crop: CropConfig) -> dict[str, str]:
     """The first and last month of the export season, as written inside a sentence."""
     names = [i18n.month_name(m) for m in (crop.season_months[0], crop.season_months[-1])]
-    return dict(zip(("first", "last"), names if i18n.LANG == "en" else map(i18n.lower, names)))
+    return dict(zip(("first", "last"), names if i18n.LANG == "en" else map(i18n.lower_first, names)))
 
 
 def season_found(slug: str, seasons: pd.DataFrame) -> str:
@@ -130,8 +150,13 @@ def outlook_found(slug: str, outlook: pd.DataFrame, test: pd.DataFrame) -> str:
 
 def test_text(test: pd.DataFrame) -> str:
     d = test[test["horizon"] <= ol.PASS_HORIZONS]
-    return t(f"{O}.test_yes" if ol.passes(test) else f"{O}.test_no",
-             error=miss(d["error"].mean()), last_year=miss(d["last_year_error"].mean()))
+    error, last_year = misses(d["error"].mean(), d["last_year_error"].mean())
+    if not ol.passes(test):
+        return t(f"{O}.test_no", error=error, last_year=last_year)
+    behind = test.loc[test["error"] >= test["last_year_error"], "horizon"]
+    if behind.empty:
+        return t(f"{O}.test_yes", error=error, last_year=last_year)
+    return t(f"{O}.test_yes_until", months=int(behind.min()) - 1, error=error, last_year=last_year)
 
 
 def outlook_band(normal: pd.DataFrame, outlook: pd.DataFrame) -> pd.DataFrame:
@@ -143,7 +168,8 @@ def outlook_band(normal: pd.DataFrame, outlook: pd.DataFrame) -> pd.DataFrame:
 
 def harvest_text(slug: str, estimates: pd.DataFrame) -> str:
     score = ol.harvest_score(estimates)
-    tested = t(f"{O}.harvest_test", years=score["years"], error=miss(score["error"]), simple=miss(score["simple_error"]))
+    error, simple = misses(score["error"], score["simple_error"])
+    tested = t(f"{O}.harvest_test", years=score["years"], error=error, simple=simple)
     clue = t(clue_key(slug))
     if not score["passes"]:
         return " ".join([t(f"{O}.harvest_none"), clue, tested])
@@ -201,10 +227,12 @@ def effect_band(paths: pd.DataFrame, trade: pd.DataFrame, effect: pd.Series) -> 
     return pd.concat([past, p[["month", "actual_t", "expected_t", "low_t", "high_t"]]], ignore_index=True)
 
 
-def effect_panel(slug: str, flow: str, product_key: str) -> None:
+def effect_panel(slug: str, flow: str, product_key: str, title: str | None = None) -> None:
+    """The trade after an event beside what the months before pointed to. ``title`` can name the event;
+    the shared one only says "without the event"."""
     from hazelnut.site import charts
 
-    title = t(f"{E}.title_{flow}", product=t(f"{E}.product.{product_key}"))
+    title = title or t(f"{E}.title_{flow}", product=t(f"{E}.product.{product_key}"))
     effects = table(slug, "event_effects", "event_key", "flow", "product", "gap", "share_as_big")
     paths = table(slug, "event_paths", "month", "actual_t", "expected_t")
     trade = table(slug, "trade_monthly", "month", "flow", "product", "partner", "net_kg")
@@ -222,7 +250,7 @@ def effects_found(slug: str) -> str | None:
     effects = table(slug, "event_effects", "event_key", "flow", "product", "gap", "share_as_big")
     if effects is None:
         return None
-    gaps = ", ".join(t(f"{E}.short_{e['flow']}", product=t(f"{E}.product.{e['product']}").lower(),
+    gaps = ", ".join(t(f"{E}.short_{e['flow']}", product=product_inside(e["product"], f"{E}.product.{e['product']}"),
                        gap=fmt_pct(e["gap"], signed=True)) for _, e in effects.iterrows())
     first = effects.iloc[0]
     found = t(f"{E}.found", months=int(first["months"]), month=month_label(first["first_month"]), gaps=gaps)
