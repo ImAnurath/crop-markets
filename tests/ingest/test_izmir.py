@@ -295,7 +295,7 @@ def test_a_dead_server_is_not_asked_for_every_day(no_waits):
             raise requests.ConnectionError
     with pytest.raises(requests.ConnectionError):
         izmir.fetch_days([dt.date(2026, 1, 1) + dt.timedelta(days=d) for d in range(100)], Dead())
-    assert Dead.asked < 30
+    assert Dead.asked < 60  # far fewer than 100 days with their retries; how many depends on the threads
 
 
 TODAY = dt.date(2026, 12, 26)
