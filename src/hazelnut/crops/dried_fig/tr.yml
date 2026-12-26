@@ -33,6 +33,8 @@ event:
 
 dried-fig:
   # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
+  dashboard:
+    price_note: "İhraç edilen ağırlığın yaklaşık dörtte biri taze incir."
   page:
     name: "Kuru incir"
     thing: "kuru incir"

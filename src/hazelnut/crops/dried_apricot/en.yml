@@ -30,9 +30,10 @@ event:
 dried-apricot:
   # Replaces the shared sentence on what the harvest estimate uses.
   outlook:
-    clue_past: "The export outlook above does not know that the 2026 harvest is estimated at three times that of 2025. The harvest estimate was tried with past harvests only."
+    note: "The outlook does not know that the 2026 harvest is estimated at three times that of 2025."
   # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
   page:
+    harvest: "fresh apricots"
     name: "Dried apricots"
     thing: "dried apricot"
     goods: "dried apricots"

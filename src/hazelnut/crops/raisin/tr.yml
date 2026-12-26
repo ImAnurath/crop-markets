@@ -32,6 +32,7 @@ event:
 raisin:
   # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
   page:
+    harvest: "kurutmalık üzüm"
     name: "Kuru üzüm"
     thing: "kuru üzüm"
     goods: "kuru üzüm"

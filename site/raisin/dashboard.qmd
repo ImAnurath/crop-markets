@@ -1,8 +1,8 @@
 ---
 title: "Raisins dashboard"
 title-tr: "Kuru üzüm: gösterge paneli"
-description: "Turkish raisin: the export value per kilogram since 2005, trade partners and production."
-description-tr: "Türkiye kuru üzüm: 2005'ten bu yana kilogram başına ihracat değeri, ticaret ortakları ve üretim."
+description: "Turkish raisin: the export value per kilogram since 2005 and trade partners."
+description-tr: "Türkiye'de kuru üzüm: 2005'ten bu yana kilogram başına ihracat değeri ve ticaret ortakları."
 ---
 
 ```{python}

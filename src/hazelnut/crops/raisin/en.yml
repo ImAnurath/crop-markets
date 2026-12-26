@@ -33,6 +33,7 @@ event:
 raisin:
   # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
   page:
+    harvest: "drying grapes"
     name: "Raisins"
     thing: "raisin"
     goods: "raisins"

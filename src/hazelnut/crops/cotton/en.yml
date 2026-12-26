@@ -30,6 +30,7 @@ event:
 cotton:
   # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
   page:
+    harvest: "seed cotton"
     name: "Cotton and yarn"
     thing: "cotton"
   analyses:

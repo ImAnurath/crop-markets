@@ -37,6 +37,7 @@ event:
 maize:
   # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
   page:
+    world_price: "US price"
     name: "Maize"
     thing: "maize"
   source:

@@ -30,9 +30,10 @@ event:
 dried-apricot:
   # Replaces the shared sentence on what the harvest estimate uses.
   outlook:
-    clue_past: "Yukarıdaki ihracat beklentisi, 2026 hasadının 2025'in üç katı olarak tahmin edildiğini bilmez. Hasat tahmini yalnızca geçmiş hasatlarla denendi."
+    note: "Yöntem, 2026 hasadının 2025'in üç katı olarak tahmin edildiğini bilmez."
   # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
   page:
+    harvest: "yaş kayısı"
     name: "Kuru kayısı"
     thing: "kuru kayısı"
     goods: "kuru kayısı"
