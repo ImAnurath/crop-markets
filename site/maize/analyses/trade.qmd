@@ -1,0 +1,12 @@
+---
+title: "Maize trade"
+title-tr: "Mısır: dış ticaret"
+description: "Who buys maize from Turkey, who sells it to Turkey, and at what value per kg."
+description-tr: "Türkiye'den mısır alanlar, Türkiye'ye satanlar ve kilogram başına değer."
+---
+
+```{python}
+SLUG = "maize"
+```
+
+{{< include ../../_shared/trade.qmd >}}

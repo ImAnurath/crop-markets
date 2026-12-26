@@ -1,0 +1,31 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Dried figs dashboard
+Turkish dried fig: the export value per kilogram since 2005, trade partners and production.
+[aria-label] Dried figs
+Dried figsOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Dried figs
+Excel
+Crops / Dried figs / Dashboard
+The export value, and what we can honestly say about it
+Data as of August 2026 · refreshed weekly
+Export value per kilogram
+The export value was $4.84 per kg in August 2026. The highest month was October 2025, at $6.73.
+Solid: the export value, which is dollars divided by kilos. A month with less than 5 t of exports, or without a reported weight, is left empty. TL and euro figures are converted from dollars at the month's average rate. The TL view uses a log scale. About a quarter of the exported weight is fresh figs.
+Where the exports go
+USA and Germany took 33% of the fig exports in 2025.
+Share of export weight. Source: UN Comtrade.
+Where the imports come from
+Germany and France supplied 38% of the fig imports in 2025.
+Share of import weight. Source: UN Comtrade.
+Bigger harvest, lower export value?
+How much the harvest changed says little about how the export value changed (correlation −0.13 over 20 yearly changes). 2007 is left out: with that one extreme year it would be −0.72.
+Each dot is one year: how Turkey's production and the season's average export value in US dollars changed from the year before. Seasons with fewer than 8 monthly figures are left out. The newest years can be estimates.
+Crop Markets · data refreshed weekly from public sources · Sources and credits

@@ -16,11 +16,13 @@ to this interpreter, so run the script with the project venv.
 Usage:
     python scripts/render_site.py               # English, then Turkish
     python scripts/render_site.py --lang tr     # Turkish only (English tree kept)
+    python scripts/render_site.py --crop wheat  # one crop's pages, to look at them; the tree is not complete
 """
 
 import argparse
 import os
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -34,9 +36,25 @@ ROOT_ONLY = ("robots.txt", "404.html")  # served from the site root only
 _TWICE = re.compile(r"<title>([^<]+?) – \1</title>")
 
 
-def render_commands(quarto: str, langs: list[str]) -> list[list[str]]:
-    """One `quarto render` per language, in LANGS order (English first)."""
-    return [[quarto, "render", str(SITE), "--profile", lang] for lang in LANGS if lang in langs]
+def render_commands(quarto: str, langs: list[str], crop: str | None = None) -> list[list[str]]:
+    """One `quarto render` per language, in LANGS order (English first), of the site or one crop's pages."""
+    what = str(SITE / crop if crop else SITE)
+    return [[quarto, "render", what, "--profile", lang] for lang in LANGS if lang in langs]
+
+
+def clear_leftovers(folder: Path) -> list[Path]:
+    """Delete the .html pages and _files folders that rendering a part of the site leaves beside its .qmd
+    files. Returns what was deleted."""
+    gone = []
+    for page in sorted(Path(folder).rglob("*.qmd")):
+        html, files = page.with_suffix(".html"), page.with_name(f"{page.stem}_files")
+        if html.is_file():
+            html.unlink()
+            gone.append(html)
+        if files.is_dir():
+            shutil.rmtree(files)
+            gone.append(files)
+    return gone
 
 
 def finish_tree(site_dir: Path, lang: str) -> None:
@@ -64,12 +82,17 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--lang", action="append", choices=LANGS,
                         help="render only this language (repeatable); default: all")
+    parser.add_argument("--crop", help="render only this crop's pages (its folder in site/)")
     args = parser.parse_args(argv)
+    if args.crop and not (SITE / args.crop / "index.qmd").is_file():
+        parser.error(f"no pages for {args.crop!r} in site/")
     env = {**os.environ, "QUARTO_PYTHON": os.environ.get("QUARTO_PYTHON") or sys.executable}
     langs = args.lang or list(LANGS)
-    for cmd in render_commands(os.environ.get("QUARTO") or "quarto", langs):
+    for cmd in render_commands(os.environ.get("QUARTO") or "quarto", langs, args.crop):
         print("+ " + " ".join(cmd), flush=True)
         code = subprocess.run(cmd, env=env).returncode
+        if args.crop:
+            clear_leftovers(SITE / args.crop)
         if code:
             print(f"render failed (exit {code}): {' '.join(cmd)}", file=sys.stderr)
             return code

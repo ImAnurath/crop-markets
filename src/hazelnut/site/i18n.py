@@ -115,6 +115,11 @@ def has(key: str) -> bool:
     return key in strings(DEFAULT)
 
 
+def has_here(key: str) -> bool:
+    """Whether the active language itself has ``key``, so that ``t`` would not fall back to English."""
+    return strings(LANG).get(key) not in (None, TODO)
+
+
 def t(key: str, **values) -> str:
     """The active language's template for ``key`` with its ``{fields}`` filled in.
 
@@ -145,22 +150,50 @@ _POSSESSIVE = {0: "ı", 1: "i", 2: "si", 3: "ü", 4: "ü", 5: "i", 6: "sı", 7: 
 _CASES = {"i": "", "ini": "n{i}", "ine": "n{e}", "inde": "nd{e}", "inden": "nd{e}n", "inin": "n{i}n"}
 
 
+_PLACES = {"de": "d{e}", "den": "d{e}n", "ye": "{e}"}
+_NUMBER_WORDS = {0: "sıfır", 1: "bir", 2: "iki", 3: "üç", 4: "dört", 5: "beş", 6: "altı", 7: "yedi", 8: "sekiz",
+                 9: "dokuz", 10: "on", 20: "yirmi", 30: "otuz", 40: "kırk", 50: "elli", 60: "altmış", 70: "yetmiş",
+                 80: "seksen", 90: "doksan", 100: "yüz", 1000: "bin", 10**6: "milyon", 10**9: "milyar"}
+_SAID_AS = {"ABD": "abede", "Senegal": "senegel"}  # an ending that does not follow the spelling
+_COMPOUND = re.compile(r"(l[ae]r[ıi]|iyeti|Sahili|Adası|Samoası|Polinezyası|Ginesi)$")  # "Faroe Adaları'na"
+
+
+def _last_word(n: int) -> int:
+    """The number that is said last: 2025 -> 5, 40 -> 40, 2000 -> 1000."""
+    if n == 0:
+        return 0
+    word = next((p for p in (1, 10) if n % (p * 10)), None)
+    return n % (word * 10) if word else next(p for p in (10**9, 10**6, 1000, 100) if n % p == 0)
+
+
+def _place_ending(text: str, case: str) -> str:
+    found = re.search(r"\w+(?=\W*$)", text)
+    if not found:
+        return ""
+    word = found[0]
+    said = _NUMBER_WORDS[_last_word(int(word))] if word.isdecimal() else _SAID_AS.get(word, word)
+    vowels = re.findall("[aıoueiöüâîû]", said.replace("I", "ı").replace("İ", "i").lower())
+    e = "a" if vowels and vowels[-1] in "aıouâû" else "e"
+    if _COMPOUND.search(word) and " " in text:
+        return "'n" + _PLACES[case].format(e=e)
+    out = _PLACES[case].format(e=e)
+    if case == "ye":
+        return "'" + ("y" if said[-1] in "aıoueiöüâîû" else "") + out
+    return "'" + ("t" + out[1:] if said[-1] in "fstkçşhp" else out)
+
+
 def ending(number, case: str = "i") -> str:
     """The Turkish possessive ending of a formatted number, apostrophe included, chosen by its last
     word: "%33" -> "'ü", "%57" -> "'si", "%6,1" -> "'i". ``case`` is the ending as "bir" would take it:
-    i, ini, ine, inde, inden or inin ("%57'sinde"). Text without a number gets none."""
+    i, ini, ine, inde, inden or inin ("%57'sinde"). Text without a number gets none.
+
+    The cases de, den and ye are for a place or a date: "2012'den", "Irak ve Romanya'ya"."""
+    if case in _PLACES:
+        return _place_ending(str(number), case)
     found = re.search(r"\d[\d.]*(?:,(\d+))?(?=\D*$)", str(number))
     if not found:
         return ""
-    n = int(found[1] or found[0].rstrip(".,").replace(".", ""))  # after a comma, the decimals are said last
-    word = next((p for p in (1, 10) if n % (p * 10)), None)
-    if n == 0:
-        last = 0
-    elif word:
-        last = n % (word * 10)
-    else:
-        last = next(p for p in (10**9, 10**6, 1000, 100) if n % p == 0)
-    own = _POSSESSIVE[last]
+    own = _POSSESSIVE[_last_word(int(found[1] or found[0].rstrip(".,").replace(".", "")))]  # decimals are said last
     vowel = own[-1]
     return f"'{own}" + _CASES[case].format(i=vowel, e="a" if vowel in "ıu" else "e")
 

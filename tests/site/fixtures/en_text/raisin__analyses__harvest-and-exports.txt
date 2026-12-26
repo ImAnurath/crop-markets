@@ -1,0 +1,33 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Raisins: Harvest and exports
+Does a bigger grape harvest mean more raisin exports?
+[aria-label] Raisins
+RaisinsOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Raisins
+Excel
+Crops / Raisins / Analyses / Harvest and exports
+Does a bigger grape harvest mean more raisin exports?
+Data as of August 2026 · refreshed weekly
+What we found
+Usually: in 16 of 18 seasons (89%) exports rose or fell with the harvest just before. The 2025 harvest changed by −32.2%, and exports in 2025/26 by −8.3%.
+Change from the year before
+Each dot is a harvest and the season after it, September to August. 2023/24 and 2024/25 are missing: the UN total for August 2024 has no weight.
+Grapes grown for drying
+Seedless grapes. Fresh weight: about 4 kg of grapes make 1 kg of raisins (USDA).
+Raisin exports by season
+2025 is the season from September 2025 to August 2026.
+Export value per kilogram
+Dollars divided by kilos, not a market price.
+Marked dates:
+10 April 2025: Frost in Manisa (source)
+What this cannot show: How much of a season's exports came from the last harvest. Older stock and imported raisins are in them too, and so are seeded raisins.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

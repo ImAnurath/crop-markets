@@ -1,0 +1,12 @@
+---
+title: "Apple and juice: outlook"
+title-tr: "Elma ve elma suyu: beklentiler"
+description: "Apple and juice. What may come next for exports and the harvest?"
+description-tr: "Elma ve elma suyu. İhracatta ve hasatta sırada ne olabilir?"
+---
+
+```{python}
+SLUG = "apple"
+```
+
+{{< include ../../_shared/outlook.qmd >}}

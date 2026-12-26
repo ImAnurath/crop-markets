@@ -1,0 +1,30 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Table olives: The harvest of 2023
+The crop fell sharply. What happened to prices and exports?
+[aria-label] Table olives
+Table olivesOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Table olives
+Excel
+Crops / Table olives / Analyses / The harvest of 2023
+What followed the harvest drop of 2023?
+Data as of August 2026 · refreshed weekly
+What we found
+The harvest fell from 938,217 t to 490,000 t (−47.8%). The season after it, against the one before: farm price +79.2% in dollars and +164.3% in lira, export value +47.5% in dollars, exported tonnes −22.0%. After the record crop of 2024, against 2022/23: export value +39.3%, exported tonnes +0.4%.
+Harvest and exports
+A drop from a record, not a poor crop: +7.1% on the 2008–2021 average. TÜİK's figures. The Olive Council counts less in big years: 750,000 t in 2024.
+Export value, farm and exchange price
+Solid: export value, which is dollars divided by kilos. Dashed: farm price, until December 2025. Dotted: green olives at the Edremit exchange, only months with three or more trading days.
+Marked dates:
+27 July 2023: Poor crop warning (source)
+1 August 2023: Bulk oil export stop (source)
+What this cannot show: Timing is not proof of cause. Olive oil also became dearer, and the export stop covered bulk oil, not table olives.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

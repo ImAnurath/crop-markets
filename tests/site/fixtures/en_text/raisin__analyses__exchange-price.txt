@@ -1,0 +1,27 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Raisins: Exchange price until 2017
+What did raisins cost at the İzmir exchange, as far as our data goes?
+[aria-label] Raisins
+RaisinsOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Raisins
+Excel
+Crops / Raisins / Analyses / Exchange price until 2017
+Our exchange price for raisins ends in 2017.
+Data as of August 2026 · refreshed weekly
+What we found
+The last sale at İzmir in our source is of 22 August 2017. Until then the export value was typically 120% of the exchange price. In 2016 and 2017, with few sales left, it was over 150%.
+Exchange price and export value
+Solid: export value, which is dollars divided by kilos, not a market price. Dashed: seedless raisins at İzmir. The line ends in May 2017: later months had fewer than three trading days.
+Sold at the İzmir exchange
+2005 starts in April; 2017 ends in August.
+What this cannot show: Why our source, the national price list, has no later sales. Prices may exist elsewhere. The export value also covers packing, transport and other kinds of raisin, so the gap is not anyone's profit.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

@@ -2,7 +2,7 @@
 title: "Chickpeas dashboard"
 title-tr: "Nohut: gösterge paneli"
 description: "Turkish chickpea: the price since 2005, trade partners and production."
-description-tr: "Türkiye nohut: 2005'ten bu yana fiyat, ticaret ortakları ve üretim."
+description-tr: "Türkiye'de nohut: 2005'ten bu yana fiyat, ticaret ortakları ve üretim."
 ---
 
 ```{python}

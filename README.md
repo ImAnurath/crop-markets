@@ -124,7 +124,19 @@ shared file lists the crops. For the slug `black-fig` (the Python folder name ha
      The exchange products on the methods page are the crop's own: `data_made.product.black-fig.<product>`.
      Optional: `crop_data.goods.<product>` and `black-fig.page.goods`, the plural for sentences such as
      "the biggest buyers of Turkish figs". In Turkish texts a field can take the ending of its number:
-     `{share:'inde}` gives "%57'sinde" (`i18n.ending`).
+     `{share:'inde}` gives "%57'sinde", and of a date or a country: `{month:'de}`, `{first:'den}` and
+     `{names:'ye}` give "Ağustos 2026'da", "2012'den" and "Irak ve Romanya'ya" (`i18n.ending`).
+     Also optional, each in both languages; without them the pages keep the shared words:
+
+     | text | where it shows | example |
+     | --- | --- | --- |
+     | `black-fig.page.harvest` | names the harvest where it is not the priced product: overview card, home page table, note under the dashboard's harvest chart | "seed cotton" / "kütlü pamuk" |
+     | `black-fig.page.world_price` | the name of the world price in the dashboard's comparison title and description, without "the" | "US price" / "ABD fiyatı" |
+     | `black-fig.dashboard.price_note` | a sentence at the end of the note under the dashboard's price chart | "Fresh figs share the customs code." |
+     | `black-fig.outlook.note` | a sentence near the end of the outlook page | |
+
+     Set `page.world_price` before running `new_crop.py`: the page descriptions use it. If the pages are there
+     already, change the two descriptions in `dashboard.qmd` by hand; a test says what they should be.
    - `data.py`: the tables behind the pages, built by `crop_tables` from a `SPEC` (see
      `wheat/data.py`): `BUILDERS`, `INPUT_FILES`, `PRICE_COLUMNS`, workbook and explorer sheets.
      `price` in the `SPEC` says what the headline price is: `exchange` (the default), `wholesale`
@@ -142,12 +154,17 @@ shared file lists the crops. For the slug `black-fig` (the Python folder name ha
 2. **Photos**: `site/assets/black-fig.jpg` and `site/assets/thumb-black-fig.jpg`.
 3. **Pages**: `python scripts/new_crop.py black-fig` writes the standard ones into `site/black-fig/`,
    from `crop.yml` and the texts `black-fig.page.name` and `black-fig.page.thing`. It never overwrites
-   a page. Write the pages of the crop's own analyses by hand.
+   a page. Write the pages of the crop's own analyses by hand. A page whose data end before the main
+   price gives its own date: `page.head(found, as_of="2026-08")`. `op.effect_panel` draws every event of a
+   product; `event="<event_key>"` picks one.
 4. **Test**: `tests/crops/test_black_fig.py`, for what is special about this crop. The shared tests
    already run over every crop. Mark a test that checks a figure in the committed data
    `committed_data`: the weekly job skips it, so a source that revises its past cannot stop the site.
 5. **Data**: `fetch_crops.py`, `build_site_data.py --crop black-fig`, `build_workbook.py --crop black-fig`.
-   The weekly job does the same for every crop.
+   The weekly job does the same for every crop. A table that lost over a tenth of its rows keeps its last
+   copy; if it shrank on purpose (an event was dropped), add `--may-shrink event_effects event_paths`.
+   To look at the pages: `python scripts/render_site.py --crop black-fig`, which also deletes the
+   `.html` files Quarto leaves beside the pages.
 
 Shared code changes only for something new to the whole site: a data source, a crop group, or a
 country without a Turkish name.

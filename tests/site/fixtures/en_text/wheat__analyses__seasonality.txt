@@ -17,7 +17,7 @@ Crops / Wheat + flour / Analyses / Seasonality
 Does the price follow the harvest calendar?
 Data as of November 2026 · refreshed weekly
 What we found
-Over 21 complete seasons, August was the cheapest month on average (−4.1% from the season's mean) and February the dearest (+3.5%).
+Only weakly. Over 21 complete seasons, August was the cheapest month on average (−4.1% from the season's mean) and February the dearest (+3.5%). But February was above August in only 15 of 21 seasons.
 Average price by month of the season
 In US dollars, as a change from each season's mean. The thin lines cover the middle half of the seasons: where they are long, the month is hard to predict.
 All analyses

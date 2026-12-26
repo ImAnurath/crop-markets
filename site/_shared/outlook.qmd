@@ -61,6 +61,8 @@ op.harvest_panel(SLUG, harvest, seasons if BY_SEASON else None)
 :::
 
 ```{python}
+if note := cp.own_text(SLUG, "outlook.note"):
+    ph.raw_html(f'<p class="foot">{ph.escape(note, quote=False)}</p>')
 ph.raw_html(f'<p class="foot"><strong>{ph.escape(t("core.limits"))}</strong> {ph.escape(t(f"{K}.limits"), quote=False)}</p>')
 ```
 

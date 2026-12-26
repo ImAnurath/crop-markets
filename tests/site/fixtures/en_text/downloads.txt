@@ -451,4 +451,408 @@ European Central Bank
 Daily exchange rates
 Free reuse with credit
 Where the terms say to see the provider's terms, check them before republishing.
+Dried apricots · Turkey
+Dried apricots market data workbook
+The site's main tables, formatted, with a README and the source credits; the sheets are listed below.
+Download the workbook (.xlsx, 78 KB)Filter the monthly records Data as of August 2026 · refreshed weekly
+[data-scroll-hint] Scroll for more →
+Sheets in the workbook
+Sheet
+What it holds
+README
+What each sheet holds, the as-of date and any stale sources
+Export value
+Export dollars divided by kilos. Not a market price. TL and EUR are converted from USD
+Trade
+Monthly imports and exports, all countries together
+Trade by country
+Yearly imports and exports with the largest countries
+Top buyers
+Largest export destinations, latest full year
+Top sellers
+Largest import origins, latest full year
+Unit values
+Trade value divided by weight. Not a market price
+Sources
+Data providers, what we use and credit
+Coming later
+Power BI template
+A Power BI template built on the same tables. Not available yet.
+Sources and credits
+The dried apricot data comes from these public providers. If you reuse it, credit them as listed.
+[data-scroll-hint] Scroll for more →
+Data sources and their terms
+Provider
+What we use
+Credit and terms
+UN Comtrade
+Monthly imports and exports, and yearly figures by country
+Free preview data; source credited
+TÜİK farm prices
+Monthly farm price of fresh apricots
+Public statistics; source credited
+FAOSTAT
+Yearly harvest of fresh apricots
+CC BY 4.0
+Turkey's agriculture ministry and TurkStat
+The newest harvests of fresh apricots
+Public statistics; source credited
+European Central Bank
+Daily exchange rates
+Free reuse with credit
+Where the terms say to see the provider's terms, check them before republishing.
+Dried figs · Turkey
+Dried figs market data workbook
+The site's main tables, formatted, with a README and the source credits; the sheets are listed below.
+Download the workbook (.xlsx, 81 KB)Filter the monthly records Data as of August 2026 · refreshed weekly
+[data-scroll-hint] Scroll for more →
+Sheets in the workbook
+Sheet
+What it holds
+README
+What each sheet holds, the as-of date and any stale sources
+Export value
+Export dollars divided by kilos. Not a market price. TL and EUR are converted from USD
+Trade
+Monthly imports and exports, all countries together
+Trade by country
+Yearly imports and exports with the largest countries
+Top buyers
+Largest export destinations, latest full year
+Top sellers
+Largest import origins, latest full year
+Unit values
+Trade value divided by weight. Not a market price
+Production
+Production in Turkey by year, and the season average of the export or import value
+Sources
+Data providers, what we use and credit
+Coming later
+Power BI template
+A Power BI template built on the same tables. Not available yet.
+Sources and credits
+The dried fig data comes from these public providers. If you reuse it, credit them as listed.
+[data-scroll-hint] Scroll for more →
+Data sources and their terms
+Provider
+What we use
+Credit and terms
+UN Comtrade
+Turkey's monthly exports and imports, and the ten largest partner countries of each year. Fresh and dried figs share one customs code: in 2025 fresh ones were about a quarter of the exported weight (20,112 t, Aegean Fresh Fruit and Vegetable Exporters' Association, quoted by Ekonomim)
+Free preview data; source credited
+TOBB exchanges
+Daily prices of natural dried figs at the Aydın exchange, from 2010, for the exchange page. Months with fewer than three trading days are left out
+Public price bulletins; source credited
+FAOSTAT
+Yearly production by country
+CC BY 4.0
+Turkey's agriculture ministry and TurkStat
+Production in the newest years
+Public statistics; source credited
+European Central Bank
+Daily exchange rates
+Free reuse with credit
+Where the terms say to see the provider's terms, check them before republishing.
+Cotton + yarn · Turkey
+Cotton + yarn market data workbook
+The site's main tables, formatted, with a README and the source credits; the sheets are listed below.
+Download the workbook (.xlsx, 156 KB)Filter the monthly records Data as of November 2026 · refreshed weekly
+[data-scroll-hint] Scroll for more →
+Sheets in the workbook
+Sheet
+What it holds
+README
+What each sheet holds, the as-of date and any stale sources
+Prices
+Monthly world price, not a price paid in Turkey. TL is converted at the month's rate
+World prices
+Monthly world prices
+Trade
+Monthly imports and exports, all countries together
+Trade by country
+Yearly imports and exports with the largest countries
+Top buyers
+Largest export destinations, latest full year
+Top sellers
+Largest import origins, latest full year
+Unit values
+Trade value divided by weight. Not a market price
+Farm price
+Monthly farm price from TÜİK, added about once a year
+Production
+Production in Turkey by year, and the season average price
+Sources
+Data providers, what we use and credit
+Coming later
+Power BI template
+A Power BI template built on the same tables. Not available yet.
+Sources and credits
+The cotton data comes from these public providers. If you reuse it, credit them as listed.
+[data-scroll-hint] Scroll for more →
+Data sources and their terms
+Provider
+What we use
+Credit and terms
+World Bank commodity prices
+Monthly world prices
+Source: World Bank, Commodity Price Data (The Pink Sheet), CC BY 4.0
+TÜİK farm prices
+Monthly prices paid to farmers, added about once a year
+Public statistics; source credited
+UN Comtrade
+Monthly imports and exports, and yearly figures by country
+Free preview data; source credited
+FAOSTAT
+Yearly production by country
+CC BY 4.0
+Turkey's agriculture ministry and TurkStat
+Production in the newest years
+Public statistics; source credited
+European Central Bank
+Daily exchange rates
+Free reuse with credit
+Where the terms say to see the provider's terms, check them before republishing.
+Table olives · Turkey
+Table olives market data workbook
+The site's main tables, formatted, with a README and the source credits; the sheets are listed below.
+Download the workbook (.xlsx, 91 KB)Filter the monthly records Data as of August 2026 · refreshed weekly
+[data-scroll-hint] Scroll for more →
+Sheets in the workbook
+Sheet
+What it holds
+README
+What each sheet holds, the as-of date and any stale sources
+Export value
+Export dollars divided by kilos. Not a market price. TL and EUR are converted from USD
+Trade
+Monthly imports and exports, all countries together
+Trade by country
+Yearly imports and exports with the largest countries
+Top buyers
+Largest export destinations, latest full year
+Top sellers
+Largest import origins, latest full year
+Unit values
+Trade value divided by weight. Not a market price
+Farm price
+Monthly farm price from TÜİK, added about once a year
+Production
+Production in Turkey by year, and the season average of the export or import value
+Sources
+Data providers, what we use and credit
+Coming later
+Power BI template
+A Power BI template built on the same tables. Not available yet.
+Sources and credits
+The table olive data comes from these public providers. If you reuse it, credit them as listed.
+[data-scroll-hint] Scroll for more →
+Data sources and their terms
+Provider
+What we use
+Credit and terms
+UN Comtrade
+Prepared olives (code 200570) and olives in brine (071120), added up
+Free preview data; source credited
+TÜİK farm prices
+Monthly prices paid to farmers, added about once a year
+Public statistics; source credited
+TOBB exchanges
+Daily prices of green table olives at the Edremit exchange. Months with one or two trading days are dropped. Aydın, cheaper and not on sale every month, is left out
+Public price bulletins; source credited
+Turkey's agriculture ministry and TurkStat
+Table olive harvest. Olives pressed for oil are not in it
+Public statistics; source credited
+European Central Bank
+Daily exchange rates
+Free reuse with credit
+Where the terms say to see the provider's terms, check them before republishing.
+Apple + juice · Turkey
+Apple + juice market data workbook
+The site's main tables, formatted, with a README and the source credits; the sheets are listed below.
+Download the workbook (.xlsx, 133 KB)Filter the monthly records Data as of November 2026 · refreshed weekly
+[data-scroll-hint] Scroll for more →
+Sheets in the workbook
+Sheet
+What it holds
+README
+What each sheet holds, the as-of date and any stale sources
+Prices
+Monthly average price at the İzmir wholesale market, traders' margins included
+Trade
+Monthly imports and exports, all countries together
+Trade by country
+Yearly imports and exports with the largest countries
+Top buyers
+Largest export destinations, latest full year
+Top sellers
+Largest import origins, latest full year
+Unit values
+Trade value divided by weight. Not a market price
+Farm price
+Monthly farm price from TÜİK, added about once a year
+Production
+Production in Turkey by year, and the season average price
+Sources
+Data providers, what we use and credit
+Coming later
+Power BI template
+A Power BI template built on the same tables. Not available yet.
+Sources and credits
+The apple data comes from these public providers. If you reuse it, credit them as listed.
+[data-scroll-hint] Scroll for more →
+Data sources and their terms
+Provider
+What we use
+Credit and terms
+İzmir Metropolitan Municipality open data
+Daily lowest and highest prices at the İzmir wholesale market
+Source: İzmir Büyükşehir Belediyesi Açık Veri Portalı, CC BY 4.0. The monthly averages are ours
+TÜİK farm prices
+Monthly prices paid to farmers, added about once a year
+Public statistics; source credited
+UN Comtrade
+Monthly imports and exports, and yearly figures by country
+Free preview data; source credited
+FAOSTAT
+Yearly production by country
+CC BY 4.0
+Turkey's agriculture ministry and TurkStat
+Production in the newest years
+Public statistics; source credited
+European Central Bank
+Daily exchange rates
+Free reuse with credit
+Where the terms say to see the provider's terms, check them before republishing.
+Maize · Turkey
+Maize market data workbook
+The site's main tables, formatted, with a README and the source credits; the sheets are listed below.
+Download the workbook (.xlsx, 132 KB)Filter the monthly records Data as of November 2026 · refreshed weekly
+[data-scroll-hint] Scroll for more →
+Sheets in the workbook
+Sheet
+What it holds
+README
+What each sheet holds, the as-of date and any stale sources
+Prices
+Monthly price: the median of the Turkish exchanges
+World prices
+Monthly world prices
+Turkey vs world
+The Turkish price as a multiple of the world price
+Trade
+Monthly imports and exports, all countries together
+Trade by country
+Yearly imports and exports with the largest countries
+Top buyers
+Largest export destinations, latest full year
+Top sellers
+Largest import origins, latest full year
+Unit values
+Trade value divided by weight. Not a market price
+Farm price
+Monthly farm price from TÜİK, added about once a year
+Production
+Production in Turkey by year, and the season average price
+Eskişehir
+Monthly price at the Eskişehir exchange
+Konya
+Monthly price at the Konya exchange
+Adana
+Monthly price at the Adana exchange
+Nazilli
+Monthly price at the Nazilli exchange
+Ilgın
+Monthly price at the Ilgın exchange
+Bandırma
+Monthly price at the Bandırma exchange
+Denizli
+Monthly price at the Denizli exchange
+Sakarya
+Monthly price at the Sakarya exchange
+Şanlıurfa
+Monthly price at the Şanlıurfa exchange
+Sources
+Data providers, what we use and credit
+Coming later
+Power BI template
+A Power BI template built on the same tables. Not available yet.
+Sources and credits
+The maize data comes from these public providers. If you reuse it, credit them as listed.
+[data-scroll-hint] Scroll for more →
+Data sources and their terms
+Provider
+What we use
+Credit and terms
+TOBB exchanges
+Daily prices at the Turkish commodity exchanges. Yellow and dry maize are joined: they cost the same. Months with fewer than 3 trading days are left out
+Public price bulletins; source credited
+TÜİK farm prices
+Monthly prices paid to farmers, added about once a year
+Public statistics; source credited
+UN Comtrade
+Monthly imports and exports, and yearly figures by country
+Free preview data; source credited
+World Bank commodity prices
+Monthly world prices
+Source: World Bank, Commodity Price Data (The Pink Sheet), CC BY 4.0
+FAOSTAT
+Yearly production by country
+CC BY 4.0
+Turkey's agriculture ministry and TurkStat
+Production in the newest years
+Public statistics; source credited
+European Central Bank
+Daily exchange rates
+Free reuse with credit
+Where the terms say to see the provider's terms, check them before republishing.
+Raisins · Turkey
+Raisins market data workbook
+The site's main tables, formatted, with a README and the source credits; the sheets are listed below.
+Download the workbook (.xlsx, 78 KB)Filter the monthly records Data as of August 2026 · refreshed weekly
+[data-scroll-hint] Scroll for more →
+Sheets in the workbook
+Sheet
+What it holds
+README
+What each sheet holds, the as-of date and any stale sources
+Export value
+Export dollars divided by kilos. Not a market price. TL and EUR are converted from USD
+Trade
+Monthly imports and exports, all countries together
+Trade by country
+Yearly imports and exports with the largest countries
+Top buyers
+Largest export destinations, latest full year
+Top sellers
+Largest import origins, latest full year
+Unit values
+Trade value divided by weight. Not a market price
+Sources
+Data providers, what we use and credit
+Coming later
+Power BI template
+A Power BI template built on the same tables. Not available yet.
+Sources and credits
+The raisin data comes from these public providers. If you reuse it, credit them as listed.
+[data-scroll-hint] Scroll for more →
+Data sources and their terms
+Provider
+What we use
+Credit and terms
+UN Comtrade
+Monthly imports and exports, and yearly figures by country
+Free preview data; source credited
+TOBB exchanges
+Daily prices of seedless raisins at the İzmir exchange, until August 2017. Months with fewer than three trading days are left out
+Public price bulletins; source credited
+Turkey's agriculture ministry and TurkStat
+Yearly harvest of seedless grapes grown for drying
+Public statistics; source credited
+FAOSTAT
+Turkey's world rank as a grower of all grapes, not only those for drying
+CC BY 4.0
+European Central Bank
+Daily exchange rates
+Free reuse with credit
+Where the terms say to see the provider's terms, check them before republishing.
 Crop Markets · data refreshed weekly from public sources · Sources and credits

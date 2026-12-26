@@ -1,0 +1,53 @@
+---
+title: "Table olives: The harvest of 2023"
+title-tr: "Sofralık zeytin: 2023 hasadı"
+description: "The crop fell sharply. What happened to prices and exports?"
+description-tr: "Ürün sert düştü. Fiyat ve ihracat ne yaptı?"
+---
+
+```{python}
+from hazelnut.crops.table_olive import analyses as own
+from hazelnut.site import analyses as an
+from hazelnut.site import charts
+from hazelnut.site import core_pages as cp
+from hazelnut.site import page_helpers as ph
+from hazelnut.site.i18n import month_label
+from hazelnut.site.price_words import farm_name
+
+page = an.open_page("table-olive", "harvest-2023")
+w = page.words
+seasons = page.table("harvest_seasons", "year", "harvest_t", "export_t", "export_usd_kg", "farm_usd_kg", "farm_try_kg")
+prices = page.table("prices_monthly", "month", "try_kg", "usd_kg", "eur_kg", "usd_try")
+farm = page.table("farm_monthly", "month", "try_kg", "usd_kg", "eur_kg")
+exchange = page.table("edremit_green", "month", "usd_kg", "eur_kg")
+ready = prices is not None and farm is not None and exchange is not None
+page.head(None if seasons is None else own.harvest_2023_found(seasons))
+```
+
+::: {.dash}
+
+::: {#panel-harvest .panel .span-12}
+```{python}
+cp.panel(w("harvest_title"), "", None if seasons is None else charts.yearly_lines(
+    seasons.drop(columns="season"), {"harvest_t": w("harvest_name"), "export_t": w("export_name")}),
+    "" if seasons is None else w("harvest_foot", change=own.against_usual(seasons)))
+```
+:::
+
+::: {#panel-prices .panel .span-12}
+```{python}
+cp.panel(w("price_title"), "", None if not ready else charts.price_lines(
+    prices, ("usd", "eur", "try"), exchange,
+    w("exchange_name"), name=w("value_name"), events=page.events, farm=farm, farm_name=farm_name("table-olive")),
+    "" if not ready else w("price_foot", month=month_label(farm["month"].max())))
+ph.raw_html(an.events_html(page.events))
+```
+:::
+
+:::
+
+```{python}
+page.limits()
+```
+
+{{< include ../../_shared/back.qmd >}}

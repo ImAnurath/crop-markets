@@ -1,0 +1,25 @@
+slug: cotton
+name: Cotton + yarn
+order: 10
+country: Turkey
+group: fibre
+season_start: 9
+exchanges: []
+sections: [overview, dashboard, analyses, explorer]
+analyses: [seasonality, trade, cotton-to-yarn, import-price, unusual-months, outlook]
+range_currencies: []
+local_currency: {label: TL, column: try_kg}
+photo:
+  author: Eser47
+  licence: CC BY-SA 3.0
+  licence_url: https://creativecommons.org/licenses/by-sa/3.0/
+  page: https://commons.wikimedia.org/wiki/File:Cotton_harvesting_in_Turkey.jpg
+  change: photo_cropped
+outlook: {export: cotton_yarn, clue: clue_past}
+fetch:
+  trade: {codes: ["5201", "5205", "5206"]}
+  world:
+    cotton_a: {source: worldbank, id: "Cotton, A Index"}
+  # Seed cotton, not lint. TÜİK's lint price is far below the world price for years, so it is not used.
+  farm: {seed_cotton: "Pamuk, Çırçırlanmamış (Kütlü)"}
+  faostat: ["Seed cotton, unginned", "Cotton lint, ginned"]

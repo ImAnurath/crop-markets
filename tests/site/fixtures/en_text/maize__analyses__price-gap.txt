@@ -1,0 +1,27 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Maize: Turkey vs the US
+How much more does maize cost in Turkey than in the US?
+[aria-label] Maize
+MaizeOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Maize
+Excel
+Crops / Maize / Analyses / Turkey vs the US
+How much more does maize cost in Turkey?
+Data as of November 2026 · refreshed weekly
+What we found
+In November 2026 maize cost 26% more in Turkey than at US ports. By year (median month), the Turkish price ranged from 8% below in 2023 to 127% above in 2005.
+The two prices
+Solid: Turkish exchanges. Dotted: US maize, loaded on a ship.
+The Turkish price as a multiple of the US price
+At 1× both cost the same in US dollars.
+What this cannot show: The US price leaves out the freight to Turkey and the Turkish import duty, so a gap is normal and is not anyone's profit. In 2025 Turkey bought 83% of its maize from Ukraine and Russia.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

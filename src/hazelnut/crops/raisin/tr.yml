@@ -1,0 +1,91 @@
+crop:
+  raisin:
+    name: "Kuru üzüm"
+    country: "Türkiye"
+    local_name: "TL"
+
+catalogue:
+  role:
+    raisin_grape_producer: "Üzüm üretiminde dünyada {rank} (tüm üzümler), {year}"
+
+core:
+  outlook:
+    product:
+      raisin: "Kuru üzüm"
+    harvest:
+      raisin: "Kurutmalık üzüm"
+
+data_made:
+  product:
+    raisin:
+      seedless: "Çekirdeksiz kuru üzüm, İzmir, 2017'ye kadar"
+
+crop_data:
+  product:
+    raisin: "kuru üzüm"
+  goods:
+    raisin: "kuru üzüm"
+
+event:
+  raisin_frost_2025: "Manisa'da don"
+
+raisin:
+  # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
+  page:
+    harvest: "kurutmalık üzüm"
+    name: "Kuru üzüm"
+    thing: "kuru üzüm"
+    goods: "kuru üzüm"
+  source:
+    tobb: "İzmir borsasında çekirdeksiz kuru üzümün Ağustos 2017'ye kadarki günlük fiyatları. Üçten az işlem günü olan aylar dahil değildir"
+    faostat: "Türkiye'nin, yalnızca kurutmalık değil bütün üzümlerdeki dünya sırası"
+    tuik: "Kurutmalık çekirdeksiz üzümün yıllık hasadı"
+  outlook:
+    # For the outlook page, once site/_shared has a place for a crop's own sentence.
+    note: "2026 hasadını hesaba katmaz."
+  analyses:
+    harvest_and_exports:
+      title: "Hasat ve ihracat"
+      summary: "Üzüm hasadı artınca kuru üzüm ihracatı da artıyor mu?"
+      h1: "Üzüm hasadı artınca kuru üzüm ihracatı da artıyor mu?"
+      found: "Çoğunlukla evet: {total} sezonun {n:'inde} ({share}) ihracat, hemen önceki hasatla aynı yönde değişti."
+      found_weak: "Her zaman değil: {total} sezonun {n:'inde} ({share}) ihracat, hemen önceki hasatla aynı yönde değişti."
+      last: "{year} hasadındaki değişim {harvest}, {season} sezonunun ihracatındaki değişim {exports} oldu."
+      change_title: "Bir önceki yıla göre değişim"
+      change_foot: "Her nokta bir hasat ve onu izleyen eylül-ağustos sezonudur."
+      change_gap: "2023/24 ve 2024/25 yok: BM verisinde Ağustos 2024 toplamının ağırlığı eksik."
+      harvest_change: "Hasat"
+      export_change: "İhracat, ton"
+      harvest_title: "Kurutmalık üzüm hasadı"
+      # 4 to 4.5 to 1: https://www.ams.usda.gov/sites/default/files/media/2024RaisinHearing_Exhibit29.pdf
+      harvest_sub: "Çekirdeksiz üzüm. Yaş ağırlık: yaklaşık 4 kg üzümden 1 kg kuru üzüm çıkar (USDA)."
+      harvest: "Hasat"
+      export_title: "Sezonlara göre kuru üzüm ihracatı"
+      export_sub: "2025, Eylül 2025'ten Ağustos 2026'ya kadar süren sezondur."
+      exported: "İhracat"
+      value_title: "Kilogram başına ihracat değeri"
+      value_foot: "Doların kiloya bölümüdür, piyasa fiyatı değildir."
+      value: "İhracat değeri"
+      limits: "Bir sezonun ihracatının ne kadarının son hasattan geldiği. İçinde önceki yıllardan kalan, ithal edilen ve çekirdekli kuru üzümler de vardır."
+    exchange_price:
+      title: "2017'ye kadar borsa fiyatı"
+      summary: "Verimizin yettiği kadarıyla, kuru üzüm İzmir borsasında kaça satılıyordu?"
+      h1: "Elimizdeki borsa fiyatı 2017'de bitiyor."
+      found: "Kaynağımızda İzmir'deki son satış {day} tarihli. O zamana kadar ihracat değeri genellikle borsa fiyatının {ratio:'ine} denk geliyordu."
+      late: "Satışların azaldığı {before} ve {last} yıllarında ise {level:'inden} fazlaydı."
+      line_end: "Çizgi {month} ayında bitiyor: sonraki aylarda üçten az işlem günü var."
+      price_title: "Borsa fiyatı ve ihracat değeri"
+      price_foot: "Düz çizgi: ihracat değeri; doların kiloya bölümüdür, piyasa fiyatı değildir. Kesikli çizgi: İzmir'de çekirdeksiz kuru üzüm. {end}"
+      export_name: "İhracat değeri"
+      exchange_name: "Borsa fiyatı, İzmir (verimiz 2017'de bitiyor)"
+      sales_title: "İzmir borsasında satılan miktar"
+      sales_sub: "2005 nisanda başlar, 2017 ağustosta biter."
+      sold: "Satılan"
+      limits: "Kaynağımız olan ulusal fiyat listesinde neden daha yeni satış olmadığı. Yeni fiyatlar başka yerde bulunabilir. İhracat değerinde paketleme, taşıma ve başka üzüm çeşitleri de vardır; aradaki fark kimsenin kârı değildir."
+  overview:
+    h1: "Kuru üzüm ihracatı hasatla birlikte artıp azalıyor."
+    h1_em: "2025/26'da 2022/23'e göre %39 daha az kuru üzüm satıldı; hasat yarıdan fazla küçülmüştü."
+    lede: "2022 hasadı 2004'ten bu yana en büyük hasattı; yani karşılaştırma zirveden başlıyor."
+    analyses_text: "Hasat ve ihracat, 2017'ye kadar borsa fiyatı, dış ticaret ve olağan dışı aylar."
+    photo_alt: "Yakından çekilmiş kahverengi ve altın sarısı kuru üzümler"
+    photo_caption: "Kuru üzüm, yakın çekim."

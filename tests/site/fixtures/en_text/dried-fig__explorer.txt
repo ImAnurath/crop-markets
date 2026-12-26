@@ -1,0 +1,21 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Dried figs data explorer
+Monthly dried fig figures (export value per kilogram), filtered in the browser and downloadable as Excel.
+[aria-label] Dried figs
+Dried figsOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Dried figs
+Excel
+Crops / Dried figs / Data explorer
+Every record, ready to filter and take
+Data as of August 2026 · refreshed weekly
+Monthly export values: dollars divided by kilos, not a market price. The TL figures are converted from dollars. Whatever you filter is what you download. The full workbook, with trade and production, is on the Downloads page.
+Filters
+Crop Markets · data refreshed weekly from public sources · Sources and credits

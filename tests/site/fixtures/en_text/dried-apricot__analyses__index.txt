@@ -1,0 +1,31 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Dried apricots analyses
+What the data says about the Turkish dried apricot market, one question per page.
+[aria-label] Dried apricots
+Dried apricotsOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Dried apricots
+Excel
+Crops / Dried apricots / Analyses
+What the data says, and how sure we are
+Data as of August 2026 · refreshed weekly
+Each analysis opens with what we found in plain words, then shows the charts and tables behind it. Every number on these pages is computed from the same data the dashboard uses.
+[aria-label] Analyses
+Trade
+Who buys, who sells, and what is a kilogram worth?
+Two spring frosts
+What does a spring frost do to a year of exports?
+Turkey's share of the world
+How much of the world's dried apricot trade is Turkish?
+Unusual months
+Which months were far from normal for the season?
+Outlook
+What may come next for exports?
+Crop Markets · data refreshed weekly from public sources · Sources and credits

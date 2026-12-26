@@ -1,0 +1,12 @@
+---
+title: "Table olives: unusual months"
+title-tr: "Sofralık zeytin: olağan dışı aylar"
+description: "Table olives. Which months were far from normal for the season?"
+description-tr: "Sofralık zeytin. Hangi aylar mevsim normallerinin çok dışında kaldı?"
+---
+
+```{python}
+SLUG = "table-olive"
+```
+
+{{< include ../../_shared/unusual-months.qmd >}}
