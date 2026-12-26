@@ -1,0 +1,12 @@
+---
+title: "Cherry trade"
+title-tr: "Kiraz: dış ticaret"
+description: "Who buys cherries from Turkey, who sells them to Turkey, and at what value per kg."
+description-tr: "Türkiye'den kiraz alanlar, Türkiye'ye satanlar ve kilogram başına değer."
+---
+
+```{python}
+SLUG = "cherry"
+```
+
+{{< include ../../_shared/trade.qmd >}}

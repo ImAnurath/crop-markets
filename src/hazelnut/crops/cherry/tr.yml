@@ -1,0 +1,85 @@
+crop:
+  cherry:
+    name: "Kiraz"
+    country: "Türkiye"
+    local_name: "TL"
+
+# Shared pages of the crops fed from the store (site/_shared).
+core:
+  outlook:
+    product:
+      cherry_fresh: "Taze kiraz"
+    harvest:
+      cherry: "Kiraz"
+
+crop_data:
+  product:
+    cherry_fresh: "taze kiraz"
+  goods:
+    cherry_fresh: "taze kiraz"
+  series:
+    farm_cherry: "TÜİK çiftçi fiyatı (kiraz)"
+
+# Dated events with a source (events.csv).
+event:
+  cherry_frost_2014: "Don, en çok Isparta'da"
+  cherry_frost_2016: "Sultandağı'nda don"
+  cherry_frost_2021: "İzmir çevresinde don"
+  cherry_frost_2025: "Türkiye genelinde don"
+
+cherry:
+  # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
+  page:
+    name: "Kiraz"
+    thing: "kiraz"
+    goods: "kiraz"
+  source:
+    izmir: "İzmir toptancı halinin günlük kiraz fiyatları, mayıs-ağustos. Daha pahalı olan Salihli kirazı halde ayrı listelenir ve bu fiyata dahil değildir"
+  analyses:
+    frost_2025:
+      title: "2025 donu"
+      summary: "Nisan 2025 donundan sonra ihracata ne kaldı?"
+      h1: "Nisan 2025 donundan sonra ihracata ne kaldı?"
+      found: "2025'te hasat bir önceki yıla göre {harvest}, ihracat ise {exports} azaldı."
+      found_back: "{year} sezonunda ihracat {exports} tona çıkarak don öncesindeki sezonu ({before} ton) geçti."
+      found_not_back: "{year} sezonunda ihracat {exports} tona çıktı, ancak don öncesindeki sezonun ({before} ton) altında kaldı."
+      exports_title: "Sezonlara göre kiraz ihracatı"
+      exports_sub: "Ton; her yılın nisan-ağustos dönemi."
+      exports_line: "İhracat"
+      prices_title: "Hal fiyatı ve ihracat değeri"
+      prices_sub: "2025'te kirazın kilosu İzmir'de {market} oldu; önceki sezon {market_before} idi. İhracat değeri ise {value_before} iken {value} oldu."
+      prices_foot: "ABD doları. İzmir: mayıs, haziran ve temmuz ortalaması. İhracat değeri: nisan-ağustos ihracatının dolar tutarının kilograma bölünmesi; piyasa fiyatı değildir."
+      market_line: "İzmir toptan fiyatı"
+      value_line: "İhracat değeri"
+      local_title: "Daha küçük donlar belirgin iz bırakmadı"
+      local_title_large: "Daha küçük donlar ve ihracat"
+      local_year: "{year} yılında {change}"
+      local_sub: "Daha önceki üç don, kiraza bazı bölgelerde zarar verdi. İhracatın bir önceki yıla göre değişimi: {years}."
+      local_usual: "Bu büyüklükte değişimler olağandır: burada don kaydı bulunmayan yıllarda da ihracat, artı ya da eksi yönde, tipik olarak {usual} değişti."
+      local_large: "Bunlardan en az biri, tipik değişimin {usual} olduğu öteki yılların hepsinden büyük."
+      limits: "İhracatın neden hasattan daha çok düştüğü bu verilerden anlaşılmaz. Listede yalnızca kaynağı kirazı da anan donlar var; başka yıllarda da don olmuş olabilir. 2011'e kadar ihracat rakamları vişneyi de içerir."
+    harvest_and_exports:
+      title: "Hasat ve ihracat"
+      summary: "Hasat büyüyünce ihracat da artıyor mu?"
+      h1: "Hasat büyüyünce ihracat da artıyor mu?"
+      found_strong: "Genellikle evet: 2025 donu ve ertesi yıl dışında, yılların {share:'inde} ikisi birlikte arttı ya da azaldı."
+      found_loose: "Bağ zayıf: 2025 donu ve ertesi yıl dışında, yılların {share:'inde} ikisi birlikte arttı ya da azaldı."
+      found_none: "Belirgin bir bağ yok: 2025 donu ve ertesi yıl dışında, yılların {share:'inde} ikisi birlikte arttı ya da azaldı."
+      found_record_estimate: "Ancak {year} hasadının bugüne kadarki en büyük hasat olduğu tahmin edilirken ihracat, {best} rekorunun {gap} altında kaldı."
+      found_record: "Ancak {year} hasadı bugüne kadarki en büyük hasat olduğu halde ihracat, {best} rekorunun {gap} altında kaldı."
+      scatter_title: "Hasat ve ihracatta yıllık değişim"
+      scatter_sub: "{n} yılın {same} tanesinde yön aynı; yalnızca rastlantıyla yaklaşık {chance} yıl beklenirdi. Korelasyon {r}. {frost} ve {next}, değişimleri çok daha büyük olduğu için dışarıda bırakıldı."
+      harvest_axis: "Hasat, yıllık değişim"
+      exports_axis: "İhracat, yıllık değişim"
+      share_title: "Hasadın ihraç edilen payı"
+      share_sub: "Diğer bütün yıllarda {low} ile {high} arasında."
+      share_frost: "{year} yılında {share} oldu."
+      share_line: "ihraç edilen"
+      limits: "İhracat, nisan-ağustos dönemini kapsar. 2011'e kadar vişneyi de içerir; hasat rakamı ise içermez. En yeni yılın hasadı tahmin olabilir."
+  overview:
+    h1: "Dünyada en çok kiraz Türkiye'de yetişir."
+    h1_em: "Hasadın yaklaşık %10'u, neredeyse tamamı mayıs-ağustos arasında, yurt dışına gider."
+    lede: "Sezonda İzmir toptan fiyatı, sezonlara göre ihracat ve hasat."
+    analyses_text: "2025 donu, hasat ve ihracat, en büyük alıcılar."
+    photo_alt: "Üstten görünen koyu kırmızı kirazlar ve üzerlerinde yeşil yapraklı bir dal"
+    photo_caption: "2024'te çekilmiş kirazlar."

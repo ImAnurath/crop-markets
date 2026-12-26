@@ -1,0 +1,44 @@
+---
+title: "Cherry: harvest and exports"
+title-tr: "Kiraz: hasat ve ihracat"
+description: "Does a bigger cherry harvest in Turkey mean more exports, and how much of it goes abroad?"
+description-tr: "Türkiye'de kiraz hasadı büyüyünce ihracat da artıyor mu, hasadın ne kadarı yurt dışına gidiyor?"
+---
+
+```{python}
+from hazelnut.crops.cherry import analyses as own
+from hazelnut.site import analyses as an
+from hazelnut.site import charts
+from hazelnut.site import core_pages as cp
+
+page = an.open_page("cherry", "harvest-and-exports")
+w = page.words
+years = page.table("harvest_exports", "year", "production_t", "export_t", "estimate", "share", "harvest_change", "export_change")
+page.head(None if years is None else own.harvest_found(years))
+```
+
+::: {.dash}
+
+::: {#panel-changes .panel .span-6}
+```{python}
+cp.panel(w("scatter_title"), w("scatter_title") if years is None else own.scatter_text(years),
+         None if years is None else charts.change_scatter(
+             own.ordinary_changes(years), "harvest_change", "export_change", x_title=w("harvest_axis"),
+             y_title=w("exports_axis"), x_pct=True))
+```
+:::
+
+::: {#panel-share .panel .span-6}
+```{python}
+cp.panel(w("share_title"), w("share_title") if years is None else own.share_text(years),
+         None if years is None else charts.share_lines(years.set_index("year")[["share"]].rename(columns={"share": w("share_line")})))
+```
+:::
+
+:::
+
+```{python}
+page.limits()
+```
+
+{{< include ../../_shared/back.qmd >}}

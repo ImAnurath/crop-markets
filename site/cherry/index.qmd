@@ -1,0 +1,12 @@
+---
+title: "Cherry overview"
+title-tr: "Kiraz: genel bakış"
+description: "Turkish cherry market: wholesale prices in İzmir, trade, production and what drives them, updated every week."
+description-tr: "Türkiye kiraz piyasası: İzmir'deki toptan fiyatlar, dış ticaret, üretim ve bunların arkasındaki etkenler; her hafta güncellenir."
+---
+
+```{python}
+SLUG = "cherry"
+```
+
+{{< include ../_shared/overview.qmd >}}

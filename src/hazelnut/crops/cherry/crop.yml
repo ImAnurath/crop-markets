@@ -1,0 +1,31 @@
+slug: cherry
+name: Cherry
+order: 18
+country: Turkey
+group: fruit
+season_start: 4
+gap_months: [1, 2, 3, 4, 8, 9, 10, 11, 12]  # fresh fruit: only May, June and July have a price every year
+export_view: season
+season_months: [4, 5, 6, 7, 8]  # 99% of every year's exports, the frost year included
+exchanges: []
+sections: [overview, dashboard, analyses, explorer]
+analyses: [trade, frost-2025, harvest-and-exports]
+left_out:
+  unusual-months: "only the 2025 frost stands out, and it has a page of its own; the price moves are each season's opening"
+  outlook: "the average of the last five seasons and the harvest estimate for 2027 both rest on the frost year"
+range_currencies: []
+local_currency: {label: TL, column: try_kg}
+photo:
+  author: Wiki leylek
+  licence: CC BY 4.0
+  licence_url: https://creativecommons.org/licenses/by/4.0/
+  page: https://commons.wikimedia.org/wiki/File:Kiraz_2024.jpg
+  change: photo_cropped
+outlook: {export: cherry_fresh, clue: clue_past}  # no page shows it (left_out), but every crop names it
+fetch:
+  trade: {codes: ["080920", "080929"]}  # one code with sour cherries until 2011, then cherries alone
+  izmir:
+    cherry: [KIRAZ MUHT, KIRAZ]
+    salihli: [KIRAZ SALIHLI]
+  farm: {cherry: "Kiraz"}
+  faostat: [Cherries]
