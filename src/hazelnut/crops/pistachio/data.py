@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import datetime as dt
+from pathlib import Path
+
 import pandas as pd
 
 from hazelnut.site import crop_tables as ct
@@ -27,12 +30,25 @@ INPUT_FILES = ct.INPUT_FILES
 CORE_OUTPUTS = ct.CORE_OUTPUTS
 PRICE_COLUMNS = ct.PRICE_COLUMNS
 STATS_CROP_TABLE, STATS_CROP_COL = "production_by_year", "production_t"
-load_store = ct.load_store
 quality = ct.quality
 
 HARVESTS_FROM = 2005
+MIN_TRADE_DAYS = 3
 # Kilos in shell for one kilo traded. A kernel weighs about half of the nut in its shell: an assumption.
 IN_SHELL = {"pistachio_inshell": 1.0, "pistachio_kernel": 2.0}
+
+
+def enough_days(tobb: pd.DataFrame) -> pd.DataFrame:
+    """The sales of the months in which the product was traded on at least ``MIN_TRADE_DAYS`` days:
+    one or two days of sales are not a month's price."""
+    days = tobb.groupby(["product", tobb["date"].astype(str).str[:7]])["date"].transform("nunique")
+    return tobb[days >= MIN_TRADE_DAYS]
+
+
+def load_store(slug: str, root: Path = ct.store.STORE, today: dt.date | None = None) -> ct.Tables:
+    """The stored tables, without the months that have too few trading days for a price."""
+    tables = ct.load_store(slug, root, today)
+    return tables | {"tobb": enough_days(tables["tobb"])} if "tobb" in tables else tables
 
 
 def _in_shell_trade(tables: ct.Tables) -> pd.DataFrame:
