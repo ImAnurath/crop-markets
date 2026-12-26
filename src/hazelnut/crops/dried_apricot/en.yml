@@ -22,8 +22,8 @@ crop_data:
 
 # Dated events with a source (events.csv).
 event:
-  dried_apricot_frost_2014: "Frost hits Malatya's apricots"
-  dried_apricot_frost_2025: "Snow and frost hit Malatya's apricots"
+  dried_apricot_frost_2014: "Frost in Malatya"
+  dried_apricot_frost_2025: "Frost in Malatya"
 
 dried-apricot:
   # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
@@ -44,19 +44,20 @@ dried-apricot:
       weight_sub: "A season runs from August to July. 2025 is the season that began in August 2025."
       exported: "Exports"
       value_title: "Dollars per kilogram, dried and fresh"
-      value_foot: "Export value: dollars divided by kilos, not a market price. Farm price: the average of June to August, the harvest just before the season."
+      value_foot: "Export value: dollars divided by kilos, not a market price. Farm price: the average of June to August."
       value: "Export value, dried"
       fresh: "Farm price, fresh"
       harvest_title: "The harvest of fresh apricots"
-      harvest_sub: "All apricots, those eaten fresh too. The figure for 2026 is an estimate."
+      harvest_sub: "All apricots, those eaten fresh too."
+      harvest_estimate: "The figure for {year} is an estimate."
       harvest: "Fresh apricots"
-      stock: "Fruit from earlier harvests kept the exports going: in August 2025 the trade counted on about 35,000 t in store."
+      stock: "Stock from earlier harvests can carry the exports: in August 2025 the trade counted on about 35,000 t."
       limits: "How much the farmers lost. The data shows what was sold abroad, and the export value includes the exporters' costs. Imports also rose after both frosts, so some of the exported fruit may have been grown elsewhere."
     world_share:
       title: "Turkey's share of the world"
       summary: "How much of the world's dried apricot trade is Turkish?"
       h1: "How much of the world's dried apricot trade is Turkish?"
-      found: "In {year} Turkey had {share} of the reported exports in dollars and {weight} in weight. In {before}, before the frost, it was {share_before} and {weight_before}. Uzbekistan's exports went from {uzbek_before} t to {uzbek} t."
+      found: "In {year} Turkey had {share} of the reported exports in dollars and {weight} in weight. In {before} it was {share_before} and {weight_before}. Uzbekistan exported {uzbek_before} t in {before} and {uzbek} t in {year}."
       year_title: "Dried apricot exporters, {year}"
       year_sub: "Share of the dollars reported by {countries} countries."
       limits: "Exports of countries that do not report to the UN: Iran, Tajikistan and Afghanistan are missing, although all three sell to Turkey. Turkey's true share is therefore lower. Fruit that is imported and sold on is counted twice."

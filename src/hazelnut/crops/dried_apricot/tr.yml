@@ -22,8 +22,8 @@ crop_data:
 
 # Dated events with a source (events.csv).
 event:
-  dried_apricot_frost_2014: "Malatya'da kayısıyı don vurdu"
-  dried_apricot_frost_2025: "Malatya'da kayısıyı kar ve don vurdu"
+  dried_apricot_frost_2014: "Malatya'da don"
+  dried_apricot_frost_2025: "Malatya'da don"
 
 dried-apricot:
   # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
@@ -44,19 +44,20 @@ dried-apricot:
       weight_sub: "Sezon ağustosta başlar, temmuzda biter. 2025, Ağustos 2025'te başlayan sezondur."
       exported: "İhracat"
       value_title: "Kuru ve yaş kayısının kilogramı kaç dolar?"
-      value_foot: "İhracat değeri doların kilograma bölümüdür, piyasa fiyatı değildir. Çiftçi fiyatı, sezondan hemen önceki hasadın haziran-ağustos ortalamasıdır."
+      value_foot: "İhracat değeri doların kilograma bölümüdür, piyasa fiyatı değildir. Çiftçi fiyatı, haziran-ağustos ortalamasıdır."
       value: "İhracat değeri, kuru"
       fresh: "Çiftçi fiyatı, yaş"
       harvest_title: "Yaş kayısı hasadı"
-      harvest_sub: "Taze tüketilenler dahil bütün kayısılar. 2026 rakamı tahmindir."
+      harvest_sub: "Taze tüketilenler dahil bütün kayısılar."
+      harvest_estimate: "{year} rakamı tahmindir."
       harvest: "Yaş kayısı"
-      stock: "İhracatı önceki hasatlardan kalan ürün ayakta tuttu: Ağustos 2025'te sektörün güvendiği stok yaklaşık 35.000 tondu."
+      stock: "Önceki hasatlardan kalan stok ihracatı taşıyabilir: sektör Ağustos 2025'te yaklaşık 35.000 tonluk stoka güveniyordu."
       limits: "Çiftçinin ne kadar kaybettiği. Veri yalnızca yurt dışına satılanı gösterir; ihracat değeri ihracatçının masraflarını da içerir. İki dondan sonra ithalat da arttı; yani ihraç edilen ürünün bir kısmı başka ülkelerde yetişmiş olabilir."
     world_share:
       title: "Türkiye'nin dünyadaki payı"
       summary: "Dünya kuru kayısı ticaretinin ne kadarı Türkiye'nin?"
       h1: "Dünya kuru kayısı ticaretinin ne kadarı Türkiye'nin?"
-      found: "{year} yılında Türkiye'nin bildirilen ihracattaki payı dolar olarak {share}, ağırlık olarak {weight} oldu. Dondan önceki yıl olan {before} yılında bu paylar {share_before} ve {weight_before} idi. Özbekistan'ın ihracatı {uzbek_before} tondan {uzbek} tona çıktı."
+      found: "{year} yılında Türkiye'nin bildirilen ihracattaki payı dolar olarak {share}, ağırlık olarak {weight} oldu. {before} yılında bu paylar {share_before} ve {weight_before} idi. Özbekistan {before} yılında {uzbek_before} t, {year} yılında {uzbek} t ihraç etti."
       year_title: "Kuru kayısı ihracatçıları, {year}"
       year_sub: "{countries} ülkenin bildirdiği toplam dolar içindeki pay."
       limits: "BM'ye veri bildirmeyen ülkelerin ihracatı. İran, Tacikistan ve Afganistan bu verilerde yok; oysa üçü de Türkiye'ye satıyor. Bu yüzden Türkiye'nin gerçek payı daha düşüktür. İthal edilip yeniden satılan ürün iki kez sayılır."

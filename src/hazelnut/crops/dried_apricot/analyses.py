@@ -33,6 +33,13 @@ def frost_found(seasons: pd.DataFrame) -> str | None:
     return an.say("dried-apricot.analyses.frost", "found", **values)
 
 
+def harvest_note(harvest: pd.DataFrame) -> str:
+    """What the harvest counts, and that its last figure is an estimate if it is one."""
+    last = harvest.iloc[-1]
+    note = an.say("dried-apricot.analyses.frost", "harvest_sub")
+    return note + (" " + an.say("dried-apricot.analyses.frost", "harvest_estimate", year=int(last["year"])) if last["estimate"] else "")
+
+
 def stock_html() -> str:
     """The carried-over stock, with its source: why exports did not stop after a lost harvest."""
     return (f'<p class="foot">{escape(t("dried-apricot.analyses.frost.stock"), quote=False)} '

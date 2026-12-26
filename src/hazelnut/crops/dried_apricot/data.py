@@ -66,9 +66,9 @@ def fresh_harvest(tables: ct.Tables) -> pd.DataFrame:
     """Turkey's harvest of fresh apricots, for eating and drying together."""
     f = tables["faostat_crops"]
     f = f[(f["item"] == "Apricots") & (f["element"] == "Production") & (f["area_code"] == ct.TURKEY)]
-    fao = pd.DataFrame({"year": f["year"].astype(int), "fresh_t": f["value"].astype(float)})
+    fao = pd.DataFrame({"year": f["year"].astype(int), "fresh_t": f["value"].astype(float), "estimate": False})
     newer = tables["fresh_harvest"]
-    newer = newer[newer["year"] > fao["year"].max()][["year", "fresh_t"]]
+    newer = newer[newer["year"] > fao["year"].max()][["year", "fresh_t", "estimate"]]
     return pd.concat([fao, newer]).sort_values("year").reset_index(drop=True)
 
 

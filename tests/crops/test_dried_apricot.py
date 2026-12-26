@@ -47,9 +47,11 @@ def test_a_season_with_an_unknown_weight_has_no_weight():
 def test_hand_copied_harvests_only_fill_the_years_after_faostat():
     fao = pd.DataFrame({"item": "Apricots", "element": "Production", "area_code": [ct.TURKEY, ct.TURKEY, 1],
                         "year": [2023, 2024, 2024], "value": [5.0, 6.0, 99.0]})
-    hand = pd.DataFrame({"year": [2024, 2025], "fresh_t": [7.0, 8.0], "source_url": "https://x"})
+    hand = pd.DataFrame({"year": [2024, 2025], "fresh_t": [7.0, 8.0], "estimate": [False, True], "source_url": "https://x"})
     out = apricot.fresh_harvest({"faostat_crops": fao, "fresh_harvest": hand})
     assert dict(zip(out["year"], out["fresh_t"])) == {2023: 5, 2024: 6, 2025: 8}
+    assert out["estimate"].tolist() == [False, False, True]
+    assert own.harvest_note(out).endswith("2025 is an estimate.") and "estimate" not in own.harvest_note(out[:2])
 
 
 def test_world_shares_are_of_the_dollars_and_name_the_largest():
@@ -83,7 +85,7 @@ def test_frost_says_nothing_when_a_season_is_missing_or_the_pattern_is_gone():
 def test_world_share_compares_the_last_two_years():
     text = own.world_share_found(WORLD)
     assert "In 2025 Turkey had 70% of the reported exports in dollars and 50% in weight" in text
-    assert "80% and 70%" in text and "from 3,000 t to 5,000 t" in text
+    assert "80% and 70%" in text and "exported 3,000 t in 2024 and 5,000 t in 2025" in text
     assert own.world_share_found(WORLD[WORLD["year"] == 2025]) is None
 
 

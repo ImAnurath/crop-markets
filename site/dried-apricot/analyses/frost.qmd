@@ -15,7 +15,7 @@ from hazelnut.site import page_helpers as ph
 page = an.open_page("dried-apricot", "frost")
 w = page.words
 seasons = page.table("season_trade", "year", "exported_t", "export_usd", "usd_kg", "fresh_usd_kg")
-harvest = page.table("fresh_harvest", "year", "fresh_t")
+harvest = page.table("fresh_harvest", "year", "fresh_t", "estimate")
 page.head(None if seasons is None else own.frost_found(seasons))
 ```
 
@@ -37,7 +37,7 @@ cp.panel(w("value_title"), "", None if seasons is None else charts.yearly_lines(
 
 ::: {#panel-harvest .panel .span-12}
 ```{python}
-cp.panel(w("harvest_title"), w("harvest_sub"), None if harvest is None else charts.yearly_lines(
+cp.panel(w("harvest_title"), "" if harvest is None else own.harvest_note(harvest), None if harvest is None else charts.yearly_lines(
     harvest, {"fresh_t": w("harvest")}))
 ```
 :::
