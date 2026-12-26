@@ -1,6 +1,6 @@
 {
   "crop": "hazelnut",
-  "built_at": "2026-12-25T16:48:04.028573+00:00",
+  "built_at": "2026-12-26T11:35:01.521809+00:00",
   "as_of": "2026-11",
   "outputs": {
     "prices_monthly": {
@@ -15,7 +15,7 @@
     },
     "exports_monthly": {
       "as_of": "2026-08",
-      "rows": 19031,
+      "rows": 9829,
       "stale": false
     },
     "exports_top": {
