@@ -8,9 +8,11 @@ import pytest
 from openpyxl import load_workbook
 
 from hazelnut.site import i18n, workbook
+from hazelnut.site import core_pages as cp
 from hazelnut.site import page_helpers as ph
 from hazelnut.site.config import SITE_DIR, load_crops
 from hazelnut.site.crops import crop_module
+from hazelnut.site.price_words import chart_foot, exchange_words, farm_name, line_name
 
 # The crops whose pages are the shared ones and whose tables come from the store.
 NEW = [slug for slug in load_crops() if hasattr(crop_module(slug), "SPEC")]
@@ -61,11 +63,16 @@ def test_every_crop_has_its_core_pages(slug):
 
 
 @pytest.mark.parametrize("slug", NEW)
-def test_explorer_page_names_every_exchange_file(slug):
+def test_explorer_page_names_every_price_file(slug):
+    """One choice per exchange, or the one price of a crop without exchanges; then the farm price if it has one."""
     mod, crop = crop_module(slug), load_crops()[slug]
     text = (SITE_DIR / slug / "explorer.qmd").read_text(encoding="utf-8")
     sheets = mod.workbook_sheets()
-    assert set(mod.explorer_sheets()) == set(crop.exchanges)
+    spec = mod.SPEC
+    choices = [*crop.exchanges] or [line_name(spec)]
+    if spec.farm:
+        choices.append(farm_name(spec.farm))
+    assert list(mod.explorer_sheets()) == choices
     for name in mod.explorer_sheets().values():
         path = f"../data/{slug}/{sheets[name][0]}"
         assert text.count(f'"{path}"') == 2, path  # the key and the literal FileAttachment path
@@ -105,3 +112,32 @@ def test_months_priced_in_few_seasons_do_not_name_the_low_or_high():
     profile = pd.DataFrame({"month": [5, 6, 9], "label": ["May", "June", "September"], "mean": [0.04, -0.1, -0.03],
                             "q25": [0, 0, 0], "q75": [0, 0, 0], "seasons": [20, 5, 21]})
     assert ph.well_covered(profile)["label"].tolist() == ["May", "September"]
+
+
+@pytest.mark.committed_data
+@pytest.mark.parametrize("slug", [s for s in NEW if len(load_crops()[s].exchanges) == 1])
+def test_a_crop_with_one_exchange_really_has_one(slug):
+    """Its pages say "the price at the ... exchange", so no month may be a median of several."""
+    assert pd.read_csv(SITE_DIR / "data" / slug / "prices_monthly.csv")["exchanges"].max() == 1
+
+
+def test_words_for_one_exchange_and_for_no_world_price():
+    crop = load_crops()["pistachio"]
+    assert crop.exchanges == ("Gaziantep",)
+    assert exchange_words("core.price.exchange.title", crop) == "Price at the Gaziantep exchange"
+    assert "median" not in chart_foot(crop_module("pistachio").SPEC, crop=crop)
+    assert "abroad" not in cp.explore_html(crop).lower() and "abroad" in cp.explore_html(load_crops()["wheat"]).lower()
+
+
+def test_goods_have_a_plural_where_the_language_needs_one(monkeypatch):
+    assert cp.goods("chickpea") == "chickpeas" and cp.goods("tomato_paste") == "tomato paste"
+    monkeypatch.setattr(i18n, "LANG", "tr")
+    assert cp.goods("chickpea") == "nohut"
+
+
+def test_second_export_ranks_the_latest_year_or_12_months():
+    rows = [("export", "paste", p, y, w) for y in (2024, 2025) for p, w in (("World", 100.0), ("Iraq", 60.0), ("Japan", 40.0))]
+    trade = pd.DataFrame(rows, columns=["flow", "product", "partner", "year", "net_kg"]).assign(usd=1.0)
+    top, when, end = cp.latest_partners(trade, "paste")
+    assert (when, end) == ("2025", "_year") and top["partner"].tolist() == ["Iraq", "Japan"]
+    assert cp.latest_partners(trade, "fresh") is None and cp.latest_partners(None, "paste") is None

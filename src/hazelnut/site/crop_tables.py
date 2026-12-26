@@ -61,11 +61,14 @@ class TableSpec:
     fao_item: str | None = None      # None: production comes only from the crop's production.csv
     price: str = "exchange"          # one of PRICE_KINDS
     farm: str | None = None          # product of the TÜİK farm price drawn as a second line
+    second_export: str | None = None  # another traded product whose buyers the trade page also ranks
     min_tonnes: float = 5            # an export or import value needs this much trade in a month
 
     def __post_init__(self):
         if self.price not in PRICE_KINDS:
             raise ValueError(f"price {self.price!r}: must be one of {', '.join(PRICE_KINDS)}")
+        if self.second_export and self.second_export not in self.products.values():
+            raise ValueError(f"second_export {self.second_export!r}: not one of the products")
 
 
 def exchange_slug(name: str) -> str:
@@ -437,7 +440,10 @@ def workbook_sheets(crop: CropConfig, spec: TableSpec) -> dict[str, tuple[str, d
 
 
 def workbook_sheet_notes(crop: CropConfig, spec: TableSpec) -> dict[str, str]:
-    return sheets.notes(WORDS, _layout(crop, spec)) | {
+    notes = sheets.notes(WORDS, _layout(crop, spec))
+    if len(crop.exchanges) == 1:  # no median of several
+        notes[next(iter(notes))] = sheets.t(f"{WORDS}.sheet.exchange.note", exchange=crop.exchanges[0])
+    return notes | {
         ex: sheets.t(f"{WORDS}.sheet.exchange.note", exchange=ex) for ex in crop.exchanges}
 
 

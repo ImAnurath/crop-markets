@@ -229,22 +229,62 @@ def test_country_key_folds_comtrade_names():
     assert i18n.country_key("usa") == "usa"
 
 
-# English names that deliberately differ from UN Comtrade's (the owner's choice).
-EN_RENAMED = {"country.state_of_palestine": ("State of Palestine", "Palestine")}
+# Long and abbreviated UN Comtrade names, and what the site says instead.
+EN_RENAMED = {
+    "Areas, nes": "Unspecified areas",
+    "Bolivia (Plurinational State of)": "Bolivia",
+    "Bosnia Herzegovina": "Bosnia and Herzegovina",
+    "Br. Virgin Isds": "British Virgin Islands",
+    "Brunei Darussalam": "Brunei",
+    "Cayman Isds": "Cayman Islands",
+    "Central African Rep.": "Central African Republic",
+    "China, Hong Kong SAR": "Hong Kong",
+    "China, Macao SAR": "Macao",
+    "Christmas Isds": "Christmas Island",
+    "Cook Isds": "Cook Islands",
+    "Dem. People's Rep. of Korea": "North Korea",
+    "Dem. Rep. of the Congo": "DR Congo",
+    "Dominican Rep.": "Dominican Republic",
+    "FS Micronesia": "Micronesia",
+    "Faroe Isds": "Faroe Islands",
+    "Fr. South Antarctic Terr.": "French Southern Territories",
+    "Lao People's Dem. Rep.": "Laos",
+    "Marshall Isds": "Marshall Islands",
+    "Mayotte (Overseas France)": "Mayotte",
+    "N. Mariana Isds": "Northern Mariana Islands",
+    "Naoero": "Nauru",
+    "Netherlands Antilles (...2010)": "Netherlands Antilles (to 2010)",
+    "Other Asia, nes": "Other Asia",
+    "Other Europe, nes": "Other Europe",
+    "Rep. of Korea": "South Korea",
+    "Rep. of Moldova": "Moldova",
+    "Russian Federation": "Russia",
+    "Serbia and Montenegro (...2005)": "Serbia and Montenegro (to 2005)",
+    "Solomon Isds": "Solomon Islands",
+    "State of Palestine": "Palestine",
+    "Sudan (...2011)": "Sudan (to 2011)",
+    "Turks and Caicos Isds": "Turks and Caicos Islands",
+    "United Rep. of Tanzania": "Tanzania",
+    "Viet Nam": "Vietnam",
+}
 
 
-def test_every_english_country_entry_is_its_own_comtrade_name():
-    # So country_name leaves every English page exactly as it was, apart from EN_RENAMED.
+def test_every_english_country_entry_is_its_comtrade_name_or_a_plain_one():
     countries = {k: v for k, v in i18n.strings("en").items() if k.startswith("country.")}
     assert len(countries) >= 160
+    renamed = {f"country.{i18n.country_key(comtrade)}": shown for comtrade, shown in EN_RENAMED.items()}
+    assert renamed.items() <= countries.items()
+    assert all(i18n.country_name(comtrade) == shown for comtrade, shown in EN_RENAMED.items())
     for key, name in countries.items():
-        if key in EN_RENAMED:
-            comtrade, shown = EN_RENAMED[key]
-            assert name == shown and key == f"country.{i18n.country_key(comtrade)}"
-            assert i18n.country_name(comtrade) == shown
-            continue
-        assert key == f"country.{i18n.country_key(name)}"
-        assert i18n.country_name(name) == name
+        if key not in renamed:
+            assert key == f"country.{i18n.country_key(name)}" and i18n.country_name(name) == name
+    assert not [n for n in countries.values() if re.search(r"\bnes\b|Isds|\bRep\.|\.\.\.", n)]
+
+
+@pytest.mark.parametrize("text, inside", [("İç Antep fıstığı", "iç Antep fıstığı"), ("Ilık", "ılık"),
+                                          ("Kuru incir", "kuru incir"), ("Olive oil", "olive oil")])
+def test_a_name_inside_a_sentence_loses_only_its_first_capital(turkish, text, inside):
+    assert i18n.lower_first(text) == inside
 
 
 def _exports(data_dir, crop, partners):
@@ -314,3 +354,9 @@ def test_missing_countries_also_reads_the_trade_tables(tmp_path):
         "month,flow,product,partner,net_kg,usd\n2024-01,export,flour,Isle of Atlantis,1,1\n"
         "2024-01,export,flour,World,1,1\n", encoding="utf-8")
     assert i18n.missing_countries(tmp_path) == ["Isle of Atlantis"]
+
+
+def test_a_crop_named_after_a_place_keeps_its_capital(turkish):
+    from hazelnut.site.config import load_crops
+    crops = load_crops()
+    assert i18n.crop_inside(crops["pistachio"]) == "Antep fıstığı" and i18n.crop_inside(crops["wheat"])[0].islower()

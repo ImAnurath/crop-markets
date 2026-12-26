@@ -170,29 +170,14 @@ def test_gap_subtitle_all_above_band_runs_from_small_to_large():
 
 # --- crop and frost ---------------------------------------------------------------------
 
-def _crop() -> pd.DataFrame:
-    return pd.DataFrame({
-        "year": [2001, 2002, 2003, 2004, 2005, 2006],
-        "season": ["2001/02", "2002/03", "2003/04", "2004/05", "2005/06", "2006/07"],
-        "crop_t": [100.0, 80.0, 120.0, 20.0, 110.0, 90.0],
-        "season_avg_usd": [3.0, 3.2, 2.9, 6.0, 3.1, 3.3],
-    })
-
-
-def test_correlation_without_years_and_partial_season():
-    df = _crop()
-    note = ph.correlation_without_note(df, "crop_t", [2004], exclude_season="2006/07")
-    expect = df[(df["year"] != 2004) & (df["season"] != "2006/07")]
-    r = expect["crop_t"].corr(expect["season_avg_usd"])
-    assert note == f"Without 2004, the correlation is {r:.2f} (4 seasons).".replace("-", "−")
-
-
-def test_partial_season_found_from_prices():
-    prices = pd.DataFrame({"month": ["2006-09"], "season": ["2006/07"]})
-    assert ph.partial_season(_crop(), "crop_t", prices) == "2006/07"
-    full = pd.DataFrame({"month": _months("2006-09", 12), "season": ["2006/07"] * 12})
-    assert ph.partial_season(_crop(), "crop_t", full) is None
-    assert ph.partial_season(_crop(), "crop_t", None) is None
+def test_correlation_without_years_leaves_out_the_changes_into_and_out_of_them():
+    rng = np.random.default_rng(1)
+    changes = pd.DataFrame({"year": range(2001, 2015), "harvest": rng.normal(size=14), "price": rng.normal(size=14)})
+    kept = changes[~changes["year"].isin([2004, 2005])]
+    r = kept["harvest"].corr(kept["price"])
+    note = ph.correlation_without_note(changes, [2004])
+    assert note == f"Without 2004, the correlation is {r:.2f} (12 yearly changes).".replace("is -", "is −")
+    assert ph.correlation_without_note(changes, range(2004, 2012)) is None
 
 
 def test_frost_crop_subtitle_and_smallest_note():

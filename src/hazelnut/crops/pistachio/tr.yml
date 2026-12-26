@@ -17,14 +17,18 @@ core:
 # Methods page: the products as the exchange store names them.
 data_made:
   product:
-    inshell: "Kabuklu Antep fıstığı"
-    inshell_open: "Kabuklu Antep fıstığı, çıtlak"
-    kernel: "İç Antep fıstığı, boz iç"
-    kernel_green: "İç Antep fıstığı, yeşil iç"
+    pistachio:
+      inshell: "Kabuklu Antep fıstığı"
+      inshell_open: "Kabuklu Antep fıstığı, çıtlak"
+      kernel: "İç Antep fıstığı, boz iç"
+      kernel_green: "İç Antep fıstığı, yeşil iç"
 
 crop_data:
   product:
     pistachio_all: "Antep fıstığı (kabuklu ve iç)"
+    pistachio_inshell: "kabuklu Antep fıstığı"
+    pistachio_kernel: "iç Antep fıstığı"
+  goods:
     pistachio_inshell: "kabuklu Antep fıstığı"
     pistachio_kernel: "iç Antep fıstığı"
 
@@ -37,8 +41,7 @@ pistachio:
   page:
     name: "Antep fıstığı"
     thing: "Antep fıstığı"
-  outlook:
-    clue_cycle: "Antep fıstığı ağacının bir yıl çok, bir yıl az ürün vermesini kullanır."
+    goods: "Antep fıstığı"
   overview:
     h1: "Bir yıl bol hasat,"
     h1_em: "ertesi yıl az."
@@ -75,7 +78,7 @@ pistachio:
       title: "İhracattaki ithal fıstık"
       summary: "İhracatın ne kadarı ithal fıstık olabilir?"
       h1: "İhracatın ne kadarı ithal fıstık olabilir?"
-      found: "{year} yılında en çok {ceiling} kadarı: Türkiye kabuklu karşılığı {imported} t ithal, {exported} t ihraç etti. Bu bir üst sınırdır, ölçüm değildir."
+      found: "{year} yılında en çok {ceiling:'i}: Türkiye kabuklu karşılığı {imported} t ithal, {exported} t ihraç etti. Bu bir üst sınırdır, ölçüm değildir."
       found_all: "Belki tamamı: {year} yılında Türkiye kabuklu karşılığı {imported} t ithal, {exported} t ihraç etti. Bu bir üst sınırdır, ölçüm değildir."
       flow_title: "Yıllara göre ithalat ve ihracat"
       flow_sub: "Kabuklu karşılığı, ton. 1 kg iç fıstık 2 kg kabuklu sayılır."

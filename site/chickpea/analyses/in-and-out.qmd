@@ -17,21 +17,7 @@ from hazelnut.site.i18n import t
 page = an.open_page("chickpea", "in-and-out")
 w = page.words
 flows = page.table("in_and_out", "year", "imported_t", "exported_t", "import_export_ratio")
-effects = page.table("event_effects", "event_key", "flow", "product", "first_month", "gap", "share_as_big")
-paths = page.table("event_paths", "month", "actual_t", "expected_t", "low_t", "high_t")
-trade = page.table("trade_monthly", "month", "flow", "product", "partner", "net_kg")
 page.head(None if flows is None else own.in_and_out_found(flows))
-
-
-def rule_panel(flow):
-    """The months after a rule changed, beside what the months before pointed to."""
-    if effects is None or paths is None or trade is None:
-        cp.panel(w(f"rule_{flow}"), t("core.no_answer"))
-        return
-    effect = effects[effects["flow"] == flow].iloc[0]
-    d = op.effect_band(paths, trade, effect)
-    cp.panel(w(f"rule_{flow}"), op.effect_text(effect),
-             charts.normal_band(d["month"], d["actual_t"], d["low_t"], d["high_t"], d["expected_t"]))
 ```
 
 ::: {.dash}
@@ -45,13 +31,13 @@ cp.panel(w("flow_title"), "", None if flows is None else charts.yearly_lines(
 
 ::: {#panel-exports .panel .span-6}
 ```{python}
-rule_panel("export")
+op.effect_panel("chickpea", "export", "chickpea", w("rule_export"))
 ```
 :::
 
 ::: {#panel-imports .panel .span-6}
 ```{python}
-rule_panel("import")
+op.effect_panel("chickpea", "import", "chickpea", w("rule_import"))
 ```
 :::
 

@@ -22,9 +22,10 @@ core:
 # Methods page: how the data is made.
 data_made:
   product:
-    extra_virgin: "Extra virgin olive oil"
-    edible: "Edible olive oil"
-    crude: "Crude olive oil"
+    olive-oil:
+      extra_virgin: "Extra virgin olive oil"
+      edible: "Edible olive oil"
+      crude: "Crude olive oil"
 
 # Their workbook, data explorer and sources.
 crop_data:

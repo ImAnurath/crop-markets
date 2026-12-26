@@ -30,7 +30,7 @@ cp.panel(w("yearly_title"), w("yearly_sub"), None if yearly is None else charts.
 
 ::: {#panel-effect .panel .span-12}
 ```{python}
-op.effect_panel("tomato", "export", "tomato_fresh")
+op.effect_panel("tomato", "export", "tomato_fresh", w("effect_title"))
 ```
 :::
 

@@ -19,6 +19,8 @@ crop_data:
   product:
     tomato_fresh: "taze domates"
     tomato_paste: "domates salçası"
+  goods:
+    tomato_fresh: "taze domates"
   series:
     farm_tomato: "TÜİK çiftçi fiyatı (sofralık domates)"
 
@@ -32,6 +34,7 @@ tomato:
   page:
     name: "Domates ve salça"
     thing: "domates"
+    goods: "domates"
   analyses:
     farm_to_export:
       title: "Tarladan hale, halden ihracata"
@@ -53,6 +56,7 @@ tomato:
       found_now: "{year} yılında Rusya'nın payı {share} oldu."
       yearly_title: "Alıcılara göre taze domates ihracatı"
       yearly_sub: "Rusya'nın en büyük on alıcı arasında olmadığı yıllarda çizgisi boştur."
+      effect_title: "Rusya yasağı olmasaydı: taze domates ihracatı"
       russia: "Rusya"
       others: "Diğer bütün ülkeler"
       limits: "Ticaret verisi malın hangi ülkeye beyan edildiğini gösterir, nerede tüketildiğini değil. Aynı yıllarda fiyatlar ve hasat da değişti."

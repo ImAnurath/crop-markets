@@ -6,7 +6,7 @@ from hazelnut.site import page_helpers as ph
 from hazelnut.site.config import SITE_DIR, load_crops
 from hazelnut.site.crops import crop_module
 from hazelnut.site.i18n import t
-from hazelnut.site.price_words import chart_foot, farm_name, line_name, words
+from hazelnut.site.price_words import VALUE_FLOWS, chart_foot, exchange_words, farm_name, line_name, words
 
 crop = load_crops()[SLUG]
 spec = crop_module(crop.slug).SPEC
@@ -25,6 +25,7 @@ production = ph.read_csv_or_none(data_dir / "production_by_year.csv",
 W = "core.dashboard"
 P = f"core.price.{spec.price}"
 period, ending = cp.trade_period(manifest, crop)
+tiny = bool(period) and cp.tiny_imports(exports_top, imports_top)
 product = lambda code: t(f"crop_data.product.{code}")
 ph.raw_html(ph.crop_nav_html(crop, "dashboard", depth=1))
 ph.raw_html(cp.page_head_html(t("dashboard.eyebrow", crop=i18n.crop_name(crop)), words("dashboard.h1", spec.price), manifest))
@@ -35,13 +36,13 @@ ph.raw_html(cp.page_head_html(t("dashboard.eyebrow", crop=i18n.crop_name(crop)),
 ::: {#panel-price .panel .span-8}
 ```{python}
 if prices is None:
-    cp.panel(t(f"{P}.title"), t("panel.unavailable"))
+    cp.panel(exchange_words(f"{P}.title", crop), t("panel.unavailable"))
 else:
-    cp.panel(t(f"{P}.title"), cp.headline_subtitle(prices, spec.price),
+    cp.panel(exchange_words(f"{P}.title", crop), cp.headline_subtitle(prices, spec.price),
              charts.price_lines(prices, world=world, name=line_name(spec),
                                 world_name=t(f"crop_data.series.{spec.world_series}") if spec.world_series else "",
                                 farm=farm, farm_name="" if farm is None else farm_name(spec.farm)),
-             chart_foot(spec, None if farm is None else farm["month"].max()))
+             chart_foot(spec, None if farm is None else farm["month"].max(), crop))
 ```
 :::
 
@@ -62,9 +63,12 @@ else:
 if exports_top is None or not period:
     cp.panel(t(f"{W}.exports_title"), t(f"{W}.trade_fallback{ending}"))
 else:
+    foot = t(f"{W}.exports_foot")
+    if tiny:
+        foot += " " + cp.tiny_imports_text(exports_top, imports_top, cp.goods(spec.top_import), period, ending)
     cp.panel(t(f"{W}.exports_title"),
              cp.partners_subtitle(exports_top, "exports", product(spec.top_export), period, ending=ending),
-             charts.bar_top(exports_top), t(f"{W}.exports_foot"))
+             charts.bar_top(exports_top), foot)
 ```
 :::
 
@@ -72,9 +76,8 @@ else:
 ```{python}
 if imports_top is None or not period:
     cp.panel(t(f"{W}.imports_title"), t(f"{W}.trade_fallback{ending}"))
-elif cp.tiny_imports(exports_top, imports_top):
-    ph.raw_html(ph.panel_head_html(t(f"{W}.imports_title"), cp.tiny_imports_text(
-        exports_top, imports_top, product(spec.top_import), period, ending)))
+elif tiny:
+    cp.absent()  # one line under the exports instead
 else:
     cp.panel(t(f"{W}.imports_title"),
              cp.partners_subtitle(imports_top, "imports", product(spec.top_import), period, ending=ending),
@@ -89,10 +92,10 @@ if not ct.has_production(crop, spec):
 elif production is None:
     cp.panel(words(f"{W}.production_title", spec.price), words("crop_price.fallback", spec.price))
 else:
-    crop_df, crop_sub, crop_note = ph.crop_panel(production, "production_t", prices, spec.price)
-    cp.panel(words(f"{W}.production_title", spec.price), crop_sub,
-             charts.crop_vs_price(crop_df, "production_t", t(f"{W}.production_axis")),
-             cp.production_foot(crop.slug, production, spec.price) + (f" {crop_note}" if crop_note else ""))
+    changes = ph.yearly_changes(production, "production_t", prices)
+    value = t(f"{P}.name") if spec.price in VALUE_FLOWS else ""
+    cp.panel(words(f"{W}.production_title", spec.price), ph.crop_price_subtitle(changes, spec.price),
+             charts.harvest_vs_price(changes, value), cp.production_foot(crop.slug, production, spec.price))
 ```
 :::
 

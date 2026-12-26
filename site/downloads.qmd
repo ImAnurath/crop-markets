@@ -67,7 +67,7 @@ for crop in crops.values():
         f'<section class="panel span-12" aria-labelledby="src-{ph.escape(crop.slug)}">'
         f'<h2 class="ptitle" id="src-{ph.escape(crop.slug)}">'
         f'{ph.escape(t("downloads.sources_title"), quote=False)}</h2>'
-        f'<div class="sub">{ph.escape(t("downloads.sources_sub", crop=i18n.lower(label)), quote=False)}</div>'
+        f'<div class="sub">{ph.escape(t("downloads.sources_sub", crop=i18n.crop_inside(crop)), quote=False)}</div>'
         f"{ph.sources_table_html(mod.workbook_sources())}"
         f'<p class="foot">{ph.escape(t("downloads.sources_foot"), quote=False)}</p>'
         "</section>"

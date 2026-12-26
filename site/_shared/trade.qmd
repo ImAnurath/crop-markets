@@ -53,23 +53,36 @@ ph.raw_html(ph.analysis_head_html(i18n.crop_name(crop), t(f"{K}.title"), t(f"{K}
 ::: {#panel-exports .panel .span-12}
 ```{python}
 shares = cp.partner_shares(trade, "export", spec.top_export)
-cp.panel(t(f"{K}.exports_title", product=product(spec.top_export)), t(f"{K}.shares_subtitle"),
+cp.panel(t(f"{K}.exports_title", product=cp.goods(spec.top_export)), t(f"{K}.shares_subtitle"),
          None if shares is None else charts.share_lines(shares, highlight=shares.columns[0], spread_labels=True),
-         t("core.dashboard.exports_foot") + shares_foot)
+         t("core.dashboard.trade_source") + shares_foot)
+```
+:::
+
+::: {#panel-second .panel .span-12}
+```{python}
+second = cp.latest_partners(trade, spec.second_export) if spec.second_export else None
+if second is None:
+    cp.absent()
+else:
+    top, when, end = second
+    cp.panel(t(f"{K}.exports_title", product=cp.goods(spec.second_export)),
+             cp.partners_subtitle(top, "exports", product(spec.second_export), when, ending=end),
+             charts.bar_top(top), t("core.dashboard.exports_foot"))
 ```
 :::
 
 ::: {#panel-imports .panel .span-12}
 ```{python}
-title = t(f"{K}.imports_title", product=product(spec.top_import))
+title = t(f"{K}.imports_title", product=cp.goods(spec.top_import))
 if tiny and period:
     ph.raw_html(ph.panel_head_html(title, cp.tiny_imports_text(
-        exports_top, imports_top, product(spec.top_import), period, ending)))
+        exports_top, imports_top, cp.goods(spec.top_import), period, ending)))
 else:
     shares = cp.partner_shares(trade, "import", spec.top_import)
     cp.panel(title, t(f"{K}.shares_subtitle"),
              None if shares is None else charts.share_lines(shares, highlight=shares.columns[0], spread_labels=True),
-             t("core.dashboard.imports_foot") + shares_foot)
+             t("core.dashboard.trade_source") + shares_foot)
 ```
 :::
 

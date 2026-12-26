@@ -10,17 +10,29 @@ import pandas as pd
 from hazelnut.site import i18n
 from hazelnut.site import page_helpers as ph
 from hazelnut.site.config import CropConfig
-from hazelnut.site.crop_tables import source_change_year, workbook_sources
+from hazelnut.site.crop_tables import source_change_year, top_partners, workbook_sources
 from hazelnut.site.crops import crop_module
 from hazelnut.site.i18n import has, month_label, t
 from hazelnut.site.labels import OTHER_PARTNER
-from hazelnut.site.price_words import VALUE_FLOWS, farm_name, line_name, price_kind, what_it_is, words
+from hazelnut.site.price_words import VALUE_FLOWS, exchange_words, farm_name, line_name, price_kind, what_it_is, words
 
 TINY_IMPORTS = 0.01  # imports below this share of the exports get a sentence, not a chart
 
 
 def _link(href: str, text: str) -> str:
     return f'<a href="{escape(href)}">{escape(text, quote=False)}</a>'
+
+
+def goods(code: str) -> str:
+    """A product where a sentence speaks of the goods themselves: "buyers of Turkish chickpeas". Most have
+    one form for that and for "chickpea exports" (``crop_data.product``); the others add ``crop_data.goods``."""
+    own = f"crop_data.goods.{code}"
+    return t(own if has(own) else f"crop_data.product.{code}")
+
+
+def has_world_price(slug: str) -> bool:
+    """Whether the crop's own price is set beside a world price. Hazelnut, without a spec, has none."""
+    return bool(getattr(getattr(crop_module(slug), "SPEC", None), "world_series", None))
 
 
 def page_head_html(eyebrow: str, h1: str, manifest: Mapping | None) -> str:
@@ -83,7 +95,7 @@ def production_label(stats: Mapping, production: pd.DataFrame | None) -> str:
 
 def production_foot(slug: str, production: pd.DataFrame, kind: str = "exchange") -> str:
     """The production chart's note, naming the year its source changes if the two sources differ."""
-    foot = words("core.dashboard.production_foot", kind)
+    foot = words("core.dashboard.production_foot", kind, months=ph.MIN_PRICED_MONTHS)
     year = source_change_year(production)
     if year is None or not has(f"{slug}.production_break"):
         return foot
@@ -99,8 +111,9 @@ def what_it_is_html(crop: CropConfig) -> str:
 def explore_html(crop: CropConfig) -> str:
     kind = price_kind(crop.slug)
     w = lambda key: escape(words(f"core.overview.{key}", kind), quote=False)  # noqa: E731
-    explorer_text = escape(t(f"core.price.{kind}.explorer_text"), quote=False)
-    cards = [("dashboard.qmd", w("dashboard"), w("dashboard_text")),
+    explorer_text = escape(exchange_words(f"core.price.{kind}.explorer_text", crop), quote=False)
+    dashboard_text = w("dashboard_text" if kind in VALUE_FLOWS or has_world_price(crop.slug) else "dashboard_text_home")
+    cards = [("dashboard.qmd", w("dashboard"), dashboard_text),
              ("analyses/index.qmd", w("analyses"), escape(t(f"{crop.slug}.overview.analyses_text"), quote=False)),
              ("explorer.qmd", w("explorer"), explorer_text),
              ("../methods.qmd", w("methods"), w("methods_text"))]
@@ -157,6 +170,20 @@ def partner_shares(trade: pd.DataFrame | None, flow: str, product: str) -> pd.Da
     return None if shares.empty else shares
 
 
+def latest_partners(trade: pd.DataFrame | None, product: str, top: int = 5) -> tuple[pd.DataFrame, str, str] | None:
+    """The largest buyers of ``product``, from ``trade_monthly`` or ``trade_yearly`` rows: the ranking, its
+    period in words and the ending of the texts that name it (see ``trade_period``). None without any."""
+    if trade is None:
+        return None
+    yearly = "year" in trade
+    t = trade.assign(month=trade["year"].astype(str)) if yearly else trade
+    rows = t[(t["flow"] == "export") & (t["product"] == product) & (t["partner"] != "World")]
+    if rows.empty:
+        return None
+    ranking = top_partners(t, "export", product, months=1 if yearly else 12, top=top)
+    return ranking, month_label(rows["month"].max()), "_year" if yearly else ""
+
+
 def partners_subtitle(top: pd.DataFrame, direction: str, product: str, period: str, n: int = 2,
                       ending: str = "") -> str:
     named = top[top["partner"] != OTHER_PARTNER].sort_values("share", ascending=False).head(n)
@@ -207,7 +234,8 @@ def unit_value_lines(units: pd.DataFrame | None, prices: pd.DataFrame | None, sp
 
 def explorer_lede_html(crop: CropConfig) -> str:
     link = f'<a href="../downloads.qmd">{escape(t("core.downloads_link"))}</a>'
-    text = f'{t(f"core.price.{price_kind(crop.slug)}.explorer_lede")} {t("core.explorer_lede", link=link)}'
+    full = "core.explorer_lede" if has_world_price(crop.slug) else "core.explorer_lede_home"
+    text = f'{t(f"core.price.{price_kind(crop.slug)}.explorer_lede")} {t(full, link=link)}'
     return f'<div class="lede explorer-lede"><p>{text}</p></div>'
 
 

@@ -24,8 +24,9 @@ core:
 # Methods page: how the data is made.
 data_made:
   product:
-    bread: "Bread wheat"
-    durum: "Durum wheat"
+    wheat:
+      bread: "Bread wheat"
+      durum: "Durum wheat"
 
 # Their workbook, data explorer and sources.
 crop_data:

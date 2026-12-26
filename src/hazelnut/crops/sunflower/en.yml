@@ -24,7 +24,8 @@ core:
 # Methods page: how the data is made.
 data_made:
   product:
-    oilseed: "Oilseed sunflower"
+    sunflower:
+      oilseed: "Oilseed sunflower"
 
 # Their workbook, data explorer and sources.
 crop_data:
