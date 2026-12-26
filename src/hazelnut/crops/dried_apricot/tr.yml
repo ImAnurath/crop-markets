@@ -58,7 +58,7 @@ dried-apricot:
       harvest_estimate: "{year} rakamı tahmindir."
       harvest: "Yaş kayısı"
       stock: "Eski stok ihracatı ayakta tutabilir: Ağustos 2025'te yaklaşık 35.000 ton stok vardı."
-      limits: "Çiftçinin ne kadar kaybettiği. Veri yalnızca yurt dışına satılanı gösterir; ihracat değeri ihracatçının masraflarını da içerir. 2025 donundan sonra ithalat 6.000 tondan 16.400 tona çıktı; ihraç edilen ürünün bir kısmı muhtemelen başka ülkelerde yetişti. İhracatçı birliklerinin rakamlarına göre düşüş daha büyük: ağırlıkta yaklaşık %61."
+      limits: "Çiftçinin ne kadar kaybettiği. Veri yalnızca yurt dışına satılanı gösterir; ihracat değeri ihracatçının masraflarını da içerir. 2025 donundan sonra ithalat 6.000 tondan 16.400 tona çıktı; ihraç edilen ürünün bir kısmı muhtemelen başka ülkelerde yetişti. İhracatçı birliklerinin rakamlarına göre düşüş daha büyük: ağırlıkta yaklaşık %61, dolar bazında %32."
       exporters: "Birliklerin rakamları, Malatya Turgut Özal Üniversitesi raporlarında:"
       report_2025: "Aralık 2025"
       report_2026: "Temmuz 2026"
