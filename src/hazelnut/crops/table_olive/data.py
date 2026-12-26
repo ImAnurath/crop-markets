@@ -34,44 +34,48 @@ PRICE_COLUMNS = ct.PRICE_COLUMNS
 STATS_CROP_TABLE, STATS_CROP_COL = "production_by_year", "production_t"
 quality = ct.quality
 
-# Aydın sells the same grades about 13% cheaper (median of the shared months, both colours) and only in
-# some months, so its months would look like price falls. The large black grade is a dearer product.
-EXCHANGE = "EDREMIT"
-GREEN, BLACK = "green_table_olive", "black_table_olive"
-COLOURS = {"green": GREEN, "black": BLACK}
+# Aydın sells the same grade cheaper and only in some months, so its months would look like price falls.
+EXCHANGE, GREEN = "EDREMIT", "green_table_olive"
 MIN_DAYS = 3  # one or two trading days are a sale, not a month's price
 
 
 def one_exchange(tobb: pd.DataFrame) -> pd.DataFrame:
-    """Green and black olives at Edremit, in the months with enough trading days."""
-    out = tobb[(tobb["exchange"] == EXCHANGE) & tobb["product"].isin(COLOURS)]
-    out = out.assign(product=out["product"].map(COLOURS))
-    days = out.groupby(["product", out["date"].str[:7]])["date"].transform("nunique")
+    """Green olives at Edremit, in the months with enough trading days."""
+    out = tobb[(tobb["exchange"] == EXCHANGE) & (tobb["product"] == "green")].assign(product=GREEN)
+    days = out.groupby(out["date"].str[:7])["date"].transform("nunique")
     return out[days >= MIN_DAYS].reset_index(drop=True)
 
 
 def load_store(slug: str, root: Path = store.STORE, today: dt.date | None = None) -> ct.Tables:
-    """The shared tables, with one exchange, two colours and no thin months."""
+    """The shared tables, with one exchange, green olives only and no thin months."""
     tables = ct.load_store(slug, root, today)
     if "tobb" in tables:
         tables["tobb"] = one_exchange(tables["tobb"])
     return tables
 
 
-def green_black(tables: ct.Tables) -> pd.DataFrame:
-    """The black price beside the green one, and how much dearer black is (a share; negative: cheaper).
-    A month in which only one has a price has no gap."""
-    start, columns = CROP.season_start, ["usd_kg", "eur_kg", "try_kg"]
-    green, black = (ct.prices_monthly(tables, p, start).set_index("month") for p in (GREEN, BLACK))
-    months = green.index.union(black.index)
-    out = green[columns].reindex(months).add_prefix("green_").join(black[columns].reindex(months).add_prefix("black_"))
-    out["usd_try"] = green["usd_try"].reindex(months).fillna(black["usd_try"].reindex(months))
-    return out.assign(gap_pct=out["black_usd_kg"] / out["green_usd_kg"] - 1).rename_axis("month").reset_index()
+def adjust_stats(stats: dict, production: pd.DataFrame) -> dict:
+    """No change on the year before: TÜİK and the olive council disagree on it (2025: -44% against -1%)."""
+    return {**stats, "crop_yoy": None}
+
+
+def edremit_green(tables: ct.Tables) -> pd.DataFrame:
+    return ct.prices_monthly(tables, GREEN, CROP.season_start)
+
+
+def june_november(tables: ct.Tables) -> pd.DataFrame:
+    """The export value in June beside the November before it and the one after, one row per season that has
+    the first two. ``year`` is the year the season began in."""
+    value = ct.headline_monthly(tables, CROP, SPEC).set_index("month")["usd_kg"]
+    years = range(int(value.index.min()[:4]), int(value.index.max()[:4]) + 1)
+    out = pd.DataFrame({"year": y, "november_usd": value.get(f"{y}-11"), "june_usd": value.get(f"{y + 1}-06"),
+                        "next_november_usd": value.get(f"{y + 1}-11")} for y in years).astype({"next_november_usd": float})
+    return out.dropna(subset=["november_usd", "june_usd"]).reset_index(drop=True)
 
 
 def harvest_seasons(tables: ct.Tables) -> pd.DataFrame:
     """Each harvest and the October to September after it: tonnes exported, export value and average farm
-    price, in USD per kg. A season needs all 12 months."""
+    price, in USD per kg (the farm price in lira too). A season needs all 12 months."""
     start = CROP.season_start
     harvest = ct.production_by_year(tables, CROP, SPEC).set_index("year")["production_t"]
     trade = ct.trade_monthly(tables, SPEC.products)
@@ -82,9 +86,9 @@ def harvest_seasons(tables: ct.Tables) -> pd.DataFrame:
         return df.groupby(season_start(pd.PeriodIndex(df["month"], freq="M"), start))
 
     out = by_season(sold)[["net_kg", "usd"]].sum(skipna=False)[by_season(sold)["month"].nunique() == 12]
-    farm_usd = by_season(farm)["usd_kg"].mean()[by_season(farm)["month"].nunique() == 12]
+    farm_avg = by_season(farm)[["usd_kg", "try_kg"]].mean()[by_season(farm)["month"].nunique() == 12]
     out = pd.DataFrame({"harvest_t": harvest, "export_t": out["net_kg"] / 1000,
-                        "export_usd_kg": out["usd"] / out["net_kg"].where(out["net_kg"] > 0), "farm_usd_kg": farm_usd})
+                        "export_usd_kg": out["usd"] / out["net_kg"].where(out["net_kg"] > 0), "farm_usd_kg": farm_avg["usd_kg"], "farm_try_kg": farm_avg["try_kg"]})
     out = out[out["harvest_t"].notna()].rename_axis("year").reset_index()
     out.insert(1, "season", [label_of_start(y) for y in out["year"]])
     return out
@@ -92,14 +96,15 @@ def harvest_seasons(tables: ct.Tables) -> pd.DataFrame:
 
 PRICED = (*ct.TRADED, "fx_daily")
 BUILDERS = ct.core_builders(CROP, SPEC) | {
-    "green_black": (green_black, ("tobb", "fx_daily")),
+    "edremit_green": (edremit_green, ("tobb", "fx_daily")),
+    "june_november": (june_november, PRICED),
     "harvest_seasons": (harvest_seasons, ("faostat_crops", *PRICED, "farm")),
 }
 
 AS_OF = ct.as_of_overrides(SPEC)
 
 # No event effects: exports ran 21% under the expected line in the year from August 2023, but the bulk oil stop
-# did not cover table olives and the small harvest came in the same months.
+# did not cover table olives and the harvest drop came in the same months.
 
 
 def harvest_estimate(tables: ct.Tables) -> pd.DataFrame:

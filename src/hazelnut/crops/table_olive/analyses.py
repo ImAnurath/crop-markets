@@ -9,7 +9,7 @@ from hazelnut.site import page_helpers as ph
 
 SMALL = 2023       # the harvest the page is about; the season after it is 2023/24
 USUAL = (2008, 2021)  # the harvests before the two records of 2022 and 2024
-BLACK_DEARER = "2017-10"  # the season in which black became the dearer one
+USUALLY = 0.7   # the share of seasons from which June is called the higher month
 
 
 def _change(seasons: pd.DataFrame, column: str, year: int, base: int) -> float:
@@ -21,7 +21,7 @@ def harvest_2023_found(seasons: pd.DataFrame) -> str | None:
     """The season after the 2023 harvest against the one before, then the season after the 2024 harvest."""
     columns = {"tonnes": "export_t", "value": "export_usd_kg"}
     change = {k: _change(seasons, c, SMALL, SMALL - 1)
-              for k, c in (columns | {"harvest": "harvest_t", "farm": "farm_usd_kg"}).items()}
+              for k, c in (columns | {"harvest": "harvest_t", "farm": "farm_usd_kg", "farm_try": "farm_try_kg"}).items()}
     if any(pd.isna(v) for v in change.values()):
         return None
     harvest = seasons.set_index("year")["harvest_t"]
@@ -40,20 +40,17 @@ def against_usual(seasons: pd.DataFrame) -> str:
     return ph.fmt_change(harvest[SMALL] / harvest.loc[USUAL[0]:USUAL[1]].mean() - 1)
 
 
-def _before_and_since(prices: pd.DataFrame) -> tuple[pd.Series, pd.Series]:
-    gap = prices.dropna(subset=["gap_pct"]).set_index("month")["gap_pct"]
-    return gap[gap.index < BLACK_DEARER], gap[gap.index >= BLACK_DEARER]
-
-
-def usual_gap(prices: pd.DataFrame) -> float:
-    """How much dearer black was in the middle month since it changed sides."""
-    return float(_before_and_since(prices)[1].median())
-
-
-def green_black_found(prices: pd.DataFrame) -> str | None:
-    before, since = _before_and_since(prices)
-    if before.empty or since.empty:
+def june_november_found(seasons: pd.DataFrame) -> str | None:
+    """How often June was above the November before it, and by how much in the median season."""
+    if seasons.empty:
         return None
-    return an.say("table-olive.analyses.green_black", "found_black" if since.median() > 0 else "found_green",
-                  months=len(since), earlier=len(before),
-                  since=ph.fmt_pct(1 + since.median()), before=ph.fmt_pct(1 + before.median()))
+    change = seasons["june_usd"] / seasons["november_usd"] - 1
+    share = (change > 0).mean()
+    return an.say("table-olive.analyses.june_november", "found_yes" if share >= USUALLY else "found_no",
+                  share=ph.fmt_pct(share), seasons=len(seasons), change=ph.fmt_change(change.median()))
+
+
+def june_above_next(seasons: pd.DataFrame) -> str:
+    """The share of years in which June was also above the November after it."""
+    known = seasons.dropna(subset=["next_november_usd"])
+    return ph.fmt_pct((known["june_usd"] > known["next_november_usd"]).mean())

@@ -15,7 +15,6 @@ data_made:
   product:
     table-olive:
       green_table_olive: "Green table olives"
-      black_table_olive: "Black table olives"
 
 crop_data:
   product:
@@ -34,42 +33,40 @@ table-olive:
     thing: "table olive"
     goods: "table olives"
   source:
-    tobb: "Daily prices of green and black table olives at the Edremit exchange. Months with one or two trading days are dropped. Aydın, about 13% cheaper and not on sale every month, is left out"
+    tobb: "Daily prices of green table olives at the Edremit exchange. Months with one or two trading days are dropped. Aydın, cheaper and not on sale every month, is left out"
     tuik: "Table olive harvest. Olives pressed for oil are not in it"
     comtrade_totals: "Prepared olives (code 200570) and olives in brine (071120), added up"
   analyses:
     harvest_2023:
       title: "The harvest of 2023"
-      summary: "The crop fell by almost half. What happened to prices and exports?"
-      h1: "What followed the small harvest of 2023?"
-      found: "The harvest fell from {before} t to {small} t ({harvest}). The season after it, against the one before: farm price {farm} and export value {value} in dollars, exported tonnes {tonnes}."
+      summary: "The crop fell sharply. What happened to prices and exports?"
+      h1: "What followed the harvest drop of 2023?"
+      found: "The harvest fell from {before} t to {small} t ({harvest}). The season after it, against the one before: farm price {farm} in dollars and {farm_try} in lira, export value {value} in dollars, exported tonnes {tonnes}."
       after: "After the record crop of 2024, against 2022/23: export value {value}, exported tonnes {tonnes}."
       harvest_title: "Harvest and exports"
-      harvest_foot: "The 2023 crop was {change} on the 2008–2021 average. It looks small beside 2022."
+      harvest_foot: "A drop from a record, not a poor crop: {change} on the 2008–2021 average. TÜİK's figures. The Olive Council counts less in big years: 750,000 t in 2024."
       harvest_name: "Table olive harvest"
       export_name: "Exports, October to September"
       price_title: "Export value, farm and exchange price"
       price_foot: "Solid: export value, which is dollars divided by kilos. Dashed: farm price, until {month}. Dotted: green olives at the Edremit exchange, only months with three or more trading days."
       exchange_name: "Green, Edremit"
       value_name: "Export value"
-      limits: "Timing is not proof of cause: Turkish olive oil prices also doubled in the year to June 2023."
-    green_black:
-      title: "Green against black"
-      summary: "Which olive costs more at the exchange?"
-      h1: "Which costs more, green or black olives?"
-      found_black: "Black, going by the {months} months since October 2017 with enough sales: it cost {since} of the green price in the middle one. In the {earlier} such months before, it was {before}."
-      found_green: "Green, going by the {months} months since October 2017 with enough sales: black cost {since} of the green price in the middle one. In the {earlier} such months before, it was {before}."
-      price_title: "Green and black in Edremit"
-      price_foot: "Solid: green. Dotted: black."
-      green_name: "Green"
-      black_name: "Black"
-      gap_title: "How much dearer black is"
-      gap_sub: "Above zero, black costs more. Dashed: the middle month since October 2017."
-      limits: "Edremit sold only 958 t of green and 164 t of black in 2025. Months with one or two trading days are left out. Sizes and qualities are mixed, and we found no source that explains the change."
+      limits: "Timing is not proof of cause. Olive oil also became dearer, and the export stop covered bulk oil, not table olives."
+    june_november:
+      title: "June against November"
+      summary: "Is a kilogram worth more long after the harvest?"
+      h1: "Does the export value rise after the harvest?"
+      found_yes: "Usually. In {share} of {seasons} seasons, June was above the November before it; in the median season the change was {change}."
+      found_no: "Not reliably. June was above the November before it in {share} of {seasons} seasons; in the median season the change was {change}."
+      lines_title: "November, and the June after it"
+      lines_foot: "Export value in dollars per kilo, by the year the season began."
+      november_name: "November"
+      june_name: "June"
+      limits: "We chose these two months after looking at all twelve. Part of the gap is the slow rise over the years: against the November after it, June was higher in {next} of years. The mix of olives and packing also changes."
   overview:
     h1: "Turkey's olives for the table."
     h1_em: "What they earn abroad, and who buys them."
     lede: "Export value and farm price since 2005; the export code counts green and black olives together."
-    analyses_text: "The harvest of 2023, green against black, unusual months."
+    analyses_text: "The harvest drop of 2023, June against November, unusual months."
     photo_alt: "Tubs of green, purple and black olives side by side on a market stall in Ankara, Turkey"
     photo_caption: "Olives at a market in Ankara, 2018."

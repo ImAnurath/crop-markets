@@ -1,0 +1,41 @@
+---
+title: "Table olives: June against November"
+title-tr: "Sofralık zeytin: Hazirana karşı kasım"
+description: "Is a kilogram worth more long after the harvest?"
+description-tr: "Hasattan aylar sonra bir kilo daha mı değerli?"
+---
+
+```{python}
+from html import escape
+
+from hazelnut.crops.table_olive import analyses as own
+from hazelnut.site import analyses as an
+from hazelnut.site import charts
+from hazelnut.site import core_pages as cp
+from hazelnut.site import page_helpers as ph
+from hazelnut.site.i18n import t
+
+page = an.open_page("table-olive", "june-november")
+w = page.words
+seasons = page.table("june_november", "year", "november_usd", "june_usd", "next_november_usd")
+page.head(None if seasons is None else own.june_november_found(seasons))
+```
+
+::: {.dash}
+
+::: {#panel-lines .panel .span-12}
+```{python}
+cp.panel(w("lines_title"), "", None if seasons is None else charts.yearly_lines(
+    seasons, {"june_usd": w("june_name"), "november_usd": w("november_name")}, usd=True), w("lines_foot"))
+```
+:::
+
+:::
+
+```{python}
+if seasons is not None:
+    note = escape(w("limits", next=own.june_above_next(seasons)), quote=False)
+    ph.raw_html(f'<p class="foot"><strong>{escape(t("core.limits"))}</strong> {note}</p>')
+```
+
+{{< include ../../_shared/back.qmd >}}

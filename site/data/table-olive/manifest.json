@@ -1,6 +1,6 @@
 {
   "crop": "table-olive",
-  "built_at": "2026-12-26T06:24:27.988312+00:00",
+  "built_at": "2026-12-26T06:41:24.940867+00:00",
   "as_of": "2026-08",
   "outputs": {
     "prices_monthly": {
@@ -43,9 +43,14 @@
       "rows": 252,
       "stale": false
     },
-    "green_black": {
+    "edremit_green": {
       "as_of": "2026-11",
       "rows": 263,
+      "stale": false
+    },
+    "june_november": {
+      "as_of": "2025",
+      "rows": 21,
       "stale": false
     },
     "harvest_seasons": {
