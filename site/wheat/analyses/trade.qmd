@@ -1,7 +1,7 @@
 ---
 title: "Wheat and flour trade"
 title-tr: "Buğday ve un: dış ticaret"
-description: "Who buys wheat and flour from Turkey, who sells it to Turkey, and at what price per kg."
+description: "Who buys wheat and flour from Turkey, who sells it to Turkey, and at what value per kg."
 description-tr: "Türkiye'den buğday ve un alanlar, Türkiye'ye satanlar ve kilogram başına değer."
 ---
 

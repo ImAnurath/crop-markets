@@ -870,7 +870,7 @@ core:
     gap_foot: "Some months between harvests have no trades in some years, so their averages rest on fewer seasons."
   trade:
     title: "Trade"
-    summary: "Who buys, who sells, and at what price?"
+    summary: "Who buys, who sells, and at what value per kilo?"
     summary_value: "Who buys, who sells, and what is a kilogram worth?"
     h1: "Who buys from Turkey, and who sells to it?"
     found: "{buyer} bought {buyer_share} of the {export_product} exports and {seller} supplied {seller_share} of the {import_product} imports in the 12 months to {period}."

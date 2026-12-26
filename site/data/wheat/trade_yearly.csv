@@ -1,0 +1,1498 @@
+year,flow,product,partner,net_kg,usd
+2005,export,flour,Angola,22018500.0,4910507.0
+2005,export,flour,Djibouti,5586500.0,1036331.0
+2005,export,flour,Equatorial Guinea,44000.0,7652.0
+2005,export,flour,Eritrea,46546000.0,8791015.0
+2005,export,flour,Gambia,17130000.0,3217135.0
+2005,export,flour,Ghana,3272350.0,660118.0
+2005,export,flour,Indonesia,49296000.0,9187728.0
+2005,export,flour,Iraq,1148045900.0,240891257.0
+2005,export,flour,Israel,31144340.0,5285300.0
+2005,export,flour,Libya,228853400.0,61087653.0
+2005,export,flour,Madagascar,17023750.0,3153424.0
+2005,export,flour,Other,240878685.0,56766852.0
+2005,export,flour,Philippines,1783600.0,351425.0
+2005,export,flour,Somalia,977500.0,172894.0
+2005,export,flour,Sri Lanka,154472950.0,28288512.0
+2005,export,flour,State of Palestine,605520.0,121815.0
+2005,export,flour,Syria,5765000.0,929623.0
+2005,export,flour,Thailand,1054000.0,196708.0
+2005,export,flour,United Arab Emirates,3055750.0,544023.0
+2005,export,flour,World,1980053745.0,426152222.0
+2005,export,flour,Yemen,2500000.0,552250.0
+2005,export,wheat,Algeria,128031900.0,22495607.0
+2005,export,wheat,Belgium,19424.0,12443.0
+2005,export,wheat,Cyprus,375.0,228.0
+2005,export,wheat,Iraq,25300.0,5975.0
+2005,export,wheat,Israel,15683000.0,2251765.0
+2005,export,wheat,Italy,58380000.0,9508863.0
+2005,export,wheat,Libya,25800000.0,3225774.0
+2005,export,wheat,Netherlands,10128.0,5896.0
+2005,export,wheat,Other,401283.0,233418.0
+2005,export,wheat,Portugal,25750000.0,4110625.0
+2005,export,wheat,Spain,10060000.0,1561212.0
+2005,export,wheat,Sudan (...2011),27500000.0,3451250.0
+2005,export,wheat,Syria,5250000.0,753795.0
+2005,export,wheat,Tunisia,5000000.0,795500.0
+2005,export,wheat,United Kingdom,19682.0,9806.0
+2005,export,wheat,World,327931092.0,52155237.0
+2005,export,wheat,Yemen,26000000.0,3733080.0
+2005,import,flour,France,2500.0,649.0
+2005,import,flour,Iraq,90000.0,23476.0
+2005,import,flour,Other,1000.0,207.0
+2005,import,flour,World,93500.0,24332.0
+2005,import,wheat,Bulgaria,30000.0,23449.0
+2005,import,wheat,Canada,75936.0,16524.0
+2005,import,wheat,France,20080.0,39347.0
+2005,import,wheat,Hungary,2997070.0,565210.0
+2005,import,wheat,Italy,457910.0,301888.0
+2005,import,wheat,Kazakhstan,77478514.0,15977382.0
+2005,import,wheat,Mexico,527.0,3173.0
+2005,import,wheat,Other,82195.0,41291.0
+2005,import,wheat,Romania,878663.0,117200.0
+2005,import,wheat,Russian Federation,51174970.0,7427720.0
+2005,import,wheat,USA,2400000.0,518259.0
+2005,import,wheat,World,135595865.0,25031443.0
+2006,export,flour,Angola,10368900.0,1816570.0
+2006,export,flour,Benin,226000.0,50465.0
+2006,export,flour,Djibouti,7669750.0,1581008.0
+2006,export,flour,Equatorial Guinea,157500.0,30375.0
+2006,export,flour,Eritrea,55200000.0,10927700.0
+2006,export,flour,Gambia,35119750.0,7411957.0
+2006,export,flour,Ghana,7837000.0,1659590.0
+2006,export,flour,Indonesia,74380350.0,15704025.0
+2006,export,flour,Iraq,531175980.0,116680517.0
+2006,export,flour,Israel,55240602.0,11103150.0
+2006,export,flour,Kenya,1615200.0,306501.0
+2006,export,flour,Libya,179877700.0,43403853.0
+2006,export,flour,Madagascar,18217550.0,3962209.0
+2006,export,flour,Other,212885541.0,44477855.0
+2006,export,flour,Philippines,7837600.0,1523407.0
+2006,export,flour,Sierra Leone,6989720.0,1720730.0
+2006,export,flour,Sri Lanka,7361250.0,1333872.0
+2006,export,flour,State of Palestine,9695060.0,2966780.0
+2006,export,flour,Syria,9734150.0,2007814.0
+2006,export,flour,Thailand,6466289.0,1347619.0
+2006,export,flour,United Arab Emirates,5363500.0,998882.0
+2006,export,flour,World,1250115692.0,272849665.0
+2006,export,flour,Yemen,6696300.0,1834786.0
+2006,export,wheat,Algeria,32100000.0,5364952.0
+2006,export,wheat,Bangladesh,88000000.0,11609150.0
+2006,export,wheat,Belgium,26148.0,18233.0
+2006,export,wheat,Canada,600.0,438.0
+2006,export,wheat,Cyprus,26200.0,12441.0
+2006,export,wheat,Egypt,19599000.0,2456735.0
+2006,export,wheat,Greece,2500000.0,415380.0
+2006,export,wheat,Iraq,52191000.0,7358937.0
+2006,export,wheat,Israel,10500000.0,1402065.0
+2006,export,wheat,Italy,188286900.0,31646076.0
+2006,export,wheat,Lebanon,47499900.0,6634485.0
+2006,export,wheat,Libya,37300000.0,4600320.0
+2006,export,wheat,Netherlands,5264.0,3766.0
+2006,export,wheat,Other,96894553.0,13721869.0
+2006,export,wheat,Portugal,15015000.0,2502400.0
+2006,export,wheat,Sudan (...2011),1000.0,400.0
+2006,export,wheat,Tunisia,5500000.0,927080.0
+2006,export,wheat,United Arab Emirates,15273320.0,2161175.0
+2006,export,wheat,United Kingdom,14342.0,7574.0
+2006,export,wheat,World,685673227.0,100853259.0
+2006,export,wheat,Yemen,74940000.0,10009783.0
+2006,import,flour,France,500.0,1211.0
+2006,import,flour,Iraq,3000.0,2572.0
+2006,import,flour,Other,68297.0,18638.0
+2006,import,flour,World,71797.0,22421.0
+2006,import,wheat,Bulgaria,60000.0,18679.0
+2006,import,wheat,France,10520.0,22960.0
+2006,import,wheat,Hungary,32516780.0,6559438.0
+2006,import,wheat,Italy,312030.0,299665.0
+2006,import,wheat,Kazakhstan,120658744.0,27382528.0
+2006,import,wheat,Mexico,,5816.0
+2006,import,wheat,Other,8771800.0,1861054.0
+2006,import,wheat,Rep. of Moldova,,301.0
+2006,import,wheat,Russian Federation,56094080.0,11835630.0
+2006,import,wheat,Spain,96000.0,93379.0
+2006,import,wheat,Syria,,500.0
+2006,import,wheat,USA,20350716.0,4335471.0
+2006,import,wheat,Ukraine,1002600.0,208682.0
+2006,import,wheat,World,239873573.0,52624103.0
+2007,export,flour,Angola,166196.0,69822.0
+2007,export,flour,Benin,266000.0,79145.0
+2007,export,flour,Cuba,26333800.0,10844057.0
+2007,export,flour,Djibouti,9746700.0,3261276.0
+2007,export,flour,Equatorial Guinea,152000.0,55021.0
+2007,export,flour,Eritrea,49240000.0,15410980.0
+2007,export,flour,Gambia,35392600.0,11560625.0
+2007,export,flour,Ghana,5120000.0,1755322.0
+2007,export,flour,Indonesia,162452750.0,47254465.0
+2007,export,flour,Iraq,481376525.0,158059503.0
+2007,export,flour,Israel,35464490.0,11066092.0
+2007,export,flour,Kenya,6809000.0,1741305.0
+2007,export,flour,Libya,213349250.0,95012415.0
+2007,export,flour,Madagascar,7300500.0,2207855.0
+2007,export,flour,Other,145571217.0,54025896.0
+2007,export,flour,Philippines,503500.0,118468.0
+2007,export,flour,Sierra Leone,6500000.0,2010000.0
+2007,export,flour,Sri Lanka,1070000.0,262150.0
+2007,export,flour,State of Palestine,14404260.0,4800809.0
+2007,export,flour,Syria,5565000.0,1535718.0
+2007,export,flour,Thailand,2155569.0,535170.0
+2007,export,flour,United Arab Emirates,4050980.0,1750117.0
+2007,export,flour,World,1216893587.0,424485702.0
+2007,export,flour,Yemen,3903250.0,1069491.0
+2007,export,wheat,Belgium,1009896.0,565822.0
+2007,export,wheat,Canada,5780.0,5461.0
+2007,export,wheat,Cyprus,26620.0,16645.0
+2007,export,wheat,Iraq,235000.0,155700.0
+2007,export,wheat,Israel,26000.0,12255.0
+2007,export,wheat,Italy,9425220.0,3735340.0
+2007,export,wheat,Netherlands,3876.0,2943.0
+2007,export,wheat,Other,279784.0,182494.0
+2007,export,wheat,Sudan (...2011),3100000.0,1825732.0
+2007,export,wheat,United Kingdom,4168410.0,2629219.0
+2007,export,wheat,World,18280586.0,9131611.0
+2007,import,flour,Cyprus,25000.0,14973.0
+2007,import,flour,Other,17560.0,10701.0
+2007,import,flour,World,42560.0,25674.0
+2007,import,wheat,Bulgaria,12006835.0,2896905.0
+2007,import,wheat,Canada,21700.0,14171.0
+2007,import,wheat,France,54162614.0,15787696.0
+2007,import,wheat,Germany,,36484145.0
+2007,import,wheat,Greece,2492450.0,710711.0
+2007,import,wheat,Hungary,118588394.0,26864572.0
+2007,import,wheat,Italy,407571.0,506352.0
+2007,import,wheat,Kazakhstan,674878236.0,176070315.0
+2007,import,wheat,Mexico,316.0,4239.0
+2007,import,wheat,Other,9217080.0,2333433.0
+2007,import,wheat,Rep. of Moldova,10088155.0,2244876.0
+2007,import,wheat,Romania,6594020.0,1469444.0
+2007,import,wheat,Russian Federation,975611071.0,262172094.0
+2007,import,wheat,Spain,27713877.0,7886062.0
+2007,import,wheat,Syria,40419330.0,11156029.0
+2007,import,wheat,USA,,16487472.0
+2007,import,wheat,Ukraine,28377690.0,7301976.0
+2007,import,wheat,World,2147087749.0,570390492.0
+2008,export,flour,Angola,22524000.0,10831907.0
+2008,export,flour,Benin,381000.0,186985.0
+2008,export,flour,Djibouti,11560315.0,5358289.0
+2008,export,flour,Equatorial Guinea,88000.0,51700.0
+2008,export,flour,Eritrea,4390000.0,2079686.0
+2008,export,flour,Gambia,7791000.0,3571670.0
+2008,export,flour,Ghana,3970900.0,1807013.0
+2008,export,flour,Indonesia,248742900.0,118862023.0
+2008,export,flour,Iraq,442420528.0,230628048.0
+2008,export,flour,Israel,43603822.0,19736936.0
+2008,export,flour,Kenya,3401500.0,1655419.0
+2008,export,flour,Libya,171764150.0,99834630.0
+2008,export,flour,Madagascar,240000.0,108000.0
+2008,export,flour,Other,160485143.0,79564764.0
+2008,export,flour,Philippines,30577000.0,13088117.0
+2008,export,flour,Sierra Leone,4358190.0,2301335.0
+2008,export,flour,Somalia,9942150.0,4787852.0
+2008,export,flour,State of Palestine,3874200.0,1887878.0
+2008,export,flour,Syria,6899504.0,3567756.0
+2008,export,flour,Thailand,18290159.0,9037598.0
+2008,export,flour,United Arab Emirates,17255700.0,8707747.0
+2008,export,flour,World,1213278161.0,617975617.0
+2008,export,flour,Yemen,718000.0,320264.0
+2008,export,wheat,Cyprus,25000.0,14334.0
+2008,export,wheat,Other,3555850.0,2684155.0
+2008,export,wheat,Sudan (...2011),4424000.0,2871009.0
+2008,export,wheat,World,8004850.0,5569498.0
+2008,import,flour,Belgium,300.0,715.0
+2008,import,flour,Egypt,30.0,117.0
+2008,import,flour,Other,1010.0,3602.0
+2008,import,flour,World,1340.0,4434.0
+2008,import,wheat,Bulgaria,127282880.0,55343761.0
+2008,import,wheat,Canada,92034010.0,37579323.0
+2008,import,wheat,France,4275320.0,2391439.0
+2008,import,wheat,Germany,122732300.0,56485351.0
+2008,import,wheat,Greece,36704176.0,20866970.0
+2008,import,wheat,Hungary,230136317.0,101195873.0
+2008,import,wheat,Italy,26465476.0,15201555.0
+2008,import,wheat,Kazakhstan,990883383.0,433008370.0
+2008,import,wheat,Lithuania,71742500.0,37228436.0
+2008,import,wheat,Mexico,27007804.575,15531377.0
+2008,import,wheat,Other,66965635.0,31315167.0
+2008,import,wheat,Rep. of Moldova,12814280.0,2846848.0
+2008,import,wheat,Romania,108798770.0,48883765.0
+2008,import,wheat,Russian Federation,,570364832.0
+2008,import,wheat,Spain,23265060.0,12584865.0
+2008,import,wheat,USA,18736890.0,6901484.0
+2008,import,wheat,Ukraine,100771730.0,35460892.0
+2008,import,wheat,World,,1483190308.0
+2009,export,flour,Angola,28690600.0,9834488.0
+2009,export,flour,Benin,936000.0,278350.0
+2009,export,flour,Djibouti,12921950.0,3594167.0
+2009,export,flour,Gambia,20340650.0,5771659.0
+2009,export,flour,Ghana,7424000.0,2251961.0
+2009,export,flour,Indonesia,443103750.0,123436545.0
+2009,export,flour,Iraq,789698679.0,279449209.0
+2009,export,flour,Israel,54155336.0,14342621.0
+2009,export,flour,Kenya,6503500.0,1760713.0
+2009,export,flour,Libya,48999040.0,19259497.0
+2009,export,flour,Madagascar,14811000.0,4298645.0
+2009,export,flour,Other,200328924.0,62128381.0
+2009,export,flour,Philippines,103518350.0,30042537.0
+2009,export,flour,Sierra Leone,2170500.0,661479.0
+2009,export,flour,Somalia,460000.0,140530.0
+2009,export,flour,Sri Lanka,745000.0,206015.0
+2009,export,flour,State of Palestine,13419733.0,5055568.0
+2009,export,flour,Syria,4943200.0,1823719.0
+2009,export,flour,Thailand,29662760.0,9808518.0
+2009,export,flour,United Arab Emirates,19563030.0,5857770.0
+2009,export,flour,World,1805866002.0,581039464.0
+2009,export,flour,Yemen,3470000.0,1037092.0
+2009,export,wheat,Bangladesh,25600000.0,3900928.0
+2009,export,wheat,Belgium,78090.0,67564.0
+2009,export,wheat,Cyprus,26937.0,11910.0
+2009,export,wheat,Egypt,31625000.0,5310625.0
+2009,export,wheat,Iraq,1816182.0,625230.0
+2009,export,wheat,Israel,10500000.0,1543710.0
+2009,export,wheat,Italy,70932400.0,20720986.0
+2009,export,wheat,Lebanon,25950000.0,3910573.0
+2009,export,wheat,Libya,26250000.0,4278750.0
+2009,export,wheat,Other,3969431.0,1582801.0
+2009,export,wheat,Syria,78778220.0,12066415.0
+2009,export,wheat,Tunisia,25430000.0,6489197.0
+2009,export,wheat,United Arab Emirates,500000.0,182500.0
+2009,export,wheat,United Kingdom,900.0,553.0
+2009,export,wheat,World,301457160.0,60691742.0
+2009,import,flour,Belgium,350.0,1200.0
+2009,import,flour,Cyprus,9440.0,5608.0
+2009,import,flour,France,1000.0,1519.0
+2009,import,flour,Iran,44000.0,18582.0
+2009,import,flour,Iraq,67624.0,39000.0
+2009,import,flour,Italy,10.0,130.0
+2009,import,flour,Libya,2984200.0,1310582.0
+2009,import,flour,Other,4190.0,5170.0
+2009,import,flour,World,3110814.0,1381791.0
+2009,import,wheat,Australia,,375.0
+2009,import,wheat,Bosnia Herzegovina,3809990.0,1352886.0
+2009,import,wheat,Bulgaria,43930540.0,15815843.0
+2009,import,wheat,Canada,20733109.0,9796671.0
+2009,import,wheat,France,6558724.0,2965654.0
+2009,import,wheat,Germany,355500920.0,101564049.0
+2009,import,wheat,Greece,71435160.0,31890140.0
+2009,import,wheat,Hungary,74274321.0,19587306.0
+2009,import,wheat,Italy,6717089.0,2599910.0
+2009,import,wheat,Kazakhstan,261028464.0,69848582.0
+2009,import,wheat,Latvia,18994900.0,6845409.0
+2009,import,wheat,Lithuania,111030050.0,27815743.0
+2009,import,wheat,Mexico,496.0,3950.0
+2009,import,wheat,Other,4526551.0,1077097.0
+2009,import,wheat,Poland,3105.0,727.0
+2009,import,wheat,Rep. of Moldova,76400430.0,19659372.0
+2009,import,wheat,Romania,15363416.0,4513557.0
+2009,import,wheat,Russian Federation,2092346142.0,521300593.0
+2009,import,wheat,Spain,9831840.0,3728654.0
+2009,import,wheat,Syria,396122.0,156583.0
+2009,import,wheat,USA,,10570850.0
+2009,import,wheat,Ukraine,191727940.0,50763926.0
+2009,import,wheat,World,,901857877.0
+2010,export,flour,Angola,325000.0,122778.0
+2010,export,flour,Benin,923000.0,278891.0
+2010,export,flour,Cuba,25300000.0,6810100.0
+2010,export,flour,Djibouti,14796100.0,4132802.0
+2010,export,flour,Equatorial Guinea,341500.0,122521.0
+2010,export,flour,Gambia,35517750.0,10228980.0
+2010,export,flour,Ghana,17285000.0,4823977.0
+2010,export,flour,Indonesia,462005709.0,131218870.0
+2010,export,flour,Iraq,825519287.0,297702373.0
+2010,export,flour,Israel,18928704.0,5670184.0
+2010,export,flour,Kenya,11033000.0,2692850.0
+2010,export,flour,Libya,827744.0,271662.0
+2010,export,flour,Madagascar,32403000.0,9372456.0
+2010,export,flour,Other,186626317.0,63605334.0
+2010,export,flour,Philippines,100128805.0,27690165.0
+2010,export,flour,Sierra Leone,1464787.0,510036.0
+2010,export,flour,Somalia,1870875.0,472407.0
+2010,export,flour,Sri Lanka,24000.0,7032.0
+2010,export,flour,State of Palestine,17213500.0,5568641.0
+2010,export,flour,Syria,4392000.0,1125828.0
+2010,export,flour,Thailand,36673835.0,11644731.0
+2010,export,flour,United Arab Emirates,28716870.0,8794049.0
+2010,export,flour,World,1842717783.0,597973592.0
+2010,export,flour,Yemen,20401000.0,5106925.0
+2010,export,wheat,Algeria,5250000.0,1129433.0
+2010,export,wheat,Bangladesh,164535240.0,26788249.0
+2010,export,wheat,Belgium,12780.0,8179.0
+2010,export,wheat,Cyprus,40845.0,26823.0
+2010,export,wheat,Egypt,133824000.0,21562661.0
+2010,export,wheat,Iraq,1408740.0,624462.0
+2010,export,wheat,Israel,108440000.0,16770989.0
+2010,export,wheat,Italy,187383741.0,34366209.0
+2010,export,wheat,Lebanon,13017522.0,2240211.0
+2010,export,wheat,Netherlands,7500000.0,1292813.0
+2010,export,wheat,Other,165157630.0,27008749.0
+2010,export,wheat,Pakistan,1200.0,703.0
+2010,export,wheat,Sudan (...2011),4400000.0,3185337.0
+2010,export,wheat,Syria,246345382.0,42530179.0
+2010,export,wheat,Tunisia,89221000.0,15824391.0
+2010,export,wheat,United Kingdom,1000.0,535.0
+2010,export,wheat,World,1156620080.0,198523936.0
+2010,export,wheat,Yemen,30081000.0,5164013.0
+2010,import,flour,Belgium,280.0,548.0
+2010,import,flour,Iraq,17000.0,7032.0
+2010,import,flour,Other,193140.0,70075.0
+2010,import,flour,World,210420.0,77655.0
+2010,import,wheat,Australia,4.0,172.0
+2010,import,wheat,Bosnia Herzegovina,43828269.0,15173140.0
+2010,import,wheat,Bulgaria,4935500.0,1212723.0
+2010,import,wheat,France,89130.0,128216.0
+2010,import,wheat,Germany,48609860.0,16569598.0
+2010,import,wheat,Greece,14641203.0,5083508.0
+2010,import,wheat,Hungary,87718621.0,31465920.0
+2010,import,wheat,Italy,289175.0,265222.0
+2010,import,wheat,Kazakhstan,438470677.0,114988644.0
+2010,import,wheat,Lithuania,68149896.0,17404112.0
+2010,import,wheat,Mexico,14892175.0,4839636.0
+2010,import,wheat,Other,22864625.0,7517494.0
+2010,import,wheat,Rep. of Moldova,31400180.0,8806226.0
+2010,import,wheat,Romania,2104104.0,866061.0
+2010,import,wheat,Russian Federation,1429994939.0,321065375.0
+2010,import,wheat,Spain,11096317.0,2764642.0
+2010,import,wheat,USA,259536430.0,85589446.0
+2010,import,wheat,Ukraine,72517552.0,20693785.0
+2010,import,wheat,World,2551138657.0,654433920.0
+2011,export,flour,Angola,16476650.0,6365257.0
+2011,export,flour,Benin,6500.0,2080.0
+2011,export,flour,Djibouti,12342500.0,4791848.0
+2011,export,flour,Equatorial Guinea,3100.0,2019.0
+2011,export,flour,Eritrea,500000.0,205000.0
+2011,export,flour,Gambia,41838600.0,17630565.0
+2011,export,flour,Ghana,24300135.0,9113713.0
+2011,export,flour,Indonesia,376027850.0,137584814.0
+2011,export,flour,Iraq,842097052.0,395101420.0
+2011,export,flour,Israel,46416490.0,19611339.0
+2011,export,flour,Kenya,24800375.0,9617820.0
+2011,export,flour,Libya,164414098.0,101238270.0
+2011,export,flour,Madagascar,37456000.0,15652373.0
+2011,export,flour,Other,199662852.0,88922667.0
+2011,export,flour,Philippines,105459459.0,40631210.0
+2011,export,flour,Sierra Leone,4690198.0,1877902.0
+2011,export,flour,Somalia,4951448.0,8763090.0
+2011,export,flour,State of Palestine,25061730.0,10270274.0
+2011,export,flour,Syria,1412000.0,615292.0
+2011,export,flour,Thailand,38146785.0,15997723.0
+2011,export,flour,United Arab Emirates,17878578.0,7587570.0
+2011,export,flour,World,1985511384.0,892188200.0
+2011,export,flour,Yemen,1568984.0,605954.0
+2011,export,wheat,Belgium,12520.0,12374.0
+2011,export,wheat,Cyprus,20365.0,13571.0
+2011,export,wheat,Iraq,3408000.0,1547929.0
+2011,export,wheat,Jordan,500000.0,400000.0
+2011,export,wheat,Lebanon,72.0,219.0
+2011,export,wheat,Other,1313352.0,609353.0
+2011,export,wheat,United Kingdom,6758.0,4689.0
+2011,export,wheat,World,5261067.0,2588135.0
+2011,import,flour,"Areas, nes",20992.0,16582.0
+2011,import,flour,France,106.0,1784.0
+2011,import,flour,Italy,7500.0,8066.0
+2011,import,flour,Other,5850.0,7255.0
+2011,import,flour,Syria,9500.0,6015.0
+2011,import,flour,World,43948.0,39702.0
+2011,import,wheat,Argentina,164946870.0,60506401.0
+2011,import,wheat,Australia,5.0,220.0
+2011,import,wheat,Bosnia Herzegovina,8540667.0,3287222.0
+2011,import,wheat,Brazil,260377495.0,96444197.0
+2011,import,wheat,Bulgaria,62682880.0,21355130.0
+2011,import,wheat,Canada,52325601.0,18022542.0
+2011,import,wheat,France,52808735.0,18593317.0
+2011,import,wheat,Germany,224386164.0,84580761.0
+2011,import,wheat,Greece,13847427.0,5532466.0
+2011,import,wheat,Hungary,46531981.0,17464951.0
+2011,import,wheat,Italy,7126025.0,2834020.0
+2011,import,wheat,Kazakhstan,288572815.0,110765755.0
+2011,import,wheat,Latvia,49023177.0,18523538.0
+2011,import,wheat,Lithuania,101830499.0,39095940.0
+2011,import,wheat,Mexico,683650.0,211474.0
+2011,import,wheat,Other,18994149.0,6641188.0
+2011,import,wheat,Paraguay,102525345.0,36169357.0
+2011,import,wheat,Rep. of Moldova,31346042.0,10387233.0
+2011,import,wheat,Romania,8467437.0,2733910.0
+2011,import,wheat,Russian Federation,1777144538.0,498639574.0
+2011,import,wheat,Spain,3333670.0,1347144.0
+2011,import,wheat,Syria,138.0,985.0
+2011,import,wheat,USA,901194734.0,357984885.0
+2011,import,wheat,Ukraine,577987379.0,211966592.0
+2011,import,wheat,World,4754677423.0,1623088802.0
+2012,export,flour,Angola,46758225.0,19276443.0
+2012,export,flour,Benin,5283500.0,2342781.0
+2012,export,flour,Cuba,124.0,267.0
+2012,export,flour,Djibouti,21032850.0,7918542.0
+2012,export,flour,Equatorial Guinea,545275.0,235049.0
+2012,export,flour,Eritrea,2000000.0,794000.0
+2012,export,flour,Gambia,42131660.0,16821098.0
+2012,export,flour,Ghana,40633550.0,16083093.0
+2012,export,flour,Indonesia,209945500.0,73654036.0
+2012,export,flour,Iraq,905559900.0,409448448.0
+2012,export,flour,Israel,25537047.0,9740503.0
+2012,export,flour,Kenya,29901075.0,11765794.0
+2012,export,flour,Libya,91766031.0,38520130.0
+2012,export,flour,Madagascar,61136400.0,24044505.0
+2012,export,flour,Other,141691145.0,57562511.0
+2012,export,flour,Philippines,177799850.0,68514462.0
+2012,export,flour,Sierra Leone,17946561.0,7684715.0
+2012,export,flour,Somalia,2008500.0,1049319.0
+2012,export,flour,State of Palestine,37827590.0,16324247.0
+2012,export,flour,Sudan,45853520.0,21525546.0
+2012,export,flour,Syria,22823450.0,11306873.0
+2012,export,flour,Thailand,48497310.0,19395456.0
+2012,export,flour,United Arab Emirates,15848833.0,6648253.0
+2012,export,flour,World,1994403648.0,841373142.0
+2012,export,flour,Yemen,1875752.0,717071.0
+2012,export,wheat,Bangladesh,24725000.0,6385726.0
+2012,export,wheat,Belgium,17500.0,13369.0
+2012,export,wheat,Canada,7000.0,3837.0
+2012,export,wheat,Cyprus,150370.0,89874.0
+2012,export,wheat,Greece,1230.0,726.0
+2012,export,wheat,Iraq,3079247.0,1471510.0
+2012,export,wheat,Israel,57445000.0,13564095.0
+2012,export,wheat,Jordan,816800.0,692760.0
+2012,export,wheat,Lebanon,20000000.0,5205200.0
+2012,export,wheat,Libya,150000.0,105000.0
+2012,export,wheat,Other,9670058.0,6704398.0
+2012,export,wheat,United Arab Emirates,400.0,272.0
+2012,export,wheat,United Kingdom,16075.0,10857.0
+2012,export,wheat,World,116078680.0,34247624.0
+2012,import,flour,Belgium,560.0,2258.0
+2012,import,flour,Cyprus,25000.0,8916.0
+2012,import,flour,France,21235.0,23121.0
+2012,import,flour,Iraq,1000.0,1094.0
+2012,import,flour,Italy,6000.0,6309.0
+2012,import,flour,Other,65350.0,55668.0
+2012,import,flour,World,119145.0,97366.0
+2012,import,wheat,Bulgaria,14023326.0,4669560.0
+2012,import,wheat,France,88189.0,132277.0
+2012,import,wheat,Germany,1645846.0,270199.0
+2012,import,wheat,Greece,94968720.0,36111000.0
+2012,import,wheat,Hungary,8160.0,10542.0
+2012,import,wheat,Italy,214248.0,239673.0
+2012,import,wheat,Kazakhstan,872681281.0,256788225.0
+2012,import,wheat,Lithuania,50301346.0,14860015.0
+2012,import,wheat,Mexico,84900669.0,33082410.0
+2012,import,wheat,Other,86038.0,55869.0
+2012,import,wheat,Rep. of Moldova,15255804.0,4574014.0
+2012,import,wheat,Romania,13661399.0,3854264.0
+2012,import,wheat,Russian Federation,2428012520.0,725875376.0
+2012,import,wheat,Spain,125200.0,172059.0
+2012,import,wheat,USA,11353311.0,4496062.0
+2012,import,wheat,Ukraine,131828057.0,40785495.0
+2012,import,wheat,World,3719154114.0,1125977040.0
+2013,export,flour,Angola,100990595.0,43295590.0
+2013,export,flour,Benin,35033556.0,14727628.0
+2013,export,flour,Djibouti,16909450.0,7018736.0
+2013,export,flour,Equatorial Guinea,1308777.0,574075.0
+2013,export,flour,Gambia,32780500.0,14399417.0
+2013,export,flour,Ghana,40757012.0,16628868.0
+2013,export,flour,Indonesia,71140500.0,22155678.0
+2013,export,flour,Iraq,969104785.0,468807335.0
+2013,export,flour,Israel,32224168.0,12723064.0
+2013,export,flour,Kenya,8849500.0,3784757.0
+2013,export,flour,Libya,3452000.0,1259458.0
+2013,export,flour,Madagascar,46350950.0,17602942.0
+2013,export,flour,Other,212743566.0,87197986.0
+2013,export,flour,Philippines,155424487.0,60354865.0
+2013,export,flour,Sierra Leone,25789444.0,10978679.0
+2013,export,flour,Somalia,10050000.0,7063537.0
+2013,export,flour,State of Palestine,37560010.0,16717692.0
+2013,export,flour,Sudan,36422695.0,18744771.0
+2013,export,flour,Syria,209557217.0,86399657.0
+2013,export,flour,Thailand,34002824.0,13653872.0
+2013,export,flour,United Arab Emirates,56219060.0,20588537.0
+2013,export,flour,World,2145091596.0,947725977.0
+2013,export,flour,Yemen,8420500.0,3048833.0
+2013,export,wheat,Cyprus,5009500.0,1626011.0
+2013,export,wheat,Egypt,12538200.0,4061613.0
+2013,export,wheat,Greece,3400000.0,938604.0
+2013,export,wheat,Iraq,24989800.0,11359361.0
+2013,export,wheat,Israel,77802200.0,21577010.0
+2013,export,wheat,Jordan,480000.0,408000.0
+2013,export,wheat,Libya,10500000.0,2756250.0
+2013,export,wheat,Morocco,46424100.0,14896139.0
+2013,export,wheat,Netherlands,9809000.0,2592224.0
+2013,export,wheat,Other,25034767.0,6927388.0
+2013,export,wheat,Portugal,5200150.0,1264682.0
+2013,export,wheat,Rep. of Korea,49044700.0,13874741.0
+2013,export,wheat,Spain,31500000.0,8212050.0
+2013,export,wheat,Tunisia,26900000.0,7536264.0
+2013,export,wheat,World,360032417.0,106327787.0
+2013,export,wheat,Yemen,31400000.0,8297450.0
+2013,import,flour,"Areas, nes",513.0,390.0
+2013,import,flour,Belgium,200.0,674.0
+2013,import,flour,France,10175.0,17073.0
+2013,import,flour,Iraq,340020.0,178820.0
+2013,import,flour,Italy,58200.0,93899.0
+2013,import,flour,Netherlands,6120.0,7081.0
+2013,import,flour,Other,42694.0,29639.0
+2013,import,flour,Syria,22000.0,12378.0
+2013,import,flour,Ukraine,376000.0,99772.0
+2013,import,flour,World,855922.0,439726.0
+2013,import,wheat,Argentina,18.0,1504.0
+2013,import,wheat,Australia,,21905794.0
+2013,import,wheat,Bosnia Herzegovina,31625160.0,10444813.0
+2013,import,wheat,Bulgaria,30659940.0,11137492.0
+2013,import,wheat,Canada,230375140.0,93236196.0
+2013,import,wheat,France,28061910.0,10549961.0
+2013,import,wheat,Germany,63136360.0,22848978.0
+2013,import,wheat,Greece,66415090.0,26091042.0
+2013,import,wheat,Hungary,108756780.0,34094202.0
+2013,import,wheat,Italy,313670.0,344698.0
+2013,import,wheat,Kazakhstan,168759180.0,57048311.0
+2013,import,wheat,Lithuania,31479500.0,9205874.0
+2013,import,wheat,Mexico,,64259204.0
+2013,import,wheat,Other,29401402.0,9547095.0
+2013,import,wheat,Poland,21729.0,14295.0
+2013,import,wheat,Rep. of Moldova,81200040.0,21344051.0
+2013,import,wheat,Romania,32700833.0,9575466.0
+2013,import,wheat,Russian Federation,2139557458.0,617023846.0
+2013,import,wheat,Spain,8674789.0,3772764.0
+2013,import,wheat,Syria,57.0,228.0
+2013,import,wheat,USA,349395037.0,123061712.0
+2013,import,wheat,Ukraine,153048857.0,44617028.0
+2013,import,wheat,World,,1190124554.0
+2014,export,flour,Angola,122629050.0,49462721.0
+2014,export,flour,Benin,42997050.0,17623755.0
+2014,export,flour,Cuba,14000000.0,5699217.0
+2014,export,flour,Djibouti,22860950.0,8854539.0
+2014,export,flour,Equatorial Guinea,4886079.0,1913647.0
+2014,export,flour,Gambia,49000.0,22550.0
+2014,export,flour,Ghana,34706098.0,12118372.0
+2014,export,flour,Indonesia,58982000.0,19214792.0
+2014,export,flour,Iraq,1044227289.0,476649406.0
+2014,export,flour,Israel,64395285.0,24433938.0
+2014,export,flour,Kenya,8313660.0,3233229.0
+2014,export,flour,Libya,205567.0,107714.0
+2014,export,flour,Madagascar,29871700.0,11056702.0
+2014,export,flour,Other,186170943.0,74900464.0
+2014,export,flour,Philippines,139034980.0,51388728.0
+2014,export,flour,Sierra Leone,23028928.0,9205518.0
+2014,export,flour,Somalia,5443034.0,2893049.0
+2014,export,flour,State of Palestine,34031600.0,12180477.0
+2014,export,flour,Sudan,72026978.0,35170559.0
+2014,export,flour,Syria,276568490.0,105619954.0
+2014,export,flour,Thailand,19893366.0,7541745.0
+2014,export,flour,United Arab Emirates,5508662.0,2877532.0
+2014,export,flour,World,2217968609.0,935162223.0
+2014,export,flour,Yemen,8137900.0,2993615.0
+2014,export,wheat,Belgium,340000.0,204035.0
+2014,export,wheat,Canada,3675600.0,1969623.0
+2014,export,wheat,Cyprus,3973060.0,1952516.0
+2014,export,wheat,Greece,400.0,253.0
+2014,export,wheat,Iraq,30658650.0,14310461.0
+2014,export,wheat,Israel,1067960.0,452341.0
+2014,export,wheat,Italy,28781540.0,15473086.0
+2014,export,wheat,Lebanon,3000.0,2003.0
+2014,export,wheat,Other,1066152.0,584890.0
+2014,export,wheat,Rep. of Korea,1776000.0,1261455.0
+2014,export,wheat,Syria,445000.0,188470.0
+2014,export,wheat,United Kingdom,400.0,347.0
+2014,export,wheat,World,71787762.0,36399480.0
+2014,import,flour,"Areas, nes",245000.0,137833.0
+2014,import,flour,Belgium,1234.0,1100.0
+2014,import,flour,Benin,1315137.0,698111.0
+2014,import,flour,Bosnia Herzegovina,1909000.0,624917.0
+2014,import,flour,Cyprus,150000.0,72218.0
+2014,import,flour,France,12921.0,14465.0
+2014,import,flour,Iraq,409350.0,304988.0
+2014,import,flour,Italy,117295.0,161245.0
+2014,import,flour,Netherlands,4948.0,5256.0
+2014,import,flour,Other,70705.0,48656.0
+2014,import,flour,Syria,11516410.0,4704138.0
+2014,import,flour,United Arab Emirates,243.0,216.0
+2014,import,flour,World,15752243.0,6773143.0
+2014,import,wheat,Australia,73.0,464.0
+2014,import,wheat,Bosnia Herzegovina,41447760.0,14588685.0
+2014,import,wheat,Bulgaria,7452210.0,2379072.0
+2014,import,wheat,Canada,86366900.0,30565047.0
+2014,import,wheat,France,54285796.0,17360249.0
+2014,import,wheat,Greece,38586298.0,14949660.0
+2014,import,wheat,Hungary,28036452.0,8197290.0
+2014,import,wheat,India,152180280.0,55503626.0
+2014,import,wheat,Italy,129457.0,176896.0
+2014,import,wheat,Kazakhstan,143004710.0,47720058.0
+2014,import,wheat,Lithuania,92227600.0,26602936.0
+2014,import,wheat,Mexico,261752172.0,92921015.0
+2014,import,wheat,Other,163065.0,119781.0
+2014,import,wheat,Poland,29.0,301.0
+2014,import,wheat,Rep. of Moldova,64135530.0,15617937.0
+2014,import,wheat,Romania,35588594.0,10200564.0
+2014,import,wheat,Russian Federation,4194639349.0,1176070659.0
+2014,import,wheat,Spain,15008.0,13943.0
+2014,import,wheat,Syria,17000.0,7684.0
+2014,import,wheat,Ukraine,180712150.0,47175288.0
+2014,import,wheat,World,5380740433.0,1560171155.0
+2015,export,flour,Angola,156603440.0,55257759.0
+2015,export,flour,Benin,53983280.0,18729469.0
+2015,export,flour,Djibouti,25071555.0,8253862.0
+2015,export,flour,Equatorial Guinea,10253250.0,3369061.0
+2015,export,flour,Ghana,33347000.0,9866694.0
+2015,export,flour,Indonesia,32144050.0,8642756.0
+2015,export,flour,Iraq,1143320905.0,444199557.0
+2015,export,flour,Israel,75286406.0,23280363.0
+2015,export,flour,Kenya,13919236.0,4647202.0
+2015,export,flour,Libya,645922.0,236344.0
+2015,export,flour,Madagascar,60517800.0,17999274.0
+2015,export,flour,Other,196187841.0,65708379.0
+2015,export,flour,Philippines,122291080.0,37639076.0
+2015,export,flour,Sierra Leone,26743039.0,9092269.0
+2015,export,flour,Somalia,5029000.0,1337987.0
+2015,export,flour,State of Palestine,15969510.0,4851622.0
+2015,export,flour,Sudan,447488800.0,148543109.0
+2015,export,flour,Syria,243745107.0,77164508.0
+2015,export,flour,Thailand,26899600.0,8795672.0
+2015,export,flour,United Arab Emirates,6438304.0,2361500.0
+2015,export,flour,World,2795715975.0,978434205.0
+2015,export,flour,Yemen,99830850.0,28457742.0
+2015,export,wheat,"Areas, nes",1200000.0,312000.0
+2015,export,wheat,Belgium,2010000.0,1144610.0
+2015,export,wheat,Canada,11400800.0,4093429.0
+2015,export,wheat,Cyprus,2891380.0,842945.0
+2015,export,wheat,Iran,864000.0,302400.0
+2015,export,wheat,Iraq,16178060.0,6990765.0
+2015,export,wheat,Israel,545380.0,156593.0
+2015,export,wheat,Italy,42148600.0,19452421.0
+2015,export,wheat,Netherlands,11485980.0,3192700.0
+2015,export,wheat,Other,3697898.0,1658104.0
+2015,export,wheat,Rep. of Korea,3294020.0,2437228.0
+2015,export,wheat,Syria,278230.0,111198.0
+2015,export,wheat,United Kingdom,2983620.0,1051792.0
+2015,export,wheat,World,98977968.0,41746185.0
+2015,import,flour,Austria,473.0,376.0
+2015,import,flour,Belgium,4913.0,3694.0
+2015,import,flour,Bosnia Herzegovina,4092500.0,1227797.0
+2015,import,flour,France,,1938.0
+2015,import,flour,Iraq,31420.0,9920.0
+2015,import,flour,Italy,116330.0,125620.0
+2015,import,flour,Kenya,147131.0,75807.0
+2015,import,flour,Netherlands,3858.0,2650.0
+2015,import,flour,Other,69341.0,30507.0
+2015,import,flour,Syria,25000.0,9888.0
+2015,import,flour,World,,1488197.0
+2015,import,wheat,Australia,5.0,202.0
+2015,import,wheat,Bosnia Herzegovina,19348630.0,5395859.0
+2015,import,wheat,Bulgaria,122844169.0,27780309.0
+2015,import,wheat,Canada,161210796.0,47769856.0
+2015,import,wheat,France,80966287.0,22381649.0
+2015,import,wheat,Germany,912.0,4222.0
+2015,import,wheat,Greece,4533050.0,1974651.0
+2015,import,wheat,Hungary,17752167.0,4760275.0
+2015,import,wheat,India,21952330.0,8712212.0
+2015,import,wheat,Italy,60749960.0,27077238.0
+2015,import,wheat,Kazakhstan,38828288.0,11860759.0
+2015,import,wheat,Latvia,25000000.0,6556109.0
+2015,import,wheat,Lithuania,212214410.0,56553903.0
+2015,import,wheat,Mexico,93139915.0,41297173.0
+2015,import,wheat,Other,35826359.0,17411056.0
+2015,import,wheat,Poland,15.0,223.0
+2015,import,wheat,Rep. of Moldova,32967520.0,7982470.0
+2015,import,wheat,Romania,80374125.0,21247421.0
+2015,import,wheat,Russian Federation,2975957550.0,679624273.0
+2015,import,wheat,Spain,25245160.0,12298293.0
+2015,import,wheat,Syria,3916100.0,1193453.0
+2015,import,wheat,USA,745.0,2316.0
+2015,import,wheat,Ukraine,235336190.0,51419276.0
+2015,import,wheat,World,4248164683.0,1053303198.0
+2016,export,flour,Angola,139921066.0,41224465.0
+2016,export,flour,Benin,78527750.0,23730614.0
+2016,export,flour,Cuba,9000000.0,2500875.0
+2016,export,flour,Djibouti,25821855.0,7158444.0
+2016,export,flour,Equatorial Guinea,14585484.0,4199673.0
+2016,export,flour,Eritrea,11100000.0,3184950.0
+2016,export,flour,Gambia,48000.0,14918.0
+2016,export,flour,Ghana,43559550.0,11424719.0
+2016,export,flour,Indonesia,87353250.0,20863555.0
+2016,export,flour,Iraq,1430064840.0,492596589.0
+2016,export,flour,Israel,53454640.0,13341264.0
+2016,export,flour,Kenya,6569574.0,1971050.0
+2016,export,flour,Libya,13448260.0,3903519.0
+2016,export,flour,Madagascar,106527000.0,27134387.0
+2016,export,flour,Other,264753283.0,75947435.0
+2016,export,flour,Philippines,109867600.0,27417565.0
+2016,export,flour,Sierra Leone,20346561.0,5837425.0
+2016,export,flour,Somalia,58309700.0,15590305.0
+2016,export,flour,State of Palestine,13589750.0,3639783.0
+2016,export,flour,Sudan,548070820.0,165884643.0
+2016,export,flour,Syria,384839950.0,99029534.0
+2016,export,flour,Thailand,25604340.0,7085390.0
+2016,export,flour,United Arab Emirates,13116850.0,4118043.0
+2016,export,flour,Venezuela,642710.0,198470.0
+2016,export,flour,World,3531614433.0,1077658657.0
+2016,export,flour,Yemen,72491600.0,19661042.0
+2016,export,wheat,Canada,5709896.0,2270177.0
+2016,export,wheat,Cyprus,2161350.0,933634.0
+2016,export,wheat,Iraq,20746900.0,8121718.0
+2016,export,wheat,Israel,1000540.0,251984.0
+2016,export,wheat,Netherlands,49281940.0,13055375.0
+2016,export,wheat,Other,14421127.0,3855658.0
+2016,export,wheat,Rep. of Korea,2792850.0,1888115.0
+2016,export,wheat,Syria,21957320.0,4693969.0
+2016,export,wheat,United Kingdom,8520860.0,2194579.0
+2016,export,wheat,World,126592783.0,37265209.0
+2016,import,flour,Belgium,3867.0,3397.0
+2016,import,flour,Bosnia Herzegovina,65958660.0,20319120.0
+2016,import,flour,France,4487.0,1862.0
+2016,import,flour,India,3700.0,2846.0
+2016,import,flour,Iraq,93000.0,33243.0
+2016,import,flour,Italy,58785.0,85170.0
+2016,import,flour,Maldives,1376740.0,500517.0
+2016,import,flour,Netherlands,5518.0,3292.0
+2016,import,flour,Other,11826.0,5289.0
+2016,import,flour,Slovakia,171925.0,99167.0
+2016,import,flour,Syria,75000.0,18221.0
+2016,import,flour,Ukraine,24000.0,6378.0
+2016,import,flour,World,67812068.0,21088190.0
+2016,import,flour,Yemen,24560.0,9688.0
+2016,import,wheat,Australia,268.0,411.0
+2016,import,wheat,Bosnia Herzegovina,82818290.0,21589263.0
+2016,import,wheat,Bulgaria,1913200.0,476645.0
+2016,import,wheat,Canada,198753397.0,55278963.0
+2016,import,wheat,France,68825.0,139762.0
+2016,import,wheat,Germany,314055894.0,65180383.0
+2016,import,wheat,Greece,94247860.0,21681180.0
+2016,import,wheat,Hungary,12837687.0,2735283.0
+2016,import,wheat,Italy,114884.0,143355.0
+2016,import,wheat,Kazakhstan,80218670.0,19513698.0
+2016,import,wheat,Latvia,89076960.0,18642209.0
+2016,import,wheat,Lithuania,410808800.0,85482157.0
+2016,import,wheat,Mexico,387433163.0,106161168.0
+2016,import,wheat,Other,1082993.0,933822.0
+2016,import,wheat,Romania,28457790.0,5449827.0
+2016,import,wheat,Russian Federation,2615211842.0,503624152.0
+2016,import,wheat,Spain,352471.0,352279.0
+2016,import,wheat,USA,181.0,1132.0
+2016,import,wheat,Ukraine,36478310.0,6415481.0
+2016,import,wheat,World,4353931485.0,913801170.0
+2017,export,flour,Angola,147402440.0,42118892.0
+2017,export,flour,Benin,83680800.0,24744001.0
+2017,export,flour,Cuba,20000200.0,5874270.0
+2017,export,flour,Djibouti,27953915.0,7683301.0
+2017,export,flour,Equatorial Guinea,15228000.0,4480448.0
+2017,export,flour,Eritrea,36990300.0,10268600.0
+2017,export,flour,Gambia,34145250.0,9741202.0
+2017,export,flour,Ghana,49466150.0,12857118.0
+2017,export,flour,Indonesia,15224000.0,3642740.0
+2017,export,flour,Iraq,1788410267.0,579500695.0
+2017,export,flour,Israel,42313065.0,11814775.0
+2017,export,flour,Kenya,8992168.0,2388188.0
+2017,export,flour,Libya,248175.0,67291.0
+2017,export,flour,Madagascar,88357100.0,23106012.0
+2017,export,flour,Other,295209165.0,85532762.0
+2017,export,flour,Philippines,68382500.0,17669206.0
+2017,export,flour,Sierra Leone,25087747.0,7393667.0
+2017,export,flour,Somalia,106211214.0,26408669.0
+2017,export,flour,Sri Lanka,48000.0,12180.0
+2017,export,flour,State of Palestine,17577750.0,4898246.0
+2017,export,flour,Sudan,215028540.0,62889083.0
+2017,export,flour,Syria,283113060.0,75427340.0
+2017,export,flour,Thailand,20754436.0,5965603.0
+2017,export,flour,United Arab Emirates,6123070.0,2399894.0
+2017,export,flour,Venezuela,45026701.0,12984641.0
+2017,export,flour,World,3488215048.0,1051996168.0
+2017,export,flour,Yemen,47241035.0,12127344.0
+2017,export,wheat,Belgium,4012480.0,1586293.0
+2017,export,wheat,Canada,5916670.0,1879172.0
+2017,export,wheat,Cyprus,535000.0,187978.0
+2017,export,wheat,Egypt,3000000.0,870000.0
+2017,export,wheat,Iraq,15407449.0,4868288.0
+2017,export,wheat,Israel,900240.0,183826.0
+2017,export,wheat,Italy,6023000.0,2356278.0
+2017,export,wheat,Netherlands,99530010.0,27306059.0
+2017,export,wheat,Other,6962291.0,1774663.0
+2017,export,wheat,Rep. of Korea,2812750.0,937860.0
+2017,export,wheat,Syria,5461010.0,995121.0
+2017,export,wheat,United Kingdom,77661088.0,20091627.0
+2017,export,wheat,World,228221988.0,63037165.0
+2017,import,flour,Austria,2873.0,857.0
+2017,import,flour,Belgium,12245.0,3842.0
+2017,import,flour,Benin,1020.0,338.0
+2017,import,flour,Bosnia Herzegovina,105648240.0,32867390.0
+2017,import,flour,Bulgaria,3000.0,1783.0
+2017,import,flour,Cyprus,50000.0,15720.0
+2017,import,flour,France,4.0,570.0
+2017,import,flour,India,10403.0,7161.0
+2017,import,flour,Iran,100000.0,33900.0
+2017,import,flour,Iraq,177675.0,50916.0
+2017,import,flour,Italy,121002.0,118102.0
+2017,import,flour,Netherlands,18137.0,9749.0
+2017,import,flour,Other,99960.0,58238.0
+2017,import,flour,Russian Federation,2000.0,4508.0
+2017,import,flour,Syria,78000.0,22371.0
+2017,import,flour,Ukraine,97000.0,27216.0
+2017,import,flour,World,106421559.0,33222661.0
+2017,import,wheat,Bosnia Herzegovina,37284800.0,9203556.0
+2017,import,wheat,Bulgaria,19927890.0,4278431.0
+2017,import,wheat,Canada,143222881.0,34159635.0
+2017,import,wheat,France,43659.0,114805.0
+2017,import,wheat,Germany,70172016.0,15069746.0
+2017,import,wheat,Greece,8695430.0,2080024.0
+2017,import,wheat,Hungary,138205613.0,29099139.0
+2017,import,wheat,Italy,27485852.0,6640361.0
+2017,import,wheat,Kazakhstan,132680592.0,31703900.0
+2017,import,wheat,Latvia,160575060.0,35911142.0
+2017,import,wheat,Lithuania,,139624329.0
+2017,import,wheat,Mexico,57272520.0,15329499.0
+2017,import,wheat,Other,77556321.0,16910060.0
+2017,import,wheat,Poland,48376505.0,11524624.0
+2017,import,wheat,Rep. of Moldova,8655700.0,1664428.0
+2017,import,wheat,Romania,101577490.0,20201899.0
+2017,import,wheat,Russian Federation,3062612067.0,607802069.0
+2017,import,wheat,Spain,15133.0,22787.0
+2017,import,wheat,Syria,280560.0,69600.0
+2017,import,wheat,USA,15.0,102.0
+2017,import,wheat,Ukraine,475097650.0,98748730.0
+2017,import,wheat,World,,1080158866.0
+2018,export,flour,Angola,223819200.0,65963898.0
+2018,export,flour,Benin,83475460.0,24961013.0
+2018,export,flour,Cuba,30000000.0,8921312.0
+2018,export,flour,Djibouti,33442250.0,9534534.0
+2018,export,flour,Equatorial Guinea,16931750.0,5238025.0
+2018,export,flour,Eritrea,5250000.0,1470000.0
+2018,export,flour,Gambia,28227300.0,8155773.0
+2018,export,flour,Ghana,50788375.0,12639499.0
+2018,export,flour,Indonesia,24506000.0,6954370.0
+2018,export,flour,Iraq,1616097973.0,525116587.0
+2018,export,flour,Israel,41945850.0,11788601.0
+2018,export,flour,Kenya,13772400.0,3678045.0
+2018,export,flour,Libya,17229520.0,5242676.0
+2018,export,flour,Madagascar,98594230.0,26477949.0
+2018,export,flour,Other,225707453.0,70036949.0
+2018,export,flour,Philippines,44608000.0,12527938.0
+2018,export,flour,Sierra Leone,31360400.0,9108604.0
+2018,export,flour,Somalia,86727730.0,21450711.0
+2018,export,flour,State of Palestine,32658010.0,8193516.0
+2018,export,flour,Sudan,3252480.0,1005376.0
+2018,export,flour,Syria,353956120.0,95854842.0
+2018,export,flour,Thailand,26721748.0,8176324.0
+2018,export,flour,United Arab Emirates,4183321.0,1648812.0
+2018,export,flour,Venezuela,27330545.0,7873004.0
+2018,export,flour,World,3307142915.0,1005770605.0
+2018,export,flour,Yemen,186556800.0,53752247.0
+2018,export,wheat,Belgium,5387000.0,1915268.0
+2018,export,wheat,Canada,7397815.0,2279904.0
+2018,export,wheat,Cyprus,3929850.0,997780.0
+2018,export,wheat,Iraq,35263660.0,11504254.0
+2018,export,wheat,Israel,42000.0,9450.0
+2018,export,wheat,Italy,12834180.0,4314488.0
+2018,export,wheat,Netherlands,60978826.0,15954480.0
+2018,export,wheat,Other,752961.0,542730.0
+2018,export,wheat,Rep. of Korea,2500000.0,1018500.0
+2018,export,wheat,Syria,7395250.0,1703842.0
+2018,export,wheat,United Kingdom,60035490.0,15780672.0
+2018,export,wheat,World,196517032.0,56021368.0
+2018,import,flour,Austria,5838.0,2286.0
+2018,import,flour,Belgium,2900.0,3027.0
+2018,import,flour,Benin,173500.0,74092.0
+2018,import,flour,Bosnia Herzegovina,13973670.0,4215433.0
+2018,import,flour,Bulgaria,20000.0,8761.0
+2018,import,flour,Egypt,85.0,753.0
+2018,import,flour,India,30298.0,23018.0
+2018,import,flour,Iraq,313150.0,112880.0
+2018,import,flour,Italy,73600.0,110689.0
+2018,import,flour,Netherlands,8295.0,5678.0
+2018,import,flour,Other,323027.0,94598.0
+2018,import,flour,Rep. of Korea,88000.0,83798.0
+2018,import,flour,Syria,154875.0,40228.0
+2018,import,flour,Ukraine,92850.0,22177.0
+2018,import,flour,World,15260088.0,4797418.0
+2018,import,wheat,Bosnia Herzegovina,3867800.0,861765.0
+2018,import,wheat,Bulgaria,47066362.0,11322420.0
+2018,import,wheat,Canada,19943070.0,5641353.0
+2018,import,wheat,France,13312.0,30080.0
+2018,import,wheat,Germany,3400.0,3916.0
+2018,import,wheat,Greece,11512440.0,2957038.0
+2018,import,wheat,Italy,83170.0,105818.0
+2018,import,wheat,Kazakhstan,315803565.0,80767039.0
+2018,import,wheat,Latvia,45022500.0,11183853.0
+2018,import,wheat,Lithuania,228974700.0,56278783.0
+2018,import,wheat,Mexico,786.0,4362.0
+2018,import,wheat,Other,4894173.0,1378474.0
+2018,import,wheat,Romania,60000.0,63051.0
+2018,import,wheat,Russian Federation,5047971214.0,1097710992.0
+2018,import,wheat,Spain,80.0,401.0
+2018,import,wheat,Ukraine,215852460.0,48806992.0
+2018,import,wheat,World,5941069032.0,1317116337.0
+2019,export,flour,Angola,175030900.0,61201056.0
+2019,export,flour,Benin,88834210.0,29395414.0
+2019,export,flour,Cuba,40000000.0,13432857.0
+2019,export,flour,Djibouti,34176810.0,10519378.0
+2019,export,flour,Equatorial Guinea,23731250.0,7971249.0
+2019,export,flour,Eritrea,16200000.0,4227700.0
+2019,export,flour,Gambia,3493500.0,1184670.0
+2019,export,flour,Ghana,54453360.0,15128489.0
+2019,export,flour,Indonesia,37324700.0,11331712.0
+2019,export,flour,Iraq,1361848550.0,459603695.0
+2019,export,flour,Israel,77085370.0,22658757.0
+2019,export,flour,Kenya,32707650.0,9855894.0
+2019,export,flour,Libya,14988890.0,4762814.0
+2019,export,flour,Madagascar,74170820.0,21687779.0
+2019,export,flour,Other,177997379.0,59169968.0
+2019,export,flour,Philippines,19927250.0,6090632.0
+2019,export,flour,Sierra Leone,21250560.0,6900254.0
+2019,export,flour,Somalia,95414700.0,27693017.0
+2019,export,flour,Sri Lanka,1460000.0,481296.0
+2019,export,flour,State of Palestine,984990.0,308112.0
+2019,export,flour,Sudan,2221975.0,738397.0
+2019,export,flour,Syria,336546192.0,97507390.0
+2019,export,flour,Thailand,11142955.0,3468570.0
+2019,export,flour,United Arab Emirates,7058372.0,2578170.0
+2019,export,flour,Venezuela,91306560.0,31892527.0
+2019,export,flour,World,3260953943.0,1051906075.0
+2019,export,flour,Yemen,461597000.0,142116278.0
+2019,export,wheat,Cyprus,1893190.0,457730.0
+2019,export,wheat,Egypt,998210.0,348500.0
+2019,export,wheat,Iraq,34844000.0,16255368.0
+2019,export,wheat,Italy,29253570.0,10173060.0
+2019,export,wheat,Morocco,300.0,906.0
+2019,export,wheat,Netherlands,5985220.0,1788667.0
+2019,export,wheat,Other,8291332.0,2636094.0
+2019,export,wheat,Rep. of Korea,1900000.0,1022790.0
+2019,export,wheat,Syria,15927755.0,3675289.0
+2019,export,wheat,United Kingdom,36063810.0,11853128.0
+2019,export,wheat,World,135157387.0,48211532.0
+2019,import,flour,Belgium,2556.0,1782.0
+2019,import,flour,Bosnia Herzegovina,8273000.0,2478717.0
+2019,import,flour,Bulgaria,95600.0,40261.0
+2019,import,flour,Egypt,144000.0,65260.0
+2019,import,flour,France,50.0,548.0
+2019,import,flour,India,29870.0,26169.0
+2019,import,flour,Iraq,36900.0,13551.0
+2019,import,flour,Italy,55858.0,86867.0
+2019,import,flour,Kazakhstan,401587.0,142975.0
+2019,import,flour,Netherlands,9411.0,4860.0
+2019,import,flour,Other,148875.0,71504.0
+2019,import,flour,Russian Federation,903666.0,281085.0
+2019,import,flour,Syria,92500.0,36046.0
+2019,import,flour,Ukraine,98000.0,26495.0
+2019,import,flour,World,15291873.0,4641120.0
+2019,import,flour,Yemen,5000000.0,1365000.0
+2019,import,wheat,Bosnia Herzegovina,10076640.0,2234288.0
+2019,import,wheat,Bulgaria,83858820.0,20658610.0
+2019,import,wheat,Canada,742728970.0,210539594.0
+2019,import,wheat,France,40023579.0,9145028.0
+2019,import,wheat,Greece,50850960.0,14465896.0
+2019,import,wheat,Hungary,15146950.0,4325225.0
+2019,import,wheat,Italy,144090.0,146926.0
+2019,import,wheat,Kazakhstan,164732590.0,45264950.0
+2019,import,wheat,Latvia,184057310.0,45882998.0
+2019,import,wheat,Lithuania,260689300.0,65778528.0
+2019,import,wheat,Mexico,412408200.0,116198898.0
+2019,import,wheat,Other,58893378.0,15665803.0
+2019,import,wheat,Poland,22030320.0,5729554.0
+2019,import,wheat,Rep. of Moldova,29519310.0,6235084.0
+2019,import,wheat,Romania,4884100.0,1081983.0
+2019,import,wheat,Russian Federation,6797816207.0,1498686511.0
+2019,import,wheat,Spain,17982286.0,5534327.0
+2019,import,wheat,Ukraine,1108987126.0,234650785.0
+2019,import,wheat,World,10004830136.0,2302224988.0
+2020,export,flour,Angola,163664300.0,53369558.0
+2020,export,flour,Benin,119227950.0,37150586.0
+2020,export,flour,Djibouti,44746870.0,14113107.0
+2020,export,flour,Equatorial Guinea,22613290.0,7451145.0
+2020,export,flour,Gambia,1004000.0,321028.0
+2020,export,flour,Ghana,64770650.0,18644290.0
+2020,export,flour,Indonesia,21780200.0,6192423.0
+2020,export,flour,Iraq,1344542750.0,444234381.0
+2020,export,flour,Israel,39773501.0,11286407.0
+2020,export,flour,Kenya,35278880.0,10836023.0
+2020,export,flour,Libya,14281330.0,5046228.0
+2020,export,flour,Madagascar,51751700.0,14682977.0
+2020,export,flour,Other,197176857.0,64050140.0
+2020,export,flour,Philippines,10292565.0,3119478.0
+2020,export,flour,Sierra Leone,23262100.0,7018805.0
+2020,export,flour,Somalia,112946030.0,31011576.0
+2020,export,flour,Sri Lanka,6815000.0,2197427.0
+2020,export,flour,State of Palestine,44785300.0,13814661.0
+2020,export,flour,Sudan,3338900.0,1062428.0
+2020,export,flour,Syria,199895503.0,58398964.0
+2020,export,flour,Thailand,12992147.0,4055085.0
+2020,export,flour,United Arab Emirates,5508757.0,2034631.0
+2020,export,flour,Venezuela,156289910.0,55802593.0
+2020,export,flour,World,2990413290.0,951074316.0
+2020,export,flour,Yemen,293674800.0,85180375.0
+2020,export,wheat,Belgium,4871200.0,1931320.0
+2020,export,wheat,Canada,10.0,12.0
+2020,export,wheat,Cyprus,698400.0,222131.0
+2020,export,wheat,Egypt,1500000.0,526060.0
+2020,export,wheat,Iran,206000.0,79583.0
+2020,export,wheat,Iraq,19552109.0,8346084.0
+2020,export,wheat,Italy,22047610.0,8033414.0
+2020,export,wheat,Lebanon,2000000.0,646000.0
+2020,export,wheat,Morocco,19065800.0,6103873.0
+2020,export,wheat,Netherlands,588300.0,338770.0
+2020,export,wheat,Other,26069886.0,5207730.0
+2020,export,wheat,Rep. of Korea,3240060.0,1711375.0
+2020,export,wheat,Spain,243.0,26.0
+2020,export,wheat,Syria,15531151.0,3525498.0
+2020,export,wheat,United Kingdom,9272500.0,2820087.0
+2020,export,wheat,World,124643269.0,39491963.0
+2020,import,flour,Belgium,12121.0,5643.0
+2020,import,flour,Bosnia Herzegovina,12377480.0,3609981.0
+2020,import,flour,Bulgaria,107400.0,45765.0
+2020,import,flour,Egypt,192000.0,92160.0
+2020,import,flour,France,1571.0,597.0
+2020,import,flour,India,29496.0,21388.0
+2020,import,flour,Iraq,230880.0,84896.0
+2020,import,flour,Italy,39000.0,59266.0
+2020,import,flour,Netherlands,11036.0,7601.0
+2020,import,flour,Other,25319.0,11487.0
+2020,import,flour,Rep. of Korea,66000.0,55934.0
+2020,import,flour,Russian Federation,2000.0,5677.0
+2020,import,flour,World,13094303.0,4000395.0
+2020,import,wheat,Australia,125420.0,40050.0
+2020,import,wheat,Bosnia Herzegovina,19127210.0,4723846.0
+2020,import,wheat,Bulgaria,142775010.0,34144718.0
+2020,import,wheat,Canada,525496280.0,151143034.0
+2020,import,wheat,France,43004.0,56754.0
+2020,import,wheat,Germany,30662430.0,7240949.0
+2020,import,wheat,Greece,7020000.0,2411458.0
+2020,import,wheat,Hungary,19645269.0,4724324.0
+2020,import,wheat,India,2.0,22.0
+2020,import,wheat,Italy,254932.0,223931.0
+2020,import,wheat,Kazakhstan,23513704.0,6629501.0
+2020,import,wheat,Latvia,117234906.0,27391453.0
+2020,import,wheat,Lithuania,427981703.0,110388242.0
+2020,import,wheat,Mexico,358477960.0,112512980.0
+2020,import,wheat,Other,139041944.0,33781371.0
+2020,import,wheat,Poland,110481388.0,26924467.0
+2020,import,wheat,Rep. of Moldova,16022460.0,3814741.0
+2020,import,wheat,Romania,8038750.0,1853826.0
+2020,import,wheat,Russian Federation,6456193485.0,1499018886.0
+2020,import,wheat,Spain,98702602.0,33790795.0
+2020,import,wheat,Syria,122884041.0,27259402.0
+2020,import,wheat,Ukraine,1035469360.0,246434757.0
+2020,import,wheat,World,9659191860.0,2334509507.0
+2021,export,flour,Angola,142848650.0,57027967.0
+2021,export,flour,Benin,82350715.0,31474048.0
+2021,export,flour,Cuba,40000026.0,14762691.0
+2021,export,flour,Djibouti,177030351.0,64815427.0
+2021,export,flour,Equatorial Guinea,23284865.0,8987304.0
+2021,export,flour,Eritrea,35350000.0,13170150.0
+2021,export,flour,Ghana,69521676.0,23424272.0
+2021,export,flour,Indonesia,25239.0,10035.0
+2021,export,flour,Iraq,1283956630.0,479922154.0
+2021,export,flour,Israel,18381613.0,6568706.0
+2021,export,flour,Kenya,42623913.0,16684671.0
+2021,export,flour,Libya,17060532.0,6511090.0
+2021,export,flour,Madagascar,10900350.0,3579421.0
+2021,export,flour,Other,132930072.0,51589651.0
+2021,export,flour,Philippines,5327794.0,1984096.0
+2021,export,flour,Sierra Leone,52432629.0,19555083.0
+2021,export,flour,Somalia,82233063.0,27721977.0
+2021,export,flour,State of Palestine,54481430.0,18652063.0
+2021,export,flour,Sudan,1257290.0,533263.0
+2021,export,flour,Syria,288436500.0,101463605.0
+2021,export,flour,Thailand,6846774.0,2462559.0
+2021,export,flour,United Arab Emirates,4503482.0,1892071.0
+2021,export,flour,Venezuela,110225904.0,47080965.0
+2021,export,flour,World,2999784783.0,1106553499.0
+2021,export,flour,Yemen,317775285.0,106680230.0
+2021,export,wheat,"Areas, nes",234000.0,52305.0
+2021,export,wheat,Bangladesh,91.0,91.0
+2021,export,wheat,Belgium,5285701.0,1927167.0
+2021,export,wheat,Canada,1.0,6.0
+2021,export,wheat,Cyprus,7995200.0,2532767.0
+2021,export,wheat,Egypt,51.0,50.0
+2021,export,wheat,Iran,15000.0,7137.0
+2021,export,wheat,Iraq,110688985.0,35939439.0
+2021,export,wheat,Israel,13.0,13.0
+2021,export,wheat,Italy,47005611.0,22338547.0
+2021,export,wheat,Lebanon,3300001.0,941162.0
+2021,export,wheat,Libya,25000000.0,9608250.0
+2021,export,wheat,Morocco,9919990.0,5352054.0
+2021,export,wheat,Netherlands,,225.0
+2021,export,wheat,Other,14482667.0,4787815.0
+2021,export,wheat,Pakistan,95.0,219.0
+2021,export,wheat,Rep. of Korea,3260000.0,1698480.0
+2021,export,wheat,Spain,124.0,54.0
+2021,export,wheat,Syria,31724240.0,10510319.0
+2021,export,wheat,United Arab Emirates,147.0,178.0
+2021,export,wheat,United Kingdom,5607724.0,1857293.0
+2021,export,wheat,World,264519775.0,97553571.0
+2021,import,flour,"Areas, nes",12.0,6.0
+2021,import,flour,Belgium,4552.0,3096.0
+2021,import,flour,Benin,8.0,11.0
+2021,import,flour,Bosnia Herzegovina,1006960.0,385364.0
+2021,import,flour,Bulgaria,144000.0,69859.0
+2021,import,flour,Cyprus,3360.0,1424.0
+2021,import,flour,Egypt,112000.0,52080.0
+2021,import,flour,France,338.0,1216.0
+2021,import,flour,India,52497.0,57718.0
+2021,import,flour,Iraq,40012.0,19315.0
+2021,import,flour,Italy,51016.0,77979.0
+2021,import,flour,Netherlands,13932.0,9477.0
+2021,import,flour,Other,57599.0,27181.0
+2021,import,flour,Russian Federation,126027.0,48757.0
+2021,import,flour,United Arab Emirates,49.0,38.0
+2021,import,flour,World,14112362.0,4844271.0
+2021,import,flour,Yemen,12500000.0,4090750.0
+2021,import,wheat,Bulgaria,79896720.0,22801898.0
+2021,import,wheat,Canada,209680720.0,74788504.0
+2021,import,wheat,France,95127.0,95547.0
+2021,import,wheat,Germany,22.0,22.0
+2021,import,wheat,Greece,145637891.0,57186034.0
+2021,import,wheat,India,10.0,3.0
+2021,import,wheat,Italy,121910.0,130002.0
+2021,import,wheat,Kazakhstan,45251930.0,15005242.0
+2021,import,wheat,Mexico,31244003.0,19377073.0
+2021,import,wheat,Other,9106414.0,3072977.0
+2021,import,wheat,Poland,1000.0,2031.0
+2021,import,wheat,Rep. of Moldova,413793240.0,121557747.0
+2021,import,wheat,Romania,86399718.0,22959574.0
+2021,import,wheat,Russian Federation,6241545663.0,1870575924.0
+2021,import,wheat,Spain,35054.0,30295.0
+2021,import,wheat,Syria,38251740.0,13676949.0
+2021,import,wheat,Ukraine,1576248744.0,471363660.0
+2021,import,wheat,World,8877309906.0,2692623482.0
+2022,export,flour,Angola,76666948.0,38365946.0
+2022,export,flour,Benin,48430510.0,25095499.0
+2022,export,flour,Cuba,41123000.0,19806892.0
+2022,export,flour,Djibouti,53638308.0,24786603.0
+2022,export,flour,Equatorial Guinea,18349750.0,9505460.0
+2022,export,flour,Eritrea,43274310.0,22651831.0
+2022,export,flour,Ghana,46250539.0,19323791.0
+2022,export,flour,Indonesia,11340035.0,4981546.0
+2022,export,flour,Iraq,1255620645.0,611570910.0
+2022,export,flour,Israel,26014947.0,14834735.0
+2022,export,flour,Kenya,40247573.0,20434103.0
+2022,export,flour,Libya,25960932.0,13837494.0
+2022,export,flour,Madagascar,13146501.0,6294111.0
+2022,export,flour,Other,167255701.0,88443839.0
+2022,export,flour,Philippines,3697144.0,2156640.0
+2022,export,flour,Sierra Leone,49566770.0,26892987.0
+2022,export,flour,Somalia,125108858.0,56791334.0
+2022,export,flour,Sri Lanka,135855353.0,63689164.0
+2022,export,flour,State of Palestine,59611090.0,28330006.0
+2022,export,flour,Sudan,811544.0,429394.0
+2022,export,flour,Syria,337303428.0,151031719.0
+2022,export,flour,Thailand,4840648.0,2324089.0
+2022,export,flour,United Arab Emirates,6957839.0,3358544.0
+2022,export,flour,Venezuela,168637710.0,90067216.0
+2022,export,flour,World,3084177788.0,1497749039.0
+2022,export,flour,Yemen,324467705.0,152745186.0
+2022,export,wheat,"Areas, nes",72000.0,29686.0
+2022,export,wheat,Canada,8.0,14.0
+2022,export,wheat,Cyprus,3669800.0,1657610.0
+2022,export,wheat,Iran,175000.0,109857.0
+2022,export,wheat,Iraq,198290460.0,78788594.0
+2022,export,wheat,Israel,13.0,318.0
+2022,export,wheat,Italy,40995144.0,22776895.0
+2022,export,wheat,Lebanon,37343784.0,16954568.0
+2022,export,wheat,Libya,12500000.0,7827000.0
+2022,export,wheat,Morocco,2.0,10.0
+2022,export,wheat,Netherlands,,182051.0
+2022,export,wheat,Other,20259668.0,9091627.0
+2022,export,wheat,Pakistan,326.0,532.0
+2022,export,wheat,Rep. of Korea,5180000.0,3575400.0
+2022,export,wheat,Spain,13.0,14.0
+2022,export,wheat,Syria,81584940.0,31280069.0
+2022,export,wheat,United Arab Emirates,123.0,113.0
+2022,export,wheat,United Kingdom,5157135.0,1805035.0
+2022,export,wheat,World,405338507.0,174081373.0
+2022,export,wheat,Yemen,78.0,1980.0
+2022,import,flour,Austria,2690.0,3414.0
+2022,import,flour,Belgium,5928.0,2337.0
+2022,import,flour,Bosnia Herzegovina,120000.0,65939.0
+2022,import,flour,Bulgaria,96000.0,69211.0
+2022,import,flour,Cyprus,5010.0,2886.0
+2022,import,flour,Egypt,542.0,228.0
+2022,import,flour,France,41630.0,56773.0
+2022,import,flour,India,60930.0,77721.0
+2022,import,flour,Iraq,132473.0,93378.0
+2022,import,flour,Italy,96812.0,145910.0
+2022,import,flour,Kazakhstan,62152.0,30656.0
+2022,import,flour,Kenya,4.0,4.0
+2022,import,flour,Maldives,2.0,10.0
+2022,import,flour,Netherlands,14020.0,18870.0
+2022,import,flour,Other,74882.0,40706.0
+2022,import,flour,Rep. of Korea,22.0,10.0
+2022,import,flour,Russian Federation,53828632.0,25047719.0
+2022,import,flour,Ukraine,332506.0,116060.0
+2022,import,flour,United Arab Emirates,6044.0,9881.0
+2022,import,flour,World,61980279.0,28941213.0
+2022,import,flour,Yemen,7100000.0,3159500.0
+2022,import,wheat,Argentina,63001341.0,22519543.0
+2022,import,wheat,Australia,95.0,55.0
+2022,import,wheat,Brazil,125565240.0,52824730.0
+2022,import,wheat,Bulgaria,78984860.0,32794029.0
+2022,import,wheat,Canada,3875160.0,2052110.0
+2022,import,wheat,France,35086.0,35540.0
+2022,import,wheat,Greece,1425010.0,701105.0
+2022,import,wheat,Italy,49940.0,59866.0
+2022,import,wheat,Kazakhstan,60297460.0,26987404.0
+2022,import,wheat,Latvia,32744800.0,14982000.0
+2022,import,wheat,Mexico,63267138.0,34956601.0
+2022,import,wheat,Other,4294193.0,1478942.0
+2022,import,wheat,Rep. of Moldova,65338170.0,23780219.0
+2022,import,wheat,Romania,35715860.0,12957699.0
+2022,import,wheat,Russian Federation,6285727962.0,2391928587.0
+2022,import,wheat,Spain,21449.0,22757.0
+2022,import,wheat,Syria,28035260.0,15008837.0
+2022,import,wheat,USA,,114.0
+2022,import,wheat,Ukraine,2059020607.0,722860123.0
+2022,import,wheat,World,8907399631.0,3355950261.0
+2023,export,flour,Angola,37147874.0,14796244.0
+2023,export,flour,Benin,46354360.0,17240286.0
+2023,export,flour,Cuba,27993081.0,11349973.0
+2023,export,flour,Djibouti,261138190.0,91595735.0
+2023,export,flour,Equatorial Guinea,21758560.0,9160916.0
+2023,export,flour,Eritrea,55800000.0,22268138.0
+2023,export,flour,Gambia,9695400.0,3724229.0
+2023,export,flour,Ghana,81268901.0,29482758.0
+2023,export,flour,Indonesia,50381049.0,18438050.0
+2023,export,flour,Iraq,1251692823.0,550601293.0
+2023,export,flour,Israel,21408621.0,8436729.0
+2023,export,flour,Kenya,60152631.0,23373649.0
+2023,export,flour,Libya,1349671.0,611565.0
+2023,export,flour,Madagascar,7836062.0,2708849.0
+2023,export,flour,Other,346613829.0,145386598.0
+2023,export,flour,Philippines,1478936.0,959410.0
+2023,export,flour,Sierra Leone,36733960.0,15574967.0
+2023,export,flour,Somalia,277716503.0,95264404.0
+2023,export,flour,Sri Lanka,158263702.0,59068373.0
+2023,export,flour,State of Palestine,58998340.0,23626128.0
+2023,export,flour,Sudan,196322745.0,69826186.0
+2023,export,flour,Syria,269246530.0,98606256.0
+2023,export,flour,Thailand,12845025.0,5211242.0
+2023,export,flour,United Arab Emirates,28252167.0,11091965.0
+2023,export,flour,Venezuela,198331570.0,88975985.0
+2023,export,flour,World,3675149410.0,1474060287.0
+2023,export,flour,Yemen,156368880.0,56680359.0
+2023,export,wheat,Algeria,271575800.0,113720802.0
+2023,export,wheat,"Areas, nes",51000.0,21506.0
+2023,export,wheat,Belgium,72831384.0,28548353.0
+2023,export,wheat,Canada,34525088.0,15014748.0
+2023,export,wheat,Cyprus,3452885.0,1578876.0
+2023,export,wheat,Greece,34377860.0,14319444.0
+2023,export,wheat,Iran,3117000.0,1478226.0
+2023,export,wheat,Iraq,301095830.0,92328443.0
+2023,export,wheat,Italy,642240345.0,275696757.0
+2023,export,wheat,Jordan,24120.0,15766.0
+2023,export,wheat,Lebanon,8385470.0,3162838.0
+2023,export,wheat,Libya,60871880.0,25461260.0
+2023,export,wheat,Morocco,6700018.0,3144554.0
+2023,export,wheat,Other,51672158.0,15005217.0
+2023,export,wheat,Pakistan,1.0,55.0
+2023,export,wheat,Portugal,6600000.0,3021000.0
+2023,export,wheat,Rep. of Korea,5748380.0,4354484.0
+2023,export,wheat,Spain,75045015.0,32851099.0
+2023,export,wheat,Syria,56578100.0,18364465.0
+2023,export,wheat,Tunisia,145588750.0,61863524.0
+2023,export,wheat,United Arab Emirates,34000082.0,13650038.0
+2023,export,wheat,United Kingdom,8.0,43.0
+2023,export,wheat,World,1814481174.0,723601498.0
+2023,import,flour,Austria,52440.0,62304.0
+2023,import,flour,Belgium,3542.0,2004.0
+2023,import,flour,Benin,36.0,54.0
+2023,import,flour,Bosnia Herzegovina,1748329.0,710359.0
+2023,import,flour,Bulgaria,212003.0,149612.0
+2023,import,flour,Egypt,7.0,11.0
+2023,import,flour,France,96729.0,117058.0
+2023,import,flour,India,45642.0,81846.0
+2023,import,flour,Iran,25.0,109.0
+2023,import,flour,Italy,130968.0,224820.0
+2023,import,flour,Kenya,2.0,5.0
+2023,import,flour,Netherlands,9780.0,17820.0
+2023,import,flour,Other,56830.0,38005.0
+2023,import,flour,Rep. of Korea,10.0,27.0
+2023,import,flour,Russian Federation,6569277.0,2289824.0
+2023,import,flour,Ukraine,23003.0,6960.0
+2023,import,flour,United Arab Emirates,48033.0,43076.0
+2023,import,flour,World,,3743894.0
+2023,import,wheat,Australia,32747030.0,13866746.0
+2023,import,wheat,Bosnia Herzegovina,3421120.0,871895.0
+2023,import,wheat,Bulgaria,34774960.0,10403567.0
+2023,import,wheat,Canada,33065106.0,14476261.0
+2023,import,wheat,France,55427.0,80152.0
+2023,import,wheat,Greece,6221050.0,2242875.0
+2023,import,wheat,Italy,34417.0,79118.0
+2023,import,wheat,Kazakhstan,139813970.0,53641141.0
+2023,import,wheat,Mexico,874.0,5221.0
+2023,import,wheat,Other,558179.0,388903.0
+2023,import,wheat,Rep. of Moldova,119156740.0,32790574.0
+2023,import,wheat,Romania,7453300.0,2346930.0
+2023,import,wheat,Russian Federation,8986138780.0,2660667921.0
+2023,import,wheat,Spain,9293.0,10554.0
+2023,import,wheat,Syria,44660120.0,17285583.0
+2023,import,wheat,USA,30.0,113.0
+2023,import,wheat,Ukraine,2496511106.0,730054170.0
+2023,import,wheat,World,11904621502.0,3539211724.0
+2024,export,flour,Angola,1460565.0,559363.0
+2024,export,flour,Benin,43111487.0,13528169.0
+2024,export,flour,Cuba,103627715.0,39414737.0
+2024,export,flour,Djibouti,171212240.0,58678832.0
+2024,export,flour,Equatorial Guinea,25875225.0,9928865.0
+2024,export,flour,Eritrea,60432580.0,21031396.0
+2024,export,flour,Gambia,15517970.0,5907695.0
+2024,export,flour,Ghana,106310976.0,35440442.0
+2024,export,flour,Indonesia,85094335.0,28302878.0
+2024,export,flour,Iraq,999422558.0,449981508.0
+2024,export,flour,Israel,11162499.0,3918299.0
+2024,export,flour,Kenya,54459028.0,19704536.0
+2024,export,flour,Libya,17548232.0,5885713.0
+2024,export,flour,Madagascar,10928005.0,3806069.0
+2024,export,flour,Other,274145425.0,106383766.0
+2024,export,flour,Philippines,1418483.0,904494.0
+2024,export,flour,Sierra Leone,69440254.0,27654375.0
+2024,export,flour,Somalia,183228059.0,59017409.0
+2024,export,flour,Sri Lanka,107741761.0,34888246.0
+2024,export,flour,State of Palestine,37316620.0,13663174.0
+2024,export,flour,Sudan,107198417.0,37362897.0
+2024,export,flour,Syria,326654827.0,103711243.0
+2024,export,flour,Thailand,9926306.0,3525597.0
+2024,export,flour,United Arab Emirates,28239167.0,10627247.0
+2024,export,flour,Venezuela,147596128.0,57256463.0
+2024,export,flour,World,3021091362.0,1159902442.0
+2024,export,flour,Yemen,22022500.0,8819029.0
+2024,export,wheat,Algeria,376848484.0,138524935.0
+2024,export,wheat,Belgium,22080226.0,8012464.0
+2024,export,wheat,Canada,25002.0,15227.0
+2024,export,wheat,Cyprus,2824170.0,1112983.0
+2024,export,wheat,Egypt,8366433.0,2372726.0
+2024,export,wheat,Greece,3000000.0,1080000.0
+2024,export,wheat,Iran,34388850.0,14892703.0
+2024,export,wheat,Iraq,790299570.0,235581392.0
+2024,export,wheat,Israel,1.0,2.0
+2024,export,wheat,Italy,295438044.0,105623363.0
+2024,export,wheat,Jordan,168000.0,126000.0
+2024,export,wheat,Lebanon,4402000.0,968440.0
+2024,export,wheat,Libya,34162660.0,13380613.0
+2024,export,wheat,Morocco,700677.0,358635.0
+2024,export,wheat,Netherlands,127.0,36.0
+2024,export,wheat,Other,17849197.0,5774478.0
+2024,export,wheat,Pakistan,,50.0
+2024,export,wheat,Portugal,1.0,5.0
+2024,export,wheat,Rep. of Korea,6562733.0,4838563.0
+2024,export,wheat,Spain,62.0,51.0
+2024,export,wheat,Syria,16241220.0,3973077.0
+2024,export,wheat,Tunisia,71447910.0,26883128.0
+2024,export,wheat,United Arab Emirates,701223.0,345260.0
+2024,export,wheat,United Kingdom,125.0,53.0
+2024,export,wheat,World,1685506715.0,563864184.0
+2024,import,flour,Austria,34731.0,73372.0
+2024,import,flour,Belgium,6114.0,2282.0
+2024,import,flour,Benin,21.0,5.0
+2024,import,flour,Bosnia Herzegovina,21252250.0,7401632.0
+2024,import,flour,Bulgaria,184200.0,106839.0
+2024,import,flour,Cyprus,25040.0,16313.0
+2024,import,flour,Egypt,24.0,60.0
+2024,import,flour,France,140638.0,177643.0
+2024,import,flour,India,34936.0,67199.0
+2024,import,flour,Iran,50000.0,22035.0
+2024,import,flour,Iraq,77025.0,33273.0
+2024,import,flour,Italy,142839.0,241843.0
+2024,import,flour,Kazakhstan,66000.0,14955.0
+2024,import,flour,Kenya,5.0,2.0
+2024,import,flour,Netherlands,14170.0,17953.0
+2024,import,flour,Other,100351.0,42050.0
+2024,import,flour,Rep. of Korea,14.0,5.0
+2024,import,flour,Russian Federation,2481621.0,779791.0
+2024,import,flour,Syria,25000.0,7910.0
+2024,import,flour,United Arab Emirates,63025.0,52803.0
+2024,import,flour,Venezuela,4250006.0,768410.0
+2024,import,flour,World,28948010.0,9826375.0
+2024,import,wheat,Australia,3.0,10.0
+2024,import,wheat,Bosnia Herzegovina,5133530.0,1321618.0
+2024,import,wheat,Bulgaria,27137430.0,6874122.0
+2024,import,wheat,Canada,2025000.0,928000.0
+2024,import,wheat,France,40472.0,61952.0
+2024,import,wheat,Germany,1.0,11.0
+2024,import,wheat,Italy,160329.0,189805.0
+2024,import,wheat,Kazakhstan,3638020.0,1360549.0
+2024,import,wheat,Latvia,21.0,6.0
+2024,import,wheat,Mexico,869.0,4013.0
+2024,import,wheat,Other,2444840.0,8537216.0
+2024,import,wheat,Rep. of Moldova,38064840.0,9619510.0
+2024,import,wheat,Romania,14926530.0,3691400.0
+2024,import,wheat,Russian Federation,4746726444.0,1127954511.0
+2024,import,wheat,Spain,25137.0,43879.0
+2024,import,wheat,Syria,43366720.0,14401643.0
+2024,import,wheat,USA,5.0,11.0
+2024,import,wheat,Ukraine,793937327.0,183172014.0
+2024,import,wheat,World,5677627518.0,1358160270.0
+2025,export,flour,Angola,3541655.0,1337011.0
+2025,export,flour,Benin,28677646.0,9506473.0
+2025,export,flour,Cuba,100314604.0,40815011.0
+2025,export,flour,Djibouti,38475442.0,13668950.0
+2025,export,flour,Equatorial Guinea,25943080.0,9983542.0
+2025,export,flour,Eritrea,51242238.0,17674569.0
+2025,export,flour,Gambia,5196898.0,2000534.0
+2025,export,flour,Ghana,144658484.0,50630963.0
+2025,export,flour,Indonesia,117002389.0,39298956.0
+2025,export,flour,Iraq,362627768.0,166049110.0
+2025,export,flour,Kenya,31866565.0,11324314.0
+2025,export,flour,Libya,4870577.0,2064437.0
+2025,export,flour,Madagascar,5705270.0,1852465.0
+2025,export,flour,Other,257267718.0,101412884.0
+2025,export,flour,Philippines,1344076.0,902061.0
+2025,export,flour,Sierra Leone,102823526.0,38398640.0
+2025,export,flour,Somalia,183758560.0,59545140.0
+2025,export,flour,Sri Lanka,42098755.0,13820308.0
+2025,export,flour,State of Palestine,68534538.0,25576514.0
+2025,export,flour,Sudan,10930805.0,3882915.0
+2025,export,flour,Syria,632991843.0,214891623.0
+2025,export,flour,Thailand,10663557.0,3761199.0
+2025,export,flour,United Arab Emirates,33432486.0,12372445.0
+2025,export,flour,Venezuela,73015289.0,27819177.0
+2025,export,flour,World,2351987569.0,875396084.0
+2025,export,flour,Yemen,15003800.0,6806843.0
+2025,export,wheat,Algeria,27500027.0,6373132.0
+2025,export,wheat,Bangladesh,5.0,4.0
+2025,export,wheat,Belgium,11300000.0,4745666.0
+2025,export,wheat,Cuba,5464540.0,1830621.0
+2025,export,wheat,Cyprus,4196200.0,1728342.0
+2025,export,wheat,Egypt,33645382.0,8411346.0
+2025,export,wheat,Greece,6.0,13.0
+2025,export,wheat,Iran,1570430.0,3324830.0
+2025,export,wheat,Iraq,856958374.0,240621133.0
+2025,export,wheat,Italy,178839571.0,62878668.0
+2025,export,wheat,Jordan,120018.0,59051.0
+2025,export,wheat,Lebanon,17516994.0,4116501.0
+2025,export,wheat,Libya,8800000.0,3132800.0
+2025,export,wheat,Morocco,201.0,149.0
+2025,export,wheat,Netherlands,2693.0,737.0
+2025,export,wheat,Other,3341330.0,793027.0
+2025,export,wheat,Pakistan,103994060.0,24157040.0
+2025,export,wheat,Portugal,1.0,1.0
+2025,export,wheat,Rep. of Korea,5963003.0,4148987.0
+2025,export,wheat,Spain,70.0,27.0
+2025,export,wheat,Syria,48007595.0,14946308.0
+2025,export,wheat,United Arab Emirates,32988024.0,9015876.0
+2025,export,wheat,United Kingdom,15.0,14.0
+2025,export,wheat,World,1340208539.0,390284273.0
+2025,import,flour,Austria,119796.0,225857.0
+2025,import,flour,Belgium,958.0,5090.0
+2025,import,flour,Benin,2.0,2.0
+2025,import,flour,Bosnia Herzegovina,36115161.0,13745163.0
+2025,import,flour,Bulgaria,208800.0,122664.0
+2025,import,flour,Chile,1.0,5.0
+2025,import,flour,Egypt,12.0,25.0
+2025,import,flour,France,181881.0,253202.0
+2025,import,flour,India,54663.0,79015.0
+2025,import,flour,Iraq,50006.0,23735.0
+2025,import,flour,Italy,40015.0,41646.0
+2025,import,flour,Kenya,3.0,5.0
+2025,import,flour,Netherlands,4480.0,6958.0
+2025,import,flour,Other,78100.0,67701.0
+2025,import,flour,Russian Federation,1856625.0,447032.0
+2025,import,flour,United Arab Emirates,21084.0,17635.0
+2025,import,flour,World,38731587.0,15035735.0
+2025,import,wheat,Bosnia Herzegovina,6084120.0,1873739.0
+2025,import,wheat,Bulgaria,23937540.0,6180937.0
+2025,import,wheat,Canada,897860.0,355839.0
+2025,import,wheat,France,90542.0,132905.0
+2025,import,wheat,Germany,502.0,316.0
+2025,import,wheat,Hungary,334240.0,112998.0
+2025,import,wheat,India,1.0,5.0
+2025,import,wheat,Italy,92901.0,133425.0
+2025,import,wheat,Kazakhstan,714150.0,240335.0
+2025,import,wheat,Lithuania,6.0,2.0
+2025,import,wheat,Mexico,675.0,3188.0
+2025,import,wheat,Other,1430006.0,540271.0
+2025,import,wheat,Poland,50.0,150.0
+2025,import,wheat,Rep. of Moldova,44748184.0,11010935.0
+2025,import,wheat,Romania,10026621.0,2839137.0
+2025,import,wheat,Russian Federation,4308905923.0,1091537927.0
+2025,import,wheat,Spain,36967.0,49120.0
+2025,import,wheat,Ukraine,171244810.0,44040852.0
+2025,import,wheat,World,4568545098.0,1159052081.0

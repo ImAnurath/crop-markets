@@ -1,0 +1,811 @@
+year,flow,product,partner,net_kg,usd
+2005,export,olive_oil,Australia,711034.0,2549961.0
+2005,export,olive_oil,Canada,3552956.0,12312090.0
+2005,export,olive_oil,China,62756.0,247721.0
+2005,export,olive_oil,Côte d'Ivoire,1572760.0,5558004.0
+2005,export,olive_oil,Germany,176858.0,802324.0
+2005,export,olive_oil,Iran,193741.0,691483.0
+2005,export,olive_oil,Iraq,190411.0,808594.0
+2005,export,olive_oil,Italy,40608630.0,126943644.0
+2005,export,olive_oil,Japan,871023.0,3218056.0
+2005,export,olive_oil,Kuwait,178662.0,532181.0
+2005,export,olive_oil,Morocco,140000.0,332948.0
+2005,export,olive_oil,Norway,266992.0,1030291.0
+2005,export,olive_oil,Other,3852085.0,13641186.0
+2005,export,olive_oil,Philippines,120268.0,435069.0
+2005,export,olive_oil,Rep. of Korea,1946061.0,7080318.0
+2005,export,olive_oil,Russian Federation,195513.0,584203.0
+2005,export,olive_oil,Saudi Arabia,1257156.0,4184501.0
+2005,export,olive_oil,Spain,20039040.0,68613089.0
+2005,export,olive_oil,Switzerland,10334.0,52043.0
+2005,export,olive_oil,USA,14612600.0,47511075.0
+2005,export,olive_oil,United Arab Emirates,878467.0,2796677.0
+2005,export,olive_oil,World,91461482.0,299999130.0
+2005,export,olive_oil,Yemen,24135.0,73672.0
+2005,import,olive_oil,Cyprus,107500.0,233268.0
+2005,import,olive_oil,World,107500.0,233268.0
+2006,export,olive_oil,Australia,1182720.0,4984461.0
+2006,export,olive_oil,Canada,2856275.0,11386182.0
+2006,export,olive_oil,China,113254.0,447813.0
+2006,export,olive_oil,Côte d'Ivoire,2010940.0,8188505.0
+2006,export,olive_oil,Germany,249732.0,1365099.0
+2006,export,olive_oil,Iran,263820.0,989640.0
+2006,export,olive_oil,Iraq,150858.0,782828.0
+2006,export,olive_oil,Israel,44242.0,207360.0
+2006,export,olive_oil,Italy,17120510.0,66348492.0
+2006,export,olive_oil,Japan,1431704.0,6137339.0
+2006,export,olive_oil,Kuwait,278089.0,973518.0
+2006,export,olive_oil,Morocco,152960.0,597606.0
+2006,export,olive_oil,Norway,189716.0,911004.0
+2006,export,olive_oil,Other,2693753.0,12821930.0
+2006,export,olive_oil,Philippines,155933.0,710376.0
+2006,export,olive_oil,Rep. of Korea,738621.0,3282493.0
+2006,export,olive_oil,Russian Federation,42856.0,197701.0
+2006,export,olive_oil,Saudi Arabia,1591423.0,6486563.0
+2006,export,olive_oil,Spain,2841010.0,10845217.0
+2006,export,olive_oil,Switzerland,7320.0,51095.0
+2006,export,olive_oil,USA,9803869.0,38733766.0
+2006,export,olive_oil,United Arab Emirates,684375.0,2761078.0
+2006,export,olive_oil,World,44646882.0,179388446.0
+2006,export,olive_oil,Yemen,42902.0,178380.0
+2006,import,olive_oil,Cyprus,1818.0,19349.0
+2006,import,olive_oil,Germany,11.0,1260.0
+2006,import,olive_oil,Other,1106.0,11545.0
+2006,import,olive_oil,Saudi Arabia,6916.0,27174.0
+2006,import,olive_oil,USA,18.0,685.0
+2006,import,olive_oil,World,9869.0,60013.0
+2007,export,olive_oil,Australia,1581045.0,5682332.0
+2007,export,olive_oil,Brazil,37211.0,177295.0
+2007,export,olive_oil,Canada,3768101.0,13401603.0
+2007,export,olive_oil,China,213092.0,805328.0
+2007,export,olive_oil,Côte d'Ivoire,1543220.0,5106970.0
+2007,export,olive_oil,Egypt,12160.0,51242.0
+2007,export,olive_oil,Germany,420012.0,2098922.0
+2007,export,olive_oil,Iran,247751.0,957255.0
+2007,export,olive_oil,Iraq,351475.0,1340583.0
+2007,export,olive_oil,Israel,54229.0,203998.0
+2007,export,olive_oil,Italy,9630760.0,28932821.0
+2007,export,olive_oil,Japan,1803547.0,6838564.0
+2007,export,olive_oil,Jordan,137.0,691.0
+2007,export,olive_oil,Kuwait,170443.0,526752.0
+2007,export,olive_oil,Morocco,166220.0,510068.0
+2007,export,olive_oil,Norway,207714.0,869381.0
+2007,export,olive_oil,Other,3532648.0,13349450.0
+2007,export,olive_oil,Philippines,429333.0,1784338.0
+2007,export,olive_oil,Rep. of Korea,404348.0,1532443.0
+2007,export,olive_oil,Russian Federation,470899.0,1703982.0
+2007,export,olive_oil,Saudi Arabia,1489401.0,5006364.0
+2007,export,olive_oil,Spain,1985480.0,5691363.0
+2007,export,olive_oil,Switzerland,15486.0,95073.0
+2007,export,olive_oil,Syria,9150.0,31000.0
+2007,export,olive_oil,USA,10711937.0,34798553.0
+2007,export,olive_oil,United Arab Emirates,854352.0,2987349.0
+2007,export,olive_oil,World,40139053.0,134579825.0
+2007,export,olive_oil,Yemen,28902.0,96105.0
+2007,import,olive_oil,Japan,7831.0,35836.0
+2007,import,olive_oil,Netherlands,1600.0,11807.0
+2007,import,olive_oil,World,9431.0,47643.0
+2008,export,olive_oil,Australia,793911.0,3599819.0
+2008,export,olive_oil,Brazil,70702.0,412707.0
+2008,export,olive_oil,Canada,2235707.0,9708605.0
+2008,export,olive_oil,China,534515.0,2352554.0
+2008,export,olive_oil,Côte d'Ivoire,619400.0,2212347.0
+2008,export,olive_oil,Germany,290321.0,1496442.0
+2008,export,olive_oil,Iran,164197.0,640272.0
+2008,export,olive_oil,Iraq,252754.0,1298899.0
+2008,export,olive_oil,Israel,61142.0,229403.0
+2008,export,olive_oil,Italy,1821930.0,4978253.0
+2008,export,olive_oil,Japan,2172799.0,9626280.0
+2008,export,olive_oil,Jordan,90910.0,308550.0
+2008,export,olive_oil,Kuwait,66277.0,249297.0
+2008,export,olive_oil,Norway,233560.0,1186591.0
+2008,export,olive_oil,Other,2324982.0,10440468.0
+2008,export,olive_oil,Philippines,352356.0,1780871.0
+2008,export,olive_oil,Rep. of Korea,253660.0,1107658.0
+2008,export,olive_oil,Russian Federation,379154.0,1601431.0
+2008,export,olive_oil,Saudi Arabia,912611.0,3560254.0
+2008,export,olive_oil,Switzerland,19296.0,110389.0
+2008,export,olive_oil,USA,2787014.0,10905484.0
+2008,export,olive_oil,United Arab Emirates,689956.0,3121419.0
+2008,export,olive_oil,World,17161370.0,71066123.0
+2008,export,olive_oil,Yemen,34216.0,138130.0
+2008,import,olive_oil,Italy,10.0,342.0
+2008,import,olive_oil,Netherlands,1800.0,14463.0
+2008,import,olive_oil,Other,7.0,1254.0
+2008,import,olive_oil,World,1817.0,16059.0
+2009,export,olive_oil,Australia,923142.0,3343925.0
+2009,export,olive_oil,Brazil,23925.0,105795.0
+2009,export,olive_oil,Canada,1206034.0,4072503.0
+2009,export,olive_oil,China,505563.0,1748455.0
+2009,export,olive_oil,Côte d'Ivoire,1054280.0,3039255.0
+2009,export,olive_oil,Egypt,37451.0,142792.0
+2009,export,olive_oil,Germany,386452.0,1614373.0
+2009,export,olive_oil,Iran,356293.0,1126994.0
+2009,export,olive_oil,Iraq,476381.0,1874187.0
+2009,export,olive_oil,Israel,405126.0,1325241.0
+2009,export,olive_oil,Italy,5350600.0,14463761.0
+2009,export,olive_oil,Japan,2014310.0,7645707.0
+2009,export,olive_oil,Jordan,75537.0,263640.0
+2009,export,olive_oil,Kuwait,272880.0,976501.0
+2009,export,olive_oil,Morocco,20000.0,48137.0
+2009,export,olive_oil,Norway,218663.0,872627.0
+2009,export,olive_oil,Other,2547189.0,9596361.0
+2009,export,olive_oil,Philippines,406724.0,1753575.0
+2009,export,olive_oil,Rep. of Korea,362318.0,1250479.0
+2009,export,olive_oil,Russian Federation,471626.0,1712058.0
+2009,export,olive_oil,Saudi Arabia,2706660.0,9032334.0
+2009,export,olive_oil,Spain,1105520.0,2394603.0
+2009,export,olive_oil,Switzerland,13273.0,62247.0
+2009,export,olive_oil,USA,7655254.0,23903210.0
+2009,export,olive_oil,United Arab Emirates,1057916.0,3724502.0
+2009,export,olive_oil,World,29685160.0,96202347.0
+2009,export,olive_oil,Yemen,32043.0,109085.0
+2009,import,olive_oil,France,25.0,210.0
+2009,import,olive_oil,Netherlands,6075.0,38913.0
+2009,import,olive_oil,World,6100.0,39123.0
+2010,export,olive_oil,Australia,678661.0,2525640.0
+2010,export,olive_oil,Brazil,85055.0,382905.0
+2010,export,olive_oil,Canada,562368.0,1914913.0
+2010,export,olive_oil,China,317542.0,1274415.0
+2010,export,olive_oil,Côte d'Ivoire,449700.0,1259424.0
+2010,export,olive_oil,Egypt,51663.0,207301.0
+2010,export,olive_oil,Germany,390913.0,1681928.0
+2010,export,olive_oil,Iran,223265.0,833235.0
+2010,export,olive_oil,Iraq,481015.0,1996774.0
+2010,export,olive_oil,Israel,361177.0,1210042.0
+2010,export,olive_oil,Italy,1520920.0,3767255.0
+2010,export,olive_oil,Japan,2432970.0,9421657.0
+2010,export,olive_oil,Jordan,20020.0,75025.0
+2010,export,olive_oil,Kuwait,83861.0,274337.0
+2010,export,olive_oil,Norway,216938.0,824834.0
+2010,export,olive_oil,Other,2227581.0,8837273.0
+2010,export,olive_oil,Philippines,325927.0,1458037.0
+2010,export,olive_oil,Rep. of Korea,260934.0,1023504.0
+2010,export,olive_oil,Russian Federation,260455.0,1187421.0
+2010,export,olive_oil,Saudi Arabia,2215688.0,7747733.0
+2010,export,olive_oil,Spain,400684.0,940628.0
+2010,export,olive_oil,Switzerland,15982.0,138061.0
+2010,export,olive_oil,USA,3766190.0,11792280.0
+2010,export,olive_oil,United Arab Emirates,915062.0,3168594.0
+2010,export,olive_oil,World,18334517.0,64211685.0
+2010,export,olive_oil,Yemen,69946.0,268469.0
+2010,import,olive_oil,France,50.0,466.0
+2010,import,olive_oil,Netherlands,4150.0,23238.0
+2010,import,olive_oil,Syria,65.0,369.0
+2010,import,olive_oil,World,4265.0,24073.0
+2011,export,olive_oil,Australia,180089.0,647326.0
+2011,export,olive_oil,Canada,131870.0,616254.0
+2011,export,olive_oil,China,477659.0,1955110.0
+2011,export,olive_oil,Côte d'Ivoire,137095.0,322763.0
+2011,export,olive_oil,Egypt,26677.0,127946.0
+2011,export,olive_oil,Germany,558412.0,2407622.0
+2011,export,olive_oil,Iran,673029.0,3055227.0
+2011,export,olive_oil,Iraq,785671.0,3216630.0
+2011,export,olive_oil,Israel,26218.0,109775.0
+2011,export,olive_oil,Italy,83900.0,177951.0
+2011,export,olive_oil,Japan,1977914.0,7766674.0
+2011,export,olive_oil,Jordan,20472.0,78964.0
+2011,export,olive_oil,Kuwait,193764.0,644056.0
+2011,export,olive_oil,Norway,194494.0,777986.0
+2011,export,olive_oil,Other,1697441.0,7358841.0
+2011,export,olive_oil,Philippines,322436.0,1434713.0
+2011,export,olive_oil,Rep. of Korea,351191.0,1194430.0
+2011,export,olive_oil,Russian Federation,143093.0,639672.0
+2011,export,olive_oil,Saudi Arabia,2492920.0,8902977.0
+2011,export,olive_oil,Switzerland,12433.0,76868.0
+2011,export,olive_oil,USA,1321630.0,4955349.0
+2011,export,olive_oil,United Arab Emirates,839714.0,2899000.0
+2011,export,olive_oil,World,12672103.0,49455819.0
+2011,export,olive_oil,Yemen,23981.0,89685.0
+2011,import,olive_oil,France,3794.0,21988.0
+2011,import,olive_oil,Italy,270.0,2529.0
+2011,import,olive_oil,Netherlands,1150.0,7494.0
+2011,import,olive_oil,Other,6.0,972.0
+2011,import,olive_oil,Saudi Arabia,2400.0,24000.0
+2011,import,olive_oil,Spain,21110.0,64120.0
+2011,import,olive_oil,World,28730.0,121103.0
+2012,export,olive_oil,Australia,352575.0,1122955.0
+2012,export,olive_oil,Brazil,2722.0,7598.0
+2012,export,olive_oil,Canada,701685.0,2081734.0
+2012,export,olive_oil,China,1046206.0,3862520.0
+2012,export,olive_oil,Côte d'Ivoire,521576.0,1565353.0
+2012,export,olive_oil,Egypt,21895.0,82048.0
+2012,export,olive_oil,Germany,406748.0,1503112.0
+2012,export,olive_oil,Iran,871257.0,2600270.0
+2012,export,olive_oil,Iraq,914717.0,3641038.0
+2012,export,olive_oil,Israel,11794.0,39487.0
+2012,export,olive_oil,Italy,1532780.0,4088472.0
+2012,export,olive_oil,Japan,2026582.0,7305470.0
+2012,export,olive_oil,Jordan,5460.0,17199.0
+2012,export,olive_oil,Kuwait,209869.0,579315.0
+2012,export,olive_oil,Morocco,21480.0,61395.0
+2012,export,olive_oil,Norway,223514.0,777701.0
+2012,export,olive_oil,Other,2069157.0,7919610.0
+2012,export,olive_oil,Philippines,340920.0,1456782.0
+2012,export,olive_oil,Rep. of Korea,301039.0,977007.0
+2012,export,olive_oil,Russian Federation,113458.0,459805.0
+2012,export,olive_oil,Saudi Arabia,4028802.0,13135272.0
+2012,export,olive_oil,Spain,1972200.0,5318421.0
+2012,export,olive_oil,Switzerland,9249.0,62538.0
+2012,export,olive_oil,Syria,21544.0,59124.0
+2012,export,olive_oil,USA,5134625.0,15474319.0
+2012,export,olive_oil,United Arab Emirates,697525.0,2246992.0
+2012,export,olive_oil,World,23654123.0,76772906.0
+2012,export,olive_oil,Yemen,94744.0,327369.0
+2012,import,olive_oil,France,4010.0,21613.0
+2012,import,olive_oil,Germany,10.0,467.0
+2012,import,olive_oil,Iraq,419.0,3203.0
+2012,import,olive_oil,Italy,60204.0,113758.0
+2012,import,olive_oil,Netherlands,2025.0,11188.0
+2012,import,olive_oil,Other,25.0,132.0
+2012,import,olive_oil,World,66693.0,150361.0
+2013,export,olive_oil,Australia,435655.0,1538179.0
+2013,export,olive_oil,Brazil,39019.0,160574.0
+2013,export,olive_oil,Canada,1731770.0,6074911.0
+2013,export,olive_oil,China,1194968.0,4692345.0
+2013,export,olive_oil,Côte d'Ivoire,1802070.0,5915838.0
+2013,export,olive_oil,Egypt,146206.0,526133.0
+2013,export,olive_oil,Germany,565307.0,2363633.0
+2013,export,olive_oil,Iran,3446363.0,10430126.0
+2013,export,olive_oil,Iraq,1324632.0,5754205.0
+2013,export,olive_oil,Israel,89917.0,325980.0
+2013,export,olive_oil,Italy,13294442.0,39404478.0
+2013,export,olive_oil,Japan,4261396.0,15877732.0
+2013,export,olive_oil,Kuwait,499889.0,1647973.0
+2013,export,olive_oil,Morocco,1762740.0,5416518.0
+2013,export,olive_oil,Norway,245972.0,906059.0
+2013,export,olive_oil,Other,4418418.0,15883139.0
+2013,export,olive_oil,Philippines,216539.0,822029.0
+2013,export,olive_oil,Rep. of Korea,415700.0,1409907.0
+2013,export,olive_oil,Russian Federation,334451.0,1350924.0
+2013,export,olive_oil,Saudi Arabia,5482452.0,18605008.0
+2013,export,olive_oil,Spain,20802590.0,61129913.0
+2013,export,olive_oil,Switzerland,26055.0,122347.0
+2013,export,olive_oil,Syria,314579.0,1312229.0
+2013,export,olive_oil,USA,27779538.0,87470094.0
+2013,export,olive_oil,United Arab Emirates,851630.0,3136432.0
+2013,export,olive_oil,World,92180123.0,294780311.0
+2013,export,olive_oil,Yemen,697825.0,2503605.0
+2013,import,olive_oil,Cyprus,44030.0,157862.0
+2013,import,olive_oil,Egypt,39680.0,134696.0
+2013,import,olive_oil,France,6151.0,33829.0
+2013,import,olive_oil,Germany,1819.0,3854.0
+2013,import,olive_oil,Greece,755.0,17181.0
+2013,import,olive_oil,Italy,6894.0,137711.0
+2013,import,olive_oil,Netherlands,1240.0,10199.0
+2013,import,olive_oil,Other,175.0,1384.0
+2013,import,olive_oil,Spain,11396.0,40502.0
+2013,import,olive_oil,Syria,127824.0,366598.0
+2013,import,olive_oil,USA,38000.0,154799.0
+2013,import,olive_oil,World,277964.0,1058615.0
+2014,export,olive_oil,Australia,342870.0,1295846.0
+2014,export,olive_oil,Brazil,212025.0,918597.0
+2014,export,olive_oil,Canada,286978.0,1161466.0
+2014,export,olive_oil,China,946343.0,4102647.0
+2014,export,olive_oil,Côte d'Ivoire,219144.0,736329.0
+2014,export,olive_oil,Egypt,108603.0,394129.0
+2014,export,olive_oil,Germany,494406.0,2256969.0
+2014,export,olive_oil,Iran,1397870.0,5049707.0
+2014,export,olive_oil,Iraq,1786012.0,6672133.0
+2014,export,olive_oil,Israel,80380.0,311727.0
+2014,export,olive_oil,Italy,220912.0,695398.0
+2014,export,olive_oil,Japan,2704472.0,10851028.0
+2014,export,olive_oil,Kuwait,508466.0,1851417.0
+2014,export,olive_oil,Norway,258150.0,1099605.0
+2014,export,olive_oil,Other,2873997.0,12445483.0
+2014,export,olive_oil,Philippines,34311.0,153219.0
+2014,export,olive_oil,Rep. of Korea,175067.0,672254.0
+2014,export,olive_oil,Russian Federation,133449.0,576491.0
+2014,export,olive_oil,Saudi Arabia,3935699.0,14083818.0
+2014,export,olive_oil,Spain,88.0,226.0
+2014,export,olive_oil,Switzerland,51853.0,227456.0
+2014,export,olive_oil,Syria,977777.0,3561788.0
+2014,export,olive_oil,USA,3776671.0,13938540.0
+2014,export,olive_oil,United Arab Emirates,782202.0,3185627.0
+2014,export,olive_oil,World,23152926.0,89586483.0
+2014,export,olive_oil,Yemen,845181.0,3344583.0
+2014,import,olive_oil,China,23008.0,217337.0
+2014,import,olive_oil,Cyprus,29764.0,112275.0
+2014,import,olive_oil,France,8690.0,48423.0
+2014,import,olive_oil,Iran,15051.0,65461.0
+2014,import,olive_oil,Iraq,170819.0,680991.0
+2014,import,olive_oil,Italy,5762.0,71075.0
+2014,import,olive_oil,Japan,9710.0,52528.0
+2014,import,olive_oil,Jordan,570.0,1517.0
+2014,import,olive_oil,Netherlands,1760.0,9725.0
+2014,import,olive_oil,Other,190.0,1123.0
+2014,import,olive_oil,Saudi Arabia,77684.0,209969.0
+2014,import,olive_oil,Spain,263304.0,838811.0
+2014,import,olive_oil,Syria,196764.0,614414.0
+2014,import,olive_oil,Tunisia,63920.0,191760.0
+2014,import,olive_oil,USA,42321.0,134071.0
+2014,import,olive_oil,United Arab Emirates,23969.0,80046.0
+2014,import,olive_oil,World,933286.0,3329526.0
+2015,export,olive_oil,Australia,210158.0,804094.0
+2015,export,olive_oil,Brazil,65715.0,298915.0
+2015,export,olive_oil,Canada,201735.0,909842.0
+2015,export,olive_oil,China,485946.0,2484701.0
+2015,export,olive_oil,Côte d'Ivoire,170320.0,549855.0
+2015,export,olive_oil,Egypt,157298.0,666403.0
+2015,export,olive_oil,Germany,545477.0,2601415.0
+2015,export,olive_oil,Iran,1246135.0,5248399.0
+2015,export,olive_oil,Iraq,1299185.0,5591611.0
+2015,export,olive_oil,Israel,454870.0,1497643.0
+2015,export,olive_oil,Italy,253251.0,823676.0
+2015,export,olive_oil,Japan,1502406.0,6853132.0
+2015,export,olive_oil,Jordan,20000.0,42831.0
+2015,export,olive_oil,Kuwait,399305.0,1655638.0
+2015,export,olive_oil,Norway,231555.0,1018216.0
+2015,export,olive_oil,Other,1682410.0,8105992.0
+2015,export,olive_oil,Philippines,31247.0,150363.0
+2015,export,olive_oil,Rep. of Korea,323722.0,1457176.0
+2015,export,olive_oil,Russian Federation,13535.0,105109.0
+2015,export,olive_oil,Saudi Arabia,2638265.0,12819385.0
+2015,export,olive_oil,Spain,292480.0,920606.0
+2015,export,olive_oil,Switzerland,16693.0,99939.0
+2015,export,olive_oil,Syria,715995.0,2943249.0
+2015,export,olive_oil,USA,2212366.0,9563077.0
+2015,export,olive_oil,United Arab Emirates,851882.0,3890309.0
+2015,export,olive_oil,World,16500860.0,73061577.0
+2015,export,olive_oil,Yemen,478909.0,1960001.0
+2015,import,olive_oil,Chile,100200.0,393378.0
+2015,import,olive_oil,China,20224.0,116162.0
+2015,import,olive_oil,Egypt,670295.0,2252653.0
+2015,import,olive_oil,France,5892.0,27142.0
+2015,import,olive_oil,Greece,523.0,2611.0
+2015,import,olive_oil,Iraq,50376.0,203202.0
+2015,import,olive_oil,Italy,37897.0,197728.0
+2015,import,olive_oil,Japan,9710.0,52528.0
+2015,import,olive_oil,Lebanon,2016.0,13368.0
+2015,import,olive_oil,Netherlands,535.0,2106.0
+2015,import,olive_oil,Other,1420.0,5637.0
+2015,import,olive_oil,Saudi Arabia,17290.0,71039.0
+2015,import,olive_oil,Spain,249369.0,896720.0
+2015,import,olive_oil,Syria,3405469.0,10203676.0
+2015,import,olive_oil,Tunisia,3376960.0,11705008.0
+2015,import,olive_oil,World,7948176.0,26142958.0
+2016,export,olive_oil,Australia,330969.0,1194550.0
+2016,export,olive_oil,Brazil,29976.0,154039.0
+2016,export,olive_oil,Canada,201249.0,869279.0
+2016,export,olive_oil,China,166042.0,785873.0
+2016,export,olive_oil,Côte d'Ivoire,776991.0,2659214.0
+2016,export,olive_oil,Egypt,25202.0,57135.0
+2016,export,olive_oil,Germany,402730.0,2178659.0
+2016,export,olive_oil,Iran,979572.0,3566553.0
+2016,export,olive_oil,Iraq,895594.0,4084440.0
+2016,export,olive_oil,Israel,377338.0,1005364.0
+2016,export,olive_oil,Italy,763601.0,2313937.0
+2016,export,olive_oil,Japan,683419.0,3051840.0
+2016,export,olive_oil,Jordan,241056.0,567936.0
+2016,export,olive_oil,Kuwait,354986.0,1326627.0
+2016,export,olive_oil,Morocco,1062860.0,3084643.0
+2016,export,olive_oil,Norway,219049.0,1029873.0
+2016,export,olive_oil,Other,2363606.0,9388053.0
+2016,export,olive_oil,Philippines,13000.0,57919.0
+2016,export,olive_oil,Rep. of Korea,414719.0,1537082.0
+2016,export,olive_oil,Saudi Arabia,3698753.0,14791110.0
+2016,export,olive_oil,Spain,6878715.0,20357060.0
+2016,export,olive_oil,Switzerland,8374.0,54976.0
+2016,export,olive_oil,Syria,703536.0,2430272.0
+2016,export,olive_oil,USA,6212719.0,21398956.0
+2016,export,olive_oil,United Arab Emirates,761354.0,2859128.0
+2016,export,olive_oil,World,29063081.0,102723422.0
+2016,export,olive_oil,Yemen,497671.0,1918904.0
+2016,import,olive_oil,Chile,260740.0,976603.0
+2016,import,olive_oil,Egypt,98580.0,274151.0
+2016,import,olive_oil,France,8242.0,44590.0
+2016,import,olive_oil,Germany,151.0,2372.0
+2016,import,olive_oil,Greece,96105.0,389536.0
+2016,import,olive_oil,Iraq,7967.0,46147.0
+2016,import,olive_oil,Italy,17515.0,147129.0
+2016,import,olive_oil,Netherlands,365.0,2341.0
+2016,import,olive_oil,Other,425.0,1846.0
+2016,import,olive_oil,Spain,135948.0,493100.0
+2016,import,olive_oil,Syria,11628323.0,34244499.0
+2016,import,olive_oil,Tunisia,732922.0,2723298.0
+2016,import,olive_oil,World,12987283.0,39345612.0
+2017,export,olive_oil,Australia,700883.0,2865708.0
+2017,export,olive_oil,Brazil,78384.0,394037.0
+2017,export,olive_oil,Canada,369454.0,1619322.0
+2017,export,olive_oil,China,148061.0,755434.0
+2017,export,olive_oil,Côte d'Ivoire,1259230.0,5265880.0
+2017,export,olive_oil,Germany,393735.0,2063801.0
+2017,export,olive_oil,Iran,1920914.0,7901558.0
+2017,export,olive_oil,Iraq,416522.0,1708271.0
+2017,export,olive_oil,Israel,238768.0,626548.0
+2017,export,olive_oil,Italy,4325921.0,15925028.0
+2017,export,olive_oil,Japan,1132229.0,4994313.0
+2017,export,olive_oil,Jordan,16835.0,54650.0
+2017,export,olive_oil,Kuwait,189818.0,867567.0
+2017,export,olive_oil,Morocco,1532338.0,5384261.0
+2017,export,olive_oil,Norway,103742.0,517277.0
+2017,export,olive_oil,Other,2086940.0,9509397.0
+2017,export,olive_oil,Philippines,49740.0,198643.0
+2017,export,olive_oil,Rep. of Korea,456440.0,1747373.0
+2017,export,olive_oil,Russian Federation,2708.0,16744.0
+2017,export,olive_oil,Saudi Arabia,3983928.0,17316237.0
+2017,export,olive_oil,Spain,21204849.0,79312000.0
+2017,export,olive_oil,Switzerland,12966.0,87941.0
+2017,export,olive_oil,Syria,284677.0,1186221.0
+2017,export,olive_oil,USA,14757811.0,59292678.0
+2017,export,olive_oil,United Arab Emirates,578811.0,2662479.0
+2017,export,olive_oil,World,56488280.0,223164322.0
+2017,export,olive_oil,Yemen,242576.0,890954.0
+2017,import,olive_oil,Egypt,938226.0,3030412.0
+2017,import,olive_oil,France,6002.0,35145.0
+2017,import,olive_oil,Germany,139.0,2993.0
+2017,import,olive_oil,Greece,26928.0,39612.0
+2017,import,olive_oil,Iraq,7273.0,21710.0
+2017,import,olive_oil,Italy,9107.0,107281.0
+2017,import,olive_oil,Libya,20700.0,67834.0
+2017,import,olive_oil,Netherlands,260.0,1403.0
+2017,import,olive_oil,Other,1846.0,12555.0
+2017,import,olive_oil,Spain,260069.0,1128111.0
+2017,import,olive_oil,Syria,4122795.0,16200434.0
+2017,import,olive_oil,Tunisia,400.0,1808.0
+2017,import,olive_oil,USA,5160.0,49369.0
+2017,import,olive_oil,World,5398905.0,20698667.0
+2018,export,olive_oil,Australia,869795.0,3312078.0
+2018,export,olive_oil,Brazil,163705.0,840953.0
+2018,export,olive_oil,Canada,724328.0,2616020.0
+2018,export,olive_oil,China,175247.0,803948.0
+2018,export,olive_oil,Côte d'Ivoire,1276933.0,4368085.0
+2018,export,olive_oil,Egypt,100017.0,446943.0
+2018,export,olive_oil,Germany,490510.0,2571419.0
+2018,export,olive_oil,Iran,1708636.0,6488549.0
+2018,export,olive_oil,Iraq,776716.0,3251409.0
+2018,export,olive_oil,Israel,2374917.0,6842028.0
+2018,export,olive_oil,Italy,4503080.0,14492014.0
+2018,export,olive_oil,Japan,3182087.0,13487351.0
+2018,export,olive_oil,Jordan,621544.0,1647200.0
+2018,export,olive_oil,Kuwait,612008.0,2494415.0
+2018,export,olive_oil,Morocco,1813580.0,6618296.0
+2018,export,olive_oil,Norway,145054.0,722765.0
+2018,export,olive_oil,Other,3580396.0,15571013.0
+2018,export,olive_oil,Philippines,149166.0,582345.0
+2018,export,olive_oil,Rep. of Korea,485685.0,1753868.0
+2018,export,olive_oil,Russian Federation,33332.0,162460.0
+2018,export,olive_oil,Saudi Arabia,5790800.0,24122861.0
+2018,export,olive_oil,Spain,15037520.0,49220139.0
+2018,export,olive_oil,Switzerland,16171.0,118867.0
+2018,export,olive_oil,Syria,1176416.0,4931348.0
+2018,export,olive_oil,USA,24566594.0,88508092.0
+2018,export,olive_oil,United Arab Emirates,870497.0,3508697.0
+2018,export,olive_oil,World,71748146.0,260973603.0
+2018,export,olive_oil,Yemen,503412.0,1490440.0
+2018,import,olive_oil,Egypt,185130.0,717065.0
+2018,import,olive_oil,France,5736.0,37422.0
+2018,import,olive_oil,Germany,2650.0,33602.0
+2018,import,olive_oil,Greece,6172.0,35389.0
+2018,import,olive_oil,Italy,7139.0,75094.0
+2018,import,olive_oil,Lebanon,2198.0,16785.0
+2018,import,olive_oil,Netherlands,134.0,711.0
+2018,import,olive_oil,Other,983.0,4988.0
+2018,import,olive_oil,Saudi Arabia,7253.0,24643.0
+2018,import,olive_oil,Spain,1056.0,7178.0
+2018,import,olive_oil,Syria,10833999.0,29892753.0
+2018,import,olive_oil,World,11052450.0,30845630.0
+2019,export,olive_oil,Australia,672297.0,2219349.0
+2019,export,olive_oil,Brazil,162742.0,653925.0
+2019,export,olive_oil,Canada,454359.0,1466392.0
+2019,export,olive_oil,China,132764.0,573777.0
+2019,export,olive_oil,Côte d'Ivoire,974037.0,2262553.0
+2019,export,olive_oil,Egypt,218669.0,545254.0
+2019,export,olive_oil,Germany,696010.0,2853003.0
+2019,export,olive_oil,Iran,2730813.0,8291145.0
+2019,export,olive_oil,Iraq,691786.0,2487234.0
+2019,export,olive_oil,Israel,1518650.0,3594890.0
+2019,export,olive_oil,Italy,4243578.0,8175686.0
+2019,export,olive_oil,Japan,2337470.0,8180823.0
+2019,export,olive_oil,Jordan,28980.0,71910.0
+2019,export,olive_oil,Kuwait,716689.0,1963159.0
+2019,export,olive_oil,Morocco,433220.0,994014.0
+2019,export,olive_oil,Norway,211315.0,817505.0
+2019,export,olive_oil,Other,3306224.0,11634763.0
+2019,export,olive_oil,Philippines,207968.0,547023.0
+2019,export,olive_oil,Rep. of Korea,326061.0,996257.0
+2019,export,olive_oil,Russian Federation,20745.0,62119.0
+2019,export,olive_oil,Saudi Arabia,6241726.0,19029078.0
+2019,export,olive_oil,Spain,8118740.0,16196172.0
+2019,export,olive_oil,Switzerland,24717.0,155121.0
+2019,export,olive_oil,Syria,784040.0,2443106.0
+2019,export,olive_oil,USA,16958471.0,41787069.0
+2019,export,olive_oil,United Arab Emirates,1230977.0,3906428.0
+2019,export,olive_oil,World,53929020.0,143196675.0
+2019,export,olive_oil,Yemen,485972.0,1288920.0
+2019,import,olive_oil,Algeria,86.0,183.0
+2019,import,olive_oil,Canada,983.0,4690.0
+2019,import,olive_oil,China,307.0,2748.0
+2019,import,olive_oil,France,7038.0,35240.0
+2019,import,olive_oil,Germany,17769.0,187304.0
+2019,import,olive_oil,Greece,11920.0,50283.0
+2019,import,olive_oil,Iran,200125.0,884768.0
+2019,import,olive_oil,Iraq,16123.0,47295.0
+2019,import,olive_oil,Italy,101412.0,262937.0
+2019,import,olive_oil,Netherlands,75.0,1166.0
+2019,import,olive_oil,Other,14762.0,32376.0
+2019,import,olive_oil,Spain,346599.0,791614.0
+2019,import,olive_oil,Syria,32345581.0,55430203.0
+2019,import,olive_oil,Tunisia,239440.0,587654.0
+2019,import,olive_oil,USA,113204.0,716056.0
+2019,import,olive_oil,World,33415424.0,59034517.0
+2020,export,olive_oil,Australia,564377.0,1673699.0
+2020,export,olive_oil,Brazil,67082.0,228762.0
+2020,export,olive_oil,Canada,799153.0,2031491.0
+2020,export,olive_oil,China,157739.0,589702.0
+2020,export,olive_oil,Côte d'Ivoire,729007.0,1512998.0
+2020,export,olive_oil,Egypt,178627.0,488485.0
+2020,export,olive_oil,Germany,813225.0,2969706.0
+2020,export,olive_oil,Iran,849997.0,2238950.0
+2020,export,olive_oil,Iraq,742846.0,2289949.0
+2020,export,olive_oil,Israel,2622096.0,5078087.0
+2020,export,olive_oil,Italy,2553460.0,4418155.0
+2020,export,olive_oil,Japan,2286120.0,7438023.0
+2020,export,olive_oil,Jordan,4808.0,9803.0
+2020,export,olive_oil,Kuwait,600000.0,1543857.0
+2020,export,olive_oil,Morocco,519100.0,983371.0
+2020,export,olive_oil,Norway,242840.0,821150.0
+2020,export,olive_oil,Other,4809753.0,14910430.0
+2020,export,olive_oil,Philippines,221677.0,563690.0
+2020,export,olive_oil,Rep. of Korea,282671.0,855565.0
+2020,export,olive_oil,Russian Federation,253302.0,682648.0
+2020,export,olive_oil,Saudi Arabia,8933563.0,20772322.0
+2020,export,olive_oil,Spain,3575072.0,7008048.0
+2020,export,olive_oil,Switzerland,46497.0,226042.0
+2020,export,olive_oil,Syria,1080352.0,2977448.0
+2020,export,olive_oil,USA,18368605.0,41009976.0
+2020,export,olive_oil,United Arab Emirates,1982634.0,4954920.0
+2020,export,olive_oil,World,53684056.0,129296208.0
+2020,export,olive_oil,Yemen,399453.0,1018931.0
+2020,import,olive_oil,France,8138.0,49951.0
+2020,import,olive_oil,Germany,19691.0,215364.0
+2020,import,olive_oil,Greece,3470.0,14228.0
+2020,import,olive_oil,Italy,,88178.0
+2020,import,olive_oil,Japan,13.0,200.0
+2020,import,olive_oil,Lebanon,12635.0,67469.0
+2020,import,olive_oil,Netherlands,22.0,204.0
+2020,import,olive_oil,Other,33499.0,59652.0
+2020,import,olive_oil,Spain,179465.0,393223.0
+2020,import,olive_oil,Syria,40847533.0,68197809.0
+2020,import,olive_oil,Tunisia,824325.0,1732569.0
+2020,import,olive_oil,USA,4.0,51.0
+2020,import,olive_oil,World,41940997.0,70818898.0
+2021,export,olive_oil,Australia,789577.0,2663047.0
+2021,export,olive_oil,Brazil,76958.0,302935.0
+2021,export,olive_oil,Canada,601059.0,1987727.0
+2021,export,olive_oil,China,78101.0,315878.0
+2021,export,olive_oil,Côte d'Ivoire,615717.0,2052379.0
+2021,export,olive_oil,Egypt,792054.0,2350614.0
+2021,export,olive_oil,Germany,915942.0,4302938.0
+2021,export,olive_oil,Iran,2295827.0,6622932.0
+2021,export,olive_oil,Iraq,556799.0,1835527.0
+2021,export,olive_oil,Israel,4042206.0,9651999.0
+2021,export,olive_oil,Italy,1173095.0,2991469.0
+2021,export,olive_oil,Japan,3536831.0,12804809.0
+2021,export,olive_oil,Jordan,1241904.0,3160798.0
+2021,export,olive_oil,Kuwait,715709.0,2170363.0
+2021,export,olive_oil,Morocco,8.0,22.0
+2021,export,olive_oil,Norway,249016.0,1061557.0
+2021,export,olive_oil,Other,5322998.0,18970718.0
+2021,export,olive_oil,Philippines,83677.0,313376.0
+2021,export,olive_oil,Rep. of Korea,414777.0,1428611.0
+2021,export,olive_oil,Russian Federation,349844.0,1052519.0
+2021,export,olive_oil,Saudi Arabia,3594528.0,9240062.0
+2021,export,olive_oil,Spain,9172056.0,26400719.0
+2021,export,olive_oil,Switzerland,40856.0,206200.0
+2021,export,olive_oil,Syria,482047.0,1564435.0
+2021,export,olive_oil,USA,14955804.0,47606737.0
+2021,export,olive_oil,United Arab Emirates,2502424.0,7204543.0
+2021,export,olive_oil,World,55200710.0,170157841.0
+2021,export,olive_oil,Yemen,600896.0,1894927.0
+2021,import,olive_oil,Azerbaijan,4.0,7.0
+2021,import,olive_oil,China,1.0,2.0
+2021,import,olive_oil,Cyprus,81320.0,203497.0
+2021,import,olive_oil,Egypt,3.0,12.0
+2021,import,olive_oil,France,15495.0,133026.0
+2021,import,olive_oil,Germany,8924.0,104740.0
+2021,import,olive_oil,Greece,57799.0,98336.0
+2021,import,olive_oil,Italy,44009.0,224458.0
+2021,import,olive_oil,Libya,16071.0,13181.0
+2021,import,olive_oil,Netherlands,17.0,191.0
+2021,import,olive_oil,Other,21309.0,75725.0
+2021,import,olive_oil,Saudi Arabia,22650.0,58830.0
+2021,import,olive_oil,Spain,567992.0,1483897.0
+2021,import,olive_oil,Sudan,12558.0,54579.0
+2021,import,olive_oil,Syria,26525423.0,64788556.0
+2021,import,olive_oil,Tunisia,126213.0,317041.0
+2021,import,olive_oil,USA,47.0,300.0
+2021,import,olive_oil,United Arab Emirates,38.0,82.0
+2021,import,olive_oil,World,27499873.0,67556460.0
+2022,export,olive_oil,Australia,1042994.0,4036187.0
+2022,export,olive_oil,Brazil,476831.0,2134684.0
+2022,export,olive_oil,Canada,1406051.0,5540407.0
+2022,export,olive_oil,China,132330.0,614612.0
+2022,export,olive_oil,Côte d'Ivoire,775648.0,3011279.0
+2022,export,olive_oil,Egypt,1379458.0,4091670.0
+2022,export,olive_oil,Germany,798795.0,3479141.0
+2022,export,olive_oil,Iran,1334705.0,4965917.0
+2022,export,olive_oil,Iraq,599195.0,1639579.0
+2022,export,olive_oil,Israel,3793446.0,11115233.0
+2022,export,olive_oil,Italy,1211095.0,4139200.0
+2022,export,olive_oil,Japan,4527024.0,18232493.0
+2022,export,olive_oil,Jordan,1240574.0,3502797.0
+2022,export,olive_oil,Kuwait,808549.0,2739178.0
+2022,export,olive_oil,Morocco,345768.0,1277216.0
+2022,export,olive_oil,Norway,167473.0,771024.0
+2022,export,olive_oil,Other,5141640.0,20187999.0
+2022,export,olive_oil,Philippines,202214.0,834170.0
+2022,export,olive_oil,Rep. of Korea,654336.0,2700986.0
+2022,export,olive_oil,Russian Federation,818051.0,3399648.0
+2022,export,olive_oil,Saudi Arabia,6604117.0,20558051.0
+2022,export,olive_oil,Spain,29564705.0,111104765.0
+2022,export,olive_oil,Switzerland,54112.0,353307.0
+2022,export,olive_oil,Syria,256356.0,948451.0
+2022,export,olive_oil,USA,24688919.0,90695363.0
+2022,export,olive_oil,United Arab Emirates,4398300.0,13629550.0
+2022,export,olive_oil,World,93241380.0,338357932.0
+2022,export,olive_oil,Yemen,818694.0,2655025.0
+2022,import,olive_oil,Algeria,1.0,3.0
+2022,import,olive_oil,Cyprus,5.0,11.0
+2022,import,olive_oil,France,59602.0,629264.0
+2022,import,olive_oil,Germany,4312.0,24171.0
+2022,import,olive_oil,Greece,714.0,4090.0
+2022,import,olive_oil,Italy,12152.0,89744.0
+2022,import,olive_oil,Japan,10.0,146.0
+2022,import,olive_oil,Jordan,52.0,252.0
+2022,import,olive_oil,Netherlands,17.0,48.0
+2022,import,olive_oil,Other,11873.0,112479.0
+2022,import,olive_oil,Saudi Arabia,22761.0,80016.0
+2022,import,olive_oil,Spain,19025.0,88722.0
+2022,import,olive_oil,Syria,36322844.0,100333497.0
+2022,import,olive_oil,Tunisia,147177.0,553209.0
+2022,import,olive_oil,USA,44.0,202.0
+2022,import,olive_oil,United Arab Emirates,87.0,236.0
+2022,import,olive_oil,World,36600676.0,101916090.0
+2023,export,olive_oil,Australia,663434.0,3706619.0
+2023,export,olive_oil,Brazil,496351.0,3702572.0
+2023,export,olive_oil,Canada,2146520.0,13817518.0
+2023,export,olive_oil,China,211001.0,988559.0
+2023,export,olive_oil,Côte d'Ivoire,301238.0,1566138.0
+2023,export,olive_oil,Egypt,747420.0,2598187.0
+2023,export,olive_oil,Germany,673122.0,4369365.0
+2023,export,olive_oil,Iran,244993.0,1185632.0
+2023,export,olive_oil,Iraq,275758.0,1314861.0
+2023,export,olive_oil,Israel,5336608.0,25839921.0
+2023,export,olive_oil,Italy,13375676.0,55969475.0
+2023,export,olive_oil,Japan,4759773.0,28669633.0
+2023,export,olive_oil,Jordan,165518.0,562617.0
+2023,export,olive_oil,Kuwait,528361.0,2609524.0
+2023,export,olive_oil,Morocco,2088838.0,10788191.0
+2023,export,olive_oil,Norway,108779.0,748866.0
+2023,export,olive_oil,Other,5456480.0,29445308.0
+2023,export,olive_oil,Philippines,162207.0,960565.0
+2023,export,olive_oil,Rep. of Korea,492865.0,3128468.0
+2023,export,olive_oil,Russian Federation,1119802.0,7344509.0
+2023,export,olive_oil,Saudi Arabia,7702969.0,33562905.0
+2023,export,olive_oil,Spain,69048663.0,318689685.0
+2023,export,olive_oil,Switzerland,352388.0,1996207.0
+2023,export,olive_oil,Syria,144012.0,727097.0
+2023,export,olive_oil,USA,33192339.0,168107737.0
+2023,export,olive_oil,United Arab Emirates,2028731.0,8522091.0
+2023,export,olive_oil,World,152427027.0,733141661.0
+2023,export,olive_oil,Yemen,603181.0,2219411.0
+2023,import,olive_oil,Algeria,3.0,4.0
+2023,import,olive_oil,Azerbaijan,231324.0,1251565.0
+2023,import,olive_oil,Canada,6.0,7.0
+2023,import,olive_oil,China,26.0,1132.0
+2023,import,olive_oil,Egypt,7.0,10.0
+2023,import,olive_oil,France,115702.0,1154872.0
+2023,import,olive_oil,Germany,7.0,45.0
+2023,import,olive_oil,Greece,300.0,2913.0
+2023,import,olive_oil,Italy,12194.0,104061.0
+2023,import,olive_oil,Japan,8705.0,56368.0
+2023,import,olive_oil,Lebanon,125532.0,913262.0
+2023,import,olive_oil,Libya,166295.0,852913.0
+2023,import,olive_oil,Netherlands,6.0,86.0
+2023,import,olive_oil,Other,1684.0,7319.0
+2023,import,olive_oil,Saudi Arabia,4.0,4.0
+2023,import,olive_oil,Spain,3370.0,15735.0
+2023,import,olive_oil,Sudan,31464.0,86362.0
+2023,import,olive_oil,Syria,62068413.0,194086200.0
+2023,import,olive_oil,Tunisia,202.0,694.0
+2023,import,olive_oil,USA,32372.0,244711.0
+2023,import,olive_oil,United Arab Emirates,1.0,6.0
+2023,import,olive_oil,World,62797617.0,198778269.0
+2024,export,olive_oil,Australia,1103189.0,7528501.0
+2024,export,olive_oil,Brazil,593640.0,5561908.0
+2024,export,olive_oil,Canada,1735504.0,12428468.0
+2024,export,olive_oil,China,170790.0,1084666.0
+2024,export,olive_oil,Côte d'Ivoire,3003.0,27037.0
+2024,export,olive_oil,Egypt,6997284.0,38827417.0
+2024,export,olive_oil,Germany,1210026.0,9466191.0
+2024,export,olive_oil,Iran,115691.0,991617.0
+2024,export,olive_oil,Iraq,331236.0,2158279.0
+2024,export,olive_oil,Israel,4278551.0,29746850.0
+2024,export,olive_oil,Italy,8579950.0,50269619.0
+2024,export,olive_oil,Japan,3977955.0,33050549.0
+2024,export,olive_oil,Jordan,2105587.0,10268226.0
+2024,export,olive_oil,Kuwait,865134.0,4159230.0
+2024,export,olive_oil,Morocco,600244.0,3751706.0
+2024,export,olive_oil,Norway,295476.0,2431268.0
+2024,export,olive_oil,Other,9204258.0,63605452.0
+2024,export,olive_oil,Philippines,337057.0,2750610.0
+2024,export,olive_oil,Rep. of Korea,575223.0,4538542.0
+2024,export,olive_oil,Russian Federation,1392782.0,12604664.0
+2024,export,olive_oil,Saudi Arabia,5919994.0,34718113.0
+2024,export,olive_oil,Spain,17294975.0,114850589.0
+2024,export,olive_oil,Switzerland,398524.0,3122895.0
+2024,export,olive_oil,Syria,107260.0,637522.0
+2024,export,olive_oil,USA,29472638.0,183899261.0
+2024,export,olive_oil,United Arab Emirates,2329019.0,12490046.0
+2024,export,olive_oil,World,100764606.0,649292836.0
+2024,export,olive_oil,Yemen,769616.0,4323610.0
+2024,import,olive_oil,Algeria,3.0,2.0
+2024,import,olive_oil,Azerbaijan,1.0,6.0
+2024,import,olive_oil,Canada,36698.0,421068.0
+2024,import,olive_oil,China,27.0,30.0
+2024,import,olive_oil,Cyprus,5.0,16.0
+2024,import,olive_oil,Egypt,130246.0,974503.0
+2024,import,olive_oil,France,26973.0,441004.0
+2024,import,olive_oil,Germany,10.0,117.0
+2024,import,olive_oil,Greece,619.0,3827.0
+2024,import,olive_oil,Iran,512.0,4069.0
+2024,import,olive_oil,Italy,8941.0,143393.0
+2024,import,olive_oil,Jordan,14.0,42.0
+2024,import,olive_oil,Lebanon,222645.0,1664352.0
+2024,import,olive_oil,Libya,880882.0,5193324.0
+2024,import,olive_oil,Other,23475.0,104690.0
+2024,import,olive_oil,Saudi Arabia,21.0,77.0
+2024,import,olive_oil,Spain,150249.0,1039306.0
+2024,import,olive_oil,Syria,51504870.0,236641032.0
+2024,import,olive_oil,Tunisia,161.0,2424.0
+2024,import,olive_oil,USA,22073.0,108036.0
+2024,import,olive_oil,United Arab Emirates,4.0,36.0
+2024,import,olive_oil,World,53008429.0,246741354.0
+2025,export,olive_oil,Australia,1671330.0,8343012.0
+2025,export,olive_oil,Brazil,452942.0,2788312.0
+2025,export,olive_oil,Canada,2993071.0,15250768.0
+2025,export,olive_oil,China,492366.0,2492952.0
+2025,export,olive_oil,Egypt,360410.0,1395907.0
+2025,export,olive_oil,Germany,1123506.0,7576870.0
+2025,export,olive_oil,Iran,170657.0,1114924.0
+2025,export,olive_oil,Iraq,488810.0,2987737.0
+2025,export,olive_oil,Italy,105126.0,365440.0
+2025,export,olive_oil,Japan,3858363.0,20117048.0
+2025,export,olive_oil,Jordan,5084122.0,23012208.0
+2025,export,olive_oil,Kuwait,255866.0,1259439.0
+2025,export,olive_oil,Morocco,160477.0,637523.0
+2025,export,olive_oil,Norway,292076.0,2094742.0
+2025,export,olive_oil,Other,5688159.0,30854508.0
+2025,export,olive_oil,Philippines,308982.0,1578436.0
+2025,export,olive_oil,Rep. of Korea,669502.0,3730368.0
+2025,export,olive_oil,Russian Federation,959204.0,5326698.0
+2025,export,olive_oil,Saudi Arabia,2566313.0,12178686.0
+2025,export,olive_oil,Spain,1022006.0,3058647.0
+2025,export,olive_oil,Switzerland,913989.0,4960580.0
+2025,export,olive_oil,Syria,148582.0,904504.0
+2025,export,olive_oil,USA,14801796.0,62385256.0
+2025,export,olive_oil,United Arab Emirates,603818.0,3218737.0
+2025,export,olive_oil,World,45422824.0,218711466.0
+2025,export,olive_oil,Yemen,231351.0,1078164.0
+2025,import,olive_oil,Algeria,8.0,9.0
+2025,import,olive_oil,Azerbaijan,647912.0,2395489.0
+2025,import,olive_oil,China,10.0,37.0
+2025,import,olive_oil,Cyprus,1.0,5.0
+2025,import,olive_oil,Egypt,148227.0,566979.0
+2025,import,olive_oil,France,72039.0,1387164.0
+2025,import,olive_oil,Germany,34.0,231.0
+2025,import,olive_oil,Greece,623.0,3606.0
+2025,import,olive_oil,Italy,33543.0,469104.0
+2025,import,olive_oil,Japan,9.0,117.0
+2025,import,olive_oil,Jordan,9.0,31.0
+2025,import,olive_oil,Lebanon,17.0,43.0
+2025,import,olive_oil,Netherlands,5.0,35.0
+2025,import,olive_oil,Other,8768.0,47401.0
+2025,import,olive_oil,Saudi Arabia,26013.0,47496.0
+2025,import,olive_oil,Spain,6048.0,80620.0
+2025,import,olive_oil,Syria,13239870.0,48806116.0
+2025,import,olive_oil,Tunisia,1441066.0,6894715.0
+2025,import,olive_oil,USA,48.0,407.0
+2025,import,olive_oil,United Arab Emirates,23284.0,119203.0
+2025,import,olive_oil,World,15647534.0,60818808.0

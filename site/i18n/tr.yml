@@ -819,7 +819,7 @@ core:
     gap_foot: "Hasatlar arasındaki bazı aylarda kimi yıllar işlem olmaz; bu ayların ortalamaları daha az sezona dayanır."
   trade:
     title: "Dış ticaret"
-    summary: "Kim alıyor, kim satıyor, hangi fiyattan?"
+    summary: "Kim alıyor, kim satıyor, kilosu kaç dolardan?"
     summary_value: "Kim alıyor, kim satıyor, bir kilogramın değeri ne?"
     h1: "Türkiye'den kim alıyor, Türkiye'ye kim satıyor?"
     found: "{period} itibarıyla son 12 ayda {export_product} ihracatında en büyük alıcının payı {buyer_share} ({buyer}), {import_product} ithalatında en büyük satıcının payı {seller_share} ({seller}) oldu."
