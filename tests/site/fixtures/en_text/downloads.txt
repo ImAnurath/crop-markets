@@ -15,7 +15,7 @@ Each crop’s workbook holds the site’s main tables in one formatted Excel fil
 Hazelnut · Turkey
 Hazelnut market data workbook
 The site's main tables, formatted, with a README and the source credits; the sheets are listed below.
-Download the workbook (.xlsx, 576 KB)Filter the monthly records Data as of November 2026 · refreshed weekly
+Download the workbook (.xlsx, 574 KB)Filter the monthly records Data as of November 2026 · refreshed weekly
 [data-scroll-hint] Scroll for more →
 Sheets in the workbook
 Sheet
@@ -76,7 +76,7 @@ Where the terms say to see the provider's terms, check them before republishing.
 Wheat + flour · Turkey
 Wheat + flour market data workbook
 The site's main tables, formatted, with a README and the source credits; the sheets are listed below.
-Download the workbook (.xlsx, 908 KB)Filter the monthly records Data as of November 2026 · refreshed weekly
+Download the workbook (.xlsx, 479 KB)Filter the monthly records Data as of November 2026 · refreshed weekly
 [data-scroll-hint] Scroll for more →
 Sheets in the workbook
 Sheet
@@ -115,7 +115,7 @@ Coming later
 Power BI template
 A Power BI template built on the same tables. Not available yet.
 Sources and credits
-The wheat + flour data comes from these public providers. If you reuse it, credit them as listed.
+The wheat and flour data comes from these public providers. If you reuse it, credit them as listed.
 [data-scroll-hint] Scroll for more →
 Data sources and their terms
 Provider
@@ -146,7 +146,7 @@ Where the terms say to see the provider's terms, check them before republishing.
 Olive oil · Turkey
 Olive oil market data workbook
 The site's main tables, formatted, with a README and the source credits; the sheets are listed below.
-Download the workbook (.xlsx, 589 KB)Filter the monthly records Data as of November 2026 · refreshed weekly
+Download the workbook (.xlsx, 312 KB)Filter the monthly records Data as of November 2026 · refreshed weekly
 [data-scroll-hint] Scroll for more →
 Sheets in the workbook
 Sheet
@@ -210,7 +210,7 @@ Where the terms say to see the provider's terms, check them before republishing.
 Sunflower · Turkey
 Sunflower market data workbook
 The site's main tables, formatted, with a README and the source credits; the sheets are listed below.
-Download the workbook (.xlsx, 1.0 MB)Filter the monthly records Data as of November 2026 · refreshed weekly
+Download the workbook (.xlsx, 658 KB)Filter the monthly records Data as of November 2026 · refreshed weekly
 [data-scroll-hint] Scroll for more →
 Sheets in the workbook
 Sheet
@@ -245,7 +245,7 @@ Coming later
 Power BI template
 A Power BI template built on the same tables. Not available yet.
 Sources and credits
-The sunflower data comes from these public providers. If you reuse it, credit them as listed.
+The sunflower seed and oil data comes from these public providers. If you reuse it, credit them as listed.
 [data-scroll-hint] Scroll for more →
 Data sources and their terms
 Provider
@@ -260,6 +260,187 @@ Free preview data; source credited
 FAO food price monitor (FPMA)
 Monthly world and retail prices
 FAO terms of use; source credited
+FAOSTAT
+Yearly production by country
+CC BY 4.0
+Turkey's agriculture ministry and TurkStat
+Production in the newest years
+Public statistics; source credited
+European Central Bank
+Daily exchange rates
+Free reuse with credit
+Where the terms say to see the provider's terms, check them before republishing.
+Pistachio · Turkey
+Pistachio market data workbook
+The site's main tables, formatted, with a README and the source credits; the sheets are listed below.
+Download the workbook (.xlsx, 114 KB)Filter the monthly records Data as of November 2026 · refreshed weekly
+[data-scroll-hint] Scroll for more →
+Sheets in the workbook
+Sheet
+What it holds
+README
+What each sheet holds, the as-of date and any stale sources
+Prices
+Monthly price at the Gaziantep exchange
+Trade
+Monthly imports and exports, all countries together
+Trade by country
+Yearly imports and exports with the largest countries
+Top buyers
+Largest export destinations, latest full year
+Top sellers
+Largest import origins, latest full year
+Unit values
+Trade value divided by weight. Not a market price
+Farm price
+Monthly farm price from TÜİK, added about once a year
+Production
+Production in Turkey by year, and the season average price
+Gaziantep
+Monthly price at the Gaziantep exchange
+Sources
+Data providers, what we use and credit
+Coming later
+Power BI template
+A Power BI template built on the same tables. Not available yet.
+Sources and credits
+The pistachio data comes from these public providers. If you reuse it, credit them as listed.
+[data-scroll-hint] Scroll for more →
+Data sources and their terms
+Provider
+What we use
+Credit and terms
+TOBB exchanges
+Daily prices at the Gaziantep exchange. Months with fewer than 3 trading days are left out
+Public price bulletins; source credited
+TÜİK farm prices
+Monthly prices paid to farmers, added about once a year
+Public statistics; source credited
+UN Comtrade
+Monthly imports and exports, and yearly figures by country
+Free preview data; source credited
+FAOSTAT
+Yearly production by country
+CC BY 4.0
+Turkey's agriculture ministry and TurkStat
+Production in the newest years
+Public statistics; source credited
+European Central Bank
+Daily exchange rates
+Free reuse with credit
+Where the terms say to see the provider's terms, check them before republishing.
+Tomato + paste · Turkey
+Tomato + paste market data workbook
+The site's main tables, formatted, with a README and the source credits; the sheets are listed below.
+Download the workbook (.xlsx, 125 KB)Filter the monthly records Data as of November 2026 · refreshed weekly
+[data-scroll-hint] Scroll for more →
+Sheets in the workbook
+Sheet
+What it holds
+README
+What each sheet holds, the as-of date and any stale sources
+Prices
+Monthly average price at the İzmir wholesale market, traders' margins included
+Trade
+Monthly imports and exports, all countries together
+Trade by country
+Yearly imports and exports with the largest countries
+Top buyers
+Largest export destinations, latest full year
+Top sellers
+Largest import origins, latest full year
+Unit values
+Trade value divided by weight. Not a market price
+Farm price
+Monthly farm price from TÜİK, added about once a year
+Production
+Production in Turkey by year, and the season average price
+Sources
+Data providers, what we use and credit
+Coming later
+Power BI template
+A Power BI template built on the same tables. Not available yet.
+Sources and credits
+The tomato data comes from these public providers. If you reuse it, credit them as listed.
+[data-scroll-hint] Scroll for more →
+Data sources and their terms
+Provider
+What we use
+Credit and terms
+İzmir Metropolitan Municipality open data
+Daily prices at the İzmir wholesale market, for vine, greenhouse and 'other' tomatoes. The kinds on sale change from year to year, and part of a price change can come from that
+Source: İzmir Büyükşehir Belediyesi Açık Veri Portalı, CC BY 4.0. The monthly averages are ours
+TÜİK farm prices
+Monthly prices paid to farmers, added about once a year
+Public statistics; source credited
+UN Comtrade
+Monthly imports and exports, and yearly figures by country
+Free preview data; source credited
+FAOSTAT
+Yearly production by country
+CC BY 4.0
+Turkey's agriculture ministry and TurkStat
+Production in the newest years
+Public statistics; source credited
+European Central Bank
+Daily exchange rates
+Free reuse with credit
+Where the terms say to see the provider's terms, check them before republishing.
+Chickpeas · Turkey
+Chickpeas market data workbook
+The site's main tables, formatted, with a README and the source credits; the sheets are listed below.
+Download the workbook (.xlsx, 117 KB)Filter the monthly records Data as of November 2026 · refreshed weekly
+[data-scroll-hint] Scroll for more →
+Sheets in the workbook
+Sheet
+What it holds
+README
+What each sheet holds, the as-of date and any stale sources
+Prices
+Monthly price: the median of the Turkish exchanges
+Trade
+Monthly imports and exports, all countries together
+Trade by country
+Yearly imports and exports with the largest countries
+Top buyers
+Largest export destinations, latest full year
+Top sellers
+Largest import origins, latest full year
+Unit values
+Trade value divided by weight. Not a market price
+Farm price
+Monthly farm price from TÜİK, added about once a year
+Production
+Production in Turkey by year, and the season average price
+Çorum
+Monthly price at the Çorum exchange
+Sungurlu
+Monthly price at the Sungurlu exchange
+Alaca
+Monthly price at the Alaca exchange
+Gaziantep
+Monthly price at the Gaziantep exchange
+Sources
+Data providers, what we use and credit
+Coming later
+Power BI template
+A Power BI template built on the same tables. Not available yet.
+Sources and credits
+The chickpea data comes from these public providers. If you reuse it, credit them as listed.
+[data-scroll-hint] Scroll for more →
+Data sources and their terms
+Provider
+What we use
+Credit and terms
+TOBB exchanges
+Daily prices at the Turkish commodity exchanges. Natural and standard grades are joined; Denizli and Bandırma, which sell a dearer grade, are left out
+Public price bulletins; source credited
+TÜİK farm prices
+Monthly prices paid to farmers, added about once a year
+Public statistics; source credited
+UN Comtrade
+Monthly imports and exports, and yearly figures by country
+Free preview data; source credited
 FAOSTAT
 Yearly production by country
 CC BY 4.0

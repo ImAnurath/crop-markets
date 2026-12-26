@@ -1,0 +1,36 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Pistachio: Imported nuts in the exports
+How much of Turkey’s pistachio export could be imported nuts?
+[aria-label] Pistachio
+PistachioOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Pistachio
+Excel
+Crops / Pistachio / Analyses / Imported nuts in the exports
+How much of the export could be imported nuts?
+Data as of November 2026 · refreshed weekly
+What we found
+Nobody knows: customs does not record where exported nuts were grown. In 2025 Turkey imported 63,189 t and exported 61,468 t (in-shell weight), so imports were large enough to cover all of it. That does not mean they did.
+Imports and exports by year
+Tonnes, as in-shell weight.
+Source: UN Comtrade.
+Kernels: Turkish price, export and import value
+In August 2026 the average exported kilo was worth $16.52 and the imported one $16.64. In Gaziantep a kilo cost $41.48.
+The exchange price is for one grade (boz iç); the values are averages of all kernels traded.
+Imports by month
+In September 2025 Turkey dropped a pest-risk report and the US duty. Imports did not jump: −5% over 11 months, on a year earlier.
+What this cannot show: 1 kg of kernels counts as 2 kg in shell. That is an assumption.
+Marked dates:
+15 August 2018: US nut duty 10→20% (source)
+21 May 2019: US nut duty 20→10% (source)
+16 September 2025: Pest report dropped (source)
+22 September 2025: 10% US duty removed (source)
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

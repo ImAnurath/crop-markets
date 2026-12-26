@@ -22,13 +22,13 @@ Solid: the median of the Turkish exchanges. Dotted: EU sunflower seed (import pr
 Turkish price against the world price
 In October 2026 the Turkish price was 6% above the EU import price. Since January 2006 the median month was 1.12 times that price.
 1× means the same price in US dollars.
-Where the exports go
+Where the sunflower oil exports go
 Iraq and Djibouti took 45% of the sunflower oil exports in the 12 months to August 2026.
 Share of export weight. Source: UN Comtrade.
 Where the imports come from
-Russian Federation and Ukraine supplied 88% of the sunflower oil imports in the 12 months to August 2026.
+Russia and Ukraine supplied 88% of the sunflower oil imports in the 12 months to August 2026.
 Share of import weight. Source: UN Comtrade.
 Bigger harvest, lower price?
-Over 22 seasons, bigger crops have not come with lower prices (correlation 0.22).
-Production in Turkey against the season's average price in US dollars. The newest years can be estimates. 2026/27 is season to date (September to November 2026), so its average is provisional.
+How much the harvest changed says little about how the price changed (correlation 0.05 over 19 yearly changes). 2007 is left out: with that one extreme year it would be −0.36.
+Each dot is one year: how Turkey's production and the season's average price in US dollars changed from the year before. Seasons with fewer than 8 monthly prices are left out. The newest years can be estimates.
 Crop Markets · data refreshed weekly from public sources · Sources and credits

@@ -37,8 +37,9 @@ def trade_rows(series: pd.Series, flow="export") -> pd.DataFrame:
 # --- settings ---------------------------------------------------------------------------------
 
 def test_a_standard_page_is_left_out_only_for_a_reason():
-    entry = {**ENTRY, "analyses": ["trade", "outlook"]}
-    assert _crop("fig", {**entry, "left_out": {"seasonality": "shows fresh figs only"}}).left_out["seasonality"]
+    entry = {**ENTRY, "analyses": ["trade"]}
+    for page in ("seasonality", "unusual-months", "outlook"):
+        assert _crop("fig", {**entry, "left_out": {page: "a reason"}}).left_out[page] == "a reason"
     for wrong, message in (({"seasonality": ""}, "a reason"), ({"trade": "no"}, "can only name")):
         with pytest.raises(ValueError, match=message):
             _crop("fig", {**entry, "left_out": wrong})

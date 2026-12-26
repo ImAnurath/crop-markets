@@ -11,7 +11,7 @@ Crop Markets
 Prices, exports and crop sizes for Turkish export crops, rebuilt every week from public data.
 Crop Markets
 Export crop markets, built in the open.
-Exchange prices, exports, crop sizes and weather, collected from public sources every week. Each crop has an overview, a dashboard, analyses and a data explorer. Hazelnut also has price forecasts, tested without hindsight.
+Prices, exports, crop sizes and weather, collected from public sources every week. Each crop has an overview, a dashboard, analyses and a data explorer. Hazelnut also has price forecasts, tested without hindsight.
 Crops
 Pick a crop, or compare a few
 [aria-label] Crop table
@@ -53,5 +53,26 @@ SunflowerOils & oilseeds
 Iraq (23%)
 2,358,000 t (2026, estimate)
 November 2026
-Prices are monthly prices at Turkish commodity exchanges. The 1-year change is against the same month a year earlier. Top buyer: share of export volume over the last 12 months of data; for wheat this is flour, for sunflower it is sunflower oil. N/A: no figure.
+PistachioNuts
+621.91 TL
+−2.7%
+2nd producer, 2024
+Italy (31%)
+210,000 t (2026, estimate)
+November 2026
+Tomato + pasteVegetables
+63.30 TLİzmir wholesale price
++75.8%
+3rd producer, 2024
+Ukraine (18%)
+13,506,830 t (2026, estimate)
+November 2026
+ChickpeasPulses
+35.81 TL
+−7.1%
+3rd producer, 2024
+Iraq (38%)
+525,000 t (2026, estimate)
+November 2026
+Prices are monthly. Most come from Turkish commodity exchanges; where the table names something else, the figure is a wholesale price, a world price, or an export or import value. An export or import value is dollars divided by kilos: it includes packing and the mix of grades, so it is not a market price. The 1-year change is against the same month a year earlier. Top buyer: share of export volume over the last 12 months of data, or over the latest full year where countries are only known by year; for some crops this is a product made from the crop, such as flour for wheat. N/A: no figure.
 Crop Markets · data refreshed weekly from public sources · Sources and credits

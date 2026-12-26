@@ -1,0 +1,31 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Chickpeas dashboard
+Turkish chickpea: the price since 2005, trade partners and production.
+[aria-label] Chickpeas
+ChickpeasOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Chickpeas
+Excel
+Crops / Chickpeas / Dashboard
+The price, and what we can honestly say about it
+Data as of November 2026 · refreshed weekly
+Price at the Turkish exchanges
+$0.711 per kg in November 2026. The highest month was September 2017, at $1.84.
+Solid: the median of the Turkish exchanges. Dashed: TÜİK farm price, until December 2025. A month without trades is left empty. The TL view uses a log scale.
+Where the exports go
+Iraq and Algeria took 50% of the chickpea exports in 2025.
+Share of export weight. Source: UN Comtrade.
+Where the imports come from
+Russia and Mexico supplied 82% of the chickpea imports in 2025.
+Share of import weight. Source: UN Comtrade.
+Bigger harvest, lower price?
+How much the harvest changed says little about how the price changed (correlation −0.13 over 19 yearly changes). 2018 is left out: with that one extreme year it would be −0.42.
+Each dot is one year: how Turkey's production and the season's average price in US dollars changed from the year before. Seasons with fewer than 8 monthly prices are left out. The newest years can be estimates.
+Crop Markets · data refreshed weekly from public sources · Sources and credits

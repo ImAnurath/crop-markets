@@ -21,7 +21,7 @@ Each analysis opens with what we found in plain words, then shows the charts and
 Seasonality
 Does the price follow the harvest calendar?
 Trade
-Who buys, who sells, and at what price?
+Who buys, who sells, and at what value per kilo?
 Turkey vs the Black Sea
 How much more does wheat cost in Turkey, and when did that change?
 Imported wheat, exported flour
