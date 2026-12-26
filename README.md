@@ -116,16 +116,22 @@ shared file lists the crops. For the slug `black-fig` (the Python folder name ha
      that may have no price in `gap_months`, so a closed season is not taken for old data,
      and leave `seasonality` out of `analyses` if no year has a price in all the other months.
    - `en.yml` and `tr.yml`: the crop's texts. Every key has the slug in it, or belongs to one of the
-     families `event.*`, `crop_data.product.*`, `crop_data.series.*`, `data_made.product.*`,
+     families `event.*`, `crop_data.product.*`, `crop_data.goods.*`, `crop_data.series.*`,
      `core.outlook.product.*`, `core.effect.product.*` and `catalogue.role.*`. These families are shared
      by all crops, so give products and events distinctive names: a key defined twice is an error.
+     The exchange products on the methods page are the crop's own: `data_made.product.black-fig.<product>`.
+     Optional: `crop_data.goods.<product>` and `black-fig.page.goods`, the plural for sentences such as
+     "the biggest buyers of Turkish figs". In Turkish texts a field can take the ending of its number:
+     `{share:'inde}` gives "%57'sinde" (`i18n.ending`).
    - `data.py`: the tables behind the pages, built by `crop_tables` from a `SPEC` (see
      `wheat/data.py`): `BUILDERS`, `INPUT_FILES`, `PRICE_COLUMNS`, workbook and explorer sheets.
      `price` in the `SPEC` says what the headline price is: `exchange` (the default), `wholesale`
      (İzmir), `export_value` or `import_value` (trade dollars divided by kilos) or `world`; `headline` is
-     its product or series. `world_series` and `farm` (a TÜİK farm price as a second line) are optional.
+     its product or series. `second_export` names another product whose buyers the trade page also
+     ranks. `world_series` and `farm` (a TÜİK farm price as a second line) are optional.
      Panels, texts and sheets a crop has no data for are left out by themselves. Only an `exchange`
-     crop lists `exchanges` in `crop.yml`. If the farm price is for another product than the headline
+     crop lists `exchanges` in `crop.yml`; list all that have data, because the pages of a crop with a
+     single one name that exchange instead of a median. If the farm price is for another product than the headline
      (fresh apricots, say), name it in `crop_data.series.farm_<product>`; if a shared source's
      description does not fit, give the crop's own in `black-fig.source.<source>`.
    - `events.csv`, `production.csv`, `roles.csv`: facts copied by hand, each row with its source link.

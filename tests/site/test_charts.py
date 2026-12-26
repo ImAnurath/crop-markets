@@ -208,42 +208,14 @@ def test_bar_top_puts_other_last_even_when_it_is_large():
     assert list(bar.x) == [0.3, 0.12, 0.23, 0.35]
 
 
-def test_crop_vs_price_highlights_latest_year_in_accent():
-    crop = pd.DataFrame(
-        {
-            "year": [2022, 2023, 2024, 2025, 2026],
-            "season": ["2022/23", "2023/24", "2024/25", "2025/26", "2026/27"],
-            "giresun_estimate_t": [100.0, 90.0, 80.0, 60.0, 86.0],
-            "giresun_registered_t": [None] * 5,
-            "national_estimate_t": [None] * 5,
-            "season_avg_usd": [None, 3.2, 3.5, 6.0, 4.3],
-        }
-    )
-    fig = charts.crop_vs_price(crop, "giresun_estimate_t", "Giresun crop estimate")
-    accent = [t for t in fig.data if t.marker.color == charts.ACCENT]
-    assert len(accent) == 1
-    assert "2026" in accent[0].name
-    assert list(accent[0].x) == [86.0]
-    # rows without a season price are dropped, the rest drawn in the neutral colour
-    others = [t for t in fig.data if t is not accent[0]]
-    assert sum(len(t.x) for t in others) == 3
-    assert fig.layout.xaxis.title.text == "Giresun crop estimate"
-
-
-def test_crop_vs_price_with_no_complete_rows_is_an_empty_figure():
-    crop = pd.DataFrame(
-        {"year": [2025, 2026], "season": ["2025/26", "2026/27"],
-         "giresun_estimate_t": [60.0, None], "season_avg_usd": [None, 4.3]}
-    )
-    fig = charts.crop_vs_price(crop, "giresun_estimate_t", "Giresun crop estimate")
-    assert len(fig.data) == 0
-    assert fig.layout.paper_bgcolor == "rgba(0,0,0,0)"
-
-
-def test_crop_vs_price_requires_the_crop_column():
-    import inspect
-
-    assert inspect.signature(charts.crop_vs_price).parameters["x_col"].default is inspect.Parameter.empty
+def test_harvest_vs_price_draws_changes_with_the_latest_year_in_accent():
+    changes = pd.DataFrame({"year": [2024, 2025, 2026], "harvest": [0.1, -0.2, 0.4], "price": [-0.1, 0.5, -0.3]})
+    fig = charts.harvest_vs_price(changes)
+    accent = [t for t in fig.data if t.meta == "accent"]
+    assert len(accent) == 1 and list(accent[0].x) == [0.4] and list(accent[0].y) == [-0.3]
+    assert sum(len(t.x) for t in fig.data if t.meta != "accent") == 2
+    assert fig.layout.xaxis.title.text == "Change in harvest" and fig.layout.yaxis.title.text == "Change in price"
+    assert charts.harvest_vs_price(changes, "export value").layout.yaxis.title.text == "Change in export value"
 
 
 def test_charts_does_not_import_torch():
@@ -356,9 +328,7 @@ def _all_figures(prices) -> dict:
                         "from_month": ["2026-09"] * 2, "from_usd": [4.28] * 2})
     top = pd.DataFrame({"partner": ["İtalya", OTHER_PARTNER], "net_kg": [3e6, 1e6],
                         "fob_usd": [3e7, 1e7], "share": [0.31, 0.69]})
-    crop = pd.DataFrame({"year": [2024, 2025], "season": ["2024/25", "2025/26"],
-                         "giresun_estimate_t": [600000.0, 650000.0],
-                         "season_avg_usd": [4.1, 3.9]})
+    changes = pd.DataFrame({"year": [2024, 2025], "harvest": [0.1, -0.2], "price": [-0.1, 0.3]})
     prof = pd.DataFrame({"month": [9, 10], "label": ["Eylül", "Ekim"], "mean": [-0.035, 0.02],
                          "q25": [-0.1, -0.05], "q75": [0.02, 0.05], "seasons": [3, 3]})
     f3 = pd.DataFrame({"target_month": months[:2], "actual": [4.7, 4.8], "naive": [4.1, 5.3],
@@ -374,7 +344,7 @@ def _all_figures(prices) -> dict:
         "price_history": charts.price_history(prices, SHOCK_PERIODS, "try_kg", "TL"),
         "price_range_fig": charts.price_range_fig(rng),
         "bar_top": charts.bar_top(top),
-        "crop_vs_price": charts.crop_vs_price(crop, "giresun_estimate_t", crop_label),
+        "harvest_vs_price": charts.harvest_vs_price(changes),
         "season_profile": charts.season_profile(prof),
         "share_lines": charts.share_lines(pd.DataFrame({"İtalya": [0.1, 0.3]}, index=[2000, 2025])),
         "compare_lines": charts.compare_lines(months, [1.0, 2.0, 3.0], [1.0, np.nan, 2.0],
@@ -414,7 +384,7 @@ def _words(text: str) -> set[str]:
 
 # The site/i18n strings charts show, and the chart labels pages pass in.
 _CHART_KEYS = ("chart.", "method.", "exports.other", "unit.mo", "unit.tonnes",
-               "season.to_date_label", "crop_estimate.label", "hazelnut.chart.")
+               "crop_estimate.label", "hazelnut.chart.")
 
 
 def _english_chart_words() -> set[str]:
@@ -497,8 +467,7 @@ def test_turkish_percent_ticks_sit_on_round_values(turkish):
 
 def test_turkish_tonne_axes_write_thousands_in_full(prices, turkish):
     figs = _all_figures(prices)
-    assert figs["crop_vs_price"].layout.xaxis.tickformat == ",.0f"  # 650.000 t, not 650k t
-    assert figs["labeled_scatter"].layout.yaxis.tickformat == ",.0f"
+    assert figs["labeled_scatter"].layout.yaxis.tickformat == ",.0f"  # 650.000 t, not 650k t
 
 
 def test_english_percents_stay_plotly_formats(prices):
@@ -510,7 +479,6 @@ def test_english_percents_stay_plotly_formats(prices):
     assert figs["gap_line"].layout.yaxis.tickformat == "+.0%"
     assert figs["share_lines"].layout.yaxis.tickformat == ".0%"
     assert figs["share_lines"].data[0].hovertemplate == "İtalya %{y:.0%}<extra></extra>"
-    assert figs["crop_vs_price"].layout.xaxis.tickformat == "~s"
 
 
 def test_destination_names_are_turkish_in_turkish_charts(turkish):
@@ -520,7 +488,7 @@ def test_destination_names_are_turkish_in_turkish_charts(turkish):
     fig = charts.share_lines(pd.DataFrame({"Italy": [0.1, 0.3]}, index=[2000, 2025]),
                              highlight="Italy")
     line = fig.data[0]
-    assert line.name == "İtalya" and line.text[-1] == "İtalya"
+    assert line.name == "İtalya" and fig.layout.annotations[0].text == "İtalya"
     assert line.hovertemplate.startswith("İtalya ") and line.meta == "accent"
 
 
@@ -581,11 +549,30 @@ def test_end_labels_keep_a_distance_when_lines_end_close_together():
     assert all(tr.mode == "lines" for tr in fig.data)
 
 
-def test_the_newest_point_at_the_right_edge_is_labelled_to_its_left():
-    df = pd.DataFrame({"year": [2024, 2025, 2026], "season": ["a", "b", "c"], "production_t": [1.0, 2.0, 9.0],
-                       "season_avg_usd": [0.3, 0.2, 0.25]})
-    assert charts.crop_vs_price(df, "production_t", "x").data[1].textposition == "top left"
-    assert charts.crop_vs_price(df.assign(production_t=[9.0, 2.0, 1.0]), "production_t", "x").data[1].textposition == "top center"
+def test_dollar_axes_have_two_decimals_unless_the_whole_range_is_tiny():
+    def usd(values):
+        months = pd.period_range("2024-01", periods=len(values), freq="M").astype(str)
+        df = pd.DataFrame({"month": months, "try_kg": values, "usd_kg": values, "eur_kg": values, "usd_try": 1.0})
+        return charts.price_lines(df).layout.yaxis2.tickformat
+    assert usd([0.8, 1.0, 1.8]).endswith(".2f") and usd([0.30, 0.31, 0.32]).endswith(".3f")
+
+
+def test_share_lines_keep_the_years_and_tell_the_lines_apart():
+    shares = pd.DataFrame({n: [0.1 * i, 0.1 * i + 0.05] for i, n in enumerate(["Italy", "Iraq", "Syria", "Russian Federation"], 1)},
+                          index=[2005, 2026])
+    fig = charts.share_lines(shares, highlight="Italy")
+    assert tuple(fig.layout.xaxis.range) == (2005, 2026)
+    assert len({(tr.line.color, tr.line.dash) for tr in fig.data}) == 4
+    assert [a.text for a in fig.layout.annotations] == ["Italy", "Iraq", "Syria", "Russia"]
+
+
+def test_the_normal_band_stops_where_it_has_no_range():
+    x = ["2020-01", "2020-02", "2020-03", "2020-04", "2020-05"]
+    lo = pd.Series([-1.0, -1.0, None, -1.0, -1.0])
+    fig = charts.normal_band(pd.Series(x), pd.Series([0.0, 0.1, None, 0.2, 0.0]), lo, -lo, flagged=pd.Series([False] * 5), share=True)
+    band = [tr for tr in fig.data if tr.fill == "tonexty"]
+    assert [[str(m)[:7] for m in tr.x] for tr in band] == [x[:2], x[3:]]
+    assert sum(tr.showlegend is not False for tr in band) == 1
 
 
 def _dots(trace):

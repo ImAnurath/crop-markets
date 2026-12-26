@@ -38,7 +38,7 @@ elif shown:
              charts.normal_band(band["month"], band["actual"], band["low"], band["high"], band["expected"]),
              t(f"{K}.export_foot", covered=i18n.fmt_pct(test["covered"].mean())))
 else:
-    ph.raw_html(ph.panel_head_html(title, found))
+    cp.absent()  # the finding says that there is none
 ```
 :::
 

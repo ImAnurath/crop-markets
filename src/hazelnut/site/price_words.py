@@ -23,6 +23,14 @@ def words(key: str, kind: str, **values) -> str:
     return t(key, **values)
 
 
+def exchange_words(key: str, crop, **values) -> str:
+    """The text ``key``. A crop with a single exchange has its own wording where one exists
+    (``<key>_one``, with the exchange in ``{exchange}``)."""
+    if crop is not None and len(crop.exchanges) == 1 and has(f"{key}_one"):
+        return t(f"{key}_one", exchange=crop.exchanges[0], **values)
+    return t(key, **values)
+
+
 def line_name(spec) -> str:
     """The headline price's name in a chart legend, the explorer and the workbook."""
     return t(f"crop_data.series.{spec.headline}" if spec.price == "world" else f"core.price.{spec.price}.local_name")
@@ -40,13 +48,13 @@ def what_it_is(kind: str) -> str:
     return t(f"core.price.{kind}.what") if kind != "exchange" else ""
 
 
-def chart_foot(spec, farm_month: str | None = None) -> str:
+def chart_foot(spec, farm_month: str | None = None, crop=None) -> str:
     """The note under the price chart: what each line is. ``farm_month`` is the farm price's last month."""
     others = []
     if spec.world_series:
         others.append(t("core.price.dotted", world=t(f"crop_data.series.{spec.world_series}")))
     if farm_month:
         others.append(t("core.price.farm.foot", farm=farm_name(spec.farm), month=i18n.month_label(farm_month)))
-    text = t(f"core.price.{spec.price}.foot", series=line_name(spec), tonnes=i18n.fmt_number(spec.min_tonnes, 0),
+    text = exchange_words(f"core.price.{spec.price}.foot", crop, series=line_name(spec), tonnes=i18n.fmt_number(spec.min_tonnes, 0),
              others=" ".join(others))
     return " ".join(text.split())

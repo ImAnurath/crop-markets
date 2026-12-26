@@ -6,7 +6,8 @@ Usage:
 Reads the crop's folder in src/hazelnut/crops/: data.py (what its price is, and the files its
 explorer reads, so the folder comes first), and two texts in each
 language, <slug>.page.name (starts a title: "Wheat and flour") and <slug>.page.thing (inside a
-sentence: "wheat and flour"). Analyses only this crop has are written by hand. A page that is
+sentence: "wheat and flour"). <slug>.page.goods is optional, for a crop whose name has a plural
+("chickpea prices", but "who buys chickpeas"). Analyses only this crop has are written by hand. A page that is
 already there is never overwritten: the script stops before it writes anything.
 """
 
@@ -16,6 +17,7 @@ from pathlib import Path
 
 from hazelnut.site import i18n
 from hazelnut.site.config import SITE_DIR, load_crops
+from hazelnut.site.core_pages import has_world_price
 from hazelnut.site.crops import crop_module
 from hazelnut.site.price_words import VALUE_FLOWS, price_kind
 
@@ -44,7 +46,7 @@ PAGES = {
         "Türkiye {thing} fiyatı hasat takvimini izliyor mu? Sezonun aylarına göre ortalama fiyat."),
     "analyses/trade": (
         "{name} trade", "{name}: dış ticaret",
-        "Who buys {thing} from Turkey, who sells it to Turkey, and at what price per kg.",
+        "Who buys {goods} from Turkey, who sells {it} to Turkey, and at what price per kg.",
         "Türkiye'den {thing} alanlar, Türkiye'ye satanlar ve kilogram başına değer."),
     "analyses/unusual-months": (
         "{name}: unusual months", "{name}: olağan dışı aylar",
@@ -98,9 +100,14 @@ OTHER_PRICES = {
             "Does the {value} of Turkish {thing} follow the harvest calendar? Average by month of the season.",
             "Türkiye {thing}: {value} hasat takvimini izliyor mu? Sezonun aylarına göre ortalama."),
         "analyses/trade": (
-            "Who buys {thing} from Turkey, who sells it to Turkey, and what a kilogram is worth.",
+            "Who buys {goods} from Turkey, who sells {it} to Turkey, and what a kilogram is worth.",
             "Türkiye'den {thing} alanlar, Türkiye'ye satanlar ve kilogram başına değer.")},
 }
+# An exchange price without a world price beside it, and a crop with a single exchange.
+NO_WORLD = ("Turkish {thing}: the price since 2005, trade partners and production.",
+            "Türkiye {thing}: 2005'ten bu yana fiyat, ticaret ortakları ve üretim.")
+ONE_EXCHANGE = ("Monthly {thing} prices from the {exchange} exchange, filtered in the browser and downloadable as Excel.",
+                "{exchange} borsasının aylık {thing} fiyatları; tarayıcıda filtreleyip Excel olarak indirebilirsiniz.")
 SHARED = {"index": "../_shared/overview.qmd", "analyses/index": "../../_shared/analyses-index.qmd"}
 EXPLORER = """{{{{< include ../_shared/explorer-setup.qmd >}}}}
 
@@ -132,10 +139,11 @@ def _attachment(slug: str, file: str) -> str:
 
 
 def page_text(page: str, slug: str, words: dict[str, dict[str, str]], files: list[str], kind: str,
-              by_season: bool = False) -> str:
-    """One page: its titles and descriptions, then the shared page it includes."""
+              by_season: bool = False, own: dict[str, tuple[str, str]] | None = None) -> str:
+    """One page: its titles and descriptions (``own`` replaces a page's), then the shared page it includes."""
     title, title_tr, *descriptions = (SEASON_PAGES if by_season else {}).get(page, PAGES[page])
     description, description_tr = OTHER_PRICES.get("value" if kind in VALUE_FLOWS else kind, {}).get(page, descriptions)
+    description, description_tr = (own or {}).get(page, (description, description_tr))
     en, tr = words["en"], words["tr"]
     folder, _, name = page.rpartition("/")
     include = SHARED.get(page, f"{'../../' if folder else '../'}_shared/{name}.qmd")
@@ -156,11 +164,19 @@ def write_pages(slug: str, site: Path = SITE_DIR) -> list[Path]:
     if missing:
         raise ValueError(f"texts missing: {', '.join(missing)}")
     words = {lang: {word: texts[lang][key] for word, key in keys.items()} for lang in texts}
+    for lang in texts:
+        goods = texts[lang].get(f"{slug}.page.goods")
+        words[lang] |= {"goods": goods or words[lang]["thing"], "it": "them" if goods else "it",
+                        "exchange": ", ".join(crops[slug].exchanges)}
     kind, files = price_kind(slug), explorer_files(slug)
     if kind in VALUE_FLOWS:
         for lang in texts:
             words[lang]["value"] = texts[lang][f"core.price.{kind}.name"]
-    crop = crops[slug]
+    crop, own = crops[slug], {}
+    if kind == "exchange" and not has_world_price(slug):
+        own["dashboard"] = NO_WORLD
+    if len(crop.exchanges) == 1:
+        own["explorer"] = ONE_EXCHANGE
     paths = {page: site / slug / f"{page}.qmd" for page in PAGES
              if page.removeprefix("analyses/") in ("index", "dashboard", "explorer", *crop.analyses)}
     there = [path.as_posix() for path in paths.values() if path.exists()]
@@ -168,7 +184,7 @@ def write_pages(slug: str, site: Path = SITE_DIR) -> list[Path]:
         raise ValueError(f"already there, not overwritten: {', '.join(there)}")
     for page, path in paths.items():
         path.parent.mkdir(parents=True, exist_ok=True)
-        text = page_text(page, slug, words, files, kind, bool(crop.season_months))
+        text = page_text(page, slug, words, files, kind, bool(crop.season_months), own)
         path.write_text(text, encoding="utf-8", newline="\n")
     return list(paths.values())
 
