@@ -5,12 +5,13 @@ import re
 import numpy as np
 import pandas as pd
 import pytest
+import yaml
 from openpyxl import load_workbook
 
 from hazelnut.site import i18n, workbook
 from hazelnut.site import core_pages as cp
 from hazelnut.site import page_helpers as ph
-from hazelnut.site.config import SITE_DIR, load_crops
+from hazelnut.site.config import REPO_ROOT, SITE_DIR, load_crops
 from hazelnut.site.crops import crop_module
 from hazelnut.site.price_words import chart_foot, exchange_words, farm_name, line_name
 
@@ -48,12 +49,30 @@ def test_small_prices_show_three_decimals():
     assert ph.fmt_price(None) == "N/A"
 
 
+def priced_seasons(crop) -> int:
+    """How many seasons the seasonality page could average, from the crop's prices."""
+    prices = pd.read_csv(SITE_DIR / "data" / crop.slug / "prices_monthly.csv")
+    profile = ph.seasonal_profile(prices, start=crop.season_start, gap_months=crop.gap_months)
+    return 0 if profile.empty else int(profile["seasons"].max())
+
+
+def test_few_priced_seasons_are_counted_from_the_data():
+    crops = load_crops()
+    assert priced_seasons(crops["pistachio"]) < 8 <= priced_seasons(crops["wheat"])
+
+
+@pytest.mark.parametrize("slug", NEW)
+def test_only_crops_with_the_seasonality_page_link_to_it(slug):
+    linked = [p for p in (SITE_DIR / slug).rglob("*.qmd") if "seasonality.qmd" in p.read_text(encoding="utf-8")]
+    assert "seasonality" in load_crops()[slug].analyses or not linked
+
+
 @pytest.mark.parametrize("slug", NEW)
 def test_every_crop_has_its_core_pages(slug):
     crop = load_crops()[slug]
     assert crop.sections == ("overview", "dashboard", "analyses", "explorer")
-    every_month = "seasonality" in crop.analyses  # a crop with an export season may leave that page out
-    assert every_month or crop.season_months
+    every_month = "seasonality" in crop.analyses  # a crop with an export season or few priced seasons may drop it
+    assert every_month or crop.season_months or priced_seasons(crop) < 8
     assert crop.analyses[:2] == ("seasonality", "trade") or crop.analyses[0] == "trade"
     for page in CORE_PAGES if every_month else [p for p in CORE_PAGES if "seasonality" not in p]:
         text = (SITE_DIR / slug / page).read_text(encoding="utf-8")
@@ -141,3 +160,21 @@ def test_second_export_ranks_the_latest_year_or_12_months():
     top, when, end = cp.latest_partners(trade, "paste")
     assert (when, end) == ("2025", "_year") and top["partner"].tolist() == ["Iraq", "Japan"]
     assert cp.latest_partners(trade, "fresh") is None and cp.latest_partners(None, "paste") is None
+
+
+def test_the_exports_title_names_the_product_of_a_crop_with_several():
+    assert cp.exports_title(crop_module("pistachio").SPEC) == "Where the pistachio kernel exports go"
+    assert cp.exports_title(crop_module("chickpea").SPEC) == "Where the exports go"
+
+
+@pytest.mark.parametrize("path", [p for p in REPO_ROOT.glob("src/hazelnut/crops/*/*.yml")] + [*(SITE_DIR / "i18n").glob("*.yml")],
+                         ids=lambda p: f"{p.parent.name}/{p.name}")
+def test_no_text_file_has_a_key_twice(path):
+    """YAML keeps the last one without a word."""
+    def walk(node):
+        if isinstance(node, yaml.MappingNode):
+            keys = [k.value for k, _ in node.value]
+            assert len(keys) == len(set(keys)), sorted({k for k in keys if keys.count(k) > 1})
+            for _, value in node.value:
+                walk(value)
+    walk(yaml.compose(path.read_text(encoding="utf-8")))

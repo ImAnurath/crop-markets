@@ -30,6 +30,14 @@ def goods(code: str) -> str:
     return t(own if has(own) else f"crop_data.product.{code}")
 
 
+def exports_title(spec) -> str:
+    """"Where the exports go"; a crop whose trade is in several products names the one that is shown."""
+    if len(set(spec.products.values())) == 1:
+        return t("core.dashboard.exports_title")
+    product = t(f"crop_data.product.{spec.top_export}")
+    return i18n.upper_first(t("core.dashboard.exports_title_product", product=product))
+
+
 def has_world_price(slug: str) -> bool:
     """Whether the crop's own price is set beside a world price. Hazelnut, without a spec, has none."""
     return bool(getattr(getattr(crop_module(slug), "SPEC", None), "world_series", None))

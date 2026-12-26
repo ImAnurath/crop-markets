@@ -61,12 +61,12 @@ else:
 ::: {#panel-exports .panel .span-4}
 ```{python}
 if exports_top is None or not period:
-    cp.panel(t(f"{W}.exports_title"), t(f"{W}.trade_fallback{ending}"))
+    cp.panel(cp.exports_title(spec), t(f"{W}.trade_fallback{ending}"))
 else:
     foot = t(f"{W}.exports_foot")
     if tiny:
         foot += " " + cp.tiny_imports_text(exports_top, imports_top, cp.goods(spec.top_import), period, ending)
-    cp.panel(t(f"{W}.exports_title"),
+    cp.panel(cp.exports_title(spec),
              cp.partners_subtitle(exports_top, "exports", product(spec.top_export), period, ending=ending),
              charts.bar_top(exports_top), foot)
 ```

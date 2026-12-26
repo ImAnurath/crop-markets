@@ -785,6 +785,7 @@ core:
     premium_foot: "1×, ABD doları cinsinden aynı fiyat demektir."
     premium_foot_value: "1×, ABD doları cinsinden aynı tutar demektir. {value} ambalajı ve farklı kaliteleri de içerdiğinden ikisi aynı ürün değildir."
     exports_title: "İhracat nereye gidiyor"
+    exports_title_product: "{product} ihracatı nereye gidiyor"
     exports_subtitle: "{period} itibarıyla son 12 ayda {product} ihracatının {share:'i} şu ülkelere gitti: {names}."
     exports_subtitle_year: "{period} yılında {product} ihracatının {share:'i} şu ülkelere gitti: {names}."
     exports_foot: "İhracat ağırlığı içindeki pay. Kaynak: UN Comtrade."

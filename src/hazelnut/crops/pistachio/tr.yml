@@ -7,7 +7,7 @@ crop:
 core:
   outlook:
     product:
-      pistachio_kernel: "Fıstık içi"
+      pistachio_kernel: "İç fıstık"
     harvest:
       pistachio: "Antep fıstığı"
   effect:
@@ -20,32 +20,35 @@ data_made:
     pistachio:
       inshell: "Kabuklu Antep fıstığı"
       inshell_open: "Kabuklu Antep fıstığı, çıtlak"
-      kernel: "İç Antep fıstığı, boz iç"
-      kernel_green: "İç Antep fıstığı, yeşil iç"
+      kernel: "İç fıstık, boz iç"
+      kernel_green: "İç fıstık, yeşil iç"
 
 crop_data:
   product:
     pistachio_all: "Antep fıstığı (kabuklu ve iç)"
     pistachio_inshell: "kabuklu Antep fıstığı"
-    pistachio_kernel: "iç Antep fıstığı"
+    pistachio_kernel: "iç fıstık"
   goods:
     pistachio_inshell: "kabuklu Antep fıstığı"
-    pistachio_kernel: "iç Antep fıstığı"
+    pistachio_kernel: "iç fıstık"
 
 event:
-  pistachio_us_nut_duty: "ABD fıstığına %20 vergi"
-  pistachio_import_check_dropped: "Risk analizi şartı kalktı"
-  pistachio_us_duty_removed: "ABD vergisi kalktı"
+  pistachio_us_nut_duty: "ABD vergisi %10→%20"
+  pistachio_us_duty_halved: "ABD vergisi %20→%10"
+  pistachio_import_check_dropped: "Risk analizi kalktı"
+  pistachio_us_duty_removed: "%10 ABD vergisi bitti"
 
 pistachio:
   page:
     name: "Antep fıstığı"
     thing: "Antep fıstığı"
     goods: "Antep fıstığı"
+  outlook:
+    clue_cycle: "Beş yıllık ortalamanın altında kalan hasattan sonra artış, üstündekinden sonra düşüş bekler."
   overview:
     h1: "Bir yıl bol hasat,"
     h1_em: "ertesi yıl az."
-    lede: "2005'ten bu yana Türkiye'de Antep fıstığının fiyatı, dış ticareti ve hasadı."
+    lede: "2005'ten bu yana Türkiye'de Antep fıstığının fiyatı, dış ticareti ve hasadı; 2011 sonundan 2023 başına kadar borsa fiyatı yok."
     analyses_text: "Var ve yok yılları, ithal fıstık, olağan dışı aylar."
     photo_alt: "Adıyaman Gölbaşı'nda fıstık bahçesinin önünde kurumaya serilmiş kırmızı Antep fıstıkları"
     photo_caption: "Kurutulan Antep fıstığı, Gölbaşı, Adıyaman."
@@ -55,8 +58,8 @@ pistachio:
       title: "Var ve yok yılları"
       summary: "Var yılını yok yılı mı izliyor, ihracat ve fiyat buna nasıl tepki veriyor?"
       h1: "Var yılını yok yılı mı izliyor?"
-      found_cycle: "Evet: hasattaki artışı genellikle düşüş izliyor (art arda iki yılın değişimi arasındaki korelasyon {r})."
-      found_no_cycle: "Düzenli olarak değil: bir yılın değişimi sonraki yıl hakkında az şey söylüyor (korelasyon {r})."
+      found_cycle: "Genellikle evet: {year} yılından bu yana hasadın arttığı {n} yılın {falls} tanesinden sonra düşüş geldi ({share})."
+      found_no_cycle: "Düzenli olarak değil: {year} yılından bu yana hasadın arttığı {n} yılın {falls} tanesinden sonra düşüş geldi ({share})."
       export_strong: "İyi hasattan sonra ihracat genellikle daha çok artıyor ({n} sezonda korelasyon {r})."
       export_loose: "İyi hasattan sonra ihracat daha çok artma eğiliminde ({n} sezonda korelasyon {r})."
       export_none: "İhracat ile hasat arasında belirgin bir bağ yok ({n} sezonda korelasyon {r})."
@@ -69,28 +72,29 @@ pistachio:
       export_name: "İhracat"
       farm_title: "Hasat ve çiftçi fiyatı"
       export_title: "Hasat ve ihracat, yıllık değişim"
-      dots_sub: "Her nokta, bir önceki sezona göre bir sezondur. En yenisi etiketlidir."
+      dots_sub: "Her nokta bir sezondur; en yenisi etiketlidir."
       x: "Hasattaki değişim"
       farm_y: "Çiftçi fiyatındaki değişim"
       export_y: "İhracattaki değişim"
-      limits: "İhracatta 1 kg iç fıstık 2 kg kabuklu sayılır; bu bir varsayımdır. İhracat 2012'de başlar, çünkü gümrük ikisini o yıldan beri ayrı sayıyor. Fiyatlar ABD dolarıdır."
+      limits: "1 kg iç fıstık 2 kg kabuklu sayılır; bu bir varsayımdır. İhracat 2012'de başlar, gümrük iç fıstığı o yıldan beri ayrı sayıyor. Rastgele sıralanan hasatlarda da artışların yaklaşık %67'sini düşüş izler."
     imported_nuts:
       title: "İhracattaki ithal fıstık"
       summary: "İhracatın ne kadarı ithal fıstık olabilir?"
       h1: "İhracatın ne kadarı ithal fıstık olabilir?"
-      found: "{year} yılında en çok {ceiling:'i}: Türkiye kabuklu karşılığı {imported} t ithal, {exported} t ihraç etti. Bu bir üst sınırdır, ölçüm değildir."
-      found_all: "Belki tamamı: {year} yılında Türkiye kabuklu karşılığı {imported} t ithal, {exported} t ihraç etti. Bu bir üst sınırdır, ölçüm değildir."
+      found: "{year} yılında en çok {ceiling}; gerçek pay bilinmiyor. Türkiye {imported} t ithal, {exported} t ihraç etti (kabuklu karşılığı)."
+      found_all: "Bilinmiyor: gümrük, ihraç edilen fıstığın nerede yetiştiğini kaydetmiyor. {year} yılında {imported} t ithal, {exported} t ihraç edildi (kabuklu karşılığı). İthalat ihracatın tamamına yetecek kadardı; bu, tamamı ithaldi demek değildir."
       flow_title: "Yıllara göre ithalat ve ihracat"
-      flow_sub: "Kabuklu karşılığı, ton. 1 kg iç fıstık 2 kg kabuklu sayılır."
+      flow_sub: "Kabuklu karşılığı, ton."
       in_name: "İthal edilen"
       out_name: "İhraç edilen"
-      price_title: "İç fıstık: Türkiye fiyatı ve ihracat değeri"
-      price_sub: "{month} itibarıyla kilogramı Gaziantep'te {exchange}. İhraç edilen kilogramın ortalama değeri {export}."
+      price_title: "İç fıstık: Türkiye fiyatı, ihracat ve ithalat değeri"
+      price_sub: "{month} itibarıyla ihraç edilen kilogramın ortalama değeri {export}, ithal edileninki {import_}. Gaziantep'te kilogramı {exchange}."
       exchange_name: "Gaziantep borsa fiyatı"
       export_name: "İhracat değeri"
-      price_foot: "Borsa fiyatı tek bir çeşidindir (boz iç); ihracat değeri satılan bütün iç fıstığın ortalamasıdır."
+      import_name: "İthalat değeri"
+      price_foot: "Borsa fiyatı tek bir çeşidindir (boz iç); değerler alınıp satılan bütün iç fıstığın ortalamasıdır."
       imports_title: "Aylara göre ithalat"
-      imports_up: "Türkiye Eylül 2025'te ithalattaki risk analizi şartını kaldırdıktan sonraki {n} ayda ithalat, bir yıl önceki aynı aylara göre {change} değişti."
-      imports_flat: "Türkiye Eylül 2025'te ithalattaki risk analizi şartını kaldırdı; ithalatta sıçrama olmadı: {n} ayda, bir yıl önceki aynı aylara göre {change}."
+      imports_up: "Eylül 2025'te zararlı risk analizi şartı ve ABD vergisi kalktı. İthalat sonraki {n} ayda, bir yıl öncesine göre {change} değişti."
+      imports_flat: "Eylül 2025'te zararlı risk analizi şartı ve ABD vergisi kalktı. İthalat sıçramadı: {n} ayda, bir yıl öncesine göre {change}."
+      limits: "1 kg iç fıstık 2 kg kabuklu sayılır; bu bir varsayımdır."
       imports_fallback: "Kabuklu karşılığı, ton."
-      limits: "Gümrük verisi, ihraç edilen fıstığın nerede yetiştiğini göstermez. Bir kilogram iç fıstığın iki kilogram kabukluya eşit sayılması bir varsayımdır."

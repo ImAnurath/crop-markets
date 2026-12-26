@@ -836,6 +836,7 @@ core:
     premium_foot: "1× means the same price in US dollars."
     premium_foot_value: "1× means the same amount in US dollars. The {value} includes packing and the mix of grades, so the two are not the same product."
     exports_title: "Where the exports go"
+    exports_title_product: "Where the {product} exports go"
     exports_subtitle: "{names} took {share} of the {product} exports in the 12 months to {period}."
     exports_subtitle_year: "{names} took {share} of the {product} exports in {period}."
     exports_foot: "Share of export weight. Source: UN Comtrade."
