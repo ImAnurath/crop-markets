@@ -98,7 +98,7 @@ def test_in_and_out_counts_the_years_with_larger_imports(imported, says):
 
 def test_turkish_counts_and_shares_carry_their_endings(turkish):
     text = own.in_and_out_found(flows(2005, 10, 1200, 900, 1060))
-    assert "ihracatın %106'sı kadardı" in text and "3 yılın 2'sinde ithalat" in text
+    assert "ihracatın %106'sı düzeyindeydi" in text and "3 yılın 2'sinde ithalat" in text
 
 
 # --- the committed data ---
@@ -115,6 +115,7 @@ def test_harvest_and_trade_match_the_published_figures():
     assert "larger in 7 of the 14 years since 2012, and in none before" in text
 
 
+@pytest.mark.committed_data
 def test_the_headline_is_true_for_the_year_it_names():
     flows = pd.read_csv(SITE_DIR / "data" / "chickpea" / "in_and_out.csv").set_index("year")
     for lang in ("en", "tr"):
