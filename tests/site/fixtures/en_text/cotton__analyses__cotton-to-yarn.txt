@@ -1,0 +1,30 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Cotton and yarn: cotton in, yarn out
+How much raw cotton does Turkey buy, and how much yarn does it sell?
+[aria-label] Cotton + yarn
+Cotton + yarnOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Cotton + yarn
+Excel
+Crops / Cotton + yarn / Analyses / Cotton in, yarn out
+How much cotton comes in, and how much yarn goes out?
+Data as of November 2026 · refreshed weekly
+What we found
+In 2025 Turkey bought 1,003,730 t of raw cotton at $1.71 a kilo and sold 245,339 t of yarn at $2.96. By weight it sold more yarn than it bought (99,135 t), as in 9 of the 21 years since 2005.
+Raw cotton bought, yarn sold
+Source: UN Comtrade.
+Yarn bought and sold
+Yarn bought each month
+In the 12 months after the extra duty of July 2008, yarn imports fell 61%, from 198,863 t to 76,866 t. They had been falling since late 2007, and the world financial crisis came in the same months. A year later they had risen to 150,820 t, with the duty still in place.
+Marked dates:
+15 July 2008: Extra yarn duty (source)
+What this cannot show: Yarn is UN trade codes 5205 and 5206 together, blends included. Fabric and clothes are not counted, so yarn is only part of what becomes of the cotton. Turkish cotton is spun too: the data cannot tell which cotton is in the yarn. The dollar figures are trade value divided by weight, not market prices. The duty covered code 5205 only: provisional from July 2008, definitive for three years from October 2008, and extended in January 2012, back to July 2011.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

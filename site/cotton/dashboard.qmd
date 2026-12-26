@@ -1,0 +1,12 @@
+---
+title: "Cotton and yarn dashboard"
+title-tr: "Pamuk ve iplik: gösterge paneli"
+description: "Turkish cotton: the world price since 2005, trade partners and production."
+description-tr: "Türkiye'de pamuk: 2005'ten bu yana dünya fiyatı, ticaret ortakları ve üretim."
+---
+
+```{python}
+SLUG = "cotton"
+```
+
+{{< include ../_shared/dashboard.qmd >}}

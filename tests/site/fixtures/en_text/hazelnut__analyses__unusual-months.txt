@@ -17,7 +17,7 @@ Crops / Hazelnut / Analyses / Unusual months
 Which months were far from normal?
 Data as of November 2026 · refreshed weekly
 What we found
-In August 2026, hazelnut exports were in their normal range. Since January 2007, 21 of 236 months were unusual.
+In August 2026, hazelnut exports were unusually low: 45% below what the months before pointed to. Since January 2007, 14 of 236 months were unusual.
 Hazelnut exports and their normal range
 The band is where a month should fall, judging by the season and the months before it.
 Monthly price changes and their normal range
@@ -25,12 +25,12 @@ Change in the US dollar price from one month to the next.
 The latest unusual months
 The newest first, up to six each.
 Exports, against the expected amount
-November 2025: −61%
-October 2025: −69%
-September 2025: −63%
-December 2024: +177%
-December 2023: +206%
-December 2022: +223%
+August 2026: −45%
+November 2025: −48%
+October 2025: −63%
+September 2025: −57%
+October 2020: −52%
+September 2019: +161%
 Price, against the month before
 October 2025: +33%
 September 2023: +29%

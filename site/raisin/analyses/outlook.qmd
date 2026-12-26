@@ -1,0 +1,12 @@
+---
+title: "Raisins: outlook"
+title-tr: "Kuru üzüm: beklentiler"
+description: "Raisins. What may come next for exports?"
+description-tr: "Kuru üzüm. İhracatta sırada ne olabilir?"
+---
+
+```{python}
+SLUG = "raisin"
+```
+
+{{< include ../../_shared/outlook.qmd >}}

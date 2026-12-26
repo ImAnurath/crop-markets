@@ -1,0 +1,27 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Dried apricots: Turkey’s share of the world
+How much of the world’s dried apricot exports come from Turkey, before and after the 2025 frost.
+[aria-label] Dried apricots
+Dried apricotsOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Dried apricots
+Excel
+Crops / Dried apricots / Analyses / Turkey's share of the world
+How much of the world's dried apricot trade is Turkish?
+Data as of August 2026 · refreshed weekly
+What we found
+Turkey's share of the reported exports was 81% in dollars and 71% in weight in 2024. In 2025 it fell to 70% and 54%. Iran, Tajikistan and Afghanistan do not report. Counting what others bought from them, Turkey's 2024 share was about 74% in dollars and 53% in weight. Uzbekistan exported 11,264 t in 2024 and 26,523 t in 2025.
+Dried apricot exporters, 2025
+Share of the dollars reported by 66 countries.
+Dried apricot exporters, 2024
+Share of the dollars reported by 73 countries.
+What this cannot show: Exports of countries that do not report to the UN are missing from the charts. Fruit that is imported and sold on is counted twice.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

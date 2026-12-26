@@ -1,0 +1,35 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Apple and juice: the 2025 frost
+What happened to Turkey’s apple exports, juice exports and the price after the frost of April 2025?
+[aria-label] Apple + juice
+Apple + juiceOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Apple + juice
+Excel
+Crops / Apple + juice / Analyses / The 2025 frost
+What happened after the frost of April 2025?
+Data as of November 2026 · refreshed weekly
+What we found
+After the frost, the 2025 harvest was 48% smaller. From September to August, fresh exports fell 69% and juice exports 37%. The average Golden price in İzmir rose 46% in dollars. Fresh exports had already fallen 42% the season before. Juice fell from a record.
+These are falls from the season before. The two lower charts compare with what was expected. Exports swing so much that the frost's share cannot be proven.
+Fresh apples and juice sold abroad
+September to August, shown at the year of the harvest.
+Fresh apple exports against what was expected
+In the 12 months from May 2025 the total was 61% below the expected line. But 10% of ordinary periods had a gap at least this large, so the data cannot tell it apart from normal swings.
+The dotted line is what the months before the event pointed to. This is an estimate, not proof: other things changed at the same time.
+Apple juice exports against what was expected
+In the 12 months from May 2025 the total was 18% below the expected line. But 42% of ordinary periods had a gap at least this large, so the data cannot tell it apart from normal swings.
+The dotted line is what the months before the event pointed to. This is an estimate, not proof: other things changed at the same time.
+Marked dates:
+10 April 2025 to 12 April 2025: Severe April frost (source)
+What this cannot show: Juice can be made from stored apples or from imported juice, so it follows the harvest less closely. Prices also changed in the same season.
+2025 was also a year of long drought (source).
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

@@ -1,0 +1,12 @@
+---
+title: "Cotton and yarn overview"
+title-tr: "Pamuk ve iplik: genel bakış"
+description: "Turkish cotton market: world prices, trade, production and what drives them, updated every week."
+description-tr: "Türkiye pamuk piyasası: dünya fiyatları, dış ticaret, üretim ve bunların arkasındaki etkenler; her hafta güncellenir."
+---
+
+```{python}
+SLUG = "cotton"
+```
+
+{{< include ../_shared/overview.qmd >}}

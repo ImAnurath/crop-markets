@@ -17,7 +17,7 @@ Crops / Tomato + paste / Analyses / Seasonality
 Does the price follow the harvest calendar?
 Data as of November 2026 · refreshed weekly
 What we found
-Over 19 complete seasons, August was the cheapest month on average (−29.9% from the season's mean) and April the dearest (+32.5%).
+Yes, there is a clear pattern. Over 19 complete seasons, August was the cheapest month on average (−29.9% from the season's mean) and April the dearest (+32.5%). April was above August in 18 of 19 seasons.
 Average price by month of the season
 In US dollars, as a change from each season's mean. The thin lines cover the middle half of the seasons: where they are long, the month is hard to predict.
 All analyses

@@ -1,0 +1,81 @@
+crop:
+  dried-apricot:
+    name: "Dried apricots"
+    country: "Turkey"
+    local_name: "TL"
+
+catalogue:
+  role:
+    dried_apricot_exporter: "{rank} dried apricot exporter, {year}"
+
+# Shared pages of the crops fed from the store (site/_shared).
+core:
+  outlook:
+    product:
+      dried_apricot: "Dried apricot"
+    harvest:
+      dried-apricot: "Fresh apricots"
+
+crop_data:
+  product:
+    dried_apricot: "dried apricot"
+  goods:
+    dried_apricot: "dried apricots"
+
+# Dated events with a source (events.csv).
+event:
+  dried_apricot_frost_2014: "Frost in Malatya"
+  dried_apricot_frost_2025: "Frost in Malatya"
+
+dried-apricot:
+  # Replaces the shared sentence on what the harvest estimate uses.
+  outlook:
+    note: "The outlook does not know that the 2026 harvest is estimated at three times that of 2025."
+  # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
+  page:
+    harvest: "fresh apricots"
+    name: "Dried apricots"
+    thing: "dried apricot"
+    goods: "dried apricots"
+  source:
+    farm: "Monthly farm price of fresh apricots"
+    faostat: "Yearly harvest of fresh apricots"
+    tuik: "The newest harvests of fresh apricots"
+  analyses:
+    frost:
+      title: "Two spring frosts"
+      summary: "What does a spring frost do to a year of exports?"
+      h1: "What does a spring frost do to a year of exports?"
+      found: "In the season after the 2014 frost, exports fell {weight_2014} in weight but {dollars_2014} in dollars. After the 2025 frost they fell {weight_2025} and {dollars_2025}. The export value per kilogram rose {kilo_2014} and {kilo_2025}. Only these two frosts cut exports this much. After the poor harvests of 2006 and 2010 they fell {weight_2006} and {weight_2010}."
+      weight_title: "Dried apricot exports by season"
+      weight_sub: "A season runs from August to July. 2025 is the season that began in August 2025."
+      exported: "Exports"
+      value_title: "Dollars per kilogram, dried and fresh"
+      value_foot: "Export value: dollars divided by kilos, not a market price. Farm price: the average of June to August."
+      value: "Export value, dried"
+      fresh: "Farm price, fresh"
+      harvest_title: "The harvest of fresh apricots"
+      harvest_sub: "All apricots, those eaten fresh too."
+      harvest_estimate: "The figure for {year} is an estimate."
+      harvest: "Fresh apricots"
+      stock: "Old stock can keep exports going: about 35,000 t was left in August 2025."
+      limits: "How much the farmers lost. The data shows what was sold abroad, and the export value includes the exporters' costs. Imports rose from 6,000 t to 16,400 t after the 2025 frost, so some exported fruit was probably grown elsewhere. The exporters' association counts a deeper fall: about 61% in weight and 32% in dollars."
+      exporters: "The association's figures, in the reports of Malatya Turgut Özal University:"
+      report_2025: "December 2025"
+      report_2026: "July 2026"
+      report_season: "season 2024/25"
+    world_share:
+      title: "Turkey's share of the world"
+      summary: "How much of the world's dried apricot trade is Turkish?"
+      h1: "How much of the world's dried apricot trade is Turkish?"
+      found: "Turkey's share of the reported exports was {share_before} in dollars and {weight_before} in weight in {before}. In {year} it fell to {share} and {weight}. Iran, Tajikistan and Afghanistan do not report. Counting what others bought from them, Turkey's {before} share was about {wide_share} in dollars and {wide_weight} in weight. Uzbekistan exported {uzbek_before} t in {before} and {uzbek} t in {year}."
+      year_title: "Dried apricot exporters, {year}"
+      year_sub: "Share of the dollars reported by {countries} countries."
+      limits: "Exports of countries that do not report to the UN are missing from the charts. Fruit that is imported and sold on is counted twice."
+  overview:
+    h1: "No country exports more dried apricots by value than Turkey."
+    h1_em: "A severe spring frost can halve the exports."
+    lede: "What a kilogram earns abroad, who buys it, and what frost does to a season."
+    analyses_text: "Two spring frosts, Turkey's share of the world, trade and the outlook for exports."
+    photo_alt: "Apricots spread on the ground to dry in the sun, with pale rock formations behind"
+    photo_caption: "Apricots drying in the sun near Göreme."

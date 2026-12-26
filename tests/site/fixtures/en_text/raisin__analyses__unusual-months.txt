@@ -1,0 +1,43 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Raisins: unusual months
+Raisins. Which months were far from normal for the season?
+[aria-label] Raisins
+RaisinsOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Raisins
+Excel
+Crops / Raisins / Analyses / Unusual months
+Which months were far from normal?
+Data as of August 2026 · refreshed weekly
+What we found
+In August 2026, raisin exports were in their normal range. Since January 2012, 13 of 175 months were unusual.
+Raisin exports and their normal range
+The band is where a month should fall, judging by the season and the months before it.
+Monthly changes of the export value and their normal range
+Change in US dollars from one month to the next.
+The latest unusual months
+The newest first, up to six each.
+Exports, against the expected amount
+May 2026: −28%
+June 2025: −30%
+June 2024: −35%
+April 2024: −30%
+May 2023: +32%
+June 2022: +35%
+Export value, against the month before
+November 2023: +12%
+September 2014: −11%
+April 2014: −9%
+September 2012: −9%
+October 2009: +15%
+September 2009: +9%
+What this cannot show: A month is marked when it falls outside the range that held 95% of the earlier months, so a few are marked by chance alone. The mark says that a month was unusual, not why.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

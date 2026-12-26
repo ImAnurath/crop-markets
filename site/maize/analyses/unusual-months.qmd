@@ -1,0 +1,12 @@
+---
+title: "Maize: unusual months"
+title-tr: "Mısır: olağan dışı aylar"
+description: "Maize. Which months were far from normal for the season?"
+description-tr: "Mısır. Hangi aylar mevsim normallerinin çok dışında kaldı?"
+---
+
+```{python}
+SLUG = "maize"
+```
+
+{{< include ../../_shared/unusual-months.qmd >}}

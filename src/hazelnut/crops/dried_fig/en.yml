@@ -1,0 +1,83 @@
+crop:
+  dried-fig:
+    name: "Dried figs"
+    country: "Turkey"
+    local_name: "TL"
+
+core:
+  outlook:
+    product:
+      dried_fig: "Fig"
+    harvest:
+      dried-fig: "Figs"
+  effect:
+    product:
+      dried_fig: "Fig"
+
+data_made:
+  product:
+    dried-fig:
+      dried_fig: "Fig, fresh and dried"
+
+crop_data:
+  product:
+    dried_fig: "fig"  # the customs code holds fresh ones too
+  goods:
+    dried_fig: "figs"
+
+event:
+  fig_eu_checks_2019: "EU checks: 10 → 20%"
+  fig_eu_checks_2023: "EU checks: 20 → 30%"
+  fig_eu_checks_2024: "EU checks: 30 → 20%"
+  fig_eu_checks_2025: "EU checks: 20 → 30%"
+
+dried-fig:
+  # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
+  dashboard:
+    price_note: "About a quarter of the exported weight is fresh figs."
+  page:
+    name: "Dried figs"
+    thing: "dried fig"
+    goods: "figs"
+  source:
+    tobb: "Daily prices of natural dried figs at the Aydın exchange, from 2010, for the exchange page. Months with fewer than three trading days are left out"
+    comtrade_totals: "Turkey's monthly exports and imports, and the ten largest partner countries of each year. Fresh and dried figs share one customs code: in 2025 fresh ones were about a quarter of the exported weight (20,112 t, Aegean Fresh Fruit and Vegetable Exporters' Association, quoted by Ekonomim)"
+  analyses:
+    exchange_and_export:
+      title: "Exchange and export"
+      summary: "How far apart are the exchange price and the export value?"
+      h1: "How far apart are the exchange price and the export value?"
+      found: "Aydın's price was {last_share} of the export value in {last}, against {first_share} in {first}."
+      quiet: "TOBB lists almost no sales at Aydın since {since}: {days} days, against {before} a year before."
+      quiet_one: "TOBB lists almost no sales at Aydın since {since}: {days} day, against {before} a year before."
+      price_title: "Aydın and the border"
+      price_foot: "Solid: export value, which is dollars divided by kilos. Dashed: Aydın; months with fewer than three trading days are left empty."
+      aydin: "Aydın"
+      export_name: "Export value"
+      share_title: "Aydın's price as a share of the export value"
+      share_sub: "Each year's middle month without August and September, for years with at least five months of prices."
+      limits: "Exported figs are sorted and packed, and the export code also holds fresh figs: 25% of the weight in 2025. They usually pull the export value down in August and September, so the second chart leaves those months out. Aydın sells mixed lots, and the data does not show whether they got better over the years. The gap is not anyone's profit."
+    eu_checks:
+      title: "The EU's checks"
+      summary: "Did exports change when the EU checked more figs for mould poisons?"
+      h1: "Did exports change when the EU checked more figs?"
+      found_none: "Not in total exports: none of the {total} changes was followed by an unusual year."
+      found_some: "In part: {n} of the {total} changes came before an unusual year of total exports."
+      buyers_fell_others_same: "But the four large EU buyers bought {fall} less in {last} than in {peak}, their best year since 2019, while other countries bought about the same. The data does not show why."
+      buyers_fell_others_more: "But the four large EU buyers bought {fall} less in {last} than in {peak}, their best year since 2019, while other countries bought {others} more. The data does not show why."
+      buyers_fell_others_less: "The four large EU buyers bought {fall} less in {last} than in {peak}, their best year since 2019, and other countries {others} less. The data does not show why."
+      buyers_held: "The four large EU buyers bought almost as much in {last} ({fall} less) as in {peak}, their highest year since the first change."
+      buyers_peak: "The four large EU buyers bought more in {last} than in any other year since the first change."
+      buyers_title: "Fig exports by buyer"
+      buyers_sub: "These four EU countries were among the ten largest buyers in every year."
+      eu4: "Germany, France, Italy, Netherlands"
+      others: "All other countries"
+      foot: "Line: real exports. Band: the usual range from the years before."
+      limits: "The percentages are the share of dried fig shipments checked at the EU border for aflatoxin, and since August 2025 also ochratoxin A (mould poisons). Only dried figs are checked, but the code also holds fresh ones. Monthly figures cover all countries, not the EU alone, and cannot show what the checks cost."
+  overview:
+    h1: "Turkey grows more figs than any other country."
+    h1_em: "Most of those it exports are dried."
+    lede: "What a kilogram of exported figs earns. About a quarter of the weight is fresh figs, which usually lower the value in August and September."
+    analyses_text: "Exchange price against export value, the EU's checks, trade and the outlook for exports."
+    photo_alt: "A heap of dried light brown figs seen from close up"
+    photo_caption: "Dried figs."

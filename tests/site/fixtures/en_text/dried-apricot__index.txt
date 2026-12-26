@@ -1,0 +1,46 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Dried apricots overview
+Turkish dried apricot market: export value, trade and what drives them, updated every week.
+[aria-label] Dried apricots
+Dried apricotsOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Dried apricots
+Excel
+Crops / Dried apricots / Export value
+No country exports more dried apricots by value than Turkey. A severe spring frost can halve the exports.
+What a kilogram earns abroad, who buys it, and what frost does to a season.
+Open the dashboard What we found
+Built by Ozan Berk Gultegin Data analysis of Turkish crop markets. · GitHub · LinkedIn
+Sources 5 public datasets UN Comtrade, TÜİK farm prices, FAOSTAT, Turkey’s agriculture ministry and TurkStat, European Central Bank
+[alt] Apricots spread on the ground to dry in the sun, with pale rock formations behind
+Apricots drying in the sun near Göreme. Photo: Bjørn Christian Tørrissen, CC BY-SA 3.0, via Wikimedia Commons (resized)
+The market this monthData as of August 2026 · refreshed weekly
+Export value, USD
+$7.18 /kg
+−7.9% on July
+Export value, TL
+343.81 TL/kg
+−6.4% on July
+From the peak
+−17.7%
+since February 2026 ($8.73)
+The export value is what Turkey's exports earned in dollars, divided by their weight in kilos. It includes packing and the mix of grades, so it is not a market price. The TL figure is converted from dollars at the month's average rate.
+Explore
+Four ways into the data
+[aria-label] Explore the data
+Dashboard
+The export value and trade, all on one page.
+Analyses
+Two spring frosts, Turkey's share of the world, trade and the outlook for exports.
+Data explorer
+Monthly export values. Filter them, then take them with you in Excel.
+Methods
+How each number is made, in plain words, with no jargon left unexplained.
+Crop Markets · data refreshed weekly from public sources · Sources and credits

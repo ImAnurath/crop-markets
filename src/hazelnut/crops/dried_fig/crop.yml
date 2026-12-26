@@ -1,0 +1,27 @@
+slug: dried-fig
+name: Dried figs
+order: 9
+country: Turkey
+group: fruit
+season_start: 9
+exchanges: []
+sections: [overview, dashboard, analyses, explorer]
+analyses: [trade, exchange-and-export, eu-checks, outlook]
+left_out:
+  seasonality: "the yearly dip in August and September is only fresh figs in the same customs code"
+  unusual-months: "every unusual change of the export value is fresh figs coming and going; of the export weights 11 of 176 months stand out, about what chance gives (9)"
+range_currencies: []
+local_currency: {label: TL, column: try_kg}
+photo:
+  author: Fumikas Sagisavas
+  licence: CC0
+  licence_url: https://creativecommons.org/publicdomain/zero/1.0/
+  page: https://commons.wikimedia.org/wiki/File:Dried_figs_(2).jpg
+  change: photo_cropped
+outlook: {export: dried_fig, clue: clue_past}
+fetch:
+  faostat: [Figs]
+  tobb:
+    natural: {group: 9, codes: [502]}
+    processed: {group: 9, codes: [501]}
+  trade: {codes: ["080420"]}  # fresh and dried figs in one code

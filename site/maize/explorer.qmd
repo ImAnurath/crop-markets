@@ -1,0 +1,35 @@
+---
+title: "Maize data explorer"
+title-tr: "Mısır: veri gezgini"
+description: "Monthly maize prices from each Turkish exchange, filtered in the browser and downloadable as Excel."
+description-tr: "Türkiye borsalarının aylık mısır fiyatları; tarayıcıda filtreleyip Excel olarak indirebilirsiniz."
+---
+
+```{python}
+SLUG = "maize"
+```
+
+{{< include ../_shared/explorer-setup.qmd >}}
+
+```{python}
+ph.raw_html(cp.explorer_lede_html(crop))
+```
+
+```{ojs}
+//| output: false
+// FileAttachment takes only literal paths, so this page names its files here.
+attachments = new Map([
+  ["../data/maize/ex_eskisehir.csv", FileAttachment("../data/maize/ex_eskisehir.csv")],
+  ["../data/maize/ex_konya.csv", FileAttachment("../data/maize/ex_konya.csv")],
+  ["../data/maize/ex_adana.csv", FileAttachment("../data/maize/ex_adana.csv")],
+  ["../data/maize/ex_nazilli.csv", FileAttachment("../data/maize/ex_nazilli.csv")],
+  ["../data/maize/ex_ilgin.csv", FileAttachment("../data/maize/ex_ilgin.csv")],
+  ["../data/maize/ex_bandirma.csv", FileAttachment("../data/maize/ex_bandirma.csv")],
+  ["../data/maize/ex_denizli.csv", FileAttachment("../data/maize/ex_denizli.csv")],
+  ["../data/maize/ex_sakarya.csv", FileAttachment("../data/maize/ex_sakarya.csv")],
+  ["../data/maize/ex_sanliurfa.csv", FileAttachment("../data/maize/ex_sanliurfa.csv")],
+  ["../data/maize/farm_monthly.csv", FileAttachment("../data/maize/farm_monthly.csv")],
+])
+```
+
+{{< include ../_shared/explorer.qmd >}}

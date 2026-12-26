@@ -1,0 +1,12 @@
+---
+title: "Maize seasonality"
+title-tr: "Mısır: mevsimsellik"
+description: "Does the Turkish maize price follow the harvest calendar? Average price by month of the season."
+description-tr: "Türkiye mısır fiyatı hasat takvimini izliyor mu? Sezonun aylarına göre ortalama fiyat."
+---
+
+```{python}
+SLUG = "maize"
+```
+
+{{< include ../../_shared/seasonality.qmd >}}

@@ -1,0 +1,12 @@
+---
+title: "Dried figs dashboard"
+title-tr: "Kuru incir: gösterge paneli"
+description: "Turkish dried fig: the export value per kilogram since 2005, trade partners and production."
+description-tr: "Türkiye'de kuru incir: 2005'ten bu yana kilogram başına ihracat değeri, ticaret ortakları ve üretim."
+---
+
+```{python}
+SLUG = "dried-fig"
+```
+
+{{< include ../_shared/dashboard.qmd >}}

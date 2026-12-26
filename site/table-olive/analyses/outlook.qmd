@@ -1,0 +1,12 @@
+---
+title: "Table olives: outlook"
+title-tr: "Sofralık zeytin: beklentiler"
+description: "Table olives. What may come next for exports and the harvest?"
+description-tr: "Sofralık zeytin. İhracatta ve hasatta sırada ne olabilir?"
+---
+
+```{python}
+SLUG = "table-olive"
+```
+
+{{< include ../../_shared/outlook.qmd >}}

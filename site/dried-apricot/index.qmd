@@ -1,0 +1,12 @@
+---
+title: "Dried apricots overview"
+title-tr: "Kuru kayısı: genel bakış"
+description: "Turkish dried apricot market: export value, trade and what drives them, updated every week."
+description-tr: "Türkiye kuru kayısı piyasası: ihracat değeri, dış ticaret ve bunların arkasındaki etkenler; her hafta güncellenir."
+---
+
+```{python}
+SLUG = "dried-apricot"
+```
+
+{{< include ../_shared/overview.qmd >}}

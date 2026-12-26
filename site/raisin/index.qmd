@@ -1,0 +1,12 @@
+---
+title: "Raisins overview"
+title-tr: "Kuru üzüm: genel bakış"
+description: "Turkish raisin market: export value, trade and what drives them, updated every week."
+description-tr: "Türkiye kuru üzüm piyasası: ihracat değeri, dış ticaret ve bunların arkasındaki etkenler; her hafta güncellenir."
+---
+
+```{python}
+SLUG = "raisin"
+```
+
+{{< include ../_shared/overview.qmd >}}

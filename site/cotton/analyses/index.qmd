@@ -1,0 +1,12 @@
+---
+title: "Cotton and yarn analyses"
+title-tr: "Pamuk ve iplik analizleri"
+description: "What the data says about the Turkish cotton market, one question per page."
+description-tr: "Verinin Türkiye pamuk piyasası hakkında söyledikleri, her sayfada bir soru."
+---
+
+```{python}
+SLUG = "cotton"
+```
+
+{{< include ../../_shared/analyses-index.qmd >}}

@@ -1,0 +1,12 @@
+---
+title: "Dried apricots: outlook"
+title-tr: "Kuru kayısı: beklentiler"
+description: "Dried apricots. What may come next for exports?"
+description-tr: "Kuru kayısı. İhracatta sırada ne olabilir?"
+---
+
+```{python}
+SLUG = "dried-apricot"
+```
+
+{{< include ../../_shared/outlook.qmd >}}

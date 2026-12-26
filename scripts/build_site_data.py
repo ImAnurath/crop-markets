@@ -14,7 +14,7 @@ Last it writes <out>/catalogue.json and catalogue_prices.csv (home and compare p
 published files of every crop, also when only one crop was built.
 
 Usage:
-    python scripts/build_site_data.py [--crop wheat] [--interim data/interim] [--out site/data]
+    python scripts/build_site_data.py [--crop wheat [--may-shrink event_effects event_paths]] [--interim data/interim] [--out site/data]
 """
 
 import argparse
@@ -66,7 +66,8 @@ def build_crop(crop, args, out_dir: Path) -> tuple[list[tuple[str, str, str]], l
     tables = load_interim_tables(crop, args.interim, args.manual, args.store)
     notes: list[str] = []
     try:
-        manifest = write_site_data(crop, tables, out_dir, datetime.now(timezone.utc), notes=notes)
+        manifest = write_site_data(crop, tables, out_dir, datetime.now(timezone.utc), notes=notes,
+                                   may_shrink=args.may_shrink or ())
     except SiteDataError as exc:
         return [], [str(exc)], notes
     problems: list[str] = []
@@ -128,7 +129,12 @@ def main(argv: list[str] | None = None) -> int:
                    help="backtest results folder (default: the crop module's BACKTEST_DIR)")
     p.add_argument("--today", type=date.fromisoformat, default=datetime.now(timezone.utc).date(),
                    help="override today's date (tests)")
+    p.add_argument("--may-shrink", nargs="+", metavar="TABLE", default=None,
+                   help="with --crop: these tables lost rows on purpose, so publish them (otherwise a table "
+                        "that lost over a tenth of its rows keeps its last copy)")
     args = p.parse_args(argv)
+    if args.may_shrink and not args.crop:
+        p.error("--may-shrink needs --crop")
 
     known = load_crops()
     if args.crop and args.crop not in known:
