@@ -1,7 +1,8 @@
 """Crop configuration for the portfolio site (read from every ``hazelnut/crops/<crop>/crop.yml``)."""
 from __future__ import annotations
 
-from dataclasses import dataclass
+from collections.abc import Mapping
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import pandas as pd
@@ -76,6 +77,8 @@ class CropConfig:
     season_months: tuple[int, ...] = ()
     # Trade partners are kept by year, not by month (``fetch.trade.detail: totals``, the default).
     yearly_partners: bool = False
+    # Standard analysis pages this crop goes without: {"seasonality": "why"}.
+    left_out: Mapping[str, str] = field(default_factory=dict)
 
     def may_be_unpriced(self, month: pd.Period) -> bool:
         return month.month in self.gap_months or (
@@ -103,6 +106,18 @@ def _words(cls, slug: str, name: str, entry: dict):
     if not all(isinstance(v, str) and v for v in vars(made).values()):
         raise ValueError(f"crop '{slug}' (crop.yml): every '{name}' value must be text")
     return made
+
+
+def _left_out(key: str, entry: dict) -> dict[str, str]:
+    """``left_out``: a standard page may only be missing for a written reason."""
+    pages = entry.get("left_out") or {}
+    if not isinstance(pages, dict) or not all(isinstance(why, str) and why.strip() for why in pages.values()):
+        raise ValueError(f"crop '{key}' (crop.yml): 'left_out' must give a reason for every page")
+    if not set(pages) <= {"seasonality", "unusual-months"}:
+        raise ValueError(f"crop '{key}' (crop.yml): 'left_out' can only name seasonality or unusual-months")
+    if both := set(pages) & set(entry["analyses"]):
+        raise ValueError(f"crop '{key}' (crop.yml): {', '.join(sorted(both))} is in 'analyses' and in 'left_out'")
+    return pages
 
 
 def _export_season(key: str, entry: dict) -> dict:
@@ -160,6 +175,7 @@ def _crop(key: str, entry: dict) -> CropConfig:
         order=entry["order"],
         photo=_words(Photo, key, "photo", entry),
         outlook=_words(OutlookWords, key, "outlook", entry),
+        left_out=_left_out(key, entry),
         **_export_season(key, entry),
         yearly_partners=trade is not None and trade.get("detail", "totals") == "totals",
     )
