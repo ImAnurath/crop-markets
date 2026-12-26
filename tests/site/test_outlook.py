@@ -119,3 +119,21 @@ def test_harvest_estimate_with_weather_skips_the_next_year_without_its_weather()
     assert ol.harvest_estimate(y, rain.to_frame())["year"].iloc[-1] == 2024
     rain.loc[2025] = 0.0
     assert ol.harvest_estimate(y, rain.to_frame())["year"].iloc[-1] == 2025
+
+
+def test_the_price_band_is_blank_only_in_long_gaps():
+    from hazelnut.site.outlook_pages import price_band
+    n = 40
+    change = [0.0] * 5 + [None] * 3 + [0.0] * 5 + [None] * 20 + [0.0] * 7
+    moves = pd.DataFrame({"month": pd.period_range("2010-01", periods=n, freq="M").astype(str), "usd_kg": change,
+                          "change": change, "low": -1.0, "high": 1.0})
+    band = price_band(moves)
+    assert band["low"].iloc[:13].notna().all() and band["low"].iloc[13:33].isna().all() and band["low"].iloc[33:].notna().all()
+
+
+def test_the_test_text_says_up_to_which_month_it_was_better():
+    from hazelnut.site.outlook_pages import test_text as words
+    test = pd.DataFrame({"horizon": range(1, 13), "error": [0.10] * 9 + [0.21] * 3, "last_year_error": 0.20})
+    assert words(test).startswith("Yes, up to 9 months ahead")
+    assert words(test.assign(error=0.10)).startswith("Yes. ")
+    assert words(test.assign(error=0.30)).startswith("Not clearly.")

@@ -146,6 +146,13 @@ footer.footer .nav-footer {
   .navbar-nav { gap: var(--s3); }
   .navbar-brand { margin-right: var(--s4); }
 }
+// On phones menu button, brand and tools share one row, with the longer Turkish brand too.
+@media (max-width: 599.98px) {
+  .navbar-brand { margin-right: 0; }
+  .navbar-brand .navbar-title { white-space: nowrap; }
+  .navbar-brand .navbar-title::before { margin-right: var(--s2); }
+  .quarto-navbar-tools { margin-left: 0; }
+}
 .navbar-toggler { border-color: var(--line); }
 
 /* Type */
@@ -222,7 +229,9 @@ a:hover { color: var(--accent); }
 // A panel a crop does not have (core_pages.absent): hidden, and its neighbours take its room
 .panel:has([data-absent]) { display: none; }
 .dash > #panel-price:has(+ .panel [data-absent]) { grid-column: 1 / -1; }
-.dash:has(#panel-production [data-absent]) > :is(#panel-exports, #panel-imports) { grid-column: span 6; }
+.dash:has(#panel-production [data-absent]) > :is(#panel-exports, #panel-imports),
+.dash:has(#panel-imports [data-absent]) > :is(#panel-exports, #panel-production) { grid-column: span 6; }
+.dash:has(#panel-imports [data-absent]):has(#panel-production [data-absent]) > #panel-exports { grid-column: 1 / -1; }
 .panel { border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); padding: var(--s5); min-width: 0; }
 .panel .sub { color: var(--muted); font-size: 14px; margin: var(--s1) 0 var(--s4); }
 .phead { display: flex; justify-content: space-between; align-items: start; gap: var(--s4); }

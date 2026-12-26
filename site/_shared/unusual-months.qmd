@@ -40,9 +40,10 @@ else:
 
 ::: {#panel-prices .panel .span-8}
 ```{python}
-cp.panel(words(f"{K}.price_title", KIND), words(f"{K}.price_sub", KIND), None if moves is None else
-         charts.normal_band(moves["month"], moves["change"], moves["low"], moves["high"],
-                            flagged=op._flagged(moves), share=True))
+band = None if moves is None else op.price_band(moves)
+cp.panel(words(f"{K}.price_title", KIND), words(f"{K}.price_sub", KIND), None if band is None else
+         charts.normal_band(band["month"], band["change"], band["low"], band["high"],
+                            flagged=op._flagged(band), share=True))
 ```
 :::
 

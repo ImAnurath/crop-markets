@@ -19,6 +19,7 @@ SPEC = ct.TableSpec(
     # 200290 is every preserved tomato except whole ones and pieces: paste and purée.
     products={"070200": "tomato_fresh", "200290": "tomato_paste"},
     top_export="tomato_fresh",
+    second_export="tomato_paste",
     top_import="tomato_fresh",  # the pages set imports beside exports, so both are the same product
     fao_item="Tomatoes",
 )

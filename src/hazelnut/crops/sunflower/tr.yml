@@ -24,7 +24,8 @@ core:
 # Methods page: how the data is made.
 data_made:
   product:
-    oilseed: "Yağlık ayçiçeği"
+    sunflower:
+      oilseed: "Yağlık ayçiçeği"
 
 # Their workbook, data explorer and sources.
 crop_data:
@@ -65,7 +66,7 @@ sunflower:
       title: "Giren yağ, çıkan yağ"
       summary: "Türkiye ne kadar ayçiçek yağı alıyor, ne kadarını satıyor?"
       h1: "Ne kadar yağ giriyor, ne kadarı çıkıyor?"
-      found: "{year} yılında ihracat, ithalatın {ratio} kadarına eşitti: {exported} t ayçiçek yağı satıldı, {imported} t alındı. Verisi olan son 12 ayda en büyük satıcı {supplier}, en büyük alıcı {buyer}."
+      found: "{year} yılında ihracat, ithalatın {ratio:'ine} eşitti: {exported} t ayçiçek yağı satıldı, {imported} t alındı. Verisi olan son 12 ayda en büyük satıcı {supplier}, en büyük alıcı {buyer}."
       flow_title: "Yıllara göre alınan ve satılan"
       flow_sub: "Ton cinsinden ayçiçek yağı, ham ve rafine birlikte."
       in_name: "İthal edilen"

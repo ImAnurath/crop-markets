@@ -19,6 +19,8 @@ crop_data:
   product:
     tomato_fresh: "fresh tomato"
     tomato_paste: "tomato paste"
+  goods:
+    tomato_fresh: "fresh tomatoes"
   series:
     farm_tomato: "TÜİK farm price (table tomatoes)"
 
@@ -32,6 +34,7 @@ tomato:
   page:
     name: "Tomato and paste"
     thing: "tomato"
+    goods: "tomatoes"
   source:
     izmir: "Daily prices at the İzmir wholesale market, for vine, greenhouse and 'other' tomatoes. The kinds on sale change from year to year, and part of a price change can come from that"
   analyses:
@@ -59,6 +62,7 @@ tomato:
       found_now: "In {year} Russia's share was {share}."
       yearly_title: "Fresh tomato exports by buyer"
       yearly_sub: "The line for Russia is empty in years when it was not among the ten largest buyers."
+      effect_title: "Fresh tomato exports without the Russian ban"
       russia: "Russia"
       others: "All other countries"
       limits: "Trade data shows where a shipment was declared to go, not where it was eaten. Prices and harvests changed in the same years."

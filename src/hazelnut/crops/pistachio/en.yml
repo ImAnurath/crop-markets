@@ -17,16 +17,20 @@ core:
 # Methods page: the products as the exchange store names them.
 data_made:
   product:
-    inshell: "Pistachios in shell"
-    inshell_open: "Pistachios in shell, split open"
-    kernel: "Pistachio kernel"
-    kernel_green: "Pistachio kernel, green"
+    pistachio:
+      inshell: "Pistachios in shell"
+      inshell_open: "Pistachios in shell, split open"
+      kernel: "Pistachio kernel"
+      kernel_green: "Pistachio kernel, green"
 
 crop_data:
   product:
     pistachio_all: "pistachio (in shell and shelled)"
     pistachio_inshell: "in-shell pistachio"
     pistachio_kernel: "pistachio kernel"
+  goods:
+    pistachio_inshell: "in-shell pistachios"
+    pistachio_kernel: "pistachio kernels"
 
 event:
   pistachio_us_nut_duty: "US nut duty 10→20%"
@@ -38,6 +42,7 @@ pistachio:
   page:
     name: "Pistachio"
     thing: "pistachio"
+    goods: "pistachios"
   outlook:
     clue_cycle: "It expects more after a harvest below the five-year average and less after one above it."
   source:

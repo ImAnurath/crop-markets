@@ -17,14 +17,18 @@ core:
 # Methods page: the products as the exchange store names them.
 data_made:
   product:
-    inshell: "Kabuklu Antep fıstığı"
-    inshell_open: "Kabuklu Antep fıstığı, çıtlak"
-    kernel: "İç fıstık, boz iç"
-    kernel_green: "İç fıstık, yeşil iç"
+    pistachio:
+      inshell: "Kabuklu Antep fıstığı"
+      inshell_open: "Kabuklu Antep fıstığı, çıtlak"
+      kernel: "İç fıstık, boz iç"
+      kernel_green: "İç fıstık, yeşil iç"
 
 crop_data:
   product:
     pistachio_all: "Antep fıstığı (kabuklu ve iç)"
+    pistachio_inshell: "kabuklu Antep fıstığı"
+    pistachio_kernel: "iç fıstık"
+  goods:
     pistachio_inshell: "kabuklu Antep fıstığı"
     pistachio_kernel: "iç fıstık"
 
@@ -38,6 +42,7 @@ pistachio:
   page:
     name: "Antep fıstığı"
     thing: "Antep fıstığı"
+    goods: "Antep fıstığı"
   outlook:
     clue_cycle: "Beş yıllık ortalamanın altında kalan hasattan sonra artış, üstündekinden sonra düşüş bekler."
   source:

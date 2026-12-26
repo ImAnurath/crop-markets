@@ -110,10 +110,10 @@
   }
 
   /* Returns themed copies of a figure's data and layout. Colours are found by role:
-     trace.meta "fg" (neutral marks), "accent" (emphasis), "series-3" and "series-4" (the compare
-     page's third and fourth crop), "accent-fill" (amber bands),
+     trace.meta "fg" (neutral marks), "accent" (emphasis), "series-3" and "series-4" (further
+     lines), "accent-fill" (amber bands),
      shape.name "shock" (amber band) or "ref" (dim line), and annotation.name "shock"
-     (a band's years). Trace arrays are shared, not copied. */
+     (a band's years) or "label-<role>" (a line's name, in the line's colour). Trace arrays are shared, not copied. */
   function themed(data, layout, t) {
     var lay = Object.assign({}, layout);
     set(lay, "font", { color: t.fg });
@@ -139,8 +139,8 @@
       return s;
     });
     if (lay.annotations) lay.annotations = lay.annotations.map(function (a) {
-      if (a.name === "shock") return Object.assign({}, a, { font: Object.assign({}, a.font, { color: t.muted }) });
-      return a;
+      var c = a.name === "shock" ? t.muted : /^label-/.test(a.name || "") ? t[a.name.slice(6)] : null;
+      return c ? Object.assign({}, a, { font: Object.assign({}, a.font, { color: c }) }) : a;
     });
 
     var out = (data || []).map(function (d) {
@@ -168,11 +168,22 @@
     div.textContent = STR["chart-failed"] || "";
   }
 
+  /* The buttons over a price chart are two groups on one row, about 60px a button with the space
+     around them. Where the chart is too narrow for that, the first group moves up a row. */
+  function stackButtons(layout, width) {
+    var menus = layout.updatemenus || [];
+    var count = menus.reduce(function (n, u) { return n + u.buttons.length; }, 0);
+    if (menus.length < 2 || count * 60 <= width) return;
+    menus[0].pad = Object.assign({}, menus[0].pad, { b: 34 });
+    set(layout, "margin", { t: layout.margin.t + 34 });
+  }
+
   function draw(div, t) {
     var spec;
     try { spec = JSON.parse(div.querySelector("script[type='application/json']").textContent); }
     catch (e) { fail(div); return; }
     var th = themed(spec.data, spec.layout, t);
+    stackButtons(th.layout, div.clientWidth);
     div.dataset.schemeFg = t.fg;
     window.Plotly.newPlot(div, th.data, th.layout, spec.config || {}).then(function () {
       div.classList.remove("chart-skeleton");

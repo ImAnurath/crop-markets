@@ -22,9 +22,10 @@ core:
 # Methods page: how the data is made.
 data_made:
   product:
-    extra_virgin: "Natürel sızma zeytinyağı"
-    edible: "Yemeklik zeytinyağı"
-    crude: "Ham zeytinyağı"
+    olive-oil:
+      extra_virgin: "Natürel sızma zeytinyağı"
+      edible: "Yemeklik zeytinyağı"
+      crude: "Ham zeytinyağı"
 
 # Their workbook, data explorer and sources.
 crop_data:
@@ -51,8 +52,8 @@ olive-oil:
       title: "Türkiye ve İspanya"
       summary: "Türk natürel sızması İspanya'nınkinden ucuz mu?"
       h1: "Türk natürel sızması İspanya'nınkinden ucuz mu?"
-      found_dearer: "{month} itibarıyla hayır: avro cinsinden {gap} daha pahalıydı. {n} ayın {share} kadarında daha pahalıydı; ortanca ayın farkı {median} oldu."
-      found_cheaper: "{month} itibarıyla evet: avro cinsinden {gap} daha ucuzdu. Yine de {n} ayın {share} kadarında daha pahalıydı; ortanca ayın farkı {median} oldu."
+      found_dearer: "{month} itibarıyla hayır: avro cinsinden {gap} daha pahalıydı. {n} ayın {share:'inde} daha pahalıydı; ortanca ayın farkı {median} oldu."
+      found_cheaper: "{month} itibarıyla evet: avro cinsinden {gap} daha ucuzdu. Yine de {n} ayın {share:'inde} daha pahalıydı; ortanca ayın farkı {median} oldu."
       price_title: "Avro cinsinden iki fiyat"
       price_sub: "Ege borsalarında ve İspanya'nın en büyük zeytinyağı bölgesi Jaén'de natürel sızma."
       tr: "Türkiye"

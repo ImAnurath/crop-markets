@@ -55,7 +55,7 @@ def quality_table_html(crops: Mapping[str, CropConfig], data_dir: Path) -> str:
         for product, q in (ph.read_json_or_none(Path(data_dir) / crop.slug / "quality.json") or {}).items():
             cells = (i18n.fmt_tonnes(q["rows"]), i18n.fmt_tonnes(q["unit_fixed"]), i18n.fmt_tonnes(q["dropped"]),
                      i18n.fmt_pct(q["dropped_kg_share"], 2), i18n.fmt_tonnes(q["months_missing"]))
-            rows.append(f"<tr><td>{_w(f'product.{product}')}</td>"
+            rows.append(f"<tr><td>{_w(f'product.{crop.slug}.{product}')}</td>"
                         + "".join(f'<td class="n">{c}</td>' for c in cells) + "</tr>")
     if not rows:
         return ""

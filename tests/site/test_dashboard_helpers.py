@@ -152,51 +152,61 @@ def test_exports_subtitle_ignores_other_even_when_large():
 
 # --- crop vs price ----------------------------------------------------------------------
 
-def test_season_progress():
-    p = pd.DataFrame({"month": ["2026-08", "2026-09", "2026-10"],
-                      "season": ["2025/26", "2026/27", "2026/27"], "usd_kg": [1, 2, 3]})
-    assert ph.season_months(p, "2026/27") == ["2026-09", "2026-10"]
-    assert ph.season_to_date_note(p, "2026/27") == (
-        "2026/27 is season to date (September to October 2026), so its average is provisional."
-    )
-    one = p.iloc[:2]
-    assert ph.season_to_date_note(one, "2026/27") == (
-        "2026/27 is season to date (September 2026 only), so its average is provisional."
-    )
-    full = pd.DataFrame({"month": pd.period_range("2025-09", "2026-08", freq="M").astype(str),
-                         "season": "2025/26", "usd_kg": 1.0})
-    assert ph.season_to_date_note(full, "2025/26") is None
+def _harvests(n=12, months=12):
+    """``n`` harvests with a price that rises for years but falls after every bigger harvest."""
+    years = list(range(2001, 2001 + n))
+    crop = pd.DataFrame({"year": years, "season": [f"{y}/{(y + 1) % 100:02d}" for y in years],
+                         "crop_t": [(100 + 10 * i) * (1.3 if i % 2 else 1) for i in range(n)],
+                         "season_avg_usd": [(1 + 0.2 * i) / (1.2 if i % 2 else 1) for i in range(n)]})
+    prices = pd.DataFrame([{"month": str(m), "season": s, "usd_kg": 1.0 if i < months else None}
+                           for y, s in zip(years, crop["season"])
+                           for i, m in enumerate(pd.period_range(f"{y}-09", periods=12, freq="M"))])
+    return crop, prices
 
 
-CROP = pd.DataFrame({
-    "year": [2020, 2021, 2022, 2023, 2024],
-    "season": ["2020/21", "2021/22", "2022/23", "2023/24", "2024/25"],
-    "crop_t": [100.0, 200.0, 300.0, None, 400.0],
-    "season_avg_usd": [5.0, 4.0, 3.5, 3.0, 9.0],
-})
+def test_the_harvest_panel_compares_changes_not_levels():
+    crop, prices = _harvests()
+    assert crop["crop_t"].corr(crop["season_avg_usd"]) > 0  # both rose over the years
+    changes = ph.yearly_changes(crop, "crop_t", prices)
+    assert len(changes) == 11 and changes["harvest"].iloc[0] == pytest.approx(110 * 1.3 / 100 - 1)
+    assert changes["harvest"].corr(changes["price"]) < -0.9
+    assert ph.crop_price_subtitle(changes).startswith("A bigger harvest than the year before has usually come with a lower price")
 
 
-def test_crop_price_subtitle_excludes_the_partial_season():
-    # complete rows 2020, 2021, 2022 (2023 lacks the crop; 2024/25 is excluded as partial)
-    sub = ph.crop_price_subtitle(CROP, "crop_t", exclude_season="2024/25")
-    assert sub.startswith("Over 3 seasons, bigger crops have usually come with lower prices")
-    assert "(correlation −0.98)" in sub
+def test_a_season_with_few_prices_gives_no_change():
+    crop, prices = _harvests()
+    few = prices["season"].eq("2005/06") & prices["month"].str[5:].astype(int).between(1, 8)  # 4 of 12 left
+    prices.loc[few, "usd_kg"] = None
+    assert not {2005, 2006} & set(ph.yearly_changes(crop, "crop_t", prices)["year"])
+    assert ph.yearly_changes(*[_harvests(months=ph.MIN_PRICED_MONTHS - 1)[0], "crop_t",
+                               _harvests(months=ph.MIN_PRICED_MONTHS - 1)[1]]).empty
 
 
-@pytest.mark.parametrize("r, words", [
-    (-0.6, "bigger crops have usually come with lower prices"),
-    (-0.3, "bigger crops have loosely gone with lower prices"),
-    (0.05, "crop size alone says little about the price"),
-    (0.5, "bigger crops have not come with lower prices"),
-])
-def test_correlation_words(r, words):
-    assert ph.correlation_words(r) == words
+def test_the_running_season_and_a_missing_year_give_no_change():
+    crop, prices = _harvests()
+    running = prices[~((prices["season"] == "2012/13") & (prices["month"] > "2013-06"))]  # 10 months so far
+    assert ph.yearly_changes(crop, "crop_t", running)["year"].max() == 2011
+    assert not {2004, 2005} & set(ph.yearly_changes(crop[crop["year"] != 2004], "crop_t", prices)["year"])
+    assert ph.yearly_changes(crop, "crop_t", None).empty
 
 
-def test_crop_price_subtitle_too_few_seasons():
-    assert ph.crop_price_subtitle(CROP.iloc[:2], "crop_t") == (
-        "Crop estimate against the season's average price."
-    )
+@pytest.mark.parametrize("sign, words", [
+    (-1, "has usually come with a lower price"), (1, "has not come with a lower price")])
+def test_crop_price_subtitle_says_which_way(sign, words):
+    changes = pd.DataFrame({"year": range(10), "harvest": range(10), "price": [sign * i for i in range(10)]})
+    assert words in ph.crop_price_subtitle(changes)
+
+
+def test_too_few_changes_say_so_and_give_no_correlation(monkeypatch):
+    few = pd.DataFrame({"year": [2020, 2021, 2022], "harvest": [0.1, -0.1, 0.2], "price": [-0.1, 0.1, -0.2]})
+    assert ph.crop_price_subtitle(few).startswith("Too few seasons to compare: only 3 yearly changes")
+    monkeypatch.setattr(ph.i18n, "LANG", "tr")
+    assert "korelasyon" not in ph.crop_price_subtitle(few, "export_value")
+
+
+def test_shares_that_read_the_same_get_a_decimal():
+    assert ph.fmt_pcts(0.061, 0.058) == ["6.1%", "5.8%"]
+    assert ph.fmt_pcts(0.12, 0.058) == ["12%", "6%"]
 
 
 # --- scoreboard -------------------------------------------------------------------------
@@ -298,22 +308,6 @@ def test_shock_years_label():
     shocks = [("2005-01", "2005-12"), ("2014-01", "2015-12"), ("2025-01", "2025-12")]
     assert ph.shock_years_label(shocks) == "2005, 2014-15 and 2025"
     assert ph.shock_years_label([("1999-06", "2001-02")]) == "1999-2001"
-
-
-def test_crop_panel_labels_the_season_to_date():
-    prices = pd.DataFrame({"month": ["2024-09", "2024-10"], "season": ["2024/25"] * 2,
-                           "usd_kg": [9.0, 9.0]})
-    chart_df, sub, note = ph.crop_panel(CROP, "crop_t", prices)
-    assert chart_df["season"].iloc[-1] == "2024/25 to date"
-    assert list(CROP["season"])[-1] == "2024/25"  # the input is not changed
-    assert note.startswith("2024/25 is season to date (September to October 2024)")
-    assert sub.startswith("Over 3 seasons,")  # the partial season is left out of the r
-
-
-def test_crop_panel_complete_latest_season_is_kept():
-    _, sub, note = ph.crop_panel(CROP, "crop_t", None)
-    assert note is None
-    assert sub.startswith("Over 4 seasons,")
 
 
 def test_scoreboard_html_links_method_names_to_their_methods_cards():

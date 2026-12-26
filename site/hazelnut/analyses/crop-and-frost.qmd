@@ -20,20 +20,19 @@ K = f"{crop.slug}.analyses.crop_and_frost"  # this page's strings in site/i18n
 
 SOURCE = crop.exchanges[0]  # whose crop estimate is plotted (the Giresun exchange's)
 CROP_COL = "giresun_estimate_t"  # the crop size plotted: Giresun exchange's estimate
-FROST_YEARS = (2004, 2014)       # the two frost years that carry the crop/price link
+FROST_YEARS = (2004, 2014)       # the two extreme frost years, also left out as a check
 FROST_LAST_MONTH = 4             # frost days are counted over March and April
 
-prices = ph.read_csv_or_none(data_dir / "prices_monthly.csv", required=("month", "season"))
+prices = ph.read_csv_or_none(data_dir / "prices_monthly.csv", required=("month", "season", "usd_kg"))
 crop_by_year = ph.read_csv_or_none(data_dir / "crop_by_year.csv",
                                    required=("year", "season", CROP_COL, "season_avg_usd"))
 frost = ph.read_csv_or_none(data_dir / "frost_by_year.csv", required=("year", "frost_days"))
 
 without = None
 if crop_by_year is not None:
-    crop_df, crop_sub, crop_note = ph.crop_panel(crop_by_year, CROP_COL, prices)
-    # The season still in progress is left out of every correlation on this page.
-    partial = ph.partial_season(crop_by_year, CROP_COL, prices)
-    without = ph.correlation_without_note(crop_by_year, CROP_COL, FROST_YEARS, partial)
+    changes = ph.yearly_changes(crop_by_year, CROP_COL, prices)
+    crop_sub = ph.crop_price_subtitle(changes)
+    without = ph.correlation_without_note(changes, FROST_YEARS)
 
 built_at = manifest.get("built_at") if manifest is not None else None
 frost_crop, frost_note = None, None
@@ -49,17 +48,13 @@ ph.raw_html(ph.crop_nav_html(crop, "analyses", depth=2))
 ```
 
 ```{python}
-def lower_first(text):
-    """``text`` with its first letter lowered, by the active language's rules."""
-    return i18n.lower(text[:1]) + text[1:]
-
 parts = []
 if crop_by_year is not None:
     parts.append(crop_sub)
     if without:
-        parts.append(t(f"{K}.found_frost_years", note=lower_first(without)))
+        parts.append(t(f"{K}.found_frost_years", note=i18n.lower_first(without)))
 if frost_crop is not None:
-    parts.append(t(f"{K}.found_frost_count", note=lower_first(
+    parts.append(t(f"{K}.found_frost_count", note=i18n.lower_first(
         ph.frost_crop_subtitle(frost_crop, "frost_days", CROP_COL, SOURCE))))
 found = " ".join(parts) or t(f"{K}.found_fallback")
 ph.raw_html(ph.analysis_head_html(i18n.crop_name(crop), t(f"{K}.title"), t(f"{K}.h1"),
@@ -76,13 +71,11 @@ if crop_by_year is None:
     ph.raw_html(ph.unavailable_html())
 else:
     ph.raw_html(ph.panel_head_html(TITLE, crop_sub))
-    charts.show(charts.crop_vs_price(crop_df, CROP_COL, crop_estimate_label(SOURCE)))
+    charts.show(charts.harvest_vs_price(changes))
     notes = [t("dashboard.crop_foot", source=SOURCE)]
     if without:
         notes.append(t(f"{K}.frost_years_note", first=FROST_YEARS[0], second=FROST_YEARS[1],
-                       note=lower_first(without)))
-    if crop_note:
-        notes.append(crop_note)
+                       note=i18n.lower_first(without)))
     ph.raw_html(f'<p class="foot">{ph.escape(" ".join(notes))}</p>')
 ```
 :::

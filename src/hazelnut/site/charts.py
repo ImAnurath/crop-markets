@@ -7,7 +7,8 @@ CSS variables on load and whenever the colour scheme toggles.
 
 Colours here are the dark-theme design tokens; site.js finds the colours to swap by
 the ``meta`` role on each trace (``"fg"`` neutral
-marks, ``"accent"`` emphasis marks, ``"accent-fill"`` amber bands) and by the
+marks, ``"accent"`` emphasis marks, ``"series-3"`` and ``"series-4"`` further lines,
+``"accent-fill"`` amber bands) and by the
 ``name`` of each shape (``"shock"`` amber bands, ``"ref"`` dim reference lines), so keep
 those roles when adding charts.
 
@@ -22,6 +23,7 @@ import base64
 import copy
 import hashlib
 import html
+import itertools
 import math
 from collections.abc import Callable, Sequence
 from functools import lru_cache
@@ -43,6 +45,7 @@ DIM = "#6f6a63"
 LINE = "#26231f"
 PANEL = "#121110"
 ACCENT = "#c8913f"
+SERIES_3, SERIES_4 = "#3987e5", "#d55181"  # --series-3 and --series-4 of the theme
 ACCENT_SOFT = "rgba(200,145,63,0.14)"
 ACCENT_SOFTER = "rgba(200,145,63,0.08)"
 TRANSPARENT = "rgba(0,0,0,0)"
@@ -334,6 +337,12 @@ def _price_decimals(values: pd.Series) -> int:
     return 3 if len(v) and float(v.median()) < 1 else 2
 
 
+def _axis_decimals(*ranges: Sequence[float] | None) -> int:
+    """The decimals of a price axis's ticks: two, or three where a shown range is so narrow that two
+    would repeat a label. Hover texts keep the three decimals of a price below 1."""
+    return 3 if any(r is not None and r[1] - r[0] < 0.07 for r in ranges) else 2
+
+
 def _event_marks(events: Sequence) -> dict:
     """A dashed line at each event's start, with its label left of the line's top. The newest is
     the highest and each earlier one stops a step lower, so no line crosses a label.
@@ -386,8 +395,7 @@ def price_lines(prices: pd.DataFrame, currencies: Sequence[str] = ("try", "usd",
         marks = {"tickprefix": t(f"chart.price.{cur}_prefix"), "ticksuffix": t(f"chart.price.{cur}_suffix")}
         extra = {} if i == 0 else dict(overlaying="y", side="left", visible=False)
         # Lira prices are nominal: on a log scale the old ones stay readable.
-        scale = dict(type="log", tickmode="linear", dtick="D2", tickformat=",~r") if cur == "try" else dict(
-            type="linear", tickformat=f".{dp}f")
+        scale = dict(type="log", tickmode="linear", dtick="D2", tickformat=",~r") if cur == "try" else dict(type="linear")
         axes[f"yaxis{n}"] = _axis(showgrid=True, autorange=False, **scale, **extra,
                                   **{k: v for k, v in marks.items() if v})
         shown = pd.concat([df[c] for _, c, _, _ in columns])
@@ -404,6 +412,8 @@ def price_lines(prices: pd.DataFrame, currencies: Sequence[str] = ("try", "usd",
     everything = windows[-1][1]
     for axis in axes:
         axes[axis]["range"] = everything[f"{axis}.range"]
+        if axes[axis]["type"] == "linear":
+            axes[axis]["tickformat"] = f".{_axis_decimals(*(setting[f'{axis}.range'] for _, setting in windows))}f"
 
     style = dict(bgcolor=TRANSPARENT, bordercolor=LINE, borderwidth=1, font=dict(family=FONT, size=12, color=MUTED))
     menu = dict(type="buttons", direction="right", showactive=True, y=1.02, yanchor="bottom",
@@ -546,51 +556,6 @@ def bar_top(top: pd.DataFrame, flow: str = "export") -> go.Figure:
     return fig
 
 
-def crop_vs_price(crop: pd.DataFrame, x_col: str, x_title: str) -> go.Figure:
-    """Crop estimate against the season's average USD price; latest season in amber.
-
-    ``crop`` is ``crop_by_year.csv``. Rows missing either value are left out; the
-    latest remaining season is highlighted (it may be a season still in progress).
-    ``x_col`` is the crop-size column to plot (per-crop builders own the names) and
-    ``x_title`` its axis title (it names the source). With
-    no complete rows the figure has no traces; the page shows its empty state.
-    """
-    df = crop.dropna(subset=[x_col, "season_avg_usd"]).sort_values("year")
-    dp = _price_decimals(df["season_avg_usd"])
-    fig = go.Figure()
-    if not df.empty:
-        latest, rest = df.iloc[[-1]], df.iloc[:-1]
-        # A label over a point at the right edge would be cut off.
-        edge = df[x_col].min() + 0.85 * (df[x_col].max() - df[x_col].min())
-        side = "top left" if len(df) > 1 and latest[x_col].iloc[0] >= edge else "top center"
-        hover = t("chart.crop.hover").replace("y:.2f", f"y:.{dp}f")
-        fig.add_traces(
-            [
-                go.Scatter(x=rest[x_col], y=rest["season_avg_usd"], mode="markers",
-                           name=t("chart.crop.earlier"), meta="fg", text=rest["season"],
-                           marker=dict(color=FG, opacity=0.75, size=8),
-                           hovertemplate=hover),
-                go.Scatter(x=latest[x_col], y=latest["season_avg_usd"], mode="markers+text",
-                           name=str(latest["season"].iloc[0]), meta="accent",
-                           text=latest["season"], textposition=side,
-                           textfont=dict(family=MONO, size=11, color=MUTED),
-                           marker=dict(color=ACCENT, size=12, line=dict(width=2, color=PANEL)),
-                           hovertemplate=hover),
-            ]
-        )
-    fig.update_layout(
-        layout(
-            height=300,
-            xaxis=dict(showgrid=False, tickformat=t("chart.tonnes_tickformat"),
-                       ticksuffix=" " + t("unit.tonnes"),
-                       title=dict(text=x_title)),
-            yaxis=dict(**_usd_axis(), tickformat=f".{dp}f",
-                       title=dict(text=t("chart.crop.season_average"))),
-        )
-    )
-    return fig
-
-
 # --- Analyses pages ---------------------------------------------------------------------
 
 def season_profile(profile: pd.DataFrame) -> go.Figure:
@@ -633,40 +598,51 @@ def _spread(values: Sequence[float], gap: float) -> list[float]:
     return out
 
 
+def _wrapped(name: str) -> str:
+    """A long name ("United Arab Emirates") on two lines, broken at the space nearest its middle."""
+    spaces = [i for i, c in enumerate(name) if c == " "]
+    if len(name) <= 14 or not spaces:
+        return html.escape(name)
+    at = min(spaces, key=lambda i: abs(i - len(name) / 2))
+    return f"{html.escape(name[:at])}<br>{html.escape(name[at + 1:])}"
+
+
+# The lines of ``share_lines`` after the highlighted one: (role, colour, dash).
+_SHARE_STYLES = (("fg", FG, None), ("series-3", SERIES_3, None), ("series-4", SERIES_4, None), ("fg", FG, "dot"),
+                 ("series-3", SERIES_3, "dot"), ("series-4", SERIES_4, "dot"))
+
+
 def share_lines(shares: pd.DataFrame, highlight: str | None = None, spread_labels: bool = False) -> go.Figure:
-    """One line per column (a partner's share by year), labelled at its last point;
+    """One line per column (a partner's share by year), labelled at its last point in the line's colour;
     ``highlight`` is drawn in amber. ``spread_labels`` moves labels that would overlap apart."""
     x = [int(y) if str(y).isdigit() else str(y) for y in shares.index]  # years, or quarters
     d3 = _d3_percents()
-    traces = []
-    for col in shares.columns:
-        hl = col == highlight
-        name = i18n.country_name(str(col))
+    styles = itertools.cycle(_SHARE_STYLES)
+    traces, labels = [], []
+    ends = [float(shares[c].iloc[-1]) for c in shares.columns]
+    names = [i18n.country_name(str(c)) for c in shares.columns]
+    if spread_labels:
+        lines = 2 if any("<br>" in _wrapped(n) for n in names) else 1
+        ends = _spread(ends, 0.06 * lines * float(shares.max().max()))
+    for col, name, end in zip(shares.columns, names, ends):
+        role, color, dash = ("accent", ACCENT, None) if col == highlight else next(styles)
         pct = {} if d3 else {"customdata": _pct_texts(shares[col], 0)}
         traces.append(go.Scatter(
-            x=x, y=[float(v) for v in shares[col]], name=name, mode="lines+text",
-            text=[""] * (len(x) - 1) + [name], textposition="middle right",
-            textfont=dict(family=FONT, size=12, color=MUTED), cliponaxis=False,
-            meta="accent" if hl else "fg", opacity=1 if hl else 0.75,
-            line=dict(color=ACCENT if hl else FG, width=2 if hl else 1.5),
-            hovertemplate=f"{html.escape(name)} {'%{y:.0%}' if d3 else '%{customdata}'}"
-                          "<extra></extra>",
-            **pct,
-        ))
+            x=x, y=[float(v) for v in shares[col]], name=name, meta=role,
+            line=dict(color=color, width=2 if col == highlight else 1.5, dash=dash),
+            hovertemplate=f"{html.escape(name)} {'%{y:.0%}' if d3 else '%{customdata}'}<extra></extra>", **pct))
+        # A year on its own between two gaps gets a dot.
+        traces[-1].update(_line_mode(shares[col].tolist()))
+        if traces[-1].marker.size is not None:
+            traces[-1].marker.color = color
+        labels.append(dict(name=f"label-{role}", x=x[-1], y=end, text=_wrapped(name), showarrow=False, align="left",
+                           xanchor="left", xshift=6, font=dict(family=FONT, size=12, color=color)))
     fig = go.Figure(traces)
-    if spread_labels:
-        fig.update_traces(mode="lines")
-        for trace, col in zip(fig.data, shares.columns):
-            if shares[col].isna().any():  # a year on its own between two gaps gets a dot
-                trace.update(_line_mode(shares[col].tolist()))
-                trace.marker.color = trace.line.color
-        ends = _spread([float(shares[c].iloc[-1]) for c in shares.columns], 0.06 * float(shares.max().max()))
-        for col, y in zip(shares.columns, ends):
-            fig.add_annotation(x=x[-1], y=y, text=html.escape(i18n.country_name(str(col))), showarrow=False,
-                               xanchor="left", xshift=6, font=dict(family=FONT, size=12, color=MUTED), name="label")
+    # Without a range of its own the axis runs on for decades to make room for the labels.
+    span = [x[0], x[-1]] if isinstance(x[0], int) else [0, len(x) - 1]
     fig.update_layout(layout(
-        height=340, hovermode="x unified", margin=dict(r=96),
-        xaxis=dict(tickformat="d"),
+        height=340, hovermode="x unified", margin=dict(r=96), annotations=labels,
+        xaxis=dict(tickformat="d", range=span, autorange=False),
         yaxis=dict(**_pct_axis(*_span([0], *(shares[c] for c in shares.columns))),
                    rangemode="tozero"),
     ))
@@ -798,11 +774,38 @@ def season_changes(seasons: pd.DataFrame) -> go.Figure:
     return fig
 
 
+_SPOTS = {"top center": (0, -1), "top left": (-1, -1), "top right": (1, -1), "bottom center": (0, 1),
+          "bottom left": (-1, 1), "bottom right": (1, 1), "middle left": (-1, 0), "middle right": (1, 0)}
+
+
+def _label_spots(xs, ys, marked, labels) -> list[str]:
+    """Where to write each marked dot's label so that it covers no other dot, on a phone and on a wide
+    screen: the first free side, else the one with the most room."""
+    x, y = np.asarray(xs, dtype=float), np.asarray(ys, dtype=float)
+    unit = lambda v: (v - v.min()) / ((v.max() - v.min()) or 1)  # noqa: E731
+    u, v = unit(x), 1 - unit(y)
+
+    def room(i: int, side: tuple[int, int], width: int, height: int = 220) -> float:
+        """Pixels between the label and the nearest dot or edge; negative when it covers one."""
+        half, tall = len(labels[i]) * 3.5, 7
+        cx = u[i] * width + side[0] * (half + (0 if side[1] else 9))
+        cy = v[i] * height + side[1] * (tall + 7)
+        dots = np.hypot(np.clip(np.abs(u * width - cx) - half, 0, None), np.clip(np.abs(v * height - cy) - tall, 0, None)) - 6
+        return min([dots[j] for j in range(len(u)) if j != i] + [cx - half + 12, width - cx - half + 12])
+
+    spots = []
+    for i in np.flatnonzero(marked):
+        rooms = {name: min(room(i, side, width) for width in (260, 900)) for name, side in _SPOTS.items()}
+        spots.append(next((name for name, r in rooms.items() if r >= 0), max(rooms, key=rooms.get)))
+    return spots
+
+
 def change_scatter(df: pd.DataFrame, x: str, y: str, highlight: Sequence[int] = (), *, x_title: str, y_title: str,
                    x_pct: bool = False, x_suffix: str = "") -> go.Figure:
     """A yearly change (a share, shown as a percent) against ``x``; ``highlight`` years are amber."""
     d = df.dropna(subset=[x, y])
     marked = d["year"].isin(list(highlight))
+    spots = _label_spots(d[x], d[y], marked, [str(int(v)) for v in d["year"]]) if marked.any() else None
 
     def text(row) -> str:
         first = i18n.fmt_pct(row[x], 0, signed=True) if x_pct else f"{i18n.fmt_tonnes(row[x])}{x_suffix}"
@@ -813,7 +816,7 @@ def change_scatter(df: pd.DataFrame, x: str, y: str, highlight: Sequence[int] = 
         return go.Scatter(
             x=[float(v) for v in part[x]], y=[float(v) for v in part[y]], text=[str(int(v)) for v in part["year"]],
             customdata=[text(row) for _, row in part.iterrows()], hovertemplate="%{customdata}<extra></extra>",
-            mode="markers+text" if hl else "markers", textposition="top center", meta="accent" if hl else "fg",
+            mode="markers+text" if hl else "markers", textposition=spots if hl else None, meta="accent" if hl else "fg",
             name=t("chart.highlighted" if hl else "chart.other_years"),
             textfont=dict(family=MONO, size=11, color=MUTED),
             marker=dict(color=ACCENT, size=11, line=dict(width=2, color=PANEL)) if hl
@@ -827,6 +830,14 @@ def change_scatter(df: pd.DataFrame, x: str, y: str, highlight: Sequence[int] = 
     fig.update_layout(layout(height=340, xaxis=dict(**xaxis, title=dict(text=x_title), showgrid=False),
                              yaxis=dict(**yaxis, title=dict(text=y_title)), shapes=[_ref_shape(0)]))
     return fig
+
+
+def harvest_vs_price(changes: pd.DataFrame, value: str = "") -> go.Figure:
+    """``page_helpers.yearly_changes`` as dots, the latest year amber. ``value`` names an export or
+    import value, which is no price."""
+    y_title = t("chart.crop.value_change", value=value) if value else t("chart.crop.price_change")
+    return change_scatter(changes, "harvest", "price", highlight=[changes["year"].max()],
+                          x_title=t("chart.crop.harvest_change"), y_title=y_title, x_pct=True)
 
 
 def labeled_scatter(df: pd.DataFrame, x: str, y: str, label: str, highlight: Sequence = (),
@@ -933,12 +944,15 @@ def normal_band(x, actual, low, high, expected=None, flagged=None, *, share: boo
     xs = list(x) if yearly else _dates(x)
     y, lo, hi = clean(actual), clean(low), clean(high)
     hover = lambda v: _pct_hover(v) if share else dict(hovertemplate=f"%{{y:,.0f}} {t('unit.tonnes')}")  # noqa: E731
-    fig = go.Figure([
-        go.Scatter(x=xs, y=lo, mode="lines", line=dict(width=0), meta="accent-fill", showlegend=False,
-                   hoverinfo="skip", name=t("chart.band.low")),
-        go.Scatter(x=xs, y=hi, mode="lines", line=dict(width=0), meta="accent-fill", fill="tonexty",
-                   fillcolor=ACCENT_SOFT, name=t("core.outlook.range"), hoverinfo="skip"),
-    ])
+    # Plotly fills straight across a gap, so each stretch with a range is a band of its own.
+    known = [i for i in range(len(y)) if lo[i] is not None and hi[i] is not None]
+    fig = go.Figure()
+    for n, (_, run) in enumerate(itertools.groupby(known, key=lambda i, count=itertools.count(): i - next(count))):
+        run = list(run)
+        band = dict(x=[list(xs)[i] for i in run], mode="lines", line=dict(width=0), meta="accent-fill", hoverinfo="skip")
+        fig.add_trace(go.Scatter(y=[lo[i] for i in run], showlegend=False, name=t("chart.band.low"), **band))
+        fig.add_trace(go.Scatter(y=[hi[i] for i in run], fill="tonexty", fillcolor=ACCENT_SOFT, showlegend=n == 0,
+                                 legendgroup="band", name=t("core.outlook.range"), **band))
     if expected is not None:
         fig.add_trace(go.Scatter(x=xs, y=clean(expected), mode="lines", name=t("core.outlook.expected"), meta="accent",
                                  line=dict(color=ACCENT, width=1.5, dash="dot"), **hover(clean(expected))))

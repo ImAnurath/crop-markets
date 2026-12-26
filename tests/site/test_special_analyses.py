@@ -61,3 +61,11 @@ def test_monthly_bars_and_gap_line_can_carry_events():
 def test_share_lines_take_quarters():
     fig = charts.share_lines(pd.DataFrame({"Ukraine": [0.5, 0.2]}, index=["2021Q4", "2022Q1"]))
     assert list(fig.data[0].x) == ["2021Q4", "2022Q1"]
+
+
+def test_the_label_of_a_marked_dot_avoids_the_others():
+    crowd = pd.DataFrame({"year": [2020, 2021, 2022, 2023], "x": [0.0, 0.5, 0.5, 1.0], "y": [0.0, 0.50, 0.56, 1.0]})
+    marks = charts.change_scatter(crowd, "x", "y", highlight=[2021], x_title="Rain", y_title="Yield").data[1]
+    assert marks.textposition[0] != "top center"  # 2022 is just above
+    alone = crowd[crowd["year"] != 2022]
+    assert charts.change_scatter(alone, "x", "y", highlight=[2021], x_title="", y_title="").data[1].textposition[0] == "top center"

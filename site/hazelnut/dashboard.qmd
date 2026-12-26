@@ -10,7 +10,6 @@ from hazelnut.forecast.dataset import SHOCK_PERIODS
 from hazelnut.site import charts, i18n
 from hazelnut.site import page_helpers as ph
 from hazelnut.site.i18n import t
-from hazelnut.site.labels import crop_estimate_label
 from hazelnut.site.config import SITE_DIR, load_crops
 
 crop = load_crops()["hazelnut"]
@@ -142,11 +141,10 @@ if crop_by_year is None:
     ph.raw_html(ph.panel_head_html(t("dashboard.crop_title"), t("crop_price.fallback")))
     ph.raw_html(ph.unavailable_html())
 else:
-    crop_df, crop_sub, crop_note = ph.crop_panel(crop_by_year, CROP_COL, prices)
-    ph.raw_html(ph.panel_head_html(t("dashboard.crop_title"), crop_sub))
-    charts.show(charts.crop_vs_price(crop_df, CROP_COL, crop_estimate_label(SOURCE)))
-    foot = t("dashboard.crop_foot", source=SOURCE) + (" " + crop_note if crop_note else "")
-    ph.raw_html(f'<p class="foot">{ph.escape(foot, quote=False)}</p>')
+    changes = ph.yearly_changes(crop_by_year, CROP_COL, prices)
+    ph.raw_html(ph.panel_head_html(t("dashboard.crop_title"), ph.crop_price_subtitle(changes)))
+    charts.show(charts.harvest_vs_price(changes))
+    ph.raw_html(f'<p class="foot">{ph.escape(t("dashboard.crop_foot", source=SOURCE), quote=False)}</p>')
 ```
 :::
 
