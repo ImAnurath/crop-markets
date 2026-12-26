@@ -1,0 +1,26 @@
+slug: table-olive
+name: Table olives
+order: 11
+country: Turkey
+group: fruit
+season_start: 10
+exchanges: []  # Edremit sells too little for a monthly price; see data.py
+sections: [overview, dashboard, analyses, explorer]
+analyses: [seasonality, trade, harvest-2023, green-black, unusual-months, outlook]
+range_currencies: []
+local_currency: {label: TL, column: try_kg}
+photo:
+  author: E4024
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0/
+  page: https://commons.wikimedia.org/wiki/File:Difficult_to_manage_a_market_with_so_many_olive_varieties.jpg
+  change: photo_resized
+outlook: {export: table_olive, clue: clue_past}
+fetch:
+  faostat: [Olives]
+  tobb:
+    green: {group: 8, codes: [302]}
+    black: {group: 8, codes: [803]}
+    black_large: {group: 8, codes: [301]}
+  trade: {codes: ["200570", "071120"]}  # prepared, and kept in brine; data.py adds them up
+  farm: {table_olive: "Sofralık Zeytinler"}

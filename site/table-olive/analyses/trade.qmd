@@ -1,0 +1,12 @@
+---
+title: "Table olives trade"
+title-tr: "Sofralık zeytin: dış ticaret"
+description: "Who buys table olive from Turkey, who sells it to Turkey, and what a kilogram is worth."
+description-tr: "Türkiye'den sofralık zeytin alanlar, Türkiye'ye satanlar ve kilogram başına değer."
+---
+
+```{python}
+SLUG = "table-olive"
+```
+
+{{< include ../../_shared/trade.qmd >}}

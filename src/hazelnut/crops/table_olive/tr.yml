@@ -1,0 +1,71 @@
+crop:
+  table-olive:
+    name: "Sofralık zeytin"
+    country: "Türkiye"
+    local_name: "TL"
+
+core:
+  outlook:
+    product:
+      table_olive: "Sofralık zeytin"
+    harvest:
+      table-olive: "Sofralık zeytin"
+
+data_made:
+  product:
+    green_table_olive: "Yeşil sofralık zeytin"
+    black_table_olive: "Siyah sofralık zeytin"
+
+crop_data:
+  product:
+    table_olive: "sofralık zeytin"
+
+event:
+  table_olive_crop_warning: "Rekolte uyarısı"
+  table_olive_oil_ban: "Dökme yağ ihracı durdu"
+
+table-olive:
+  # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
+  page:
+    name: "Sofralık zeytin"
+    thing: "sofralık zeytin"
+  source:
+    tobb: "Edremit Ticaret Borsası'nda yeşil ve siyah sofralık zeytinin günlük fiyatları. Yalnızca bir iki gün işlem gören aylar çıkarıldı. Yaklaşık %13 daha ucuza ve her ay satış yapmayan Aydın dışarıda bırakıldı"
+    tuik: "Sofralık zeytin hasadı. Yağlık zeytin dahil değildir"
+    comtrade_totals: "İşlenmiş zeytin (200570 kodu) ile salamuradaki zeytinin (071120) toplamı"
+  analyses:
+    harvest_2023:
+      title: "2023 hasadı"
+      summary: "Ürün neredeyse yarıya indi. Fiyat ve ihracat ne yaptı?"
+      h1: "2023'ün düşük hasadından sonra ne oldu?"
+      found: "Hasat {before} tondan {small} tona indi ({harvest}). Bunu izleyen sezonda bir öncekine göre değişim: çiftçi fiyatı {farm}, ihracat değeri {value} (dolar bazında), ihracat miktarı {tonnes}."
+      after: "2024'ün rekor hasadından sonra, 2022/23 sezonuna göre: ihracat değeri {value}, ihracat miktarı {tonnes}."
+      harvest_title: "Hasat ve ihracat"
+      harvest_foot: "2023 hasadının 2008–2021 ortalamasından farkı: {change}. 2022'nin yanında küçük görünüyor."
+      harvest_name: "Sofralık zeytin hasadı"
+      export_name: "İhracat, ekim-eylül"
+      price_title: "İhracat değeri, çiftçi ve borsa fiyatı"
+      price_foot: "Düz çizgi: ihracat değeri, yani doların kiloya bölümü. Kesikli çizgi: çiftçi fiyatı, son ay {month}. Noktalı çizgi: Edremit borsasında yeşil zeytin, yalnızca en az üç gün işlem gören aylar."
+      exchange_name: "Yeşil, Edremit"
+      value_name: "İhracat değeri"
+      limits: "Art arda gelmeleri neden-sonuç kanıtı değildir: Haziran 2023'e kadarki bir yılda Türkiye'de zeytinyağı fiyatı da ikiye katlandı."
+    green_black:
+      title: "Yeşil mi, siyah mı?"
+      summary: "Borsada hangi zeytin daha pahalı?"
+      h1: "Yeşil zeytin mi pahalı, siyah zeytin mi?"
+      found_black: "Siyah. Ekim 2017'den bu yana yeterli satış olan {months} ayın ortancasında siyahın fiyatı yeşilin {since:'i}. Önceki {earlier} ayda bu oran {before} idi."
+      found_green: "Yeşil. Ekim 2017'den bu yana yeterli satış olan {months} ayın ortancasında siyahın fiyatı yeşilin {since:'i}. Önceki {earlier} ayda bu oran {before} idi."
+      price_title: "Edremit'te yeşil ve siyah"
+      price_foot: "Düz çizgi: yeşil. Noktalı çizgi: siyah."
+      green_name: "Yeşil"
+      black_name: "Siyah"
+      gap_title: "Siyah ne kadar daha pahalı?"
+      gap_sub: "Sıfırın üstünde siyah daha pahalı. Kesikli çizgi: Ekim 2017'den bu yana ortanca ay."
+      limits: "Edremit 2025'te yalnızca 958 ton yeşil ve 164 ton siyah zeytin sattı. Bir iki gün işlem gören aylar dışarıda. Boylar ve kaliteler karışık; değişimi açıklayan bir kaynak bulamadık."
+  overview:
+    h1: "Türkiye'nin yediği ve ihraç ettiği zeytin, hasat hasat."
+    h1_em: "Yurt dışında ne ediyor, kim alıyor?"
+    lede: "2005'ten bu yana ihracat değeri ve çiftçi fiyatı, hasatla yan yana."
+    analyses_text: "2023 hasadı, yeşil ile siyah, olağan dışı aylar."
+    photo_alt: "Ankara'da bir pazar tezgâhında yan yana kaplarda yeşil, mor ve siyah zeytinler"
+    photo_caption: "Ankara'da bir pazarda zeytin, 2018."

@@ -1,0 +1,49 @@
+---
+title: "Table olives: Green against black"
+title-tr: "Sofralık zeytin: Yeşil mi, siyah mı?"
+description: "Which olive costs more at the exchange?"
+description-tr: "Borsada hangi zeytin daha pahalı?"
+---
+
+```{python}
+from hazelnut.crops.table_olive import analyses as own
+from hazelnut.site import analyses as an
+from hazelnut.site import charts
+from hazelnut.site import core_pages as cp
+
+page = an.open_page("table-olive", "green-black")
+w = page.words
+both = page.table("green_black", "month", "usd_try", "gap_pct",
+                  *(f"{colour}_{c}_kg" for colour in ("green", "black") for c in ("try", "usd", "eur")))
+page.head(None if both is None else own.green_black_found(both))
+```
+
+::: {.dash}
+
+::: {#panel-prices .panel .span-12}
+```{python}
+def one(colour):
+    return both.rename(columns={f"{colour}_{c}_kg": f"{c}_kg" for c in ("try", "usd", "eur")})
+
+
+cp.panel(w("price_title"), "", None if both is None else charts.price_lines(
+    one("green")[["month", "usd_try", "try_kg", "usd_kg", "eur_kg"]], ("usd", "eur", "try"), one("black"), w("black_name"),
+    name=w("green_name")), w("price_foot"))
+```
+:::
+
+::: {#panel-gap .panel .span-12}
+```{python}
+gap = None if both is None else both.dropna(subset=["gap_pct"])
+cp.panel(w("gap_title"), w("gap_sub"), None if gap is None else charts.gap_line(
+    gap["month"], gap["gap_pct"], own.usual_gap(gap)))
+```
+:::
+
+:::
+
+```{python}
+page.limits()
+```
+
+{{< include ../../_shared/back.qmd >}}
