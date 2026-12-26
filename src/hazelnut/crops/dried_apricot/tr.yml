@@ -19,6 +19,8 @@ core:
 crop_data:
   product:
     dried_apricot: "kuru kayısı"
+  goods:
+    dried_apricot: "kuru kayısı"
 
 # Dated events with a source (events.csv).
 event:
@@ -30,6 +32,7 @@ dried-apricot:
   page:
     name: "Kuru kayısı"
     thing: "kuru kayısı"
+    goods: "kuru kayısı"
   source:
     farm: "Aylık yaş kayısı çiftçi fiyatı"
     faostat: "Yıllık yaş kayısı hasadı"

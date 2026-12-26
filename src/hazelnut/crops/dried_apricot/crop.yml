@@ -6,7 +6,7 @@ group: fruit
 season_start: 8  # dried in July; the export season opens on 1 August
 exchanges: []
 sections: [overview, dashboard, analyses, explorer]
-analyses: [trade, frost, world-share, unusual-months, outlook]
+analyses: [seasonality, trade, frost, world-share, unusual-months, outlook]
 range_currencies: []
 local_currency: {label: TL, column: try_kg}
 photo:

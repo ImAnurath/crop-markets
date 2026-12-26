@@ -19,6 +19,8 @@ core:
 crop_data:
   product:
     dried_apricot: "dried apricot"
+  goods:
+    dried_apricot: "dried apricots"
 
 # Dated events with a source (events.csv).
 event:
@@ -30,6 +32,7 @@ dried-apricot:
   page:
     name: "Dried apricots"
     thing: "dried apricot"
+    goods: "dried apricots"
   source:
     farm: "Monthly farm price of fresh apricots"
     faostat: "Yearly harvest of fresh apricots"
