@@ -410,12 +410,21 @@ def yearly_changes(crop: pd.DataFrame, x_col: str, prices: pd.DataFrame | None) 
 
 
 def crop_price_subtitle(changes: pd.DataFrame, kind: str = "exchange") -> str:
-    """What ``yearly_changes`` says about a bigger harvest and the price, in words with the r."""
+    """What ``yearly_changes`` says about a bigger harvest and the price, in words with the r.
+    A link that one single year carries is no pattern: that year is then left out, and named."""
     n = len(changes)
     if n < MIN_CHANGES:
         return words("crop_price.too_few", kind, n=n, months=MIN_PRICED_MONTHS)
     r = float(changes["harvest"].corr(changes["price"]))
-    return words(f"crop_price.subtitle.{_strength(r)}", kind, n=n, r=_r_text(r))
+    without = {}
+    for year in changes["year"]:
+        left = changes[changes["year"] != year]
+        without[int(year)] = float(left["harvest"].corr(left["price"]))
+    year = (max if r < 0 else min)(without, key=without.get)  # the year the link leans on most
+    if _strength(r) == "none" or _strength(without[year]) == _strength(r):
+        return words(f"crop_price.subtitle.{_strength(r)}", kind, n=n, r=_r_text(r))
+    text = words(f"crop_price.subtitle.{_strength(without[year])}", kind, n=n - 1, r=_r_text(without[year]))
+    return f'{text} {t("crop_price.one_year", year=year, r=_r_text(r))}'
 
 
 NAIVE = "naive"

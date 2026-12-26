@@ -243,6 +243,7 @@ crop_price:
     weak_negative_value: "Hasadın bir önceki yıla göre artması ile düşen {value} arasında yalnızca zayıf bir ilişki var (korelasyon {r}, yıldan yıla {n} değişim)."
     none_value: "Hasattaki değişim ile {value} arasında belirgin bir ilişki görülmedi (korelasyon {r}, yıldan yıla {n} değişim)."
     positive_value: "Hasat bir önceki yıla göre arttığında {value} düşme eğilimi göstermedi (korelasyon {r}, yıldan yıla {n} değişim)."
+  one_year: "{year} dışarıda bırakıldı: bu tek uç yıl hesaba katılsa korelasyon {r} olurdu."
   fallback: "Hasat tahmini ve sezonun ortalama fiyatı."
   fallback_value: "Hasat ve sezon ortalaması ({value})."
   too_few: "Karşılaştırma için sezon sayısı az: iki sezonunda da en az {months} ay fiyatı olan yalnızca {n} yıl çifti var."

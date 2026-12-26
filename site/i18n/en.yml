@@ -268,6 +268,7 @@ crop_price:
     weak_negative_value: "A bigger harvest than the year before has only loosely gone with a lower {value} (correlation {r} over {n} yearly changes)."
     none_value: "How much the harvest changed says little about how the {value} changed (correlation {r} over {n} yearly changes)."
     positive_value: "A bigger harvest than the year before has not come with a lower {value} (correlation {r} over {n} yearly changes)."
+  one_year: "{year} is left out: with that one extreme year it would be {r}."
   fallback: "Crop estimate against the season's average price."
   fallback_value: "Harvest against the season's average {value}."
   too_few: "Too few seasons to compare: only {n} yearly changes have at least {months} priced months in both seasons."

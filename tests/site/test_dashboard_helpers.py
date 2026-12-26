@@ -197,6 +197,23 @@ def test_crop_price_subtitle_says_which_way(sign, words):
     assert words in ph.crop_price_subtitle(changes)
 
 
+def test_one_extreme_year_does_not_make_a_pattern(monkeypatch):
+    """Dried figs: the harvest of 2007 alone (-28%, price +97%) turned "says little" into "usually"."""
+    changes = pd.DataFrame({"year": range(2001, 2011),
+                            "harvest": [0.1, -0.1, 0.1, -0.1, 0.0, 0.05, -0.9, 0.1, -0.1, 0.0],
+                            "price": [0.1, -0.1, -0.1, 0.1, 0.0, 0.02, 2.0, 0.0, 0.0, 0.05]})
+    text = ph.crop_price_subtitle(changes)
+    assert text.startswith("How much the harvest changed says little") and "over 9 yearly changes" in text
+    assert "2007 is left out" in text
+    monkeypatch.setattr(ph.i18n, "LANG", "tr")
+    assert "2007 dışarıda bırakıldı" in ph.crop_price_subtitle(changes)
+
+
+def test_a_pattern_that_holds_without_any_one_year_leaves_none_out():
+    changes = pd.DataFrame({"year": range(10), "harvest": range(10), "price": [-i for i in range(10)]})
+    assert "left out" not in ph.crop_price_subtitle(changes)
+
+
 def test_too_few_changes_say_so_and_give_no_correlation(monkeypatch):
     few = pd.DataFrame({"year": [2020, 2021, 2022], "harvest": [0.1, -0.1, 0.2], "price": [-0.1, 0.1, -0.2]})
     assert ph.crop_price_subtitle(few).startswith("Too few seasons to compare: only 3 yearly changes")
