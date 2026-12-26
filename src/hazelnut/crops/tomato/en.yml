@@ -32,6 +32,8 @@ tomato:
   page:
     name: "Tomato and paste"
     thing: "tomato"
+  source:
+    izmir: "Daily prices at the İzmir wholesale market, for vine, greenhouse and 'other' tomatoes. The kinds on sale change from year to year, and part of a price change can come from that"
   analyses:
     farm_to_export:
       title: "Farm and market prices"

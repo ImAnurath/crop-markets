@@ -135,16 +135,6 @@ def test_turkish_puts_the_percent_sign_first(monkeypatch):
     assert "Bunun en büyük bölümünü Belarus, Irak ve Gürcistan aldı." in text
 
 
-@pytest.mark.parametrize("n, ending", [(1, "ini"), (2, "sini"), (3, "ünü"), (4, "ünü"), (5, "ini"), (6, "sını"), (7, "sini"),
-                                       (8, "ini"), (9, "unu"), (10, "unu"), (20, "sini"), (30, "unu"), (40, "ını"),
-                                       (50, "sini"), (60, "ını"), (62, "sini"), (70, "ini"), (80, "ini"), (90, "ını"),
-                                       (100, "ünü")])
-def test_turkish_ending_of_a_part(n, ending, monkeypatch):
-    assert own.part_of(n / 100) == f"{n}%"
-    monkeypatch.setattr(i18n, "LANG", "tr")
-    assert own.part_of(n / 100) == f"%{n}'{ending}"
-
-
 # --- the committed data ---
 
 @pytest.mark.committed_data

@@ -10,16 +10,6 @@ from hazelnut.site import page_helpers as ph
 
 BEFORE, BAN = 2015, 2016  # the last year before Russia's ban, and its first
 RUSSIA = "Russian Federation"
-ONES = {1: "ini", 2: "sini", 3: "ünü", 4: "ünü", 5: "ini", 6: "sını", 7: "sini", 8: "ini", 9: "unu"}
-TENS = {1: "unu", 2: "sini", 3: "unu", 4: "ını", 5: "sini", 6: "ını", 7: "ini", 8: "ini", 9: "ını"}
-
-
-def part_of(share: float) -> str:
-    """A share as the object of a sentence: "62%", in Turkish "%62'sini"."""
-    text, n = ph.fmt_pct(share), round(share * 100)
-    if i18n.LANG != "tr":
-        return text
-    return f"{text}'{ONES.get(n % 10) or TENS.get(n // 10 % 10) or 'ünü'}"  # yüz'ünü
 
 
 def farm_to_export_found(shares: pd.DataFrame) -> str:
@@ -58,7 +48,7 @@ def russian_ban_found(yearly: pd.DataFrame, trade: pd.DataFrame) -> str | None:
     if weight >= 0 or value >= 0:
         return None
     say = lambda key, **values: an.say("tomato.analyses.russian_ban", key, **values)  # noqa: E731
-    parts = [say("found", share=part_of(before["russia_t"] / before["total_t"]))]
+    parts = [say("found", share=ph.fmt_pct(before["russia_t"] / before["total_t"]))]
     if names := new_buyers(trade):
         parts.append(say("found_buyers", names=i18n.join_names([i18n.country_name(n) for n in names])))
     parts.append(say("found_total", weight=ph.fmt_pct(-weight), value=ph.fmt_pct(-value)))

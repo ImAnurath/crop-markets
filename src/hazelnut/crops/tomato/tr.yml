@@ -32,6 +32,8 @@ tomato:
   page:
     name: "Domates ve salça"
     thing: "domates"
+  source:
+    izmir: "İzmir toptancı halinin günlük fiyatları: salkım, sera ve 'diğer' domates. Satılan çeşitler yıldan yıla değişir; fiyat değişiminin bir bölümü bundan gelebilir"
   analyses:
     farm_to_export:
       title: "Çiftçi ve hal fiyatları"
@@ -51,7 +53,7 @@ tomato:
       title: "Rusya'nın domates yasağı"
       summary: "Rusya 2016'da kapıyı kapatınca domatesler nereye gitti?"
       h1: "Rusya kapıyı kapatınca domatesler nereye gitti?"
-      found: "Rusya 2015'te taze domates ihracatının {share} alıyordu; 2016'da en büyük on alıcı arasında yoktu. Boşluğun çoğunu başka ülkeler doldurdu."
+      found: "Rusya 2015'te taze domates ihracatının {share:'ini} alıyordu; 2016'da en büyük on alıcı arasında yoktu. Boşluğun çoğunu başka ülkeler doldurdu."
       found_buyers: "Bunun en büyük bölümünü {names} aldı."
       found_total: "Toplam ihracat miktar olarak {weight}, değer olarak {value} azaldı."
       found_now: "{year} yılında Rusya'nın payı {share} oldu."
