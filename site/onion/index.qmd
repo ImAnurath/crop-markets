@@ -1,0 +1,12 @@
+---
+title: "Onion overview"
+title-tr: "Kuru soğan: genel bakış"
+description: "Turkish onion market: wholesale prices in İzmir, trade, production and what drives them, updated every week."
+description-tr: "Türkiye kuru soğan piyasası: İzmir'deki toptan fiyatlar, dış ticaret, üretim ve bunların arkasındaki etkenler; her hafta güncellenir."
+---
+
+```{python}
+SLUG = "onion"
+```
+
+{{< include ../_shared/overview.qmd >}}

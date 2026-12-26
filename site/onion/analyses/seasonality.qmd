@@ -1,0 +1,12 @@
+---
+title: "Onion seasonality"
+title-tr: "Kuru soğan: mevsimsellik"
+description: "Does the Turkish onion price follow the harvest calendar? Average price by month of the season."
+description-tr: "Türkiye kuru soğan fiyatı hasat takvimini izliyor mu? Sezonun aylarına göre ortalama fiyat."
+---
+
+```{python}
+SLUG = "onion"
+```
+
+{{< include ../../_shared/seasonality.qmd >}}

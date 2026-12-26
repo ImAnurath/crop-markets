@@ -1,0 +1,28 @@
+slug: onion
+name: Onion
+order: 16
+country: Turkey
+group: vegetables
+season_start: 7
+exchanges: []
+sections: [overview, dashboard, analyses, explorer]
+analyses: [seasonality, trade, export-ban, import-waves]
+left_out:
+  outlook: "over the first six months ahead its typical miss was 340%, too wide to be of use"
+  unusual-months: "monthly exports swing between almost nothing and 60,000 t, so the usual range is too wide to mark a month fairly"
+range_currencies: []
+local_currency: {label: TL, column: try_kg}
+photo:
+  author: Rainer Haessner
+  licence: CC BY-SA 3.0
+  licence_url: https://creativecommons.org/licenses/by-sa/3.0/
+  page: https://commons.wikimedia.org/wiki/File:Field_with_onions.jpg
+  change: photo_resized
+outlook: {export: onion, clue: clue_past}
+fetch:
+  trade: {codes: ["070310"]}
+  izmir:
+    dry: [SOGAN KURU]
+    red: [SOGAN KIRMIZI]
+  farm: {dry: "Soğan (Kuru)"}
+  faostat: ["Onions and shallots, dry (excluding dehydrated)"]
