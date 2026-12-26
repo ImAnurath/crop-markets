@@ -1,0 +1,70 @@
+crop:
+  cotton:
+    name: "Pamuk + iplik"
+    country: "Türkiye"
+    local_name: "TL"
+
+# Shared pages of the crops fed from the store (site/_shared).
+core:
+  outlook:
+    product:
+      cotton_yarn: "Pamuk ipliği"
+    harvest:
+      cotton: "Kütlü pamuk"
+  effect:
+    product:
+      cotton_yarn: "Pamuk ipliği"
+
+crop_data:
+  product:
+    cotton_lint: "lif pamuk"
+    cotton_yarn: "pamuk ipliği"
+  series:
+    cotton_a: "Dünya pamuk fiyatı (Cotton A Endeksi)"
+    farm_seed_cotton: "TÜİK çiftçi fiyatı (kütlü, yani çekirdekli pamuk)"
+
+# Dated events with a source (events.csv).
+event:
+  cotton_yarn_import_duty: "İpliğe ek vergi"
+
+cotton:
+  # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
+  page:
+    name: "Pamuk ve iplik"
+    thing: "pamuk"
+  analyses:
+    cotton_to_yarn:
+      title: "Pamuk giriyor, iplik çıkıyor"
+      summary: "Türkiye ne kadar lif pamuk alıyor, ne kadar iplik satıyor?"
+      h1: "Ne kadar pamuk giriyor, ne kadar iplik çıkıyor?"
+      found: "Türkiye {year} yılında {cotton} t lif pamuk aldı (kilosu {cotton_usd}) ve {yarn} t iplik sattı (kilosu {yarn_usd})."
+      found_sold: "Aldığından ({bought} t) çok iplik sattı; {first} yılından bu yana {years} yılın {n} tanesinde böyle oldu."
+      found_bought: "Sattığından çok iplik aldı ({bought} t); {first} yılından bu yana {years} yılın {n} tanesinde böyle oldu."
+      flow_title: "Alınan lif pamuk, satılan iplik"
+      cotton_in: "Lif pamuk ithalatı"
+      yarn_out: "İplik ihracatı"
+      yarn_title: "Alınan ve satılan iplik"
+      yarn_in: "İplik ithalatı"
+      duty_title: "Aylık iplik ithalatı"
+      duty_found: "Temmuz 2008'deki ek vergiden sonraki 12 ayda iplik ithalatı {before} tondan {after} tona indi ({fall} azalma). Bunun ne kadarının ek vergiden geldiğini veriler göstermez."
+      limits: "İplik, BM ticaret kodları 5205 ve 5206'nın toplamıdır; karışımlı iplikler de dahildir. Kumaş ve giysi sayılmaz; yani iplik, pamuğun yalnızca bir bölümünün nereye gittiğini gösterir. Türkiye'nin kendi pamuğu da iplik olur; veriler iplikte hangi pamuğun olduğunu göstermez. Dolar tutarları ticaret değerinin ağırlığa bölümüdür, piyasa fiyatı değildir."
+    import_price:
+      title: "İthalat değeri ve dünya fiyatı"
+      summary: "Dünya fiyatı Türkiye'nin ithalatına ne kadar sürede yansıyor?"
+      h1: "Dünya fiyatı Türkiye'ye ne kadar sürede yansıyor?"
+      found: "Yaklaşık {lag} ayda. İthalat değeri en çok {lag} ay önceki dünya fiyatına uyuyor (yıllık değişimlerin korelasyonu {r}; aynı ayın fiyatıyla {same})."
+      found_same: "Aynı ay içinde. İthalat değeri en çok aynı ayın dünya fiyatına uyuyor (yıllık değişimlerin korelasyonu {same})."
+      found_below: "Ortadaki ayda 3 ay önceki dünya fiyatının {gap} altındaydı."
+      found_above: "Ortadaki ayda 3 ay önceki dünya fiyatının {gap} üstündeydi."
+      price_title: "İthal pamuk kaça geldi?"
+      import_name: "İthalat değeri"
+      world_name: "Dünya fiyatı"
+      gap_title: "İthalat değerinin 3 ay önceki dünya fiyatından farkı"
+      limits: "İthalat değeri, doların kilograma bölümüdür. Farklı kaliteleri ve sözleşmeleri içerir; piyasa fiyatı değildir. Veriler gecikmeyi gösterir, nedenini göstermez."
+  overview:
+    h1: "Türkiye pamuk yetiştirir, dışarıdan da alır, iplik satar."
+    h1_em: "Buradaki fiyat dünya fiyatıdır."
+    lede: "Bir dünya fiyatı olan Cotton A Endeksi, Türkiye'nin lif pamuk ve iplik ticareti, kütlü pamuk hasadı."
+    analyses_text: "Giren pamuk ve çıkan iplik, ithalat değeri ile dünya fiyatı, olağan dışı aylar."
+    photo_alt: "Kırmızı bir pamuk toplama makinesi tarla kenarında beyaz pamuk boşaltıyor, iki kişi izliyor"
+    photo_caption: "Türkiye'de pamuk hasadı."

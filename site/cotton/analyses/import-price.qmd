@@ -1,0 +1,43 @@
+---
+title: "Cotton and yarn: import value and world price"
+title-tr: "Pamuk ve iplik: ithalat değeri ve dünya fiyatı"
+description: "How fast does the world price of cotton reach Turkey's imports?"
+description-tr: "Dünya pamuk fiyatı Türkiye'nin ithalatına ne kadar sürede yansıyor?"
+---
+
+```{python}
+from hazelnut.crops.cotton import analyses as own
+from hazelnut.site import analyses as an
+from hazelnut.site import charts
+from hazelnut.site import core_pages as cp
+
+page = an.open_page("cotton", "import-price")
+w = page.words
+prices = page.table("import_price", "month", "import_usd", "world_usd", "gap")
+fit = page.table("lag_fit", "lag", "r")
+page.head(None if prices is None or fit is None else own.import_price_found(fit, prices))
+```
+
+::: {.dash}
+
+::: {#panel-prices .panel .span-12}
+```{python}
+cp.panel(w("price_title"), "", None if prices is None else charts.compare_lines(
+    prices["month"], prices["import_usd"], prices["world_usd"], w("import_name"), w("world_name")))
+```
+:::
+
+::: {#panel-gap .panel .span-12}
+```{python}
+gap = None if prices is None else prices.dropna(subset=["gap"])
+cp.panel(w("gap_title"), "", None if gap is None else charts.gap_line(gap["month"], gap["gap"], float(gap["gap"].median())))
+```
+:::
+
+:::
+
+```{python}
+page.limits()
+```
+
+{{< include ../../_shared/back.qmd >}}
