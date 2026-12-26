@@ -93,7 +93,7 @@ def buyers(four, others):
 
 
 @pytest.mark.parametrize("four, others, words", [
-    ([80, 90, 100, 69], [50, 50, 50, 51], "bought 31% less in 2022 than in 2021, while other countries bought about the same"),
+    ([80, 90, 100, 69], [50, 50, 50, 51], "bought 31% less in 2022 than in 2021, their best year since 2019, while other countries bought about the same"),
     ([80, 90, 100, 69], [50, 50, 50, 60], "while other countries bought 20% more"),
     ([80, 90, 100, 69], [50, 50, 50, 40], "and other countries 20% less"),
     ([80, 90, 100, 95], [50, 50, 50, 40], "almost as much in 2022 (5% less) as in 2021"),
