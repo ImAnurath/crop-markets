@@ -13,14 +13,14 @@ SEASONS = 5  # the latest whole seasons a sum is made of: a single one leans on 
 
 
 def _least(harvest: float, exported: float) -> float:
-    """The smallest share of the exports that this much home harvest cannot have filled."""
+    """The share of the exports that this much home harvest cannot have filled."""
     return max(0.0, 1 - harvest / exported)
 
 
 def foreign_share(flows: pd.DataFrame, seasons: int = SEASONS) -> dict | None:
-    """The latest seasons added up, and how much of the exports must have been imported lentils: at least
-    (``least``: every home-grown lentil was exported), at least with a whole harvest left over from before
-    (``least_stock``), and if both kinds are used alike (``mixed``)."""
+    """The latest seasons added up, and how much of the exports were imported lentils: if every home-grown
+    lentil was exported and none was in store from before (``least``), if a whole earlier harvest was in store as well
+    (``least_stock``), and if both kinds are used alike (``mixed``). Only with that stock is it a floor."""
     f = flows.sort_values("year")
     if len(f) <= seasons:
         return None
@@ -43,19 +43,16 @@ def home_grown_found(flows: pd.DataFrame) -> str | None:
     mixed = say("mixed", mixed=ph.fmt_pct(s["mixed"]))
     if s["least"] <= 0:
         return f'{say("covered", **known)} {mixed}'
-    return f'{say("found", **known, least=ph.fmt_pct(s["least"]))} {mixed}'
+    return f'{say("found", **known, least=ph.fmt_pct(s["least"]), least_stock=ph.fmt_pct(s["least_stock"]))} {mixed}'
 
 
 def home_grown_checks(flows: pd.DataFrame, balance: pd.DataFrame) -> str | None:
-    """The same floor with a full harvest in store at the start, and from the ministry's own table of red lentils
-    in its two latest seasons beside ours."""
-    s = foreign_share(flows)
-    if s is None:
+    """The same share from the ministry's own table of red lentils in its two latest seasons, beside ours."""
+    if foreign_share(flows) is None:
         return None
     red = balance.sort_values("year").tail(2)
     ours = flows[flows["year"].isin(red["year"])]
-    return an.say("lentil.analyses.home_grown", "checks", least_stock=ph.fmt_pct(s["least_stock"]),
-                  first=_season(red["year"].iloc[0]), last=_season(red["year"].iloc[-1]),
+    return an.say("lentil.analyses.home_grown", "checks", first=_season(red["year"].iloc[0]), last=_season(red["year"].iloc[-1]),
                   red=ph.fmt_pct(_least(red["harvest_t"].sum(), red["exported_t"].sum())),
                   ours=ph.fmt_pct(_least(ours["harvest_t"].sum(), ours["exported_t"].sum())))
 

@@ -38,7 +38,7 @@ def test_a_season_runs_from_june_to_may_and_an_import_free_month_counts_as_zero(
     assert d.to_numpy().tolist() == [[2016, 1000, 60, 1200]]  # May 2016 alone and the 11 months of 2017 are no season
 
 
-def test_the_floor_assumes_nobody_ate_a_home_grown_lentil():
+def test_the_share_assumes_every_home_grown_lentil_was_exported():
     f = flows((2015, 150, 0, 0), *((y, 100, 300, 200) for y in range(2016, 2021)))
     s = own.foreign_share(f)
     assert (s["first"], s["last"], s["grown"], s["sold"]) == (2016, 2020, 500, 1000)
@@ -49,7 +49,7 @@ def test_the_floor_assumes_nobody_ate_a_home_grown_lentil():
 def test_a_harvest_large_enough_gets_the_other_sentence():
     f = flows(*((y, 300, 100, 200) for y in range(2015, 2021)))
     assert "large enough" in own.home_grown_found(f)
-    assert "at least" not in own.home_grown_found(f)
+    assert "about" not in own.home_grown_found(f)
 
 
 def test_the_months_after_the_notice_are_set_beside_the_same_months():
@@ -111,7 +111,8 @@ def test_the_overview_line_on_the_sellers():
 @pytest.mark.committed_data
 def test_what_the_pages_say():
     f, red = pd.read_csv(DATA / "season_flows.csv"), pd.read_csv(DATA / "red_balance.csv")
-    assert "exported 2,622,949 t, so at least 26%" in own.home_grown_found(f)
-    assert "at least 19% for 2022/23 and 2023/24; ours gives 21%" in own.home_grown_checks(f, red)
+    assert "exported 2,622,949 t. Even if" in own.home_grown_found(f)
+    assert "about 26% of the exports would have been imported lentils, or 12% if" in own.home_grown_found(f)
+    assert "2022/23 and 2023/24 gives 19% with the ministry's own table, red lentils only, and 21%" in own.home_grown_checks(f, red)
     assert "43% above" in own.ban_found(pd.read_csv(DATA / "event_effects.csv"))
     assert "sold 260,044 t, against 164,286 t" in own.notice_found(pd.read_csv(DATA / "after_notice.csv"))
