@@ -1,0 +1,12 @@
+---
+title: "Dried apricots dashboard"
+title-tr: "Kuru kayısı: gösterge paneli"
+description: "Turkish dried apricot: the export value per kilogram since 2005, trade partners and production."
+description-tr: "Türkiye kuru kayısı: 2005'ten bu yana kilogram başına ihracat değeri, ticaret ortakları ve üretim."
+---
+
+```{python}
+SLUG = "dried-apricot"
+```
+
+{{< include ../_shared/dashboard.qmd >}}

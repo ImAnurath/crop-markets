@@ -1,0 +1,4 @@
+year,partner,net_kg,usd,buyers,source_url
+2024,Iran,1980326,4762444,51,"https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2024&cmdCode=081310&flowCode=M&partnerCode=364,762,4&partner2Code=0&customsCode=C00&motCode=0"
+2024,Tajikistan,14924906,11437903,21,"https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2024&cmdCode=081310&flowCode=M&partnerCode=364,762,4&partner2Code=0&customsCode=C00&motCode=0"
+2024,Afghanistan,18765234,26045202,34,"https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2024&cmdCode=081310&flowCode=M&partnerCode=364,762,4&partner2Code=0&customsCode=C00&motCode=0"
