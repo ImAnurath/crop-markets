@@ -1,0 +1,12 @@
+---
+title: "Lemon: unusual months"
+title-tr: "Limon: olağan dışı aylar"
+description: "Lemon. Which months were far from normal for the season?"
+description-tr: "Limon. Hangi aylar mevsim normallerinin çok dışında kaldı?"
+---
+
+```{python}
+SLUG = "lemon"
+```
+
+{{< include ../../_shared/unusual-months.qmd >}}

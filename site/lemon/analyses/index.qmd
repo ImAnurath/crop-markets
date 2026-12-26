@@ -1,0 +1,12 @@
+---
+title: "Lemon analyses"
+title-tr: "Limon analizleri"
+description: "What the data says about the Turkish lemon market, one question per page."
+description-tr: "Verinin Türkiye limon piyasası hakkında söyledikleri, her sayfada bir soru."
+---
+
+```{python}
+SLUG = "lemon"
+```
+
+{{< include ../../_shared/analyses-index.qmd >}}

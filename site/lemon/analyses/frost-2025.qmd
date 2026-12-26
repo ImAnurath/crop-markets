@@ -1,0 +1,66 @@
+---
+title: "Lemon: the frosts of 2025"
+title-tr: "Limon: 2025 donları"
+description: "Harvest, exports, export value and the İzmir price of Turkish lemons after the frosts of 2025."
+description-tr: "2025 donlarından sonra Türkiye'de limon: hasat, ihracat, ihracat değeri ve İzmir fiyatı."
+---
+
+```{python}
+from hazelnut.crops.lemon import analyses as own
+from hazelnut.site import analyses as an
+from hazelnut.site import charts
+from hazelnut.site import core_pages as cp
+from hazelnut.site import page_helpers as ph
+from hazelnut.site.i18n import t
+
+page = an.open_page("lemon", "frost-2025")
+w = page.words
+seasons = page.table("season_values", "year", "export_t", "usd", "export_usd_kg", "izmir_usd_kg", "production_t",
+                     "harvest_change", "export_change", "value_change")
+harvest = page.table("production_by_year", "year", "production_t", "estimate")
+prices = page.table("prices_monthly", "month", "try_kg")
+flows = page.table("flows_monthly", "month", "import_t")
+page.head(None if seasons is None else own.frost_found(seasons))
+```
+
+::: {.dash}
+
+::: {#panel-season .panel .span-6}
+```{python}
+cp.panel(w("season_title"), (None if harvest is None else own.next_harvest(harvest)) or "",
+         None if seasons is None else charts.yearly_lines(
+             seasons, {"production_t": w("harvest_line"), "export_t": w("exports_line")}), w("season_foot"))
+```
+:::
+
+::: {#panel-prices .panel .span-6}
+```{python}
+now = None if prices is None else own.price_now(prices)
+cp.panel(w("prices_title"), " ".join(s for s in (now, w("price_2024")) if s), None if seasons is None else charts.yearly_lines(
+    seasons, {"izmir_usd_kg": w("market_line"), "export_usd_kg": w("value_line")}, usd=True), w("prices_foot"))
+```
+:::
+
+::: {#panel-falls .panel .span-6}
+```{python}
+cp.panel(w("falls_title"), (None if seasons is None else own.shrunk_text(seasons)) or t("core.no_answer"),
+         None if seasons is None else charts.change_scatter(
+             seasons, "harvest_change", "value_change", own.shrunk(seasons)[0], x_title=w("harvest_axis"),
+             y_title=w("value_axis"), x_pct=True))
+```
+:::
+
+::: {#panel-imports .panel .span-6}
+```{python}
+ph.raw_html(ph.panel_head_html(w("imports_title"), (None if flows is None else own.imports_text(flows)) or t("core.no_answer")))
+```
+:::
+
+:::
+
+```{python}
+ph.raw_html(an.events_html([e for e in page.events if e.start >= "2025"]))
+page.limits()
+```
+
+{{< include ../../_shared/back.qmd >}}

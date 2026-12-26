@@ -1,0 +1,51 @@
+---
+title: "Lemon: the 2020 export permit"
+title-tr: "Limon: 2020'deki ihracat ön izni"
+description: "What happened to Turkey's lemon exports when every sale abroad needed a permit, from April to August 2020?"
+description-tr: "Nisan-ağustos 2020'de ihracata ön izin şartı gelince Türkiye'nin limon ihracatına ne oldu?"
+---
+
+```{python}
+from hazelnut.crops.lemon import analyses as own
+from hazelnut.site import analyses as an
+from hazelnut.site import charts
+from hazelnut.site import core_pages as cp
+from hazelnut.site import page_helpers as ph
+
+page = an.open_page("lemon", "permit-2020")
+w = page.words
+flows = page.table("flows_monthly", "month", "export_t", "import_t")
+events = [e for e in page.events if e.key.startswith("lemon_permit")]
+page.head(None if flows is None else own.permit_found(flows), None if flows is None else flows["month"].max())
+```
+
+::: {.dash}
+
+::: {#panel-exports .panel .span-12}
+```{python}
+near = None if flows is None else flows[flows["month"].between("2017-01", "2022-12")]
+cp.panel(w("export_title"), "", None if near is None else charts.monthly_bars(near["month"], near["export_t"], events))
+```
+:::
+
+::: {#panel-window .panel .span-6}
+```{python}
+cp.panel(w("window_title"), (None if flows is None else own.weak_before(flows)) or "", None if flows is None else charts.yearly_lines(
+    own.rule_months(flows), {"export_t": w("window_line")}))
+```
+:::
+
+::: {#panel-price .panel .span-6}
+```{python}
+ph.raw_html(ph.panel_head_html(w("price_title"), w("price_sub")))
+```
+:::
+
+:::
+
+```{python}
+ph.raw_html(an.events_html(events))
+page.limits()
+```
+
+{{< include ../../_shared/back.qmd >}}

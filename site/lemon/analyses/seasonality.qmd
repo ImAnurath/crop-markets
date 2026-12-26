@@ -1,0 +1,12 @@
+---
+title: "Lemon seasonality"
+title-tr: "Limon: mevsimsellik"
+description: "Does the Turkish lemon price follow the harvest calendar? Average price by month of the season."
+description-tr: "Türkiye limon fiyatı hasat takvimini izliyor mu? Sezonun aylarına göre ortalama fiyat."
+---
+
+```{python}
+SLUG = "lemon"
+```
+
+{{< include ../../_shared/seasonality.qmd >}}
