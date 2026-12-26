@@ -1,0 +1,43 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Dried figs: The EU’s checks
+Did exports change when the EU checked more figs for mould poisons?
+[aria-label] Dried figs
+Dried figsOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Dried figs
+Excel
+Crops / Dried figs / Analyses / The EU's checks
+Did exports change when the EU checked more figs?
+Data as of August 2026 · refreshed weekly
+What we found
+Not in total exports: none of the 4 changes was followed by an unusual year. But the four large EU buyers bought 31% less in 2025 than in 2021, their best year since 2019, while other countries bought about the same. The data does not show why.
+Fig exports by buyer
+These four EU countries were among the ten largest buyers in every year.
+Source: UN Comtrade.
+2019: EU checks: 10 → 20%
+In the 12 months from July 2019 the total was 16% above the expected line. But 19% of ordinary periods had a gap at least this large, so the data cannot tell it apart from normal swings.
+Line: real exports. Band: the usual range from the years before.
+2023: EU checks: 20 → 30%
+In the 12 months from March 2023 the total was 11% below the expected line. But 32% of ordinary periods had a gap at least this large, so the data cannot tell it apart from normal swings.
+Line: real exports. Band: the usual range from the years before.
+2024: EU checks: 30 → 20%
+In the 12 months from August 2024 the total was 11% below the expected line. But 29% of ordinary periods had a gap at least this large, so the data cannot tell it apart from normal swings.
+Line: real exports. Band: the usual range from the years before.
+2025: EU checks: 20 → 30%
+In the 12 months from September 2025 the total was 4% below the expected line. But 70% of ordinary periods had a gap at least this large, so the data cannot tell it apart from normal swings.
+Line: real exports. Band: the usual range from the years before.
+Marked dates:
+18 June 2019: EU checks: 10 → 20% (source)
+16 February 2023: EU checks: 20 → 30% (source)
+2 July 2024: EU checks: 30 → 20% (source)
+12 August 2025: EU checks: 20 → 30% (source)
+What this cannot show: The percentages are the share of dried fig shipments checked at the EU border for aflatoxin, and since August 2025 also ochratoxin A (mould poisons). Only dried figs are checked, but the code also holds fresh ones. Monthly figures cover all countries, not the EU alone, and cannot show what the checks cost.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

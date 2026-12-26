@@ -1,0 +1,12 @@
+---
+title: "Dried figs analyses"
+title-tr: "Kuru incir analizleri"
+description: "What the data says about the Turkish dried fig market, one question per page."
+description-tr: "Verinin Türkiye kuru incir piyasası hakkında söyledikleri, her sayfada bir soru."
+---
+
+```{python}
+SLUG = "dried-fig"
+```
+
+{{< include ../../_shared/analyses-index.qmd >}}

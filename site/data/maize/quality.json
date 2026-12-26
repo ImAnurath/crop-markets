@@ -1,0 +1,9 @@
+{
+  "maize": {
+    "rows": 3876,
+    "unit_fixed": 157,
+    "dropped": 6,
+    "dropped_kg_share": 0.0007356872186086732,
+    "months_missing": 69
+  }
+}

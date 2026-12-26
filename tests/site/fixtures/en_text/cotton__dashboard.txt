@@ -1,0 +1,31 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Cotton and yarn dashboard
+Turkish cotton: the world price since 2005, trade partners and production.
+[aria-label] Cotton + yarn
+Cotton + yarnOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Cotton + yarn
+Excel
+Crops / Cotton + yarn / Dashboard
+The price, and what we can honestly say about it
+Data as of November 2026 · refreshed weekly
+World price
+$1.99 per kg in November 2026. The highest month was March 2011, at $5.06.
+Solid: World price of cotton (Cotton A Index). Dashed: TÜİK farm price of seed cotton, seeds still in (not the same product), until December 2025. TL figures are converted at the month's average rate. The TL view uses a log scale.
+Where the cotton yarn exports go
+Egypt and Portugal took 40% of the cotton yarn exports in 2025.
+Share of export weight. Source: UN Comtrade.
+Where the imports come from
+USA and Brazil supplied 71% of the raw cotton imports in 2025.
+Share of import weight. Source: UN Comtrade.
+Bigger harvest, lower price?
+How much the harvest changed says little about how the price changed (correlation −0.00 over 20 yearly changes). 2010 is left out: with that one extreme year it would be 0.25.
+Each dot is one year: how Turkey's production and the season's average price in US dollars changed from the year before. Seasons with fewer than 8 monthly prices are left out. The newest years can be estimates. The harvest here is seed cotton.
+Crop Markets · data refreshed weekly from public sources · Sources and credits

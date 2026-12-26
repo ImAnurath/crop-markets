@@ -1,0 +1,12 @@
+---
+title: "Raisins analyses"
+title-tr: "Kuru üzüm analizleri"
+description: "What the data says about the Turkish raisin market, one question per page."
+description-tr: "Verinin Türkiye kuru üzüm piyasası hakkında söyledikleri, her sayfada bir soru."
+---
+
+```{python}
+SLUG = "raisin"
+```
+
+{{< include ../../_shared/analyses-index.qmd >}}

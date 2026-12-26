@@ -1,0 +1,12 @@
+---
+title: "Cotton and yarn seasonality"
+title-tr: "Pamuk ve iplik: mevsimsellik"
+description: "Does the cotton price follow the harvest calendar? Average price by month of the season."
+description-tr: "Dünya pamuk fiyatı hasat takvimini izliyor mu? Sezonun aylarına göre ortalama fiyat."
+---
+
+```{python}
+SLUG = "cotton"
+```
+
+{{< include ../../_shared/seasonality.qmd >}}

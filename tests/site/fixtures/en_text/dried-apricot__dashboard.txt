@@ -1,0 +1,28 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Dried apricots dashboard
+Turkish dried apricot: the export value per kilogram since 2005 and trade partners.
+[aria-label] Dried apricots
+Dried apricotsOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Dried apricots
+Excel
+Crops / Dried apricots / Dashboard
+The export value, and what we can honestly say about it
+Data as of August 2026 · refreshed weekly
+Export value per kilogram
+The export value was $7.18 per kg in August 2026. The highest month was February 2026, at $8.73.
+Solid: the export value, which is dollars divided by kilos. A month with less than 5 t of exports, or without a reported weight, is left empty. TL and euro figures are converted from dollars at the month's average rate. The TL view uses a log scale.
+Where the exports go
+USA and France took 32% of the dried apricot exports in 2025.
+Share of export weight. Source: UN Comtrade.
+Where the imports come from
+Uzbekistan and Tajikistan supplied 71% of the dried apricot imports in 2025.
+Share of import weight. Source: UN Comtrade.
+Crop Markets · data refreshed weekly from public sources · Sources and credits

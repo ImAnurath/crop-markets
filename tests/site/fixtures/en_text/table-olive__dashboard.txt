@@ -1,0 +1,28 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Table olives dashboard
+Turkish table olive: the export value per kilogram since 2005, trade partners and production.
+[aria-label] Table olives
+Table olivesOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Table olives
+Excel
+Crops / Table olives / Dashboard
+The export value, and what we can honestly say about it
+Data as of August 2026 · refreshed weekly
+Export value per kilogram
+The export value was $2.76 per kg in August 2026. The highest month was December 2025, at $2.89.
+Solid: the export value, which is dollars divided by kilos. Dashed: TÜİK farm price, until December 2025. A month with less than 5 t of exports, or without a reported weight, is left empty. TL and euro figures are converted from dollars at the month's average rate. The TL view uses a log scale.
+Where the exports go
+Iraq and Romania took 40% of the table olive exports in 2025.
+Share of export weight. Source: UN Comtrade. Turkey imports almost no table olives: 540 t in 2025, against 93,907 t exported.
+Bigger harvest, lower export value?
+How much the harvest changed says little about how the export value changed (correlation −0.09 over 15 yearly changes). 2023 is left out: with that one extreme year it would be −0.35.
+Each dot is one year: how Turkey's production and the season's average export value in US dollars changed from the year before. Seasons with fewer than 8 monthly figures are left out. The newest years can be estimates.
+Crop Markets · data refreshed weekly from public sources · Sources and credits

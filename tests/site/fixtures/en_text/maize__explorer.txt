@@ -1,0 +1,21 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Maize data explorer
+Monthly maize prices from each Turkish exchange, filtered in the browser and downloadable as Excel.
+[aria-label] Maize
+MaizeOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Maize
+Excel
+Crops / Maize / Data explorer
+Every record, ready to filter and take
+Data as of November 2026 · refreshed weekly
+Monthly exchange prices. Whatever you filter is what you download. The full workbook, with trade, production and world prices, is on the Downloads page.
+Filters
+Crop Markets · data refreshed weekly from public sources · Sources and credits

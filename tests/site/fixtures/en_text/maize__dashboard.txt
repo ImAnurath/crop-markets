@@ -1,0 +1,34 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Maize dashboard
+Turkish maize: the price since 2005, the gap to the US price, trade partners and production.
+[aria-label] Maize
+MaizeOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Maize
+Excel
+Crops / Maize / Dashboard
+The price, and what we can honestly say about it
+Data as of November 2026 · refreshed weekly
+Price at the Turkish exchanges
+$0.266 per kg in November 2026. The highest month was July 2008, at $0.425.
+Solid: the median of the Turkish exchanges. Dotted: US maize (export price). Dashed: TÜİK farm price, until December 2025. A month without trades is left empty. The TL view uses a log scale.
+The Turkish price against the US price
+In November 2026 the Turkish price was 26% above the US export price, before freight and duty. Since January 2005 the median month was 1.41 times that price.
+1× means the same price in US dollars.
+Where the exports go
+Iraq and Syria took 62% of the maize exports in 2025.
+Share of export weight. Source: UN Comtrade.
+Where the imports come from
+Ukraine and Russia supplied 83% of the maize imports in 2025.
+Share of import weight. Source: UN Comtrade.
+Bigger harvest, lower price?
+A bigger harvest than the year before has usually come with a lower price (correlation −0.64 over 11 yearly changes).
+Each dot is one year: how Turkey's production and the season's average price in US dollars changed from the year before. Seasons with fewer than 8 monthly prices are left out. The newest years can be estimates.
+Crop Markets · data refreshed weekly from public sources · Sources and credits

@@ -1,0 +1,59 @@
+---
+title: "Cotton and yarn: cotton in, yarn out"
+title-tr: "Pamuk ve iplik: pamuk giriyor, iplik çıkıyor"
+description: "How much raw cotton does Turkey buy, and how much yarn does it sell?"
+description-tr: "Türkiye ne kadar lif pamuk alıyor, ne kadar iplik satıyor?"
+---
+
+```{python}
+from hazelnut.crops.cotton import analyses as own
+from hazelnut.site import analyses as an
+from hazelnut.site import charts
+from hazelnut.site import core_pages as cp
+from hazelnut.site import page_helpers as ph
+from hazelnut.site.i18n import t
+
+page = an.open_page("cotton", "cotton-to-yarn")
+w = page.words
+flows = page.table("flows_yearly", "year", "cotton_in_t", "yarn_in_t", "yarn_out_t", "cotton_in_usd_kg", "yarn_out_usd_kg")
+page.head(None if flows is None else own.cotton_to_yarn_found(flows))
+```
+
+::: {.dash}
+
+::: {#panel-flows .panel .span-12}
+```{python}
+cp.panel(w("flow_title"), "", None if flows is None else charts.yearly_lines(
+    flows, {"cotton_in_t": w("cotton_in"), "yarn_out_t": w("yarn_out")}), t("core.dashboard.trade_source"))
+```
+:::
+
+::: {#panel-yarn .panel .span-12}
+```{python}
+cp.panel(w("yarn_title"), "", None if flows is None else charts.yearly_lines(
+    flows, {"yarn_out_t": w("yarn_out"), "yarn_in_t": w("yarn_in")}))
+```
+:::
+
+::: {#panel-duty .panel .span-12}
+```{python}
+monthly = page.table("yarn_imports", "month", "tonnes")
+duty = [e for e in page.events if e.key == "cotton_yarn_import_duty"]
+fig = None
+if monthly is not None:
+    fig = charts.monthly_bars(monthly["month"], monthly["tonnes"], duty)
+    fig.update_xaxes(range=[f"{monthly['month'].min()}-01", f"{monthly['month'].max()}-28"])  # else the label stretches it on a phone
+    fig.update_annotations(xanchor="left", xshift=4)  # 2008 is too near the axis for a label on the left
+cp.panel(w("duty_title"), "", fig,
+         "" if monthly is None else own.duty_found(monthly) or "")
+```
+:::
+
+:::
+
+```{python}
+ph.raw_html(an.events_html(duty))
+page.limits()
+```
+
+{{< include ../../_shared/back.qmd >}}

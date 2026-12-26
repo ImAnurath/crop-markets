@@ -177,8 +177,8 @@ def _pct_axis(lo: float, hi: float, signed: bool = False) -> dict:
     """Percent ticks for a y axis showing fractions from ``lo`` to ``hi``: Plotly's
     tickformat where it fits the language, else ticks at round steps (1, 2 or 5 x 10^n)
     labelled in Python."""
-    if _d3_percents():
-        return {"tickformat": ("+" if signed else "") + ".0%"}
+    if _d3_percents() and not signed:  # Plotly would write "+0%" at the zero line
+        return {"tickformat": ".0%"}
     if not (math.isfinite(lo) and math.isfinite(hi)):
         return {}
     span = hi - lo or abs(hi) or 0.01
@@ -425,7 +425,8 @@ def price_lines(prices: pd.DataFrame, currencies: Sequence[str] = ("try", "usd",
         for i, cur in enumerate(currencies)]
     fig = go.Figure(traces)
     fig.update_layout(layout(
-        height=360, margin=dict(t=48), hovermode="x unified",
+        height=360 + (24 if per_currency > 1 else 0), margin=dict(t=48), hovermode="x unified",
+        showlegend=per_currency > 1, legend=dict(y=-0.1, yanchor="top"),  # the buttons are above the plot
         xaxis=dict(type="date", hoverformat="%b %Y", autorange=False, range=everything["xaxis.range"]),
         updatemenus=[
             dict(**menu, active=0, x=0, xanchor="left", buttons=currency_buttons),
@@ -604,7 +605,7 @@ def _wrapped(name: str) -> str:
     if len(name) <= 14 or not spaces:
         return html.escape(name)
     at = min(spaces, key=lambda i: abs(i - len(name) / 2))
-    return f"{html.escape(name[:at])}<br>{html.escape(name[at + 1:])}"
+    return f"{html.escape(name[:at])} <br>{html.escape(name[at + 1:])}"  # the space is for readers of the text alone
 
 
 # The lines of ``share_lines`` after the highlighted one: (role, colour, dash).
@@ -712,7 +713,7 @@ def gap_line(x, gap, median: float, events: Sequence = ()) -> go.Figure:
 def yearly_lines(df: pd.DataFrame, columns: dict[str, str], usd: bool = False) -> go.Figure:
     """One line per column by year, in tonnes (or USD per kg). ``columns`` maps a column to its
     name; the second and later lines are dotted. Missing years are gaps."""
-    d = df.set_index("year").astype(float)
+    d = df.set_index("year")[list(columns)].astype(float)
     d = d.reindex(range(int(d.index.min()), int(d.index.max()) + 1))
     value = (lambda n: t("chart.compare_hover", name=n)) if usd else (
         lambda n: f"{n} %{{y:,.0f}} {t('unit.tonnes')}<extra></extra>")

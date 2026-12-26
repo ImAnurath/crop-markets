@@ -17,7 +17,7 @@ from pathlib import Path
 
 from hazelnut.site import i18n
 from hazelnut.site.config import SITE_DIR, load_crops
-from hazelnut.site.core_pages import has_world_price
+from hazelnut.site.core_pages import has_harvest, has_world_price
 from hazelnut.site.crops import crop_module
 from hazelnut.site.price_words import VALUE_FLOWS, price_kind
 
@@ -31,7 +31,7 @@ PAGES = {
     "dashboard": (
         "{name} dashboard", "{name}: gösterge paneli",
         "Turkish {thing}: the price since 2005, the gap to the world price, trade partners and production.",
-        "Türkiye {thing}: 2005'ten bu yana fiyat, dünya fiyatıyla fark, ticaret ortakları ve üretim."),
+        "Türkiye'de {thing}: 2005'ten bu yana fiyat, dünya fiyatıyla fark, ticaret ortakları ve üretim."),
     "explorer": (
         "{name} data explorer", "{name}: veri gezgini",
         "Monthly {thing} prices from each Turkish exchange, filtered in the browser and downloadable as Excel.",
@@ -74,7 +74,7 @@ OTHER_PRICES = {
                   "Türkiye {thing} piyasası: İzmir'deki toptan fiyatlar, dış ticaret, üretim ve bunların arkasındaki etkenler; "
                   "her hafta güncellenir."),
         "dashboard": ("Turkish {thing}: the wholesale price in İzmir since 2005, trade partners and production.",
-                      "Türkiye {thing}: 2005'ten bu yana İzmir'deki toptan fiyat, ticaret ortakları ve üretim."),
+                      "Türkiye'de {thing}: 2005'ten bu yana İzmir'deki toptan fiyat, ticaret ortakları ve üretim."),
         "explorer": ("Monthly {thing} wholesale prices in İzmir, filtered in the browser and downloadable as Excel.",
                      "İzmir'deki aylık toptan {thing} fiyatları; tarayıcıda filtreleyip Excel olarak indirebilirsiniz.")},
     "world": {
@@ -82,7 +82,7 @@ OTHER_PRICES = {
                   "Türkiye {thing} piyasası: dünya fiyatları, dış ticaret, üretim ve bunların arkasındaki etkenler; "
                   "her hafta güncellenir."),
         "dashboard": ("Turkish {thing}: the world price since 2005, trade partners and production.",
-                      "Türkiye {thing}: 2005'ten bu yana dünya fiyatı, ticaret ortakları ve üretim."),
+                      "Türkiye'de {thing}: 2005'ten bu yana dünya fiyatı, ticaret ortakları ve üretim."),
         "explorer": ("Monthly {thing} world prices, filtered in the browser and downloadable as Excel.",
                      "Aylık {thing} dünya fiyatları; tarayıcıda filtreleyip Excel olarak indirebilirsiniz."),
         "analyses/seasonality": (
@@ -93,21 +93,27 @@ OTHER_PRICES = {
                   "Türkiye {thing} piyasası: {value}, dış ticaret, üretim ve bunların arkasındaki etkenler; "
                   "her hafta güncellenir."),
         "dashboard": ("Turkish {thing}: the {value} per kilogram since 2005, trade partners and production.",
-                      "Türkiye {thing}: 2005'ten bu yana kilogram başına {value}, ticaret ortakları ve üretim."),
+                      "Türkiye'de {thing}: 2005'ten bu yana kilogram başına {value}, ticaret ortakları ve üretim."),
         "explorer": ("Monthly {thing} figures ({value} per kilogram), filtered in the browser and downloadable as Excel.",
                      "Aylık {thing} rakamları (kilogram başına {value}); tarayıcıda filtreleyip Excel olarak indirebilirsiniz."),
         "analyses/seasonality": (
             "Does the {value} of Turkish {thing} follow the harvest calendar? Average by month of the season.",
-            "Türkiye {thing}: {value} hasat takvimini izliyor mu? Sezonun aylarına göre ortalama."),
+            "Türkiye'de {thing}: {value} hasat takvimini izliyor mu? Sezonun aylarına göre ortalama."),
         "analyses/trade": (
             "Who buys {goods} from Turkey, who sells {it} to Turkey, and what a kilogram is worth.",
             "Türkiye'den {thing} alanlar, Türkiye'ye satanlar ve kilogram başına değer.")},
 }
 # An exchange price without a world price beside it, and a crop with a single exchange.
 NO_WORLD = ("Turkish {thing}: the price since 2005, trade partners and production.",
-            "Türkiye {thing}: 2005'ten bu yana fiyat, ticaret ortakları ve üretim.")
+            "Türkiye'de {thing}: 2005'ten bu yana fiyat, ticaret ortakları ve üretim.")
 ONE_EXCHANGE = ("Monthly {thing} prices from the {exchange} exchange, filtered in the browser and downloadable as Excel.",
                 "{exchange} borsasının aylık {thing} fiyatları; tarayıcıda filtreleyip Excel olarak indirebilirsiniz.")
+# What the descriptions say of a crop without a harvest, and of one that names its world price.
+NO_HARVEST = ((", trade, production and what", ", trade and what"), (", trade partners and production.", " and trade partners."),
+              (", dış ticaret, üretim ve bunların", ", dış ticaret ve bunların"),
+              (", ticaret ortakları ve üretim.", " ve ticaret ortakları."),
+              ("for exports and the harvest?", "for exports?"), ("İhracatta ve hasatta sırada", "İhracatta sırada"))
+OWN_WORLD = (("the gap to the world price", "the gap to the {world}"), ("dünya fiyatıyla fark", "{world} ile fark"))
 SHARED = {"index": "../_shared/overview.qmd", "analyses/index": "../../_shared/analyses-index.qmd"}
 EXPLORER = """{{{{< include ../_shared/explorer-setup.qmd >}}}}
 
@@ -139,11 +145,15 @@ def _attachment(slug: str, file: str) -> str:
 
 
 def page_text(page: str, slug: str, words: dict[str, dict[str, str]], files: list[str], kind: str,
-              by_season: bool = False, own: dict[str, tuple[str, str]] | None = None) -> str:
-    """One page: its titles and descriptions (``own`` replaces a page's), then the shared page it includes."""
+              by_season: bool = False, own: dict[str, tuple[str, str]] | None = None,
+              changes: tuple[tuple[str, str], ...] = ()) -> str:
+    """One page: its titles and descriptions (``own`` replaces a page's), then the shared page it includes.
+    ``changes`` are phrases to replace in the descriptions."""
     title, title_tr, *descriptions = (SEASON_PAGES if by_season else {}).get(page, PAGES[page])
     description, description_tr = OTHER_PRICES.get("value" if kind in VALUE_FLOWS else kind, {}).get(page, descriptions)
     description, description_tr = (own or {}).get(page, (description, description_tr))
+    for old, new in changes:
+        description, description_tr = description.replace(old, new), description_tr.replace(old, new)
     en, tr = words["en"], words["tr"]
     folder, _, name = page.rpartition("/")
     include = SHARED.get(page, f"{'../../' if folder else '../'}_shared/{name}.qmd")
@@ -172,7 +182,13 @@ def write_pages(slug: str, site: Path = SITE_DIR) -> list[Path]:
     if kind in VALUE_FLOWS:
         for lang in texts:
             words[lang]["value"] = texts[lang][f"core.price.{kind}.name"]
-    crop, own = crops[slug], {}
+    crop, own, changes = crops[slug], {}, ()
+    if not has_harvest(crop):
+        changes += NO_HARVEST
+    if all(f"{slug}.page.world_price" in texts[lang] for lang in texts):
+        changes += OWN_WORLD
+        for lang in texts:
+            words[lang]["world"] = texts[lang][f"{slug}.page.world_price"]
     if kind == "exchange" and not has_world_price(slug):
         own["dashboard"] = NO_WORLD
     if len(crop.exchanges) == 1:
@@ -184,7 +200,7 @@ def write_pages(slug: str, site: Path = SITE_DIR) -> list[Path]:
         raise ValueError(f"already there, not overwritten: {', '.join(there)}")
     for page, path in paths.items():
         path.parent.mkdir(parents=True, exist_ok=True)
-        text = page_text(page, slug, words, files, kind, bool(crop.season_months), own)
+        text = page_text(page, slug, words, files, kind, bool(crop.season_months), own, changes)
         path.write_text(text, encoding="utf-8", newline="\n")
     return list(paths.values())
 

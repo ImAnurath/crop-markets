@@ -1,0 +1,12 @@
+---
+title: "Apple and juice: unusual months"
+title-tr: "Elma ve elma suyu: olağan dışı aylar"
+description: "Apple and juice. Which months were far from normal for the season?"
+description-tr: "Elma ve elma suyu. Hangi aylar mevsim normallerinin çok dışında kaldı?"
+---
+
+```{python}
+SLUG = "apple"
+```
+
+{{< include ../../_shared/unusual-months.qmd >}}

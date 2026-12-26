@@ -1,0 +1,43 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Table olives: unusual months
+Table olives. Which months were far from normal for the season?
+[aria-label] Table olives
+Table olivesOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Table olives
+Excel
+Crops / Table olives / Analyses / Unusual months
+Which months were far from normal?
+Data as of August 2026 · refreshed weekly
+What we found
+In August 2026, table olive exports were in their normal range. Since January 2012, 10 of 176 months were unusual.
+Table olive exports and their normal range
+The band is where a month should fall, judging by the season and the months before it.
+Monthly changes of the export value and their normal range
+Change in US dollars from one month to the next.
+The latest unusual months
+The newest first, up to six each.
+Exports, against the expected amount
+July 2025: +35%
+April 2024: −32%
+November 2018: +49%
+October 2018: +51%
+September 2018: +46%
+July 2018: +26%
+Export value, against the month before
+August 2023: +18%
+July 2016: −18%
+May 2015: +15%
+January 2015: −14%
+December 2008: +22%
+April 2007: +21%
+What this cannot show: A month is marked when it falls outside the range that held 95% of the earlier months, so a few are marked by chance alone. The mark says that a month was unusual, not why.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

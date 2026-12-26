@@ -1,0 +1,12 @@
+---
+title: "Apple and juice overview"
+title-tr: "Elma ve elma suyu: genel bakış"
+description: "Turkish apple market: wholesale prices in İzmir, trade, production and what drives them, updated every week."
+description-tr: "Türkiye elma piyasası: İzmir'deki toptan fiyatlar, dış ticaret, üretim ve bunların arkasındaki etkenler; her hafta güncellenir."
+---
+
+```{python}
+SLUG = "apple"
+```
+
+{{< include ../_shared/overview.qmd >}}

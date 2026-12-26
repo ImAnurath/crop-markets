@@ -1,0 +1,12 @@
+---
+title: "Dried apricots trade"
+title-tr: "Kuru kayısı: dış ticaret"
+description: "Who buys dried apricots from Turkey, who sells them to Turkey, and what a kilogram is worth."
+description-tr: "Türkiye'den kuru kayısı alanlar, Türkiye'ye satanlar ve kilogram başına değer."
+---
+
+```{python}
+SLUG = "dried-apricot"
+```
+
+{{< include ../../_shared/trade.qmd >}}

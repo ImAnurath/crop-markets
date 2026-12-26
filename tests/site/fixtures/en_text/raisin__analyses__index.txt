@@ -1,0 +1,31 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Raisins analyses
+What the data says about the Turkish raisin market, one question per page.
+[aria-label] Raisins
+RaisinsOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Raisins
+Excel
+Crops / Raisins / Analyses
+What the data says, and how sure we are
+Data as of August 2026 · refreshed weekly
+Each analysis opens with what we found in plain words, then shows the charts and tables behind it. Every number on these pages is computed from the same data the dashboard uses.
+[aria-label] Analyses
+Trade
+Who buys, who sells, and what is a kilogram worth?
+Harvest and exports
+Does a bigger grape harvest mean more raisin exports?
+Exchange price until 2017
+What did raisins cost at the İzmir exchange, as far as our data goes?
+Unusual months
+Which months were far from normal for the season?
+Outlook
+What may come next for exports?
+Crop Markets · data refreshed weekly from public sources · Sources and credits

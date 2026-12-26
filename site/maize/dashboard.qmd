@@ -1,0 +1,12 @@
+---
+title: "Maize dashboard"
+title-tr: "Mısır: gösterge paneli"
+description: "Turkish maize: the price since 2005, the gap to the US price, trade partners and production."
+description-tr: "Türkiye'de mısır: 2005'ten bu yana fiyat, ABD fiyatı ile fark, ticaret ortakları ve üretim."
+---
+
+```{python}
+SLUG = "maize"
+```
+
+{{< include ../_shared/dashboard.qmd >}}

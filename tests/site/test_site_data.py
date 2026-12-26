@@ -137,6 +137,15 @@ def test_noncore_row_drop_keeps_last_good_and_marks_stale(tiny_tables, tmp_path)
     assert any(n.startswith("exports_monthly:") and "row count" in n for n in notes)
 
 
+def test_a_named_table_may_shrink(tiny_tables, tmp_path):
+    write_site_data(CROP, tiny_tables, tmp_path, NOW)
+    gone = [f"2006-{m:02d}" for m in range(1, 7)]
+    manifest = write_site_data(CROP, _drop_months(tiny_tables, "comtrade", gone), tmp_path, NOW,
+                               may_shrink=["exports_monthly"])
+    entry = manifest["outputs"]["exports_monthly"]
+    assert entry["stale"] is False and entry["rows"] == len(pd.read_csv(tmp_path / "exports_monthly.csv"))
+
+
 def test_small_row_drop_is_still_fresh(tiny_tables, tmp_path):
     write_site_data(CROP, tiny_tables, tmp_path, NOW)
     manifest = write_site_data(CROP, _drop_months(tiny_tables, "comtrade", ["2006-01"]), tmp_path, NOW)
