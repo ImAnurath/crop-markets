@@ -1,0 +1,12 @@
+---
+title: "Pasta and semolina analyses"
+title-tr: "Makarna ve irmik analizleri"
+description: "What the data says about the Turkish pasta market, one question per page."
+description-tr: "Verinin Türkiye makarna piyasası hakkında söyledikleri, her sayfada bir soru."
+---
+
+```{python}
+SLUG = "pasta"
+```
+
+{{< include ../../_shared/analyses-index.qmd >}}

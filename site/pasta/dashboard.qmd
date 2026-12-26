@@ -1,0 +1,12 @@
+---
+title: "Pasta and semolina dashboard"
+title-tr: "Makarna ve irmik: gösterge paneli"
+description: "Turkish pasta: the export value per kilogram since 2005 and trade partners."
+description-tr: "Türkiye'de makarna: 2005'ten bu yana kilogram başına ihracat değeri ve ticaret ortakları."
+---
+
+```{python}
+SLUG = "pasta"
+```
+
+{{< include ../_shared/dashboard.qmd >}}

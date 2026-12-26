@@ -1,0 +1,855 @@
+year,flow,product,partner,net_kg,usd
+2005,export,pasta,Azerbaijan,4812639.0,2074715.0
+2005,export,pasta,Djibouti,7786310.0,3129585.0
+2005,export,pasta,Georgia,5938042.0,2140938.0
+2005,export,pasta,Germany,3980431.0,1872653.0
+2005,export,pasta,Haiti,5078527.0,2049731.0
+2005,export,pasta,Iraq,12669948.0,4793530.0
+2005,export,pasta,Israel,8371326.0,3295493.0
+2005,export,pasta,Lebanon,4244340.0,1683988.0
+2005,export,pasta,Niger,4272770.0,1863659.0
+2005,export,pasta,Other,66974750.0,27164017.0
+2005,export,pasta,United Arab Emirates,18499136.0,6806827.0
+2005,export,pasta,World,142628219.0,56875136.0
+2005,export,semolina,Cyprus,238907.0,79343.0
+2005,export,semolina,Eritrea,1306150.0,377323.0
+2005,export,semolina,Germany,787462.0,408961.0
+2005,export,semolina,Jordan,3206000.0,972584.0
+2005,export,semolina,Kuwait,739732.0,214251.0
+2005,export,semolina,Netherlands,315188.0,135620.0
+2005,export,semolina,Other,1723161.0,621410.0
+2005,export,semolina,Saudi Arabia,8131308.0,2264249.0
+2005,export,semolina,Senegal,414000.0,106502.0
+2005,export,semolina,Tunisia,710000.0,195793.0
+2005,export,semolina,United Arab Emirates,1846520.0,488702.0
+2005,export,semolina,World,19418428.0,5864738.0
+2005,import,pasta,China,118017.0,103157.0
+2005,import,pasta,Germany,25056.0,105329.0
+2005,import,pasta,Italy,337703.0,553388.0
+2005,import,pasta,Japan,80.0,439.0
+2005,import,pasta,Thailand,16615.0,18928.0
+2005,import,pasta,United Kingdom,3498.0,25640.0
+2005,import,pasta,World,500969.0,806881.0
+2005,import,semolina,Russian Federation,24000.0,9739.0
+2005,import,semolina,World,24000.0,9739.0
+2006,export,pasta,Azerbaijan,6890019.0,3064835.0
+2006,export,pasta,Benin,4460660.0,1850359.0
+2006,export,pasta,Djibouti,7937800.0,3382804.0
+2006,export,pasta,Germany,3993017.0,2037468.0
+2006,export,pasta,Haiti,4505218.0,1856603.0
+2006,export,pasta,Iraq,14622307.0,5895650.0
+2006,export,pasta,Israel,9544232.0,3944864.0
+2006,export,pasta,Japan,3902498.0,1873625.0
+2006,export,pasta,Other,70096917.0,29264369.0
+2006,export,pasta,Togo,8331550.0,3526943.0
+2006,export,pasta,United Arab Emirates,26546118.0,10345000.0
+2006,export,pasta,World,160830336.0,67042520.0
+2006,export,semolina,Cameroon,235000.0,69443.0
+2006,export,semolina,Cyprus,179396.0,72175.0
+2006,export,semolina,Eritrea,2985500.0,919206.0
+2006,export,semolina,Germany,2763400.0,1535846.0
+2006,export,semolina,Ghana,993000.0,277209.0
+2006,export,semolina,Jordan,2841250.0,838505.0
+2006,export,semolina,Kuwait,819275.0,250398.0
+2006,export,semolina,Mali,864000.0,226591.0
+2006,export,semolina,Other,633048.0,250873.0
+2006,export,semolina,Saudi Arabia,7870538.0,2266126.0
+2006,export,semolina,United Arab Emirates,1176605.0,308105.0
+2006,export,semolina,World,21361012.0,7014477.0
+2006,import,pasta,Australia,4650.0,13294.0
+2006,import,pasta,Free Zones,20000.0,13067.0
+2006,import,pasta,Germany,17204.0,79642.0
+2006,import,pasta,Italy,407740.0,735562.0
+2006,import,pasta,Other,131305.0,105603.0
+2006,import,pasta,Qatar,18250.0,11917.0
+2006,import,pasta,Thailand,18717.0,25560.0
+2006,import,pasta,USA,580.0,882.0
+2006,import,pasta,United Kingdom,15546.0,57372.0
+2006,import,pasta,World,633992.0,1042899.0
+2006,import,semolina,Germany,427.0,2276.0
+2006,import,semolina,World,427.0,2276.0
+2007,export,pasta,Azerbaijan,5090397.0,3363307.0
+2007,export,pasta,Benin,5200300.0,3301345.0
+2007,export,pasta,Djibouti,5679590.0,3195711.0
+2007,export,pasta,Germany,4673472.0,3269477.0
+2007,export,pasta,Ghana,5563470.0,3899063.0
+2007,export,pasta,Iraq,14688694.0,8130648.0
+2007,export,pasta,Israel,8244754.0,4882415.0
+2007,export,pasta,Niger,8520880.0,5252594.0
+2007,export,pasta,Other,64728089.0,39976273.0
+2007,export,pasta,Togo,8978322.0,5381451.0
+2007,export,pasta,United Arab Emirates,16919540.0,9648093.0
+2007,export,pasta,World,148287508.0,90300377.0
+2007,export,semolina,Cameroon,1153000.0,691676.0
+2007,export,semolina,Côte d'Ivoire,8344550.0,5329039.0
+2007,export,semolina,Eritrea,2945000.0,1240236.0
+2007,export,semolina,Ghana,3871100.0,2016136.0
+2007,export,semolina,Iraq,1442393.0,526152.0
+2007,export,semolina,Jordan,2300500.0,846322.0
+2007,export,semolina,Kuwait,828239.0,346530.0
+2007,export,semolina,Other,3051615.0,1744766.0
+2007,export,semolina,Saudi Arabia,2651653.0,1129416.0
+2007,export,semolina,Tunisia,1302000.0,909721.0
+2007,export,semolina,World,28572050.0,15237304.0
+2007,export,semolina,Yemen,682000.0,457310.0
+2007,import,pasta,France,1910.0,7963.0
+2007,import,pasta,Germany,27233.0,106856.0
+2007,import,pasta,Italy,562645.0,1021978.0
+2007,import,pasta,Other,197230.0,174426.0
+2007,import,pasta,Romania,29280.0,32937.0
+2007,import,pasta,Sweden,900.0,2750.0
+2007,import,pasta,Thailand,11765.0,21152.0
+2007,import,pasta,USA,299.0,2120.0
+2007,import,pasta,World,831262.0,1370182.0
+2007,import,semolina,Iraq,17500.0,7932.0
+2007,import,semolina,World,17500.0,7932.0
+2008,export,pasta,Angola,6677909.0,6830241.0
+2008,export,pasta,Azerbaijan,4389618.0,4938231.0
+2008,export,pasta,Benin,11071532.0,11524318.0
+2008,export,pasta,Germany,6153210.0,7254198.0
+2008,export,pasta,Iraq,10559048.0,10378260.0
+2008,export,pasta,Israel,6274386.0,6114077.0
+2008,export,pasta,Japan,6645109.0,7947324.0
+2008,export,pasta,Niger,8941224.0,9839651.0
+2008,export,pasta,Other,62971894.0,64692069.0
+2008,export,pasta,Togo,9995160.0,9659535.0
+2008,export,pasta,United Arab Emirates,14051835.0,13450712.0
+2008,export,pasta,World,147730925.0,152628616.0
+2008,export,semolina,Cameroon,960000.0,812617.0
+2008,export,semolina,Côte d'Ivoire,5180750.0,4598671.0
+2008,export,semolina,Ghana,2491000.0,2072230.0
+2008,export,semolina,Jordan,1208800.0,971435.0
+2008,export,semolina,Mali,1172500.0,997513.0
+2008,export,semolina,Other,3722407.0,3018007.0
+2008,export,semolina,Russian Federation,1997500.0,1938299.0
+2008,export,semolina,Saudi Arabia,5563682.0,4729843.0
+2008,export,semolina,USA,2821942.0,2437764.0
+2008,export,semolina,United Arab Emirates,903138.0,721784.0
+2008,export,semolina,World,27165719.0,23088496.0
+2008,export,semolina,Yemen,1144000.0,790333.0
+2008,import,pasta,China,211789.0,221774.0
+2008,import,pasta,France,9300.0,64418.0
+2008,import,pasta,Germany,17975.0,92582.0
+2008,import,pasta,Italy,729289.0,1885759.0
+2008,import,pasta,Japan,9225.0,13486.0
+2008,import,pasta,Romania,65244.0,90418.0
+2008,import,pasta,Spain,1080.0,7658.0
+2008,import,pasta,Sweden,450.0,1569.0
+2008,import,pasta,Thailand,17902.0,33843.0
+2008,import,pasta,USA,315.0,3791.0
+2008,import,pasta,World,1062569.0,2415298.0
+2008,import,semolina,Italy,6000.0,15018.0
+2008,import,semolina,Syria,880000.0,492800.0
+2008,import,semolina,World,886000.0,507818.0
+2009,export,pasta,Angola,8943085.0,5585569.0
+2009,export,pasta,Benin,9559906.0,5995435.0
+2009,export,pasta,Cameroon,7840350.0,5275776.0
+2009,export,pasta,Congo,9538190.0,6406289.0
+2009,export,pasta,Djibouti,9233985.0,6438170.0
+2009,export,pasta,Germany,6525520.0,5606789.0
+2009,export,pasta,Iraq,14243915.0,9125668.0
+2009,export,pasta,Japan,10331552.0,8437368.0
+2009,export,pasta,Other,80149116.0,57172657.0
+2009,export,pasta,Togo,17181418.0,11206000.0
+2009,export,pasta,United Arab Emirates,12924057.0,8684944.0
+2009,export,pasta,World,186471094.0,129934665.0
+2009,export,semolina,Jordan,3468102.0,1663954.0
+2009,export,semolina,Kuwait,1005990.0,530297.0
+2009,export,semolina,Mali,2070000.0,935692.0
+2009,export,semolina,Oman,6808090.0,3299308.0
+2009,export,semolina,Other,2414248.0,1377536.0
+2009,export,semolina,Saudi Arabia,7523749.0,3792545.0
+2009,export,semolina,Senegal,562000.0,256216.0
+2009,export,semolina,Sudan (...2011),440000.0,230000.0
+2009,export,semolina,Syria,2985500.0,1321785.0
+2009,export,semolina,United Arab Emirates,1270220.0,637724.0
+2009,export,semolina,World,30956154.0,15147512.0
+2009,export,semolina,Yemen,2408255.0,1102455.0
+2009,import,pasta,China,262757.0,267023.0
+2009,import,pasta,France,7785.0,65043.0
+2009,import,pasta,Germany,6775.0,40517.0
+2009,import,pasta,Italy,944364.0,2256595.0
+2009,import,pasta,Japan,27150.0,42397.0
+2009,import,pasta,Morocco,49550.0,48804.0
+2009,import,pasta,Other,3351.0,8301.0
+2009,import,pasta,Rep. of Korea,76750.0,89400.0
+2009,import,pasta,Romania,15120.0,9269.0
+2009,import,pasta,Thailand,17243.0,26494.0
+2009,import,pasta,United Kingdom,1020.0,7281.0
+2009,import,pasta,World,1411865.0,2861124.0
+2009,import,semolina,Italy,5400.0,13329.0
+2009,import,semolina,World,5400.0,13329.0
+2010,export,pasta,Angola,17317707.0,10251842.0
+2010,export,pasta,Benin,19808516.0,11770398.0
+2010,export,pasta,Congo,12554136.0,7844839.0
+2010,export,pasta,Djibouti,8581708.0,5356326.0
+2010,export,pasta,Iraq,17581992.0,10065317.0
+2010,export,pasta,Japan,12297510.0,9269848.0
+2010,export,pasta,Lebanon,10710194.0,6339854.0
+2010,export,pasta,Niger,11337500.0,7277224.0
+2010,export,pasta,Other,104715316.0,67128385.0
+2010,export,pasta,Togo,23229684.0,13676694.0
+2010,export,pasta,United Arab Emirates,9200810.0,5340810.0
+2010,export,pasta,World,247335073.0,154321537.0
+2010,export,semolina,Cameroon,2833100.0,1191644.0
+2010,export,semolina,Egypt,785500.0,329861.0
+2010,export,semolina,Ghana,2353000.0,971591.0
+2010,export,semolina,Jordan,4411084.0,1743630.0
+2010,export,semolina,Kuwait,1131433.0,489494.0
+2010,export,semolina,Oman,10119125.0,4236627.0
+2010,export,semolina,Other,2959072.0,1532197.0
+2010,export,semolina,Saudi Arabia,8747455.0,3474114.0
+2010,export,semolina,Syria,18459000.0,7346478.0
+2010,export,semolina,Tunisia,960000.0,327446.0
+2010,export,semolina,World,55324769.0,22698547.0
+2010,export,semolina,Yemen,2566000.0,1055465.0
+2010,import,pasta,Belgium,20880.0,58812.0
+2010,import,pasta,China,321605.0,367927.0
+2010,import,pasta,France,9024.0,77627.0
+2010,import,pasta,Germany,15332.0,110153.0
+2010,import,pasta,Iraq,21550.0,15463.0
+2010,import,pasta,Italy,1003636.0,2149887.0
+2010,import,pasta,Japan,68355.0,67256.0
+2010,import,pasta,Other,3404.0,11198.0
+2010,import,pasta,Rep. of Korea,2328.0,7751.0
+2010,import,pasta,Romania,67332.0,36284.0
+2010,import,pasta,Thailand,28628.0,50165.0
+2010,import,pasta,World,1562074.0,2952523.0
+2010,import,semolina,Egypt,184000.0,107352.0
+2010,import,semolina,Italy,5010.0,8345.0
+2010,import,semolina,Syria,25000.0,8550.0
+2010,import,semolina,World,214010.0,124247.0
+2011,export,pasta,Angola,45631199.0,31185683.0
+2011,export,pasta,Benin,27714310.0,19152159.0
+2011,export,pasta,Cameroon,12186760.0,8383227.0
+2011,export,pasta,Congo,14541320.0,10321297.0
+2011,export,pasta,Djibouti,11884520.0,8385116.0
+2011,export,pasta,Iraq,19384543.0,13130931.0
+2011,export,pasta,Japan,14167269.0,11648982.0
+2011,export,pasta,Niger,17662794.0,12607498.0
+2011,export,pasta,Other,128729533.0,93094617.0
+2011,export,pasta,Somalia,10167460.0,7052037.0
+2011,export,pasta,Togo,37331487.0,24914863.0
+2011,export,pasta,World,339401195.0,239876410.0
+2011,export,semolina,Ghana,13383410.0,7301770.0
+2011,export,semolina,Jordan,3815511.0,2015267.0
+2011,export,semolina,Mali,3224600.0,1701999.0
+2011,export,semolina,Mauritania,2941000.0,1537618.0
+2011,export,semolina,Oman,16530470.0,9122551.0
+2011,export,semolina,Other,9395330.0,5113895.0
+2011,export,semolina,Saudi Arabia,6536671.0,3453144.0
+2011,export,semolina,Senegal,8700000.0,4606039.0
+2011,export,semolina,Syria,5719610.0,2699447.0
+2011,export,semolina,United Arab Emirates,4838790.0,2661230.0
+2011,export,semolina,World,77971592.0,41690595.0
+2011,export,semolina,Yemen,2886200.0,1477635.0
+2011,import,pasta,Belgium,8642.0,30403.0
+2011,import,pasta,China,418101.0,467720.0
+2011,import,pasta,France,4962.0,39156.0
+2011,import,pasta,Germany,21956.0,156501.0
+2011,import,pasta,Iraq,6000.0,6397.0
+2011,import,pasta,Italy,1380549.0,2997233.0
+2011,import,pasta,Other,4080.0,10110.0
+2011,import,pasta,Poland,1628.0,10726.0
+2011,import,pasta,Saudi Arabia,100850.0,114755.0
+2011,import,pasta,Thailand,23293.0,39490.0
+2011,import,pasta,United Kingdom,2673.0,15978.0
+2011,import,pasta,World,1972734.0,3888469.0
+2011,import,semolina,Ghana,300.0,160.0
+2011,import,semolina,Iraq,9900.0,3596.0
+2011,import,semolina,Italy,12300.0,23583.0
+2011,import,semolina,World,22500.0,27339.0
+2012,export,pasta,Angola,63911329.0,43617508.0
+2012,export,pasta,Benin,38139214.0,25348402.0
+2012,export,pasta,Cameroon,14822160.0,10129752.0
+2012,export,pasta,Congo,16905152.0,12173488.0
+2012,export,pasta,Djibouti,13969338.0,10114540.0
+2012,export,pasta,Israel,10430265.0,7181824.0
+2012,export,pasta,Japan,18796273.0,16048360.0
+2012,export,pasta,Niger,22608751.0,16529433.0
+2012,export,pasta,Other,191948898.0,138605857.0
+2012,export,pasta,Togo,29895610.0,19845739.0
+2012,export,pasta,United Arab Emirates,14721874.0,9980882.0
+2012,export,pasta,World,436148864.0,309575785.0
+2012,export,semolina,Cameroon,2784000.0,1417751.0
+2012,export,semolina,Ghana,6734800.0,3527246.0
+2012,export,semolina,Iraq,2595215.0,1023565.0
+2012,export,semolina,Jordan,4836940.0,2614665.0
+2012,export,semolina,Mauritania,5856600.0,3035722.0
+2012,export,semolina,Oman,4436300.0,2248271.0
+2012,export,semolina,Other,5757381.0,3315238.0
+2012,export,semolina,Saudi Arabia,7744170.0,3951216.0
+2012,export,semolina,Senegal,10535995.0,5328869.0
+2012,export,semolina,United Arab Emirates,2565050.0,1363161.0
+2012,export,semolina,World,56993951.0,29486370.0
+2012,export,semolina,Yemen,3147500.0,1660666.0
+2012,import,pasta,Belgium,8240.0,22687.0
+2012,import,pasta,Burkina Faso,52000.0,40376.0
+2012,import,pasta,China,424834.0,555813.0
+2012,import,pasta,"China, Hong Kong SAR",4841.0,9301.0
+2012,import,pasta,Germany,14352.0,47410.0
+2012,import,pasta,Italy,1384740.0,2886452.0
+2012,import,pasta,Other,3243.0,16925.0
+2012,import,pasta,Poland,8075.0,51011.0
+2012,import,pasta,Romania,57494.0,140222.0
+2012,import,pasta,Saudi Arabia,70200.0,58200.0
+2012,import,pasta,Thailand,21974.0,52723.0
+2012,import,pasta,World,2049993.0,3881120.0
+2012,import,semolina,Italy,7000.0,16063.0
+2012,import,semolina,World,7000.0,16063.0
+2013,export,pasta,Angola,77444830.0,53839883.0
+2013,export,pasta,Benin,112597440.0,76860362.0
+2013,export,pasta,Cameroon,20094959.0,14205234.0
+2013,export,pasta,Congo,20566200.0,15000486.0
+2013,export,pasta,Djibouti,20354700.0,14624987.0
+2013,export,pasta,Japan,25138644.0,21332007.0
+2013,export,pasta,Libya,44258371.0,32318189.0
+2013,export,pasta,Niger,29739246.0,22259067.0
+2013,export,pasta,Other,237041121.0,172767503.0
+2013,export,pasta,Togo,34606250.0,23638010.0
+2013,export,pasta,United Arab Emirates,21159745.0,14784858.0
+2013,export,pasta,World,643001506.0,461630586.0
+2013,export,semolina,Ghana,5904000.0,3107435.0
+2013,export,semolina,Iraq,724405.0,397199.0
+2013,export,semolina,Jordan,4692090.0,2630385.0
+2013,export,semolina,Kuwait,1362380.0,752902.0
+2013,export,semolina,Mauritania,2616275.0,1348981.0
+2013,export,semolina,Other,2168688.0,1450207.0
+2013,export,semolina,Saudi Arabia,5416066.0,3001456.0
+2013,export,semolina,Senegal,1335250.0,675444.0
+2013,export,semolina,Syria,865700.0,487082.0
+2013,export,semolina,Ukraine,1412200.0,787552.0
+2013,export,semolina,World,28319054.0,15524994.0
+2013,export,semolina,Yemen,1822000.0,886351.0
+2013,import,pasta,China,486108.0,678620.0
+2013,import,pasta,Germany,17452.0,115704.0
+2013,import,pasta,Iraq,68000.0,32446.0
+2013,import,pasta,Italy,1678104.0,3780280.0
+2013,import,pasta,Lebanon,16875.0,13689.0
+2013,import,pasta,Other,16898.0,36682.0
+2013,import,pasta,Poland,8996.0,59814.0
+2013,import,pasta,Rep. of Korea,25826.0,31498.0
+2013,import,pasta,Romania,52752.0,70278.0
+2013,import,pasta,Thailand,31384.0,70960.0
+2013,import,pasta,USA,76856.0,346375.0
+2013,import,pasta,World,2479251.0,5236346.0
+2013,import,semolina,Iraq,2400.0,2007.0
+2013,import,semolina,Italy,30400.0,55830.0
+2013,import,semolina,Saudi Arabia,96000.0,55325.0
+2013,import,semolina,World,128800.0,113162.0
+2014,export,pasta,Angola,97981860.0,64899700.0
+2014,export,pasta,Benin,75775692.0,48791159.0
+2014,export,pasta,Cameroon,21130689.0,14213029.0
+2014,export,pasta,Congo,20535020.0,14487736.0
+2014,export,pasta,Djibouti,24232200.0,17087127.0
+2014,export,pasta,Japan,29251710.0,24918596.0
+2014,export,pasta,Libya,20408600.0,15362657.0
+2014,export,pasta,Other,276187493.0,196341768.0
+2014,export,pasta,Syria,51844871.0,35020917.0
+2014,export,pasta,Togo,39572400.0,25580128.0
+2014,export,pasta,United Arab Emirates,22130378.0,14406405.0
+2014,export,pasta,World,679050913.0,471109222.0
+2014,export,semolina,Ghana,4201280.0,2274927.0
+2014,export,semolina,Iraq,855556.0,490902.0
+2014,export,semolina,Israel,624256.0,391158.0
+2014,export,semolina,Kuwait,1668070.0,908429.0
+2014,export,semolina,Other,2214582.0,1530019.0
+2014,export,semolina,Saudi Arabia,6227526.0,3497728.0
+2014,export,semolina,Senegal,1696880.0,921791.0
+2014,export,semolina,Syria,1451477.0,723106.0
+2014,export,semolina,USA,6413145.0,5421015.0
+2014,export,semolina,Ukraine,1461000.0,797240.0
+2014,export,semolina,United Arab Emirates,1513860.0,864038.0
+2014,export,semolina,World,28327632.0,17820353.0
+2014,import,pasta,Belgium,5364.0,17234.0
+2014,import,pasta,China,437399.0,622934.0
+2014,import,pasta,Djibouti,152320.0,110608.0
+2014,import,pasta,Germany,52177.0,41077.0
+2014,import,pasta,Iran,29970.0,21608.0
+2014,import,pasta,Italy,2274766.0,4354477.0
+2014,import,pasta,Other,43463.0,60984.0
+2014,import,pasta,Poland,18741.0,50326.0
+2014,import,pasta,Romania,66192.0,87936.0
+2014,import,pasta,Thailand,17313.0,35149.0
+2014,import,pasta,USA,17771.0,51409.0
+2014,import,pasta,World,3115476.0,5453742.0
+2014,import,semolina,Iraq,10000.0,7345.0
+2014,import,semolina,Italy,39000.0,62372.0
+2014,import,semolina,World,49000.0,69717.0
+2015,export,pasta,Angola,68648540.0,39293435.0
+2015,export,pasta,Benin,75618968.0,42450371.0
+2015,export,pasta,Cameroon,24049100.0,14514683.0
+2015,export,pasta,Djibouti,30671915.0,18969611.0
+2015,export,pasta,Iraq,39114985.0,22634840.0
+2015,export,pasta,Japan,37082579.0,32739015.0
+2015,export,pasta,Niger,16150800.0,10260587.0
+2015,export,pasta,Other,240751737.0,155534819.0
+2015,export,pasta,Somalia,40430330.0,24060286.0
+2015,export,pasta,Syria,27830189.0,17337926.0
+2015,export,pasta,Togo,42801100.0,23634930.0
+2015,export,pasta,World,643150243.0,401430503.0
+2015,export,semolina,Egypt,661000.0,374800.0
+2015,export,semolina,Ghana,2306083.0,1234580.0
+2015,export,semolina,Iraq,1205050.0,626588.0
+2015,export,semolina,Kuwait,1671475.0,877793.0
+2015,export,semolina,Liberia,606048.0,464701.0
+2015,export,semolina,Other,4303816.0,2378443.0
+2015,export,semolina,Saudi Arabia,7796435.0,4086124.0
+2015,export,semolina,Senegal,8931780.0,4601100.0
+2015,export,semolina,USA,8714492.0,7961822.0
+2015,export,semolina,Ukraine,1164500.0,618535.0
+2015,export,semolina,World,38946279.0,23979002.0
+2015,export,semolina,Yemen,1585600.0,754516.0
+2015,import,pasta,Belgium,5160.0,13501.0
+2015,import,pasta,China,666129.0,857669.0
+2015,import,pasta,Colombia,108000.0,80092.0
+2015,import,pasta,Egypt,75750.0,59483.0
+2015,import,pasta,Iraq,39320.0,26978.0
+2015,import,pasta,Italy,2146929.0,3957494.0
+2015,import,pasta,Morocco,93650.0,85269.0
+2015,import,pasta,Other,15586.0,35762.0
+2015,import,pasta,Poland,12299.0,54568.0
+2015,import,pasta,Romania,61536.0,69174.0
+2015,import,pasta,Thailand,30371.0,56580.0
+2015,import,pasta,World,3254730.0,5296570.0
+2015,import,semolina,Belgium,102.0,123.0
+2015,import,semolina,Iraq,86998.0,56691.0
+2015,import,semolina,Italy,32490.0,45702.0
+2015,import,semolina,USA,1828300.0,2027802.0
+2015,import,semolina,World,1947890.0,2130318.0
+2016,export,pasta,Angola,73088380.0,32787673.0
+2016,export,pasta,Benin,109228000.0,44746936.0
+2016,export,pasta,Congo,23349103.0,11422056.0
+2016,export,pasta,Djibouti,36924853.0,17172431.0
+2016,export,pasta,Ghana,26420300.0,12105356.0
+2016,export,pasta,Iraq,36962156.0,17880945.0
+2016,export,pasta,Japan,50106874.0,45536943.0
+2016,export,pasta,Other,295443576.0,159028063.0
+2016,export,pasta,Senegal,30897518.0,13643077.0
+2016,export,pasta,Somalia,77135383.0,35490952.0
+2016,export,pasta,Togo,37803508.0,16040365.0
+2016,export,pasta,World,797359651.0,405854797.0
+2016,export,semolina,Benin,739850.0,328384.0
+2016,export,semolina,Cameroon,3652100.0,1406776.0
+2016,export,semolina,Iraq,1269577.0,524143.0
+2016,export,semolina,Kuwait,1949922.0,805943.0
+2016,export,semolina,Liberia,776357.0,558260.0
+2016,export,semolina,Other,3883727.0,2047464.0
+2016,export,semolina,Saudi Arabia,11113734.0,4680024.0
+2016,export,semolina,Senegal,3636706.0,1535087.0
+2016,export,semolina,Syria,1258745.0,465126.0
+2016,export,semolina,United Rep. of Tanzania,9360000.0,3813728.0
+2016,export,semolina,World,41015718.0,17506939.0
+2016,export,semolina,Yemen,3375000.0,1342004.0
+2016,import,pasta,Belgium,2640.0,5205.0
+2016,import,pasta,China,502430.0,608218.0
+2016,import,pasta,Iraq,50560.0,36618.0
+2016,import,pasta,Italy,2080150.0,3871406.0
+2016,import,pasta,Other,38715.0,103257.0
+2016,import,pasta,Poland,16886.0,71075.0
+2016,import,pasta,Rep. of Korea,37000.0,37026.0
+2016,import,pasta,Romania,52416.0,56573.0
+2016,import,pasta,Syria,15420.0,8018.0
+2016,import,pasta,Thailand,16265.0,30097.0
+2016,import,pasta,United Arab Emirates,11692.0,21656.0
+2016,import,pasta,World,2824174.0,4849149.0
+2016,import,semolina,Belgium,102.0,103.0
+2016,import,semolina,Germany,921.0,744.0
+2016,import,semolina,Iraq,15000.0,7034.0
+2016,import,semolina,Italy,20098.0,34024.0
+2016,import,semolina,Kuwait,21495.0,10208.0
+2016,import,semolina,United Kingdom,500.0,3012.0
+2016,import,semolina,World,58116.0,55125.0
+2017,export,pasta,Angola,136146220.0,58434041.0
+2017,export,pasta,Benin,113790870.0,44585049.0
+2017,export,pasta,Djibouti,42507850.0,17782990.0
+2017,export,pasta,Ghana,49120042.0,20797161.0
+2017,export,pasta,Iraq,31842390.0,14631754.0
+2017,export,pasta,Japan,50325005.0,40932714.0
+2017,export,pasta,Libya,34776415.0,16860796.0
+2017,export,pasta,Niger,28477700.0,11210910.0
+2017,export,pasta,Other,353883335.0,175614335.0
+2017,export,pasta,Somalia,105134095.0,43265163.0
+2017,export,pasta,Togo,61678700.0,24985770.0
+2017,export,pasta,World,1007682622.0,469100683.0
+2017,export,semolina,Angola,2688000.0,1017689.0
+2017,export,semolina,Cameroon,3048300.0,1089336.0
+2017,export,semolina,Djibouti,2256000.0,837808.0
+2017,export,semolina,Haiti,2400350.0,844276.0
+2017,export,semolina,Kuwait,2027665.0,806586.0
+2017,export,semolina,Other,13090678.0,5421021.0
+2017,export,semolina,Saudi Arabia,11003076.0,4471209.0
+2017,export,semolina,Senegal,9715296.0,3472975.0
+2017,export,semolina,Syria,3272850.0,1175899.0
+2017,export,semolina,United Arab Emirates,1952764.0,726825.0
+2017,export,semolina,United Rep. of Tanzania,8590000.0,3022333.0
+2017,export,semolina,World,60044979.0,22885957.0
+2017,import,pasta,China,378478.0,507618.0
+2017,import,pasta,France,15218.0,26475.0
+2017,import,pasta,Italy,2559870.0,4802842.0
+2017,import,pasta,Japan,40920.0,37896.0
+2017,import,pasta,Nigeria,52000.0,35533.0
+2017,import,pasta,Other,36695.0,32367.0
+2017,import,pasta,Poland,16577.0,70427.0
+2017,import,pasta,Romania,142128.0,157548.0
+2017,import,pasta,Senegal,136250.0,66218.0
+2017,import,pasta,Thailand,15286.0,25348.0
+2017,import,pasta,United Kingdom,9916.0,20523.0
+2017,import,pasta,World,3403338.0,5782795.0
+2017,import,semolina,Iraq,90530.0,39851.0
+2017,import,semolina,Italy,23820.0,42883.0
+2017,import,semolina,World,114350.0,82734.0
+2018,export,pasta,Angola,154429900.0,65170729.0
+2018,export,pasta,Benin,153003200.0,61532826.0
+2018,export,pasta,Djibouti,50579200.0,20894718.0
+2018,export,pasta,Ghana,64079800.0,27907588.0
+2018,export,pasta,Iraq,49146983.0,20893974.0
+2018,export,pasta,Japan,50265212.0,37976288.0
+2018,export,pasta,Kenya,18875550.0,8208001.0
+2018,export,pasta,Other,352538261.0,173803964.0
+2018,export,pasta,Somalia,115080800.0,47442763.0
+2018,export,pasta,Togo,84982700.0,34552976.0
+2018,export,pasta,Venezuela,64241900.0,28959617.0
+2018,export,pasta,World,1157223506.0,527343444.0
+2018,export,semolina,Angola,3432000.0,1032360.0
+2018,export,semolina,Djibouti,3374000.0,1315956.0
+2018,export,semolina,Egypt,3978500.0,1353634.0
+2018,export,semolina,Ghana,2530800.0,891601.0
+2018,export,semolina,Haiti,7920000.0,2740886.0
+2018,export,semolina,Oman,5810200.0,2157562.0
+2018,export,semolina,Other,15524461.0,6695722.0
+2018,export,semolina,Saudi Arabia,9983834.0,3915179.0
+2018,export,semolina,Senegal,8488250.0,3154495.0
+2018,export,semolina,Syria,9660910.0,3187100.0
+2018,export,semolina,United Rep. of Tanzania,11335000.0,4047142.0
+2018,export,semolina,World,82037955.0,30491637.0
+2018,import,pasta,Azerbaijan,220000.0,112065.0
+2018,import,pasta,China,562722.0,708627.0
+2018,import,pasta,Germany,12691.0,30582.0
+2018,import,pasta,Iraq,22670.0,13751.0
+2018,import,pasta,Italy,1969315.0,3857101.0
+2018,import,pasta,Japan,130125.0,172432.0
+2018,import,pasta,Other,48625.0,123827.0
+2018,import,pasta,Poland,15598.0,71764.0
+2018,import,pasta,Romania,34608.0,38204.0
+2018,import,pasta,Switzerland,240000.0,136142.0
+2018,import,pasta,Thailand,31175.0,56688.0
+2018,import,pasta,World,3287529.0,5321183.0
+2018,import,semolina,Austria,250.0,260.0
+2018,import,semolina,India,100.0,103.0
+2018,import,semolina,Italy,37560.0,44861.0
+2018,import,semolina,World,37910.0,45224.0
+2019,export,pasta,Angola,127403400.0,55133546.0
+2019,export,pasta,Benin,137323800.0,58140033.0
+2019,export,pasta,Djibouti,22976500.0,9834604.0
+2019,export,pasta,Ghana,75360900.0,34066877.0
+2019,export,pasta,Iraq,25304058.0,11052364.0
+2019,export,pasta,Japan,48511912.0,38118012.0
+2019,export,pasta,Kenya,22321800.0,9998333.0
+2019,export,pasta,Other,389295741.0,196716963.0
+2019,export,pasta,Somalia,163905519.0,70295369.0
+2019,export,pasta,Togo,75426800.0,32253310.0
+2019,export,pasta,Venezuela,127709600.0,64119372.0
+2019,export,pasta,World,1215540030.0,579728783.0
+2019,export,semolina,Angola,8600000.0,2935656.0
+2019,export,semolina,Egypt,6249500.0,2334855.0
+2019,export,semolina,Haiti,5688000.0,2033042.0
+2019,export,semolina,Iraq,2476002.0,1005694.0
+2019,export,semolina,Liberia,1249930.0,784329.0
+2019,export,semolina,Oman,4439380.0,1619902.0
+2019,export,semolina,Other,11206643.0,4537582.0
+2019,export,semolina,Saudi Arabia,10820666.0,4402117.0
+2019,export,semolina,Syria,8883040.0,2840229.0
+2019,export,semolina,United Arab Emirates,3760631.0,1508716.0
+2019,export,semolina,United Rep. of Tanzania,19148100.0,6889752.0
+2019,export,semolina,World,82521892.0,30891874.0
+2019,import,pasta,China,874391.0,1073557.0
+2019,import,pasta,Congo,54000.0,31969.0
+2019,import,pasta,Iran,73540.0,30377.0
+2019,import,pasta,Italy,2502831.0,4728316.0
+2019,import,pasta,Japan,994517.0,930229.0
+2019,import,pasta,Other,63495.0,103560.0
+2019,import,pasta,Philippines,240168.0,132610.0
+2019,import,pasta,Poland,6750.0,26222.0
+2019,import,pasta,Rep. of Korea,41011.0,36304.0
+2019,import,pasta,Romania,80386.0,95227.0
+2019,import,pasta,Thailand,29788.0,56050.0
+2019,import,pasta,World,4960877.0,7244421.0
+2019,import,semolina,Iraq,200980.0,100458.0
+2019,import,semolina,Italy,48960.0,69436.0
+2019,import,semolina,Russian Federation,48000.0,22988.0
+2019,import,semolina,World,297940.0,192882.0
+2020,export,pasta,Angola,65620500.0,29258042.0
+2020,export,pasta,Benin,63594700.0,28093952.0
+2020,export,pasta,Dem. Rep. of the Congo,33412200.0,15510622.0
+2020,export,pasta,Ghana,88464200.0,41641575.0
+2020,export,pasta,Japan,61143640.0,46151130.0
+2020,export,pasta,Niger,35981200.0,16528870.0
+2020,export,pasta,Other,555765385.0,293966852.0
+2020,export,pasta,Somalia,181090050.0,81328068.0
+2020,export,pasta,Togo,68244551.0,30260066.0
+2020,export,pasta,USA,32128482.0,25620853.0
+2020,export,pasta,Venezuela,220027280.0,116080479.0
+2020,export,pasta,World,1405472188.0,724440509.0
+2020,export,semolina,Angola,17860170.0,6277482.0
+2020,export,semolina,Egypt,5592021.0,2377443.0
+2020,export,semolina,Ethiopia,2522500.0,1116108.0
+2020,export,semolina,Haiti,7200000.0,2575295.0
+2020,export,semolina,Iraq,2574535.0,1274470.0
+2020,export,semolina,Kuwait,2592670.0,1081909.0
+2020,export,semolina,Oman,2436300.0,945826.0
+2020,export,semolina,Other,13295470.0,6301898.0
+2020,export,semolina,Saudi Arabia,8581862.0,3736696.0
+2020,export,semolina,Senegal,3073000.0,1343222.0
+2020,export,semolina,United Rep. of Tanzania,15240000.0,5603750.0
+2020,export,semolina,World,80968528.0,32634099.0
+2020,import,pasta,Chile,104000.0,54417.0
+2020,import,pasta,China,323351.0,416717.0
+2020,import,pasta,Iran,1170810.0,472091.0
+2020,import,pasta,Iraq,89196.0,86694.0
+2020,import,pasta,Italy,2689244.0,4880530.0
+2020,import,pasta,Other,74652.0,98544.0
+2020,import,pasta,Philippines,261121.0,149505.0
+2020,import,pasta,Romania,100704.0,109604.0
+2020,import,pasta,Thailand,45633.0,89474.0
+2020,import,pasta,Ukraine,126720.0,91298.0
+2020,import,pasta,World,5315351.0,6645592.0
+2020,import,pasta,Yemen,329920.0,196718.0
+2020,import,semolina,Bahrain,19965.0,12237.0
+2020,import,semolina,Germany,600.0,367.0
+2020,import,semolina,Iraq,31440.0,17999.0
+2020,import,semolina,Italy,5600.0,9276.0
+2020,import,semolina,Lebanon,52000.0,27436.0
+2020,import,semolina,Singapore,3.0,5.0
+2020,import,semolina,USA,34083.0,27755.0
+2020,import,semolina,World,143691.0,95075.0
+2021,export,pasta,Angola,32599780.0,17219201.0
+2021,export,pasta,Benin,113871860.0,54781603.0
+2021,export,pasta,Ghana,99268187.0,55034002.0
+2021,export,pasta,Japan,48884908.0,38581476.0
+2021,export,pasta,Niger,52325590.0,29013121.0
+2021,export,pasta,Other,404199295.0,233400783.0
+2021,export,pasta,Senegal,23077644.0,12168090.0
+2021,export,pasta,Somalia,206003040.0,107039610.0
+2021,export,pasta,Togo,82048111.0,40950569.0
+2021,export,pasta,USA,18972361.0,15231448.0
+2021,export,pasta,Venezuela,211622233.0,120030782.0
+2021,export,pasta,World,1292873009.0,723450685.0
+2021,export,semolina,Angola,33829450.0,14426735.0
+2021,export,semolina,Djibouti,3038500.0,1185170.0
+2021,export,semolina,Egypt,11526003.0,5759052.0
+2021,export,semolina,Haiti,4560000.0,1925191.0
+2021,export,semolina,Iraq,1955158.0,1028693.0
+2021,export,semolina,Kuwait,1863625.0,901974.0
+2021,export,semolina,Liberia,1504047.0,983362.0
+2021,export,semolina,Mali,2467500.0,1363415.0
+2021,export,semolina,Other,10925250.0,5564721.0
+2021,export,semolina,Senegal,12935996.0,6810459.0
+2021,export,semolina,United Rep. of Tanzania,16704500.0,7137530.0
+2021,export,semolina,World,101310029.0,47086302.0
+2021,import,pasta,China,273216.0,486149.0
+2021,import,pasta,Iran,123485.0,28132.0
+2021,import,pasta,Iraq,131926.0,102916.0
+2021,import,pasta,Italy,2808099.0,5938514.0
+2021,import,pasta,Nigeria,17507.0,38638.0
+2021,import,pasta,Other,212568.0,503965.0
+2021,import,pasta,Poland,7878.0,32805.0
+2021,import,pasta,Rep. of Korea,7889.0,20050.0
+2021,import,pasta,Romania,139690.0,163000.0
+2021,import,pasta,Thailand,35319.0,71216.0
+2021,import,pasta,USA,47497.0,24061.0
+2021,import,pasta,World,3805074.0,7409446.0
+2021,import,semolina,Algeria,13.0,10.0
+2021,import,semolina,Australia,4.0,2.0
+2021,import,semolina,France,12.0,12.0
+2021,import,semolina,Germany,18.0,18.0
+2021,import,semolina,India,1.0,2.0
+2021,import,semolina,Iraq,721.0,437.0
+2021,import,semolina,Italy,25887.0,26851.0
+2021,import,semolina,Singapore,4.0,2.0
+2021,import,semolina,Spain,10.0,4.0
+2021,import,semolina,United Arab Emirates,11.0,12.0
+2021,import,semolina,World,26681.0,27350.0
+2022,export,pasta,Benin,91394100.0,56299778.0
+2022,export,pasta,Ghana,76095800.0,51749757.0
+2022,export,pasta,Japan,60225770.0,56841778.0
+2022,export,pasta,Niger,53077300.0,35329687.0
+2022,export,pasta,Other,464163369.0,335758220.0
+2022,export,pasta,Senegal,48643082.0,32325177.0
+2022,export,pasta,Somalia,154596806.0,94863024.0
+2022,export,pasta,Togo,67117900.0,42284721.0
+2022,export,pasta,USA,22713004.0,25119316.0
+2022,export,pasta,Ukraine,38204464.0,32581976.0
+2022,export,pasta,Venezuela,177744000.0,115568018.0
+2022,export,pasta,World,1253975595.0,878721452.0
+2022,export,semolina,Angola,31335407.0,17245502.0
+2022,export,semolina,Côte d'Ivoire,18760405.0,12061154.0
+2022,export,semolina,Egypt,13673305.0,8267730.0
+2022,export,semolina,Ethiopia,2006250.0,1280500.0
+2022,export,semolina,Iraq,2266787.0,1428061.0
+2022,export,semolina,Liberia,1687116.0,1251756.0
+2022,export,semolina,Mali,2108250.0,1318613.0
+2022,export,semolina,Other,14342592.0,9311561.0
+2022,export,semolina,Saudi Arabia,3052787.0,1778365.0
+2022,export,semolina,Senegal,6532000.0,3894058.0
+2022,export,semolina,United Rep. of Tanzania,26642007.0,14269620.0
+2022,export,semolina,World,122406906.0,72106920.0
+2022,import,pasta,China,610430.0,1198081.0
+2022,import,pasta,Germany,8471.0,19418.0
+2022,import,pasta,Hungary,22585.0,21925.0
+2022,import,pasta,Italy,2978493.0,6321248.0
+2022,import,pasta,Morocco,11760.0,23688.0
+2022,import,pasta,Other,406494.0,998791.0
+2022,import,pasta,Poland,12125.0,45622.0
+2022,import,pasta,Romania,137448.0,177780.0
+2022,import,pasta,Spain,650002.0,523873.0
+2022,import,pasta,Thailand,65820.0,128397.0
+2022,import,pasta,USA,70505.0,36711.0
+2022,import,pasta,World,4974133.0,9495534.0
+2022,import,semolina,Egypt,490000.0,351599.0
+2022,import,semolina,France,11.0,11.0
+2022,import,semolina,Germany,2189.0,2203.0
+2022,import,semolina,Italy,29120.0,41844.0
+2022,import,semolina,Russian Federation,23512.0,23390.0
+2022,import,semolina,Saudi Arabia,1.0,5.0
+2022,import,semolina,United Arab Emirates,10.0,30.0
+2022,import,semolina,United Kingdom,6.0,4.0
+2022,import,semolina,World,544849.0,419086.0
+2023,export,pasta,Benin,78149500.0,42727228.0
+2023,export,pasta,Canada,19698750.0,15936830.0
+2023,export,pasta,China,21554151.0,20238885.0
+2023,export,pasta,Ghana,75119700.0,46378811.0
+2023,export,pasta,Japan,61646883.0,61798777.0
+2023,export,pasta,Niger,53665800.0,29828267.0
+2023,export,pasta,Other,439697909.0,296139317.0
+2023,export,pasta,Somalia,224121601.0,142128052.0
+2023,export,pasta,Togo,86116400.0,47603184.0
+2023,export,pasta,USA,20974903.0,23280038.0
+2023,export,pasta,Venezuela,167595000.0,91421192.0
+2023,export,pasta,World,1248340597.0,817480581.0
+2023,export,semolina,Angola,7105000.0,3840888.0
+2023,export,semolina,Côte d'Ivoire,6162500.0,3902071.0
+2023,export,semolina,Egypt,5542090.0,3299339.0
+2023,export,semolina,Ethiopia,3150850.0,1704976.0
+2023,export,semolina,Iraq,3057597.0,1902678.0
+2023,export,semolina,Kuwait,1703074.0,1050136.0
+2023,export,semolina,Mali,5737450.0,3278830.0
+2023,export,semolina,Other,13235540.0,8605864.0
+2023,export,semolina,Saudi Arabia,10560309.0,6387976.0
+2023,export,semolina,United Arab Emirates,2084863.0,1258952.0
+2023,export,semolina,United Rep. of Tanzania,28598000.0,15228384.0
+2023,export,semolina,World,86937273.0,50460094.0
+2023,import,pasta,China,621443.0,932284.0
+2023,import,pasta,Greece,50556.0,52128.0
+2023,import,pasta,Hungary,37148.0,36635.0
+2023,import,pasta,Italy,3705536.0,10038328.0
+2023,import,pasta,Japan,40478.0,44050.0
+2023,import,pasta,Other,382145.0,915237.0
+2023,import,pasta,Poland,9265.0,39230.0
+2023,import,pasta,Qatar,30400.0,26720.0
+2023,import,pasta,Romania,275280.0,431150.0
+2023,import,pasta,Thailand,65430.0,122254.0
+2023,import,pasta,USA,129992.0,91449.0
+2023,import,pasta,World,5347673.0,12729465.0
+2023,import,semolina,Austria,2.0,394.0
+2023,import,semolina,Egypt,147000.0,93345.0
+2023,import,semolina,Germany,490.0,1524.0
+2023,import,semolina,Italy,73440.0,107145.0
+2023,import,semolina,Other,7.0,13.0
+2023,import,semolina,Qatar,6000.0,4382.0
+2023,import,semolina,Syria,52005.0,52889.0
+2023,import,semolina,Tunisia,514501.0,386629.0
+2023,import,semolina,Ukraine,67450.0,14514.0
+2023,import,semolina,United Arab Emirates,1.0,10.0
+2023,import,semolina,United Rep. of Tanzania,2375000.0,1509596.0
+2023,import,semolina,World,3235896.0,2170441.0
+2024,export,pasta,Benin,50727161.0,24963161.0
+2024,export,pasta,Cameroon,37194894.0,20082325.0
+2024,export,pasta,China,25007905.0,21706152.0
+2024,export,pasta,Ghana,126133507.0,76003157.0
+2024,export,pasta,Japan,73808321.0,72058196.0
+2024,export,pasta,Niger,39257000.0,20287606.0
+2024,export,pasta,Other,544803629.0,347727430.0
+2024,export,pasta,Somalia,196477264.0,122518787.0
+2024,export,pasta,Togo,96142562.0,50831956.0
+2024,export,pasta,USA,26432736.0,27879351.0
+2024,export,pasta,Venezuela,139991766.0,72856825.0
+2024,export,pasta,World,1355976745.0,856914946.0
+2024,export,semolina,Côte d'Ivoire,4385000.0,2127071.0
+2024,export,semolina,Egypt,12888253.0,6568497.0
+2024,export,semolina,Ethiopia,2290000.0,1334200.0
+2024,export,semolina,Iraq,6476751.0,3484272.0
+2024,export,semolina,Kuwait,1771815.0,1013758.0
+2024,export,semolina,Liberia,1441545.0,1090130.0
+2024,export,semolina,Mali,7320000.0,3882224.0
+2024,export,semolina,Other,12811990.0,7575912.0
+2024,export,semolina,Saudi Arabia,8652906.0,4491032.0
+2024,export,semolina,Senegal,3603800.0,1700887.0
+2024,export,semolina,United Rep. of Tanzania,30362450.0,14674270.0
+2024,export,semolina,World,92004510.0,47942253.0
+2024,import,pasta,China,811871.0,1260213.0
+2024,import,pasta,Hungary,96397.0,107097.0
+2024,import,pasta,Iraq,149540.0,98155.0
+2024,import,pasta,Israel,35910.0,31920.0
+2024,import,pasta,Italy,4654919.0,13876621.0
+2024,import,pasta,Lebanon,150007.0,80078.0
+2024,import,pasta,Other,144943.0,114556.0
+2024,import,pasta,Rep. of Korea,23494.0,39012.0
+2024,import,pasta,Romania,313680.0,528900.0
+2024,import,pasta,Thailand,53602.0,114482.0
+2024,import,pasta,USA,116746.0,79535.0
+2024,import,pasta,World,6551109.0,16330569.0
+2024,import,semolina,France,21.0,25.0
+2024,import,semolina,Germany,980.0,2986.0
+2024,import,semolina,Iraq,50000.0,25424.0
+2024,import,semolina,Italy,113290.0,162117.0
+2024,import,semolina,Poland,10.0,43.0
+2024,import,semolina,Saudi Arabia,79200.0,44866.0
+2024,import,semolina,United Kingdom,2.0,7.0
+2024,import,semolina,United Rep. of Tanzania,1080000.0,707664.0
+2024,import,semolina,World,1323503.0,943132.0
+2025,export,pasta,Benin,101478004.0,52712831.0
+2025,export,pasta,Burkina Faso,34025455.0,19173559.0
+2025,export,pasta,Cameroon,35012543.0,18730654.0
+2025,export,pasta,China,26325466.0,22004708.0
+2025,export,pasta,Cuba,36610275.0,21434571.0
+2025,export,pasta,Ghana,165703122.0,98950329.0
+2025,export,pasta,Japan,74913348.0,73414816.0
+2025,export,pasta,Niger,60151871.0,31893434.0
+2025,export,pasta,Other,545173478.0,346061534.0
+2025,export,pasta,Somalia,161717207.0,98850182.0
+2025,export,pasta,Togo,110535857.0,58651928.0
+2025,export,pasta,World,1351646626.0,841878546.0
+2025,export,semolina,Côte d'Ivoire,9310000.0,4468450.0
+2025,export,semolina,Ethiopia,6240000.0,3513800.0
+2025,export,semolina,Iraq,5121410.0,2862690.0
+2025,export,semolina,Liberia,1963252.0,1468657.0
+2025,export,semolina,Mali,16312050.0,8630013.0
+2025,export,semolina,Other,13163368.0,7889210.0
+2025,export,semolina,Saudi Arabia,10949460.0,5581602.0
+2025,export,semolina,Senegal,6386150.0,2983203.0
+2025,export,semolina,Syria,2215854.0,1193787.0
+2025,export,semolina,United Arab Emirates,3502948.0,1774664.0
+2025,export,semolina,United Rep. of Tanzania,18700033.0,8593640.0
+2025,export,semolina,World,93864525.0,48959716.0
+2025,import,pasta,China,1227451.0,1783423.0
+2025,import,pasta,Hungary,76287.0,82533.0
+2025,import,pasta,Iraq,52000.0,22035.0
+2025,import,pasta,Italy,5973110.0,17041581.0
+2025,import,pasta,Japan,19562.0,16296.0
+2025,import,pasta,Other,10349.0,20257.0
+2025,import,pasta,Poland,8281.0,36088.0
+2025,import,pasta,Romania,398359.0,685189.0
+2025,import,pasta,Saudi Arabia,85136.0,68123.0
+2025,import,pasta,Thailand,56691.0,123624.0
+2025,import,pasta,USA,180214.0,137384.0
+2025,import,pasta,World,8087440.0,20016533.0
+2025,import,semolina,Austria,1.0,1.0
+2025,import,semolina,France,19.0,19.0
+2025,import,semolina,Italy,112107.0,172192.0
+2025,import,semolina,Lithuania,1.0,1.0
+2025,import,semolina,Morocco,8.0,10.0
+2025,import,semolina,Solomon Isds,1.0,2.0
+2025,import,semolina,USA,15643.0,15784.0
+2025,import,semolina,United Kingdom,3.0,1.0
+2025,import,semolina,World,127783.0,188010.0

@@ -1,0 +1,45 @@
+---
+title: "Pasta: Twenty years of growth"
+title-tr: "Makarna: Yirmi yıllık büyüme"
+description: "How much did pasta exports grow, and where did the pasta go?"
+description-tr: "Makarna ihracatı ne kadar arttı, makarna nereye gitti?"
+---
+
+```{python}
+from hazelnut.crops.pasta import analyses as own
+from hazelnut.site import analyses as an
+from hazelnut.site import charts
+from hazelnut.site import core_pages as cp
+from hazelnut.site.i18n import t
+
+page = an.open_page("pasta", "growth")
+w = page.words
+yearly = page.table("growth_yearly", "year", "pasta_t", "semolina_t", "africa_t")
+added = page.table("africa_added", "partner", "added_t")
+trade = page.table("trade_monthly", "month", "flow", "product", "partner", "net_kg")
+page.head(None if yearly is None or added is None or trade is None else own.growth_found(yearly, added, trade))
+```
+
+::: {.dash}
+
+::: {#panel-total .panel .span-12}
+```{python}
+cp.panel(w("total_title"), w("total_sub"), None if yearly is None else charts.yearly_lines(
+    yearly, {"pasta_t": w("pasta"), "semolina_t": w("semolina")}), t("core.dashboard.trade_source"))
+```
+:::
+
+::: {#panel-africa .panel .span-12}
+```{python}
+cp.panel(w("africa_title"), w("africa_sub"), None if yearly is None else charts.yearly_lines(
+    yearly, {"pasta_t": w("all"), "africa_t": w("africa_name")}))
+```
+:::
+
+:::
+
+```{python}
+page.limits()
+```
+
+{{< include ../../_shared/back.qmd >}}

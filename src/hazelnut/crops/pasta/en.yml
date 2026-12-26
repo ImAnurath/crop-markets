@@ -1,0 +1,108 @@
+crop:
+  pasta:
+    name: "Pasta + semolina"
+    country: "Turkey"
+    local_name: "TL"
+
+catalogue:
+  role:
+    pasta_exporter: "{rank} pasta exporter, {year}"
+
+core:
+  outlook:
+    product:
+      pasta: "Pasta"
+      semolina: "Semolina"
+    harvest:  # not shown, pasta has no harvest; a shared test asks for it
+      pasta: "Durum wheat"
+  effect:
+    product:
+      pasta: "Pasta"
+
+data_made:
+  product:
+    pasta:
+      pasta: "Pasta, dry and unfilled"
+      semolina: "Wheat semolina"
+
+crop_data:
+  product:
+    pasta: "pasta"
+    semolina: "semolina"
+  series:
+    farm_durum: "TÜİK farm price of durum wheat"
+
+# Dated events with a source (events.csv).
+event:
+  pasta_export_first: "Export, then import"
+  pasta_wheat_stop: "Wheat imports halted"
+  pasta_wheat_15: "15% imports allowed"
+  pasta_wheat_25: "25% imports allowed"
+  pasta_wheat_free: "Import limit lifted"
+
+pasta:
+  # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
+  page:
+    name: "Pasta and semolina"
+    thing: "pasta"
+  dashboard:
+    price_note: "Pasta only, without semolina."
+  source:
+    comtrade_totals: "Turkey's monthly exports and imports, and the ten largest partner countries of each year. Pasta here is dry, uncooked and unfilled (customs codes 190211 and 190219). Semolina (110311) is always shown apart. The exporters' unions count 6% more pasta for 2025 (1,437,940 t), because they add noodles, couscous and filled pasta. In the world ranking, countries that do not report, such as Russia and Iran, are missing"
+    farm: "What Turkish farmers get for durum wheat, by month, until December 2025. Copied by hand"
+  analyses:
+    durum:
+      title: "Pasta and durum wheat"
+      summary: "Does pasta follow the price of durum wheat?"
+      h1: "Does pasta follow the price of durum wheat?"
+      found: "In big swings it has so far: in all {n} years when durum wheat moved by {limit} or more ({years}), pasta moved the same way."
+      found_some: "In big swings, mostly: durum wheat moved by {limit} or more in {n} years ({years}), and pasta moved the same way in {k} of them."
+      found_not: "No: durum wheat moved by {limit} or more in {n} years ({years}), and pasta moved the same way in only {k} of them."
+      wave: "{first} to {last} was one price wave, so there are few separate cases."
+      calm_same: "In the other {n} years they moved the same way {k} times, more than chance would give."
+      calm_unclear: "In the other {n} years they moved the same way only {k} times, which can be chance."
+      changes_title: "Change from the year before"
+      changes_sub: "In dollars. The years of big wheat swings are marked."
+      changes_foot: "Correlation: r = {r} over all {n} years, {calm} without the marked ones."
+      durum_axis: "Durum wheat"
+      pasta_axis: "Pasta"
+      levels_title: "Dollars per kilogram"
+      pasta: "Pasta, export value"
+      durum: "Durum wheat, farm price"
+      levels_foot: "Export value = dollars ÷ kilograms."
+      limits: "The durum price is TÜİK's average of what farmers get. Some pasta is made from imported wheat, and pasta for Africa may contain ordinary wheat. TÜİK's price of other wheat moved almost the same way, so the link may be with wheat in general. Moving together does not prove a cause."
+    growth:
+      title: "Twenty years of growth"
+      summary: "How much did pasta exports grow, and where did the pasta go?"
+      h1: "How much did pasta exports grow?"
+      found: "Exports grew from {first} tonnes in {first_year} to {last} in {last_year}."
+      record: "That is the most in any year."
+      peak: "The most so far was {peak} tonnes in {peak_year}."
+      now_more: "In the first {months} months of {year} they were {change} higher than a year before."
+      now_less: "In the first {months} months of {year} they were {change} lower than a year before."
+      africa: "At least {share} of the growth went to {n} African countries that were among {last_year}'s ten largest buyers, led by {names}."
+      total_title: "Exports by year"
+      total_sub: "The two are not added up."
+      pasta: "Pasta"
+      semolina: "Semolina"
+      africa_title: "Large African buyers"
+      africa_sub: "African countries among each year's ten largest buyers."
+      africa_name: "Large African buyers"
+      all: "All pasta exports"
+      limits: "Only each year's ten largest buyers are known by name, so the share is a minimum. The UN's full lists for 2005 and 2025 give 71% for all of Africa. A country not named in 2005 is counted with the most it can have bought then. With 2022, 2023 or 2024 as the last year, the share is 42% to 45%."
+    wheat_rules:
+      title: "Rules for imported wheat"
+      summary: "Did pasta exports change when the rules for imported wheat changed?"
+      h1: "Did pasta exports change when the rules for imported wheat changed?"
+      found_none: "Not visibly: neither of the two changes was followed by an unusual year of exports."
+      found_some: "In part: {n} of the two changes came before an unusual year of exports."
+      first_title: "May 2023: export first, then import"
+      stop_title: "June 2024: wheat imports halted"
+      limits: "Exporters may import wheat at a low or zero duty to make pasta. Since 9 May 2023 they must export first and import afterwards; before that, imports came first. In June 2024 these imports were halted. From mid-October exporters could import 15% of the wheat they needed, from January 2025 25%, and from 18 March 2025 all of it. The year after the halt includes these steps. The 15% and 25% come from the press; no official text was found for them."
+  overview:
+    h1: "Only Italy exports more pasta than Turkey."
+    h1_em: "Mills make it all year, so there is no harvest here."
+    lede: "What a kilogram of exported pasta earns, beside the farm price of durum wheat."
+    analyses_text: "Pasta and durum wheat, twenty years of growth, wheat import rules, trade and the outlook for exports."
+    photo_alt: "Dry pasta in several shapes on a black background: a nest of thin noodles, a bow tie, a shell and a wheel"
+    photo_caption: "Dry pasta made from durum wheat."
