@@ -66,7 +66,7 @@ onion:
       found: "Rarely. Since {first} imports passed 10,000 t in {n} years: {years}."
       found_none: "Almost never: since {first} imports have not passed 10,000 t in any year."
       year: "{tonnes} t in {year}"
-      year_so_far: "{tonnes} t in the months up to {month}"
+      year_so_far: "{tonnes} t in {year} (to {month})"
       found_duty: "In both years the government had cut the import duty from 49.5%."
       found_harvest: "Both came with a smaller harvest: down {fall_2018} in 2018, and an estimated {fall_2026} in 2026."
       import_title: "Imports by month"

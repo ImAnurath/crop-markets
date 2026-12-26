@@ -64,7 +64,7 @@ def test_ban_counts_the_months_below_novembers_price():
 
 def test_waves_name_the_years_and_the_unfinished_one():
     text = own.waves_found(flows(), HARVEST)
-    assert "in 2 years: 128,000 t in 2019 and 47,400 t in the months up to August 2026" in text
+    assert "in 2 years: 128,000 t in 2019 and 47,400 t in 2026 (to August 2026)" in text
     assert "cut the import duty" in text and "down 10% in 2018, and an estimated 30% in 2026" in text
 
 
