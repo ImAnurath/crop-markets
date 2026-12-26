@@ -31,7 +31,7 @@ event:
   onion_permit: "Export permit needed"
   onion_permit_end: "Permit rule dropped"
   onion_export_ban: "Export ban"
-  onion_register: "Export register"
+  onion_register: "Exports registered"
   onion_reopened: "Reopening reported"
   onion_duty_5: "Import duty now 5%"
   onion_duty_longer: "5% duty extended"
