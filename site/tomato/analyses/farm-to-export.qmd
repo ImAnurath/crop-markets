@@ -30,7 +30,6 @@ fig = None
 if shares is not None:
     names = {c: w(c) for c in ("of_market", "of_export")}
     fig = charts.share_lines(shares.set_index("year").rename(columns=names), highlight=names["of_market"], spread_labels=True)
-    fig.update_xaxes(range=[shares["year"].min(), shares["year"].max()])  # else the labels squeeze the lines on a phone
 cp.panel(w("share_title"), w("share_sub"), fig)
 ```
 :::

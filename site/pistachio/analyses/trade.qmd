@@ -1,7 +1,7 @@
 ---
 title: "Pistachio trade"
 title-tr: "Antep fıstığı: dış ticaret"
-description: "Who buys pistachio from Turkey, who sells it to Turkey, and at what price per kg."
+description: "Who buys pistachios from Turkey, who sells them to Turkey, and at what price per kg."
 description-tr: "Türkiye'den Antep fıstığı alanlar, Türkiye'ye satanlar ve kilogram başına değer."
 ---
 
