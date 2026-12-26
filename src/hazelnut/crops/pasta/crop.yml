@@ -6,16 +6,17 @@ group: cereals
 season_start: 6  # durum wheat's harvest; pasta itself has none
 exchanges: []
 sections: [overview, dashboard, analyses, explorer]
-analyses: [trade, durum, growth, wheat-rules, unusual-months, outlook]
+analyses: [trade, durum, growth, wheat-rules, outlook]
 left_out:
   seasonality: "pasta is made all year and has no harvest calendar to follow"
+  unusual-months: "5 of 176 export months and 6 of 259 changes of the export value stand out, fewer than chance gives (9 and 13)"
 range_currencies: []
 local_currency: {label: TL, column: try_kg}
 photo:
-  author: TODO
-  licence: CC0
-  licence_url: https://creativecommons.org/publicdomain/zero/1.0/
-  page: https://commons.wikimedia.org/wiki/File:TODO
+  author: INRA DIST (Jean Weber)
+  licence: CC BY 2.0
+  licence_url: https://creativecommons.org/licenses/by/2.0/
+  page: https://commons.wikimedia.org/wiki/File:Bl%C3%A9_dur(Pates)_Cl_J_Weber_(23787286790).jpg
   change: photo_cropped
 outlook: {export: pasta, clue: clue_past}
 fetch:

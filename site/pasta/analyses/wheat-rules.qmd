@@ -1,0 +1,41 @@
+---
+title: "Pasta: Rules for imported wheat"
+title-tr: "Makarna: İthal buğday kuralları"
+description: "Did pasta exports change when the rules for imported wheat changed?"
+description-tr: "İthal buğday kuralları değişince makarna ihracatı değişti mi?"
+---
+
+```{python}
+from hazelnut.crops.pasta import analyses as own
+from hazelnut.site import analyses as an
+from hazelnut.site import outlook_pages as op
+from hazelnut.site import page_helpers as ph
+
+page = an.open_page("pasta", "wheat-rules")
+w = page.words
+effects = page.table("event_effects", "event_key", "flow", "product", "first_month", "gap", "share_as_big")
+page.head(None if effects is None else own.rules_found(effects))
+```
+
+::: {.dash}
+
+::: {#panel-first .panel .span-6}
+```{python}
+op.effect_panel("pasta", "export", "pasta", title=w("first_title"), event="pasta_import_first")
+```
+:::
+
+::: {#panel-stop .panel .span-6}
+```{python}
+op.effect_panel("pasta", "export", "pasta", title=w("stop_title"), event="pasta_wheat_stop")
+```
+:::
+
+:::
+
+```{python}
+ph.raw_html(an.events_html(page.events))
+page.limits()
+```
+
+{{< include ../../_shared/back.qmd >}}

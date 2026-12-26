@@ -1,0 +1,12 @@
+---
+title: "Pasta and semolina overview"
+title-tr: "Makarna ve irmik: genel bakış"
+description: "Turkish pasta market: export value, trade and what drives them, updated every week."
+description-tr: "Türkiye makarna piyasası: ihracat değeri, dış ticaret ve bunların arkasındaki etkenler; her hafta güncellenir."
+---
+
+```{python}
+SLUG = "pasta"
+```
+
+{{< include ../_shared/overview.qmd >}}

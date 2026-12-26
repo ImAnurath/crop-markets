@@ -6,7 +6,7 @@ crop:
 
 catalogue:
   role:
-    pasta_exporter: "makarna ihracatında {rank}, {year}"
+    pasta_exporter: "Makarna ihracatında {rank} sırada, {year}"
 
 core:
   outlook:
@@ -70,9 +70,9 @@ pasta:
       title: "Yirmi yıllık büyüme"
       summary: "Makarna ihracatı ne kadar arttı, makarna nereye gitti?"
       h1: "Makarna ihracatı ne kadar arttı?"
-      found: "{first_year:'de} {first} olan ihracat {last_year:'de} {last} oldu."
+      found: "{first_year:'de} {first} ton olan ihracat {last_year:'de} {last} tona çıktı."
       record: "Bu, bugüne kadarki en yüksek yıl."
-      peak: "En yüksek yıl {peak} ile {peak_year} oldu."
+      peak: "En yüksek yıl, {peak} tonla {peak_year} oldu."
       now_more: "{year} yılının ilk {months} ayında ihracat bir yıl öncesine göre {change} daha yüksekti."
       now_less: "{year} yılının ilk {months} ayında ihracat bir yıl öncesine göre {change} daha düşüktü."
       africa: "Artışın en az {share:'i}, başta {names} olmak üzere {n} Afrika ülkesine gitti."
@@ -93,12 +93,11 @@ pasta:
       found_some: "Kısmen: {total} kural değişikliğinin {n} tanesinden sonra ihracatta olağan dışı bir yıl yaşandı."
       first_title: "Ağustos 2022: önce ithalat, sonra ihracat"
       stop_title: "Haziran 2024: buğday ithalatı durduruldu"
-      foot: "Çizgi: gerçekleşen ihracat. Bant: önceki aylara göre olağan aralık."
-      limits: "İhracatçılar makarna yapmak için gümrüksüz buğday ithal edebiliyor. Ağustos 2022'den beri önce ithalatı, sonra ihracatı yapmaları gerekiyor. Haziran 2024'te bu ithalat durduruldu; 15 Ekim'de %15'ine, Ocak 2025'te %25'ine, 19 Mart 2025'te tamamına yeniden izin verildi. Durdurmadan sonraki bir yıl bu adımları da içeriyor. Kurallar bakanlık açıklamasından ve basından alındı, resmî metinden değil."
+      limits: "İhracatçılar makarna yapmak için düşük veya sıfır gümrükle buğday ithal edebiliyor. Ağustos 2022'den beri önce ithalatı, sonra ihracatı yapmaları gerekiyor. Haziran 2024'te bu ithalat durduruldu; 15 Ekim'de %15'ine, Ocak 2025'te %25'ine, 19 Mart 2025'te tamamına yeniden izin verildi. Durdurmadan sonraki bir yıl bu adımları da içeriyor. Kurallar bakanlık açıklamasından ve basından alındı, resmî metinden değil."
   overview:
     h1: "Türkiye'den daha çok makarna ihraç eden tek ülke İtalya."
     h1_em: "Makarna yıl boyu fabrikada üretilir; bu yüzden burada hasat yok."
     lede: "İhraç edilen bir kilo makarnanın getirisi ve makarnalık buğdayın çiftçi fiyatı."
     analyses_text: "Makarna ve makarnalık buğday, yirmi yıllık büyüme, buğday ithalat kuralları, dış ticaret ve ihracat beklentisi."
-    photo_alt: "TODO"
-    photo_caption: "TODO"
+    photo_alt: "Siyah zeminde farklı biçimlerde kuru makarnalar: ince tel yumağı, kelebek, deniz kabuğu ve tekerlek"
+    photo_caption: "Makarnalık buğdaydan yapılmış kuru makarna."

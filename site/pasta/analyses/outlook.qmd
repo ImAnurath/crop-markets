@@ -1,0 +1,12 @@
+---
+title: "Pasta and semolina: outlook"
+title-tr: "Makarna ve irmik: beklentiler"
+description: "Pasta and semolina. What may come next for exports?"
+description-tr: "Makarna ve irmik. İhracatta sırada ne olabilir?"
+---
+
+```{python}
+SLUG = "pasta"
+```
+
+{{< include ../../_shared/outlook.qmd >}}

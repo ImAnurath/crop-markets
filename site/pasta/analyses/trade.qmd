@@ -1,0 +1,12 @@
+---
+title: "Pasta and semolina trade"
+title-tr: "Makarna ve irmik: dış ticaret"
+description: "Who buys pasta from Turkey, who sells it to Turkey, and what a kilogram is worth."
+description-tr: "Türkiye'den makarna alanlar, Türkiye'ye satanlar ve kilogram başına değer."
+---
+
+```{python}
+SLUG = "pasta"
+```
+
+{{< include ../../_shared/trade.qmd >}}
