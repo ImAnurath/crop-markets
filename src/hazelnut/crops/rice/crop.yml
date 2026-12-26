@@ -1,0 +1,25 @@
+slug: rice
+name: Rice
+order: 20
+country: Turkey
+group: cereals
+season_start: 9
+exchanges: []
+sections: [overview, dashboard, analyses, explorer]
+analyses: [seasonality, trade, import-duty, in-and-out, paddy-price, unusual-months, outlook]
+range_currencies: []
+local_currency: {label: TL, column: try_kg}
+photo:
+  author: TODO
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0/
+  page: https://commons.wikimedia.org/wiki/File:TODO.jpg
+  change: photo_cropped
+outlook: {export: rice, clue: clue_past}
+fetch:
+  # Heading 1006 as a whole: paddy, husked, milled and broken rice together. kinds.csv and kinds_un.csv split it.
+  trade: {codes: ["1006"]}
+  world:
+    rice_thai5: {source: worldbank, id: "Rice, Thai 5%"}
+  farm: {paddy: "Çeltik"}
+  faostat: [Rice]

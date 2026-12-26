@@ -1,0 +1,12 @@
+---
+title: "Rice overview"
+title-tr: "Pirinç: genel bakış"
+description: "Turkish rice market: import value, trade, production and what drives them, updated every week."
+description-tr: "Türkiye pirinç piyasası: ithalat değeri, dış ticaret, üretim ve bunların arkasındaki etkenler; her hafta güncellenir."
+---
+
+```{python}
+SLUG = "rice"
+```
+
+{{< include ../_shared/overview.qmd >}}

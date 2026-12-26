@@ -1,0 +1,12 @@
+---
+title: "Rice: outlook"
+title-tr: "Pirinç: beklentiler"
+description: "Rice. What may come next for exports and the harvest?"
+description-tr: "Pirinç. İhracatta ve hasatta sırada ne olabilir?"
+---
+
+```{python}
+SLUG = "rice"
+```
+
+{{< include ../../_shared/outlook.qmd >}}

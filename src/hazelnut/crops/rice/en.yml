@@ -1,0 +1,107 @@
+crop:
+  rice:
+    name: "Rice"
+    country: "Turkey"
+    local_name: "TL"
+
+core:
+  outlook:
+    product:
+      rice: "Rice"
+    harvest:
+      rice: "Paddy"
+  effect:
+    product:
+      rice: "Rice"
+
+crop_data:
+  product:
+    rice: "rice"
+  goods:
+    rice: "rice"
+  series:
+    rice_thai5: "Thai rice, 5% broken (export price)"
+    farm_paddy: "TÜİK farm price of paddy, husk still on (not the same product)"
+
+event:
+  rice_duty_cut_2018: "Duty cut to 5–15%"
+  rice_grain_board_quota: "Grain board: 100 kt"
+  rice_paddy_quota: "100 kt paddy at 0%"
+  rice_duty_cut_2020: "Duty cut to 5–15%"
+  rice_duty_zero: "Duty cut to 0%"
+  rice_india_ban: "India export ban"
+  rice_register: "Imports registered"
+
+rice:
+  # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
+  page:
+    harvest: "paddy"
+    name: "Rice"
+    thing: "rice"
+    goods: "rice"
+  dashboard:
+    price_note: "The import value is for all rice, mostly milled. The farm price is for paddy, the grain in its husk: compare how they move, not how high they are."
+  source:
+    comtrade_totals: "Monthly imports and exports, and yearly figures by country. Code 1006: paddy, husked, milled and broken rice together"
+    tuik: "Paddy harvest from 2025. The US agriculture department counts less: 836,000 t for 2025, against 998,000 t"
+  analyses:
+    import_duty:
+      title: "The import duty"
+      summary: "What did imports do when Turkey cut its rice duty, and when the cut ended?"
+      h1: "Do imports rise when the duty is cut?"
+      found_all: "Yes, in all {n} cuts since 2018: imports were higher than in the same months a year before and a year after."
+      found_some: "Not always: in {more} of {n} cuts since 2018 imports were higher than in the same months a year before and a year after."
+      found_end: "The month after each cut ended, they fell {low} to {high}. A fall that deep came in only {deep} of {changes} months."
+      import_title: "Imports by month"
+      rates: "Duty on paddy / husked / milled rice: normally 34% / 36% / 45%. First two cuts: 5% / 10% / 15%. Third cut: 0%."
+      table_title: "Imports in tonnes, whole months of each cut"
+      col_cut: "Cut"
+      col_before: "Year before"
+      col_during: "Cut"
+      col_after: "Year after"
+      span: "{first} – {last}"
+      limits: "Three cuts are few, and harvests and world prices changed too. The normal rates came back on 1 September 2023 and still stood in the trade ministry's list of 27 August 2026. We did not check the steps before 2018. Since 2019 the state grain board (TMO) may import 100,000 t a year duty-free, and rice from Bosnia pays no duty. Rice waiting in customs warehouses counts as imported before any duty is paid."
+    in_and_out:
+      title: "Rice in, rice out"
+      summary: "What kind of rice does Turkey import, and how much does it sell on?"
+      h1: "What comes in, and how much goes out again?"
+      found: "In {season} Turkey imported {rice} t of rice and {paddy} t of paddy, and exported {out} t of rice. Over {n} seasons, exports were {low} to {high} of rice imports."
+      flow_title: "Rice imported and exported"
+      flow_sub: "Without paddy. Seasons run from September to August and are named after their first year."
+      in_name: "Rice imported"
+      out_name: "Rice exported"
+      kind_title: "What the imports are worth"
+      kind_sub: "Dollars divided by kilos, by season."
+      rice_name: "Rice"
+      paddy_name: "Paddy"
+      mix: "Paddy was {low} ({low_season}) to {high} ({high_season}) of the import weight."
+      mix_below: "Our monthly import value has both in it. That put it up to {gap} below the value of rice alone ({season}), and {last} in {last_season}."
+      mix_above: "Our monthly import value has both in it. That put it up to {gap} above the value of rice alone ({season}), and {last} in {last_season}."
+      shares: "In {year}, by weight: milled rice {milled}, husked (brown) rice {husked}, paddy {paddy}, broken rice {broken}."
+      source: "Sources: the agriculture ministry's rice report of 2025 (TEPGE), from TÜİK trade data; the split by kind is from UN Comtrade."
+      limits: "Here “rice” is husked, milled and broken rice together. Trade data does not say where exported rice grew. The US agriculture department says most of it is foreign rice passing through Turkey."
+    paddy_price:
+      title: "Farm price and world price"
+      summary: "Does the Turkish farm price of paddy move with the world price of rice?"
+      h1: "Does the farm price of paddy follow the world price?"
+      found_one_year: "Not really: the link rests on one year, {year}. Without that year the yearly changes show no link (correlation {r_without}, with it {r})."
+      found_link: "Partly. The yearly changes are linked (correlation {r}, and {r_without} without {year}, the year that matters most)."
+      found_none: "No clear link: the correlation of the yearly changes is {r}."
+      same_way: "The two moved the same way in {same} of {years} years ({share})."
+      scatter_title: "Yearly change of both prices"
+      scatter_sub: "In dollars. Each dot is a year."
+      x: "Thai price, change"
+      y: "Farm price of paddy, change"
+      lines_title: "Both prices against their own start"
+      lines_sub: "1× is each price's own 2005 mean, in dollars. The lines do not show which one costs more."
+      paddy_name: "Paddy, Turkish farms"
+      thai_name: "Milled rice, Thailand"
+      since: "From {first} to {last}: paddy {paddy}, Thai rice {thai}. Farmers got {usd} a kilo of paddy in {last}."
+      limits: "Paddy still has its husk and bran: about 60% of its weight becomes milled rice. So we compare changes, never the prices themselves. Thai rice is long-grain; Turkish households mostly eat medium-grain types."
+  overview:
+    h1: "Turkey grows about a million tonnes of paddy a year"
+    h1_em: "and still imports rice."
+    lede: "The price shown is an import value: dollars divided by kilos for all imported rice, mostly milled. The harvest is paddy, still in its husk; about 60% of its weight becomes milled rice."
+    analyses_text: "The import duty, rice in and out, the farm price against the world price."
+    photo_alt: "TODO"
+    photo_caption: "TODO"

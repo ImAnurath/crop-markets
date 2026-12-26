@@ -1,0 +1,12 @@
+---
+title: "Rice dashboard"
+title-tr: "Pirinç: gösterge paneli"
+description: "Turkish rice: the import value per kilogram since 2005, trade partners and production."
+description-tr: "Türkiye'de pirinç: 2005'ten bu yana kilogram başına ithalat değeri, ticaret ortakları ve üretim."
+---
+
+```{python}
+SLUG = "rice"
+```
+
+{{< include ../_shared/dashboard.qmd >}}
