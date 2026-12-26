@@ -16,7 +16,7 @@ from hazelnut.site.i18n import t
 page = an.open_page("pistachio", "imported-nuts")
 w = page.words
 balance = page.table("nut_balance", "year", "imported_t", "exported_t", "ceiling")
-kernels = page.table("kernel_values", "month", "exchange_usd", "export_usd")
+kernels = page.table("kernel_values", "month", "exchange_usd", "export_usd", "import_usd")
 imports = page.table("nut_imports", "month", "import_t")
 check = next(e for e in page.events if e.key == "pistachio_import_check_dropped")
 page.head(None if balance is None else own.nuts_found(balance))
@@ -33,9 +33,8 @@ cp.panel(w("flow_title"), w("flow_sub"), None if balance is None else charts.yea
 
 ::: {#panel-kernels .panel .span-6}
 ```{python}
-cp.panel(w("price_title"), "" if kernels is None else own.kernels_text(kernels), None if kernels is None else
-         charts.compare_lines(kernels["month"], kernels["exchange_usd"], kernels["export_usd"],
-                              w("exchange_name"), w("export_name")), w("price_foot"))
+cp.panel(w("price_title"), "" if kernels is None else own.kernels_text(kernels),
+         None if kernels is None else own.kernels_fig(kernels), w("price_foot"))
 ```
 :::
 

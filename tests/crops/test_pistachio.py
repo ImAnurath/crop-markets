@@ -79,11 +79,24 @@ def years(**columns):
 SWING = [0.5, -0.5, 0.6, -0.4, 0.5, -0.5]
 
 
-def test_years_found_names_the_swing_and_both_reactions():
+def test_years_found_counts_the_turns_and_names_both_reactions():
     text = own.years_found(years(harvest_change=SWING, export_change=SWING, farm_change=[-x for x in SWING]))
     say = "pistachio.analyses.good_and_bad_years"
-    assert text == " ".join([i18n.t(f"{say}.found_cycle", r="−0.99"), i18n.t(f"{say}.export_strong", r="1.00", n=6),
-                             i18n.t(f"{say}.farm_strong", r="−1.00", n=6)])
+    assert text == " ".join([i18n.t(f"{say}.found_cycle", year=2010, falls=3, n=3, share="100%"),
+                             i18n.t(f"{say}.export_strong", r="1.00", n=6), i18n.t(f"{say}.farm_strong", r="−1.00", n=6)])
+
+
+def test_only_rises_with_a_known_next_harvest_are_counted():
+    # Rises in 2010, 2011, 2013 and 2015; nothing is known after 2013 and 2015.
+    assert own.turns(years(harvest_change=[0.1, 0.2, -0.1, 0.3, np.nan, 0.4])) == (1, 2)
+
+
+def test_two_falls_in_three_rises_is_what_chance_gives():
+    changes = [0.1, -0.1, 0.1, -0.1, 0.1, 0.1, -0.1]  # 3 of 4: a cycle; without the last fall, 2 of 3
+    nothing = dict(export_change=[np.nan] * 7, farm_change=[np.nan] * 7)
+    assert own.years_found(years(harvest_change=changes, **nothing)).startswith("Usually: since 2010, 3 of 4")
+    changes[-1] = np.nan
+    assert own.years_found(years(harvest_change=changes, **nothing)).startswith("Not reliably: since 2010, 2 of 3")
 
 
 def test_a_link_the_wrong_way_round_is_none():
@@ -96,7 +109,7 @@ def test_steady_harvests_have_no_cycle():
                                                    farm_change=[np.nan] * 4))
 
 
-@pytest.mark.parametrize("imported, start", [(50.0, "At most 50% in 2021"), (100.0, "Possibly all of it: in 2021")])
+@pytest.mark.parametrize("imported, start", [(50.0, "At most 50% in 2021; the real share is unknown."), (100.0, "Nobody knows: ")])
 def test_nuts_found(imported, start):
     b = pd.DataFrame({"year": [2020, 2021], "imported_t": [1.0, imported], "exported_t": 100.0, "ceiling": [0.01, imported / 100]})
     assert own.nuts_found(b).startswith(start)
@@ -107,13 +120,30 @@ def test_imports_after_compares_the_same_months():
     m = months("2023-01", "2024-08")
     imports = pd.DataFrame({"month": m, "import_t": [10.0 if x < "2024-01" else 15.0 for x in m]})
     assert own.imports_after(imports, "2023-12-20") == (8, pytest.approx(0.5))
-    assert "changed by +50%" in own.imports_text(imports, "2023-12-20")
+    assert "then changed by +50%" in own.imports_text(imports, "2023-12-20")
     assert own.imports_after(imports, "2024-05-01") is None  # too few months yet
 
 
 def test_no_jump_is_said_when_imports_did_not_rise():
     m = months("2023-01", "2024-08")
     assert "did not jump" in own.imports_text(pd.DataFrame({"month": m, "import_t": 10.0}), "2023-12-20")
+
+
+def test_kernels_text_uses_the_latest_month_with_all_three():
+    k = pd.DataFrame({"month": ["2026-07", "2026-08", "2026-09"], "exchange_usd": [40.0, 41.0, 42.0],
+                      "export_usd": [18.0, 16.5, np.nan], "import_usd": [14.0, 16.6, np.nan]})
+    text = own.kernels_text(k)
+    assert all(part in text for part in ("August 2026", "$16.50", "$16.60", "$41.00"))
+
+
+@pytest.mark.committed_data
+def test_counted_turns_of_the_real_harvests():
+    """FAO since 2005 and the ministry's 2025 figure: only 2005 and 2015 rose again the year after."""
+    t = pistachio_data.load_store("pistachio") | {
+        name: pd.read_csv(pistachio_data.ct.store.REPO_ROOT / "data" / folder / file)
+        for name, (folder, file) in pistachio_data.INPUT_FILES.items()}
+    t["recent_production"] = pistachio_data.ct.crop_folders.table("production")
+    assert own.turns(pistachio_data.harvest_years(t)) == (9, 11)
 
 
 @pytest.mark.committed_data
