@@ -1,0 +1,12 @@
+---
+title: "Barley analyses"
+title-tr: "Arpa analizleri"
+description: "What the data says about the Turkish barley market, one question per page."
+description-tr: "Verinin Türkiye arpa piyasası hakkında söyledikleri, her sayfada bir soru."
+---
+
+```{python}
+SLUG = "barley"
+```
+
+{{< include ../../_shared/analyses-index.qmd >}}

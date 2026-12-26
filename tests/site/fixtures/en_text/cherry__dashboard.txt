@@ -1,0 +1,25 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Cherry dashboard
+Turkish cherry: the wholesale price in İzmir since 2005 and trade partners.
+[aria-label] Cherry
+CherryOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Cherry
+Excel
+Crops / Cherry / Dashboard
+The price, and what we can honestly say about it
+Data as of August 2026 · refreshed weekly
+Wholesale price in İzmir
+$2.43 per kg in August 2026. The highest month was July 2025, at $9.56.
+Solid: the average of the lowest and highest price of each market day at the İzmir wholesale market. Dashed: TÜİK farm price (cherries), until July 2025. A month with fewer than five market days is left empty. The TL view uses a log scale.
+Where the exports go
+Germany and Russia took 70% of the fresh cherry exports in 2025.
+Share of export weight. Source: UN Comtrade. Turkey imports almost no fresh cherries: 3 t in 2025, against 6,337 t exported.
+Crop Markets · data refreshed weekly from public sources · Sources and credits

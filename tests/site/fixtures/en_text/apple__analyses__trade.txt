@@ -1,0 +1,34 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Apple and juice trade
+Who buys apples from Turkey, who sells them to Turkey, and at what value per kg.
+[aria-label] Apple + juice
+Apple + juiceOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Apple + juice
+Excel
+Crops / Apple + juice / Analyses / Trade
+Who buys from Turkey, and who sells to it?
+Data as of November 2026 · refreshed weekly
+What we found
+USA bought 68% of the apple juice exports and China supplied 66% of the apple juice imports in 2025.
+Biggest buyers of Turkish apple juice
+Share of each complete year's weight, for the five largest partners of the latest year.
+Source: UN Comtrade. Only each year's ten largest countries are kept, so a line has a gap in a year when its country was not among them.
+Biggest buyers of Turkish fresh apples
+India and Iraq took 62% of the fresh apple exports in 2025.
+Share of export weight. Source: UN Comtrade.
+Biggest sellers of apple juice to Turkey
+Share of each complete year's weight, for the five largest partners of the latest year.
+Source: UN Comtrade. Only each year's ten largest countries are kept, so a line has a gap in a year when its country was not among them.
+What a kilogram is worth at the border
+Trade value divided by weight, in US dollars per kg.
+This is a unit value, not a market price: it mixes qualities and contracts. A month without a reported weight is left empty.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

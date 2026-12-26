@@ -1,0 +1,48 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Barley overview
+Turkish barley market: exchange prices, trade, production and what drives them, updated every week.
+[aria-label] Barley
+BarleyOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Barley
+Excel
+Crops / Barley / Turkish exchanges
+Turkey grows most of its barley. Imports jumped after the 2021 drought and fell after the 2023 duty.
+Exchange and farm prices since 2005, beside the price in Rouen, France, the trade and the harvest.
+Open the dashboard What we found
+Built by Ozan Berk Gultegin Data analysis of Turkish crop markets. · GitHub · LinkedIn
+Sources 7 public datasets TOBB exchanges, TÜİK farm prices, European Commission cereal prices, UN Comtrade, FAOSTAT, Turkey’s agriculture ministry and TurkStat, European Central Bank
+[alt] A combine harvester at the edge of a golden barley field under a cloudy evening sky in Gaziantep, Turkey
+Barley harvest, Türkyurdu, Gaziantep, 2008. Photo: Ali Riza, CC BY 2.0, via Wikimedia Commons (resized)
+The market this monthData as of November 2026 · refreshed weekly
+Price, USD
+$0.295 /kg
++2.2% on October
+Price, TL
+14.84 TL/kg
++4.1% on October
+From the peak
+−31.1%
+since January 2008 ($0.428)
+Production, 2026 (estimate)
+10,000,000 t
++66.7% on 2025
+Explore
+Four ways into the data
+[aria-label] Explore the data
+Dashboard
+Price at home and abroad, trade and production, all on one page.
+Analyses
+The 130% import duty, short harvests and imports, bursts of exports.
+Data explorer
+Monthly prices from each exchange. Filter them, then take them with you in Excel.
+Methods
+How each number is made, in plain words, with no jargon left unexplained.
+Crop Markets · data refreshed weekly from public sources · Sources and credits

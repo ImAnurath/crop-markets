@@ -1,0 +1,25 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Cotton and yarn: import value and world price
+How fast does the world price of cotton reach Turkey’s imports?
+[aria-label] Cotton + yarn
+Cotton + yarnOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Cotton + yarn
+Excel
+Crops / Cotton + yarn / Analyses / Import value and world price
+How fast does the world price reach Turkey?
+Data as of November 2026 · refreshed weekly
+What we found
+In 2 to 4 months, best at about 3 (correlation of yearly changes 0.94, against 0.83 for the same month). Half the time the import value was more than 1.4% below the world price 3 months earlier.
+What imported cotton cost
+Import value against the world price 3 months earlier
+What this cannot show: The import value is dollars divided by kilos. It mixes qualities and contracts, so it is not a market price. The data shows the delay, not its cause.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

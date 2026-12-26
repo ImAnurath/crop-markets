@@ -1,0 +1,27 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Dried figs: Exchange and export
+How far apart are the exchange price and the export value?
+[aria-label] Dried figs
+Dried figsOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Dried figs
+Excel
+Crops / Dried figs / Analyses / Exchange and export
+How far apart are the exchange price and the export value?
+Data as of August 2026 · refreshed weekly
+What we found
+Aydın's price was 41% to 47% of the export value in 2024–2026, against 26% to 29% in 2010–2012. TOBB lists almost no sales at Aydın since October 2026: 1 day, against 23 a year before.
+Aydın and the border
+Solid: export value, which is dollars divided by kilos. Dashed: Aydın; months with fewer than three trading days are left empty.
+Aydın's price as a share of the export value
+Each year's middle month without August and September, for years with at least five months of prices.
+What this cannot show: Exported figs are sorted and packed, and the export code also holds fresh figs: 25% of the weight in 2025. They usually pull the export value down in August and September, so the second chart leaves those months out. Aydın sells mixed lots, and the data does not show whether they got better over the years. The gap is not anyone's profit.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

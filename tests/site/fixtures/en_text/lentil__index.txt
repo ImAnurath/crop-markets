@@ -1,0 +1,49 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Lentils overview
+Turkish lentil market: export value, trade, production and what drives them, updated every week.
+[aria-label] Lentils
+LentilsOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Lentils
+Excel
+Crops / Lentils / Export value
+Turkey sells more lentils abroad than it grows. Every season since 2021/22, exports were larger than the harvest.
+Imports fill the gap, in 2025 mostly from Kazakhstan and Canada.
+Open the dashboard What we found
+Built by Ozan Berk Gultegin Data analysis of Turkish crop markets. · GitHub · LinkedIn
+Sources 5 public datasets UN Comtrade, TÜİK farm prices, FAOSTAT, Turkey’s agriculture ministry and TurkStat, European Central Bank
+[alt] Three small heaps of lentils on a white surface: dark green, light green and red
+Puy, green and red lentils. Photo: Justinc, CC BY-SA 2.0, via Wikimedia Commons (cropped)
+The market this monthData as of August 2026 · refreshed weekly
+Export value, USD
+$0.726 /kg
+−2.6% on July
+Export value, TL
+34.79 TL/kg
+−1.0% on July
+From the peak
+−69.9%
+since July 2008 ($2.41)
+Production, 2026 (estimate)
+426,950 t
++52.7% on 2025
+The export value is what Turkey's exports earned in dollars, divided by their weight in kilos. It includes packing and the mix of grades, so it is not a market price. The TL figure is converted from dollars at the month's average rate.
+Explore
+Four ways into the data
+[aria-label] Explore the data
+Dashboard
+The export value, trade and production, all on one page.
+Analyses
+Home-grown against imported, the export limits, the trade.
+Data explorer
+Monthly export values. Filter them, then take them with you in Excel.
+Methods
+How each number is made, in plain words, with no jargon left unexplained.
+Crop Markets · data refreshed weekly from public sources · Sources and credits

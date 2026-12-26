@@ -1,0 +1,12 @@
+---
+title: "Cherry analyses"
+title-tr: "Kiraz analizleri"
+description: "What the data says about the Turkish cherry market, one question per page."
+description-tr: "Verinin Türkiye kiraz piyasası hakkında söyledikleri, her sayfada bir soru."
+---
+
+```{python}
+SLUG = "cherry"
+```
+
+{{< include ../../_shared/analyses-index.qmd >}}

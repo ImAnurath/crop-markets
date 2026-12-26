@@ -1,0 +1,34 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Barley dashboard
+Turkish barley: the price since 2005, the gap to the French price, trade partners and production.
+[aria-label] Barley
+BarleyOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Barley
+Excel
+Crops / Barley / Dashboard
+The price, and what we can honestly say about it
+Data as of November 2026 · refreshed weekly
+Price at the Turkish exchanges
+$0.295 per kg in November 2026. The highest month was January 2008, at $0.428.
+Solid: the median of the Turkish exchanges. Dotted: Barley in Rouen, France. Dashed: TÜİK farm price, until December 2025. A month without trades is left empty. The TL view uses a log scale.
+The Turkish price against the French price
+In November 2026 the Turkish price was 21% above the price in Rouen, France. Since November 2015 the median month was 1.10 times that price.
+1× means the same price in US dollars.
+Where the exports go
+Iraq and Saudi Arabia took 70% of the barley exports in 2025.
+Share of export weight. Source: UN Comtrade.
+Where the imports come from
+Russia and Ukraine supplied 53% of the barley imports in 2025.
+Share of import weight. Source: UN Comtrade.
+Bigger harvest, lower price?
+A bigger harvest than the year before has usually come with a lower price (correlation −0.48 over 20 yearly changes).
+Each dot is one year: how Turkey's production and the season's average price in US dollars changed from the year before. Seasons with fewer than 8 monthly prices are left out. The newest years can be estimates.
+Crop Markets · data refreshed weekly from public sources · Sources and credits

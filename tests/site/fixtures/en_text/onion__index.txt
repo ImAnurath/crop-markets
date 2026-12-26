@@ -1,0 +1,49 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Onion overview
+Turkish onion market: wholesale prices in İzmir, trade, production and what drives them, updated every week.
+[aria-label] Onion
+OnionOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Onion
+Excel
+Crops / Onion / İzmir wholesale price
+The price of onions can double within months. After the jumps of 2018, 2022 and 2026, the trade rules changed.
+The İzmir wholesale price beside the farm price, the trade and the harvest.
+Open the dashboard What we found
+Built by Ozan Berk Gultegin Data analysis of Turkish crop markets. · GitHub · LinkedIn
+Sources 6 public datasets İzmir Metropolitan Municipality open data, TÜİK farm prices, UN Comtrade, FAOSTAT, Turkey’s agriculture ministry and TurkStat, European Central Bank
+[alt] Rows of yellow onions with tall green leaves, half out of the soil
+Onions in the field. Photo: Rainer Haessner, CC BY-SA 3.0, via Wikimedia Commons (resized)
+The market this monthData as of November 2026 · refreshed weekly
+Price, USD
+$0.494 /kg
++9.3% on October
+Price, TL
+24.86 TL/kg
++11.2% on October
+From the peak
+−57.1%
+since April 2010 ($1.15)
+Production, 2026 (estimate)
+2,000,000 t
+−30.8% on 2025
+This is the price at the city wholesale market in İzmir. It includes transport and traders' margins, so it is not what the farmer gets.
+Explore
+Four ways into the data
+[aria-label] Explore the data
+Dashboard
+The price, trade and production, all on one page.
+Analyses
+The export ban of 2022, the import waves, the seasons and the trade.
+Data explorer
+Monthly wholesale prices in İzmir. Filter them, then take them with you in Excel.
+Methods
+How each number is made, in plain words, with no jargon left unexplained.
+Crop Markets · data refreshed weekly from public sources · Sources and credits

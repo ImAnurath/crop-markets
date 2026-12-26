@@ -87,7 +87,7 @@ else:
 
 ::: {#panel-production .panel .span-4}
 ```{python}
-if not ct.has_production(crop, spec):
+if not cp.compares_harvest_with_price(crop, spec):
     cp.absent()
 elif production is None:
     cp.panel(words(f"{W}.production_title", spec.price), words("crop_price.fallback", spec.price))

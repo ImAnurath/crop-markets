@@ -1,0 +1,35 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Barley: The import duty
+What happened to imports and prices when the duty went from 0% to 130%?
+[aria-label] Barley
+BarleyOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Barley
+Excel
+Crops / Barley / Analyses / The import duty
+What changed when the import duty went from 0% to 130%?
+Data as of November 2026 · refreshed weekly
+What we found
+In the 12 months before the duty of May 2023 Turkey bought 1,729,723 t of barley abroad. Another 430,358 t arrived that May, then 142,281 t in the next 12 months. In the 12 months before the duty, barley in Turkey typically (median month) cost 104% of the price in Rouen, France. In the first, second and third year of the duty it was 106%, 109% and 130%.
+Barley bought abroad, by month
+In the 12 months from May 2023 imports were 74% below what the months before pointed to. Imports often jump about: gaps at least that large came up in 39% of ordinary 12-month periods.
+Source: UN Comtrade.
+Marked dates:
+27 June 2017: Duty 130% to 35% (source)
+1 January 2018 to 31 March 2018: Duty 0%, 3 months (source)
+21 October 2020 to 30 April 2021: Duty 35% to 0% (source)
+8 September 2021 to 30 April 2023: Duty 0% again (source)
+1 May 2023: Duty 0% to 130% (source)
+8 November 2025: Duty-free quota up (source)
+The Turkish price against Rouen
+At 1× both cost the same in US dollars. The Turkish price joins feed and white barley; Rouen is one French port, not a world price.
+What this cannot show: The harvest was large in 2023 and small in 2025, so the duty is not the only possible reason. Imports rose again after the 2025 harvest. The state grain board (TMO) may import duty-free within a quota, raised from 0.7 to 1 million t in November 2025. The largest month, August 2021, came before the duty fell to 0%. The lira and freight move the price gap too.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

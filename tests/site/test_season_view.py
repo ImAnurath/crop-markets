@@ -9,6 +9,7 @@ import pandas as pd
 import pytest
 
 from hazelnut.site import charts, i18n
+from hazelnut.site import core_pages as cp
 from hazelnut.site import outlook as ol
 from hazelnut.site import outlook_pages as op
 from hazelnut.site import outlook_tables as ot
@@ -318,3 +319,19 @@ def test_a_page_left_out_of_the_analyses_is_not_written(tmp_path, monkeypatch):
 @pytest.mark.parametrize("page", ["outlook", "unusual-months"])
 def test_a_season_crop_s_pages_survive_a_missing_table(page, monkeypatch):
     assert i18n.strings("en")["core.no_answer"] in shown(page, monkeypatch, "en", {})
+
+
+@pytest.mark.parametrize("lang, word", [("en", "production"), ("tr", "üretim")])
+def test_a_season_crop_s_dashboard_card_promises_no_harvest(monkeypatch, lang, word):
+    monkeypatch.setattr(i18n, "LANG", lang)
+    wheat = op.load_crops()["wheat"]
+    assert word in cp.explore_html(wheat).split("explorer")[0]
+    season = replace(wheat, export_view="season", season_months=(5, 6, 7, 8))
+    assert word not in cp.explore_html(season).split("explorer")[0]
+
+
+def test_a_crop_sold_in_season_is_not_set_against_a_yearly_price():
+    from hazelnut.crops.wheat.data import SPEC
+    wheat = op.load_crops()["wheat"]
+    assert cp.compares_harvest_with_price(wheat, SPEC)
+    assert not cp.compares_harvest_with_price(replace(wheat, export_view="season", season_months=(5, 6, 7, 8)), SPEC)

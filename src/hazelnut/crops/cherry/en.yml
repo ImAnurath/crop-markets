@@ -1,0 +1,90 @@
+crop:
+  cherry:
+    name: "Cherry"
+    country: "Turkey"
+    local_name: "TL"
+
+# Shared pages of the crops fed from the store (site/_shared).
+core:
+  outlook:
+    product:
+      cherry_fresh: "Fresh cherry"
+    harvest:
+      cherry: "Cherries"
+
+crop_data:
+  product:
+    cherry_fresh: "fresh cherry"
+  goods:
+    cherry_fresh: "fresh cherries"
+  series:
+    farm_cherry: "TÜİK farm price (cherries)"
+
+# USDA counts more cherries in China than in Turkey; FAO does not, so the text names FAO.
+catalogue:
+  role:
+    cherry_producer_fao: "{rank} producer in FAO figures, {year}"
+
+# Dated events with a source (events.csv).
+event:
+  cherry_frost_2014: "Widespread frost"
+  cherry_frost_2016: "Frost in Sultandağı"
+  cherry_frost_2021: "Frost in the west"
+  cherry_frost_2025: "Frost across Turkey"
+
+cherry:
+  # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
+  page:
+    name: "Cherry"
+    thing: "cherry"
+    goods: "cherries"
+  source:
+    izmir: "Daily prices at the İzmir wholesale market, May to August, for the market's general cherry listing. The dearer Salihli cherries are left out; in some years, 2025 among them, the market did not list them apart"
+    comtrade_totals: "Monthly imports and exports, and yearly figures by country. Until 2011 sour cherries are included. Values per kg: April to August, months of at least 5 tonnes"
+  analyses:
+    frost_2025:
+      title: "The 2025 frost"
+      summary: "What did the frost of April 2025 leave to export?"
+      h1: "What did the frost of April 2025 leave to export?"
+      found: "The 2025 harvest was {harvest} smaller than the year before, and exports fell {exports}."
+      found_back: "In {year} exports were back at {exports} tonnes, above the {before} tonnes of the season before the frost."
+      found_not_back: "In {year} exports reached {exports} tonnes, still below the {before} tonnes of the season before the frost."
+      exports_title: "Cherry exports by season"
+      exports_sub: "Tonnes, April to August of each year."
+      exports_line: "Exports"
+      prices_title: "Market price and export value"
+      prices_sub: "In 2025 a kilo cost {market} in İzmir, against {market_before} the season before. The export value was {value}, against {value_before}."
+      prices_foot: "US dollars. İzmir: average of May, June and July; the dearer Salihli cherries are left out, but in 2025 the market did not list them apart. Export value: dollars divided by kilos from April to August, not a market price."
+      market_line: "İzmir wholesale price"
+      value_line: "Export value"
+      local_title: "Earlier frosts left no clear mark on exports"
+      local_title_large: "Earlier frosts and exports"
+      local_year: "{change} in {year}"
+      local_sub: "Three earlier frosts hurt cherries in some regions. Exports against the year before: {years}."
+      local_usual: "Changes of that size are common: in years without a frost listed here the typical change was {usual}, up or down."
+      local_large: "At least one of these is larger than any change in the other years, where the typical change was {usual}."
+      limits: "Why exports fell more than the harvest: the figures do not show it. The list of frosts holds only those with a source that names cherries, so other years may have had frost too. Until 2011 exports include sour cherries."
+    harvest_and_exports:
+      title: "Harvest and exports"
+      summary: "Does a bigger harvest mean more exports?"
+      h1: "Does a bigger harvest mean more exports?"
+      found_strong: "Usually: the two rose or fell together in {share} of the years, leaving out the 2025 frost and the year after it."
+      found_loose: "Only loosely: the two rose or fell together in {share} of the years, leaving out the 2025 frost and the year after it."
+      found_none: "Not clearly: the two rose or fell together in {share} of the years, leaving out the 2025 frost and the year after it."
+      found_record_estimate: "But the {year} harvest is estimated to be the largest yet, and exports were {gap} below their record of {best}."
+      found_record: "But the {year} harvest was the largest yet, and exports were {gap} below their record of {best}."
+      scatter_title: "Yearly changes of harvest and exports"
+      scatter_sub: "Same direction in {same} of {n} years; chance alone would give about {chance}. Correlation {r}. {frost} and {next} are left out: their changes are far larger."
+      harvest_axis: "Harvest, change on the year"
+      exports_axis: "Exports, change on the year"
+      share_title: "Exported share of the harvest"
+      share_sub: "Between {low} and {high} in all years but {year}, when it was {share}."
+      share_line: "exported"
+      limits: "Exports are those of April to August. Until 2011 they include sour cherries, which the harvest does not. The harvest of the newest year can be an estimate."
+  overview:
+    h1: "Turkey's cherry exports fit into four months."
+    h1_em: "From May to August, about 10% of the harvest goes abroad."
+    lede: "The İzmir wholesale price in season, exports by season, and the harvest."
+    analyses_text: "The 2025 frost, harvest and exports, and who buys."
+    photo_alt: "Dark red cherries seen from above, with a twig of green leaves on top"
+    photo_caption: "Cherries, photographed in 2024."

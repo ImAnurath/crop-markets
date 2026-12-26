@@ -1,0 +1,89 @@
+crop:
+  lentil:
+    name: "Mercimek"
+    country: "Türkiye"
+    local_name: "TL"
+
+core:
+  outlook:
+    product:
+      lentil: "Mercimek"
+    harvest:
+      lentil: "Mercimek"
+  effect:
+    product:
+      lentil: "Mercimek"
+
+data_made:
+  product:
+    lentil:
+      lentil: "Mercimek"
+
+crop_data:
+  product:
+    lentil: "mercimek"
+  goods:
+    lentil: "mercimek"
+  series:
+    farm_lentil_red: "TÜİK çiftçi fiyatı (kırmızı mercimek)"
+
+event:
+  lentil_red_ban: "Kırmızıya yasak"
+  lentil_import_first: "Önce ithalat şartı"
+  lentil_register: "İhracat kayda bağlı"
+  lentil_green_limit: "Yeşile kısıtlama"
+  lentil_not_allowed: "İhracata izin yok"
+
+lentil:
+  # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
+  page:
+    name: "Mercimek"
+    thing: "mercimek"
+    goods: "mercimek"
+  source:
+    faostat: "2023'e kadar mercimek hasadı ve Türkiye'nin dünya sırası. FAOSTAT'ın 2024 rakamında yeşil mercimek eksik olduğu için bakanlığın rakamı kullanıldı"
+    tuik: "2024'ten itibaren kırmızı ve yeşil mercimek hasadı"
+  analyses:
+    home_grown:
+      title: "Yerli mi, ithal mi?"
+      summary: "Türkiye'nin hasadı mercimek ihracatına yeter mi?"
+      h1: "Türkiye'nin sattığı mercimek yerli mi?"
+      found: "Hepsi değil. {last} ile biten {n} sezonda Türkiye {grown} t mercimek hasat etti, {sold} t ihraç etti. Hasadın tamamı yurt dışına satılmış olsa bile ihracatın yaklaşık {least:'i} ithal mercimekti; önceki hasadın tamamı depoda duruyor olsaydı bu pay {least_stock} olurdu."
+      covered: "Hasat ihracata yetecek büyüklükteydi: {last} ile biten {n} sezonda Türkiye {grown} t mercimek hasat etti, {sold} t ihraç etti."
+      mixed: "Yerli ve ithal mercimek aynı oranda kullanılıyorsa pay {mixed} olur."
+      grown_title: "Hasat ve ihracat"
+      grown_sub: "Sezon hazirandan mayısa sürer ve hasat yılıyla anılır."
+      grown_source: "Kaynaklar: UN Comtrade; hasat 2023'e kadar FAOSTAT, sonrası Tarım ve Orman Bakanlığı."
+      sellers_first_time: "{year} yılında ithalatın {share:'i} {top} kaynaklıydı; bu ülke en az {first} yılından beri ilk kez en büyük satıcı oldu ({other}: {other_share})."
+      sellers_found: "{year} yılında en büyük satıcı {top} oldu (pay: {share}). {first} yılından bu yana {years} yılın {n:'inde} en büyük satıcı olan ülke: {other} ({year} payı: {other_share})."
+      sellers_always: "{year} yılında en büyük satıcı {top} oldu (pay: {share}); {first} yılından bu yana her yıl öyleydi."
+      harvest_name: "Hasat"
+      out_name: "İhracat"
+      trade_title: "İthalat ve ihracat"
+      trade_sub: "{seasons} sezonun {n:'inde} ithalat daha fazlaydı."
+      in_name: "İthalat"
+      checks: "Aynı hesap {first} ve {last} sezonları için bakanlığın yalnızca kırmızı mercimeği kapsayan tablosuyla {red}, bizim verimizle {ours} sonucunu veriyor."
+      limits: "Ticaret verisi, ihraç edilen mercimeğin nerede yetiştiğini göstermez; kırmızı ile yeşili de ayırmaz. Tohumluk ve kabuk soyma kaybı hesaba katılmadı; ikisi de payı yükseltirdi."
+    export_limits:
+      title: "İhracat kısıtlamaları"
+      summary: "Mercimek ihracatına getirilen kısıtlamalar ticarette görüldü mü?"
+      h1: "İhracat kısıtlamaları rakamlara yansıdı mı?"
+      ban_above_normal: "Toplamda görülmüyor. Şubat 2022'deki yasaktan sonraki {months} ayda ihracat beklenen çizginin {gap} üzerindeydi; bu, olağan dalgalanma sınırları içinde."
+      ban_below_normal: "Net değil. Şubat 2022'deki yasaktan sonraki {months} ayda ihracat beklenen çizginin {gap} altındaydı; bu, olağan dalgalanma sınırları içinde."
+      ban_above_clear: "Düşüş olarak görülmüyor. Şubat 2022'deki yasaktan sonraki {months} ayda ihracat beklenen çizginin {gap} üzerindeydi."
+      ban_below_clear: "2022'de evet. Yasaktan sonraki {months} ayda ihracat beklenen çizginin {gap} altındaydı; olağan dalgalanma bunu açıklamaya yetmiyor."
+      notice: "Bakanlık mercimek ihracatına izin verilmediğini açıkladıktan sonra, nisan başından {last} sonuna kadar {sold} t ihraç edildi; {year_before} yılının aynı aylarında bu miktar {before} t idi. Bu, önceki {years} yılın {n:'ini} geçiyor."
+      month_title: "2021'den bu yana aylık ihracat"
+      rules: "2022'deki yasak kırmızı mercimek içindi; ithal edilip işlendikten sonra satılan mercimeği kapsamıyordu. Ağustos 2022'den beri bu yolda önce ithalat yapmak gerekiyor. Yasağın dayandığı tebliğ 8 Mart 2023'te yürürlükten kaldırıldı."
+      ban_title: "2022'deki yasaktan sonra"
+      notice_title: "2026'daki açıklamadan sonra"
+      notice_sub: "Nisan başından {last} sonuna kadar ihracat ve önceki yılların aynı ayları."
+      out_name: "İhracat"
+      limits: "Veri, istisna kapsamında ne kadar satıldığını göstermiyor, kırmızı ile yeşili de ayırmıyor. 2026'daki açıklamada kuralın başlangıç tarihi yok; kural daha eski olabilir."
+  overview:
+    h1: "Türkiye yetiştirdiğinden fazla mercimek ihraç ediyor."
+    h1_em: "2021/22'den beri her sezon ihracat hasattan büyüktü."
+    lede: "Aradaki farkı ithalat kapatıyor; 2025'te en çok Kazakistan ve Kanada'dan alındı."
+    analyses_text: "Yerli ve ithal mercimek, ihracat kısıtlamaları ve dış ticaret."
+    photo_alt: "Beyaz zemin üzerinde üç küçük mercimek yığını: koyu yeşil, açık yeşil ve kırmızı"
+    photo_caption: "Puy mercimeği, yeşil ve kırmızı mercimek."

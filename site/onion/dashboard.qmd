@@ -1,0 +1,12 @@
+---
+title: "Onion dashboard"
+title-tr: "Kuru soğan: gösterge paneli"
+description: "Turkish onion: the wholesale price in İzmir since 2005, trade partners and production."
+description-tr: "Türkiye'de kuru soğan: 2005'ten bu yana İzmir'deki toptan fiyat, ticaret ortakları ve üretim."
+---
+
+```{python}
+SLUG = "onion"
+```
+
+{{< include ../_shared/dashboard.qmd >}}

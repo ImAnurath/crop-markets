@@ -63,6 +63,7 @@ ENGLISH_WORDS = frozenset("""
 
 # Names kept as they are in Turkish (site/i18n/glossary.md): removed before the scan.
 ALLOWED = (
+    "World Bank, Commodity Price Data (The Pink Sheet)",
     "UN Comtrade", "FAOSTAT", "TOBB", "Open-Meteo", "ECB", "OECD",
     "SARIMAX", "SARIMA", "Chronos-Bolt", "LightGBM", "FOB",
     "GitHub", "LinkedIn", "Wikimedia Commons", "CC BY-SA 4.0", "CC BY 4.0", "Excel",

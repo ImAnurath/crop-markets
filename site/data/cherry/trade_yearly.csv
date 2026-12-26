@@ -1,0 +1,334 @@
+year,flow,product,partner,net_kg,usd
+2005,export,cherry_fresh,Austria,1224285.0,2749830.0
+2005,export,cherry_fresh,Belgium,2969420.0,11260330.0
+2005,export,cherry_fresh,Cyprus,382765.0,759047.0
+2005,export,cherry_fresh,Germany,16049650.0,35032498.0
+2005,export,cherry_fresh,Italy,2289175.0,7151353.0
+2005,export,cherry_fresh,Netherlands,2329630.0,6741322.0
+2005,export,cherry_fresh,Other,1697233.0,2569052.0
+2005,export,cherry_fresh,Russian Federation,1316620.0,1359571.0
+2005,export,cherry_fresh,Spain,283215.0,801885.0
+2005,export,cherry_fresh,Sweden,510914.0,1737486.0
+2005,export,cherry_fresh,United Kingdom,6743475.0,23431987.0
+2005,export,cherry_fresh,World,35796382.0,93594361.0
+2005,import,cherry_fresh,Argentina,500.0,1616.0
+2005,import,cherry_fresh,Chile,950.0,5714.0
+2005,import,cherry_fresh,Romania,15881.0,74052.0
+2005,import,cherry_fresh,United Kingdom,50.0,674.0
+2005,import,cherry_fresh,World,17381.0,82056.0
+2006,export,cherry_fresh,Austria,1163300.0,2910614.0
+2006,export,cherry_fresh,Belgium,2958930.0,10143830.0
+2006,export,cherry_fresh,Germany,19061790.0,47443147.0
+2006,export,cherry_fresh,Greece,637807.0,1359641.0
+2006,export,cherry_fresh,Italy,3643556.0,11344423.0
+2006,export,cherry_fresh,Netherlands,3408615.0,9830703.0
+2006,export,cherry_fresh,Other,2403911.0,4502678.0
+2006,export,cherry_fresh,Russian Federation,12749170.0,13929262.0
+2006,export,cherry_fresh,Spain,295410.0,981520.0
+2006,export,cherry_fresh,Sweden,707500.0,2423129.0
+2006,export,cherry_fresh,United Kingdom,6896996.0,24391996.0
+2006,export,cherry_fresh,World,53926985.0,129260943.0
+2006,import,cherry_fresh,Argentina,10.0,417.0
+2006,import,cherry_fresh,Chile,1900.0,8616.0
+2006,import,cherry_fresh,Jordan,2000.0,1045.0
+2006,import,cherry_fresh,World,3910.0,10078.0
+2007,export,cherry_fresh,Austria,799106.0,2508744.0
+2007,export,cherry_fresh,Belgium,2731520.0,11215528.0
+2007,export,cherry_fresh,Bulgaria,2514424.0,4264932.0
+2007,export,cherry_fresh,France,1218474.0,4385233.0
+2007,export,cherry_fresh,Germany,15107879.0,42948187.0
+2007,export,cherry_fresh,Italy,2681700.0,9722480.0
+2007,export,cherry_fresh,Netherlands,2809810.0,9268730.0
+2007,export,cherry_fresh,Other,2414771.0,5930527.0
+2007,export,cherry_fresh,Russian Federation,20329183.0,28947901.0
+2007,export,cherry_fresh,Sweden,830145.0,3127462.0
+2007,export,cherry_fresh,United Kingdom,5618943.0,21883749.0
+2007,export,cherry_fresh,World,57055955.0,144203473.0
+2007,import,cherry_fresh,Belgium,17520.0,106203.0
+2007,import,cherry_fresh,Chile,940.0,3877.0
+2007,import,cherry_fresh,World,18460.0,110080.0
+2008,export,cherry_fresh,Belgium,2039735.0,13877674.0
+2008,export,cherry_fresh,Bulgaria,2041636.0,5689130.0
+2008,export,cherry_fresh,Denmark,301384.0,1487767.0
+2008,export,cherry_fresh,France,254094.0,1557202.0
+2008,export,cherry_fresh,Germany,8280508.0,37078625.0
+2008,export,cherry_fresh,Italy,1681121.0,8905592.0
+2008,export,cherry_fresh,Netherlands,1195805.0,5816916.0
+2008,export,cherry_fresh,Other,1023258.0,3794448.0
+2008,export,cherry_fresh,Russian Federation,8850527.0,18325862.0
+2008,export,cherry_fresh,Sweden,271211.0,1369513.0
+2008,export,cherry_fresh,United Kingdom,2620485.0,15555171.0
+2008,export,cherry_fresh,World,28559764.0,113457900.0
+2008,import,cherry_fresh,Chile,3205.0,20546.0
+2008,import,cherry_fresh,Germany,13600.0,91988.0
+2008,import,cherry_fresh,Italy,57000.0,375555.0
+2008,import,cherry_fresh,World,73805.0,488089.0
+2009,export,cherry_fresh,Belgium,1208757.0,6926184.0
+2009,export,cherry_fresh,Bulgaria,8830780.0,16681192.0
+2009,export,cherry_fresh,France,505420.0,1582540.0
+2009,export,cherry_fresh,Germany,14708652.0,45702453.0
+2009,export,cherry_fresh,Greece,522923.0,1717427.0
+2009,export,cherry_fresh,Italy,3179800.0,10703702.0
+2009,export,cherry_fresh,Netherlands,2381113.0,9289683.0
+2009,export,cherry_fresh,Other,3405237.0,7232920.0
+2009,export,cherry_fresh,Russian Federation,12586675.0,17711798.0
+2009,export,cherry_fresh,Sweden,634380.0,2346942.0
+2009,export,cherry_fresh,United Kingdom,3125210.0,13044109.0
+2009,export,cherry_fresh,World,51088947.0,132938950.0
+2009,import,cherry_fresh,Chile,6827.0,49279.0
+2009,import,cherry_fresh,World,6827.0,49279.0
+2010,export,cherry_fresh,Belgium,1033388.0,6157117.0
+2010,export,cherry_fresh,Bulgaria,15405637.0,25271506.0
+2010,export,cherry_fresh,Denmark,583446.0,1997575.0
+2010,export,cherry_fresh,Germany,16955387.0,51617991.0
+2010,export,cherry_fresh,Italy,3303879.0,9923998.0
+2010,export,cherry_fresh,Netherlands,2451033.0,8288993.0
+2010,export,cherry_fresh,Norway,515460.0,2147297.0
+2010,export,cherry_fresh,Other,5583731.0,7207940.0
+2010,export,cherry_fresh,Russian Federation,16187472.0,22728885.0
+2010,export,cherry_fresh,Sweden,895361.0,2643423.0
+2010,export,cherry_fresh,United Kingdom,2374257.0,9849875.0
+2010,export,cherry_fresh,World,65289051.0,147834600.0
+2010,import,cherry_fresh,Argentina,480.0,5702.0
+2010,import,cherry_fresh,Chile,3025.0,25176.0
+2010,import,cherry_fresh,World,3505.0,30878.0
+2011,export,cherry_fresh,Belgium,522337.0,3798789.0
+2011,export,cherry_fresh,Bulgaria,8099914.0,14530140.0
+2011,export,cherry_fresh,Germany,14184884.0,57042746.0
+2011,export,cherry_fresh,Italy,2367703.0,9475338.0
+2011,export,cherry_fresh,Netherlands,1121133.0,4432713.0
+2011,export,cherry_fresh,Norway,442670.0,2269646.0
+2011,export,cherry_fresh,Other,2476476.0,6042533.0
+2011,export,cherry_fresh,Rep. of Moldova,1658001.0,2076338.0
+2011,export,cherry_fresh,Russian Federation,12295364.0,17847327.0
+2011,export,cherry_fresh,Sweden,1374354.0,4885089.0
+2011,export,cherry_fresh,United Kingdom,2069777.0,8641488.0
+2011,export,cherry_fresh,World,46612613.0,131042147.0
+2011,import,cherry_fresh,Argentina,1555.0,6234.0
+2011,import,cherry_fresh,Chile,830.0,3292.0
+2011,import,cherry_fresh,Cyprus,3480.0,6085.0
+2011,import,cherry_fresh,World,5865.0,15611.0
+2012,export,cherry_fresh,Belgium,662795.0,4137762.0
+2012,export,cherry_fresh,Bulgaria,9881344.0,17475431.0
+2012,export,cherry_fresh,Denmark,925882.0,3659499.0
+2012,export,cherry_fresh,Germany,16469119.0,67609824.0
+2012,export,cherry_fresh,Italy,3378820.0,13548860.0
+2012,export,cherry_fresh,Netherlands,1842935.0,7517567.0
+2012,export,cherry_fresh,Norway,849580.0,4008766.0
+2012,export,cherry_fresh,Other,4683625.0,9701872.0
+2012,export,cherry_fresh,Russian Federation,12527895.0,13259394.0
+2012,export,cherry_fresh,Sweden,1921575.0,7289872.0
+2012,export,cherry_fresh,United Kingdom,1895291.0,8184888.0
+2012,export,cherry_fresh,World,55038861.0,156393735.0
+2012,import,cherry_fresh,Argentina,3075.0,12436.0
+2012,import,cherry_fresh,Chile,8058.0,39558.0
+2012,import,cherry_fresh,World,11133.0,51994.0
+2013,export,cherry_fresh,Belgium,733444.0,4460987.0
+2013,export,cherry_fresh,Bulgaria,5598220.0,11232617.0
+2013,export,cherry_fresh,Denmark,1217550.0,4860034.0
+2013,export,cherry_fresh,Germany,16562340.0,66930247.0
+2013,export,cherry_fresh,Italy,2122140.0,7530850.0
+2013,export,cherry_fresh,Netherlands,1925050.0,8686360.0
+2013,export,cherry_fresh,Norway,1435720.0,8090350.0
+2013,export,cherry_fresh,Other,6653372.0,14322052.0
+2013,export,cherry_fresh,Russian Federation,13712385.0,14445289.0
+2013,export,cherry_fresh,Sweden,1908110.0,7387496.0
+2013,export,cherry_fresh,United Kingdom,1598920.0,6770715.0
+2013,export,cherry_fresh,World,53467251.0,154716997.0
+2013,import,cherry_fresh,Chile,1950.0,6404.0
+2013,import,cherry_fresh,Cyprus,2400.0,10272.0
+2013,import,cherry_fresh,Spain,485.0,1962.0
+2013,import,cherry_fresh,World,4835.0,18638.0
+2014,export,cherry_fresh,Belgium,487251.0,3254255.0
+2014,export,cherry_fresh,Bulgaria,6396490.0,12502077.0
+2014,export,cherry_fresh,Denmark,977596.0,4063249.0
+2014,export,cherry_fresh,Germany,16788920.0,67066610.0
+2014,export,cherry_fresh,Italy,1691140.0,5866275.0
+2014,export,cherry_fresh,Netherlands,2040310.0,9572342.0
+2014,export,cherry_fresh,Norway,1547850.0,8497930.0
+2014,export,cherry_fresh,Other,6773021.0,10190189.0
+2014,export,cherry_fresh,Russian Federation,10359350.0,12972590.0
+2014,export,cherry_fresh,Sweden,1589400.0,5859980.0
+2014,export,cherry_fresh,United Kingdom,1106760.0,5186355.0
+2014,export,cherry_fresh,World,49758088.0,145031852.0
+2014,import,cherry_fresh,Argentina,100.0,374.0
+2014,import,cherry_fresh,Chile,1628.0,7812.0
+2014,import,cherry_fresh,World,1728.0,8186.0
+2015,export,cherry_fresh,Belgium,550710.0,3275119.0
+2015,export,cherry_fresh,Denmark,1060960.0,3141083.0
+2015,export,cherry_fresh,Germany,18166500.0,52465372.0
+2015,export,cherry_fresh,Iraq,14066700.0,5000236.0
+2015,export,cherry_fresh,Italy,1526040.0,3369964.0
+2015,export,cherry_fresh,Netherlands,2273910.0,8905997.0
+2015,export,cherry_fresh,Norway,1608060.0,6540459.0
+2015,export,cherry_fresh,Other,5548450.0,8536671.0
+2015,export,cherry_fresh,Russian Federation,20218860.0,21451807.0
+2015,export,cherry_fresh,Sweden,2002580.0,5549833.0
+2015,export,cherry_fresh,United Kingdom,1546440.0,4431874.0
+2015,export,cherry_fresh,World,68569210.0,122668415.0
+2015,import,cherry_fresh,Argentina,370.0,1205.0
+2015,import,cherry_fresh,Chile,450.0,1692.0
+2015,import,cherry_fresh,Cyprus,5500.0,6153.0
+2015,import,cherry_fresh,Iraq,17600.0,7232.0
+2015,import,cherry_fresh,World,23920.0,16282.0
+2016,export,cherry_fresh,Austria,3516530.0,10623991.0
+2016,export,cherry_fresh,Belgium,514489.0,3408105.0
+2016,export,cherry_fresh,Denmark,1128654.0,3603003.0
+2016,export,cherry_fresh,Germany,25392498.0,81972464.0
+2016,export,cherry_fresh,Iraq,14421600.0,4085220.0
+2016,export,cherry_fresh,Italy,3498186.0,8917158.0
+2016,export,cherry_fresh,Netherlands,3771768.0,16287711.0
+2016,export,cherry_fresh,Norway,1760930.0,7726327.0
+2016,export,cherry_fresh,Other,5091294.0,9145176.0
+2016,export,cherry_fresh,Russian Federation,17289730.0,26766200.0
+2016,export,cherry_fresh,Sweden,3402920.0,10003803.0
+2016,export,cherry_fresh,World,79788599.0,182539158.0
+2016,import,cherry_fresh,Argentina,475.0,1598.0
+2016,import,cherry_fresh,World,475.0,1598.0
+2017,export,cherry_fresh,Austria,1755910.0,7059889.0
+2017,export,cherry_fresh,Belgium,443525.0,3021196.0
+2017,export,cherry_fresh,Denmark,884851.0,2831436.0
+2017,export,cherry_fresh,Germany,22963950.0,84021039.0
+2017,export,cherry_fresh,Iraq,9478870.0,3762703.0
+2017,export,cherry_fresh,Italy,1302990.0,3488627.0
+2017,export,cherry_fresh,Netherlands,2557895.0,12061894.0
+2017,export,cherry_fresh,Norway,1520445.0,7104835.0
+2017,export,cherry_fresh,Other,3048205.0,8590851.0
+2017,export,cherry_fresh,Russian Federation,14376494.0,21704304.0
+2017,export,cherry_fresh,Sweden,1787790.0,5395053.0
+2017,export,cherry_fresh,World,60120925.0,159041827.0
+2017,import,cherry_fresh,Argentina,375.0,1328.0
+2017,import,cherry_fresh,Cyprus,31800.0,57863.0
+2017,import,cherry_fresh,World,32175.0,59191.0
+2018,export,cherry_fresh,Austria,784692.0,2322631.0
+2018,export,cherry_fresh,Denmark,1380160.0,4324855.0
+2018,export,cherry_fresh,Germany,23650549.0,84398027.0
+2018,export,cherry_fresh,Iraq,13171300.0,3775923.0
+2018,export,cherry_fresh,Italy,1583110.0,3848054.0
+2018,export,cherry_fresh,Netherlands,1297970.0,6195948.0
+2018,export,cherry_fresh,Norway,1887239.0,8436292.0
+2018,export,cherry_fresh,Other,5161323.0,9313256.0
+2018,export,cherry_fresh,Russian Federation,24012325.0,31369479.0
+2018,export,cherry_fresh,Sweden,1288542.0,4259142.0
+2018,export,cherry_fresh,United Kingdom,1086951.0,3430143.0
+2018,export,cherry_fresh,World,75304161.0,161673750.0
+2018,import,cherry_fresh,Argentina,300.0,1019.0
+2018,import,cherry_fresh,Chile,125.0,291.0
+2018,import,cherry_fresh,World,425.0,1310.0
+2019,export,cherry_fresh,Austria,1961010.0,5845468.0
+2019,export,cherry_fresh,China,884205.0,3261882.0
+2019,export,cherry_fresh,"China, Hong Kong SAR",852024.0,3429511.0
+2019,export,cherry_fresh,Denmark,1242570.0,3399251.0
+2019,export,cherry_fresh,Germany,27180079.0,86897515.0
+2019,export,cherry_fresh,Italy,1165740.0,3239094.0
+2019,export,cherry_fresh,Netherlands,2545570.0,10124723.0
+2019,export,cherry_fresh,Norway,1392186.0,6544332.0
+2019,export,cherry_fresh,Other,16743577.0,14498764.0
+2019,export,cherry_fresh,Russian Federation,25388464.0,43463959.0
+2019,export,cherry_fresh,Sweden,1151005.0,3130684.0
+2019,export,cherry_fresh,World,80506430.0,183835183.0
+2019,import,cherry_fresh,Argentina,1075.0,4714.0
+2019,import,cherry_fresh,Belarus,39000.0,40170.0
+2019,import,cherry_fresh,Belgium,245.0,692.0
+2019,import,cherry_fresh,Cyprus,5830.0,2215.0
+2019,import,cherry_fresh,Netherlands,173.0,478.0
+2019,import,cherry_fresh,World,46323.0,48269.0
+2020,export,cherry_fresh,Austria,3875830.0,13638196.0
+2020,export,cherry_fresh,China,1382910.0,4491772.0
+2020,export,cherry_fresh,"China, Hong Kong SAR",1327930.0,5921553.0
+2020,export,cherry_fresh,Germany,25894250.0,90641528.0
+2020,export,cherry_fresh,Iraq,7242680.0,4430529.0
+2020,export,cherry_fresh,Italy,2753690.0,6697724.0
+2020,export,cherry_fresh,Netherlands,2141410.0,7663033.0
+2020,export,cherry_fresh,Norway,1521902.0,7847157.0
+2020,export,cherry_fresh,Other,10151174.0,26583586.0
+2020,export,cherry_fresh,Russian Federation,29599423.0,51775612.0
+2020,export,cherry_fresh,Sweden,1362510.0,4019130.0
+2020,export,cherry_fresh,World,87253709.0,223709820.0
+2020,import,cherry_fresh,Argentina,275.0,1686.0
+2020,import,cherry_fresh,Cyprus,25649.0,48440.0
+2020,import,cherry_fresh,Iraq,36155.0,26923.0
+2020,import,cherry_fresh,Russian Federation,38800.0,116622.0
+2020,import,cherry_fresh,World,100879.0,193671.0
+2021,export,cherry_fresh,Austria,2193930.0,9694579.0
+2021,export,cherry_fresh,Denmark,1030456.0,3352408.0
+2021,export,cherry_fresh,Germany,24557778.0,88356913.0
+2021,export,cherry_fresh,Iraq,7127764.0,3474628.0
+2021,export,cherry_fresh,Italy,1153195.0,3312985.0
+2021,export,cherry_fresh,Netherlands,2240970.0,8796776.0
+2021,export,cherry_fresh,Norway,1519329.0,8958214.0
+2021,export,cherry_fresh,Other,6158629.0,13133475.0
+2021,export,cherry_fresh,Russian Federation,22676724.0,37616438.0
+2021,export,cherry_fresh,Singapore,499607.0,2521670.0
+2021,export,cherry_fresh,Sweden,1310757.0,4238647.0
+2021,export,cherry_fresh,World,70469139.0,183456733.0
+2021,import,cherry_fresh,Argentina,485.0,1564.0
+2021,import,cherry_fresh,Chile,450.0,1123.0
+2021,import,cherry_fresh,Germany,7.0,8.0
+2021,import,cherry_fresh,Iran,2000.0,5356.0
+2021,import,cherry_fresh,Russian Federation,38000.0,111392.0
+2021,import,cherry_fresh,World,40942.0,119443.0
+2022,export,cherry_fresh,Austria,407165.0,1882052.0
+2022,export,cherry_fresh,"China, Hong Kong SAR",438587.0,1981543.0
+2022,export,cherry_fresh,Denmark,1012980.0,3102813.0
+2022,export,cherry_fresh,Germany,15342024.0,48371470.0
+2022,export,cherry_fresh,Iraq,7813490.0,1328201.0
+2022,export,cherry_fresh,Netherlands,1116411.0,3962249.0
+2022,export,cherry_fresh,Norway,1157087.0,6566504.0
+2022,export,cherry_fresh,Other,3993261.0,6560722.0
+2022,export,cherry_fresh,Russian Federation,24592117.0,56005047.0
+2022,export,cherry_fresh,Singapore,585875.0,2636019.0
+2022,export,cherry_fresh,Sweden,831455.0,1648974.0
+2022,export,cherry_fresh,World,57290452.0,134045594.0
+2022,import,cherry_fresh,Chile,750.0,2395.0
+2022,import,cherry_fresh,Germany,1.0,32.0
+2022,import,cherry_fresh,Poland,10.0,20.0
+2022,import,cherry_fresh,United Kingdom,11.0,46.0
+2022,import,cherry_fresh,World,772.0,2493.0
+2023,export,cherry_fresh,Austria,3581520.0,13984025.0
+2023,export,cherry_fresh,Bulgaria,3103130.0,4095118.0
+2023,export,cherry_fresh,Germany,26672200.0,95441534.0
+2023,export,cherry_fresh,Iraq,10131100.0,5348227.0
+2023,export,cherry_fresh,Italy,2442910.0,7937047.0
+2023,export,cherry_fresh,Netherlands,2027250.0,6835971.0
+2023,export,cherry_fresh,Norway,1084326.0,7176459.0
+2023,export,cherry_fresh,Other,8998585.0,21519923.0
+2023,export,cherry_fresh,Poland,1637600.0,4446947.0
+2023,export,cherry_fresh,Russian Federation,22625520.0,43546956.0
+2023,export,cherry_fresh,United Kingdom,1131360.0,4035440.0
+2023,export,cherry_fresh,World,83435501.0,214367647.0
+2023,import,cherry_fresh,Argentina,675.0,3705.0
+2023,import,cherry_fresh,Cyprus,9818.0,8970.0
+2023,import,cherry_fresh,World,10493.0,12675.0
+2024,export,cherry_fresh,Denmark,788712.0,2801761.0
+2024,export,cherry_fresh,Germany,31459939.0,113820048.0
+2024,export,cherry_fresh,Iraq,2591129.0,3703506.0
+2024,export,cherry_fresh,Italy,1093232.0,3497241.0
+2024,export,cherry_fresh,Netherlands,1726220.0,6496648.0
+2024,export,cherry_fresh,Norway,931548.0,5975047.0
+2024,export,cherry_fresh,Other,6749017.0,17285984.0
+2024,export,cherry_fresh,Poland,3010440.0,8907879.0
+2024,export,cherry_fresh,Russian Federation,16702236.0,41281192.0
+2024,export,cherry_fresh,Singapore,430339.0,2000183.0
+2024,export,cherry_fresh,Spain,1010599.0,2921517.0
+2024,export,cherry_fresh,World,66493411.0,208691006.0
+2024,import,cherry_fresh,Argentina,2266.0,11855.0
+2024,import,cherry_fresh,Greece,1.0,5.0
+2024,import,cherry_fresh,World,2267.0,11860.0
+2025,export,cherry_fresh,Austria,59464.0,488437.0
+2025,export,cherry_fresh,"China, Hong Kong SAR",42810.0,380718.0
+2025,export,cherry_fresh,Denmark,129658.0,1064940.0
+2025,export,cherry_fresh,Finland,49104.0,442059.0
+2025,export,cherry_fresh,Germany,2923412.0,22787752.0
+2025,export,cherry_fresh,Iraq,316599.0,1343780.0
+2025,export,cherry_fresh,Norway,726546.0,8067005.0
+2025,export,cherry_fresh,Other,370314.0,2300831.0
+2025,export,cherry_fresh,Poland,138900.0,1069662.0
+2025,export,cherry_fresh,Russian Federation,1525246.0,9719342.0
+2025,export,cherry_fresh,Sweden,54808.0,534287.0
+2025,export,cherry_fresh,World,6336861.0,48198813.0
+2025,import,cherry_fresh,Argentina,500.0,4631.0
+2025,import,cherry_fresh,Chile,1.0,10.0
+2025,import,cherry_fresh,Cyprus,1910.0,5725.0
+2025,import,cherry_fresh,South Africa,1000.0,2343.0
+2025,import,cherry_fresh,World,3411.0,12709.0

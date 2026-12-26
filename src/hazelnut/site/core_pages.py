@@ -53,6 +53,12 @@ def has_harvest(crop: CropConfig) -> bool:
     return spec is None or has_production(crop, spec)
 
 
+def compares_harvest_with_price(crop: CropConfig, spec: TableSpec) -> bool:
+    """Whether the dashboard sets the harvest against the price. A crop sold in a few months of the
+    year never has the priced months that a season's average needs."""
+    return has_production(crop, spec) and crop.export_view != "season"
+
+
 def own_text(slug: str, key: str) -> str | None:
     """An optional text of the crop's own, ``<slug>.<key>``; None if it has none."""
     return t(f"{slug}.{key}") if has(f"{slug}.{key}") else None
@@ -158,7 +164,8 @@ def explore_html(crop: CropConfig) -> str:
     w = lambda key: escape(words(f"core.overview.{key}", kind), quote=False)  # noqa: E731
     explorer_text = escape(exchange_words(f"core.price.{kind}.explorer_text", crop), quote=False)
     dashboard_key = "dashboard_text" if kind in VALUE_FLOWS or has_world_price(crop.slug) else "dashboard_text_home"
-    dashboard_text = w(dashboard_key if has_harvest(crop) else f"{dashboard_key}_no_harvest")
+    harvest = has_harvest(crop) and crop.export_view != "season"  # a season crop's dashboard has no harvest panel
+    dashboard_text = w(dashboard_key if harvest else f"{dashboard_key}_no_harvest")
     cards = [("dashboard.qmd", w("dashboard"), dashboard_text),
              ("analyses/index.qmd", w("analyses"), escape(t(f"{crop.slug}.overview.analyses_text"), quote=False)),
              ("explorer.qmd", w("explorer"), explorer_text),

@@ -1,0 +1,9 @@
+{
+  "barley": {
+    "rows": 28880,
+    "unit_fixed": 205,
+    "dropped": 29,
+    "dropped_kg_share": 0.0006607827628194634,
+    "months_missing": 0
+  }
+}

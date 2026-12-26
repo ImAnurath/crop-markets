@@ -200,7 +200,9 @@ def write_pages(slug: str, site: Path = SITE_DIR) -> list[Path]:
         raise ValueError(f"already there, not overwritten: {', '.join(there)}")
     for page, path in paths.items():
         path.parent.mkdir(parents=True, exist_ok=True)
-        text = page_text(page, slug, words, files, kind, bool(crop.season_months), own, changes)
+        # A season crop's dashboard has no harvest panel, so its description names no harvest.
+        season = NO_HARVEST if page == "dashboard" and crop.export_view == "season" and has_harvest(crop) else ()
+        text = page_text(page, slug, words, files, kind, bool(crop.season_months), own, changes + season)
         path.write_text(text, encoding="utf-8", newline="\n")
     return list(paths.values())
 

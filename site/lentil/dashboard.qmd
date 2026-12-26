@@ -1,0 +1,12 @@
+---
+title: "Lentils dashboard"
+title-tr: "Mercimek: gösterge paneli"
+description: "Turkish lentil: the export value per kilogram since 2005, trade partners and production."
+description-tr: "Türkiye'de mercimek: 2005'ten bu yana kilogram başına ihracat değeri, ticaret ortakları ve üretim."
+---
+
+```{python}
+SLUG = "lentil"
+```
+
+{{< include ../_shared/dashboard.qmd >}}

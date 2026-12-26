@@ -1,0 +1,51 @@
+---
+title: "Onion: the 2022 export ban"
+title-tr: "Kuru soğan: 2022 ihracat yasağı"
+description: "Did the export ban of November 2022 make onions cheaper in Turkey? Exports and the İzmir price, month by month."
+description-tr: "Kasım 2022'deki ihracat yasağı Türkiye'de soğanı ucuzlattı mı? Ay ay ihracat ve İzmir fiyatı."
+---
+
+```{python}
+from hazelnut.crops.onion import analyses as own
+from hazelnut.site import analyses as an
+from hazelnut.site import charts
+from hazelnut.site import core_pages as cp
+from hazelnut.site import page_helpers as ph
+from hazelnut.site.i18n import t
+from hazelnut.site.price_words import farm_name
+
+page = an.open_page("onion", "export-ban")
+w = page.words
+flows = page.table("flows_monthly", "month", "export_t", "import_t")
+prices = page.table("prices_monthly", "month", "try_kg", "usd_kg", "usd_try")
+farm = page.table("farm_monthly", "month", "try_kg", "usd_kg")
+events = [e for e in page.events if e.key in ("onion_export_ban", "onion_register", "onion_reopened")]
+page.head(None if flows is None or prices is None else own.ban_found(flows, prices))
+```
+
+::: {.dash}
+
+::: {#panel-exports .panel .span-12}
+```{python}
+recent = None if flows is None else flows[flows["month"] >= "2017-01"]
+cp.panel(w("export_title"), "", None if recent is None else charts.monthly_bars(recent["month"], recent["export_t"], events),
+         t("core.dashboard.trade_source"))
+```
+:::
+
+::: {#panel-price .panel .span-12}
+```{python}
+cp.panel(w("price_title"), "", None if prices is None else charts.price_lines(
+    prices, ("try", "usd"), events=events, name=t("core.price.wholesale.local_name"), farm=farm, farm_name=farm_name("dry")),
+    w("price_foot"))
+```
+:::
+
+:::
+
+```{python}
+ph.raw_html(an.events_html([e for e in page.events if e.key.startswith(("onion_export", "onion_reg", "onion_reop", "onion_permit"))]))
+page.limits()
+```
+
+{{< include ../../_shared/back.qmd >}}

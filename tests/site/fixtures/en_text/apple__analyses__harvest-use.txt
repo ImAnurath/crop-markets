@@ -1,0 +1,29 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Apple and juice: where the harvest goes
+How much of Turkey’s apple harvest leaves the country, fresh or as juice?
+[aria-label] Apple + juice
+Apple + juiceOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Apple + juice
+Excel
+Crops / Apple + juice / Analyses / Where the harvest goes
+How much of the harvest leaves the country?
+Data as of November 2026 · refreshed weekly
+What we found
+Of the 2025 harvest, 3% was exported fresh and about 21% as juice, after taking off imported juice. The rest was 76%. Turkey also bought juice: 58% of the weight it sold.
+Parts of each harvest
+Juice counted as the apples needed to make it, minus imported juice.
+Assumed: 8.8 kg of apples for 1 kg of concentrate, 1.4 kg for 1 kg of plain juice. The juice share is an estimate: with 7 to 10 kg of apples per kg of concentrate it would be 17% to 24%. Without taking off imported juice it would be 52%.
+Juice sold and juice bought
+September to August, in weight of juice.
+Source for the kilos of apples in juice: Agriculture Canada, 1985
+What this cannot show: All strong juice is counted as concentrate. The rest includes apples eaten or processed in Turkey, storage and losses.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

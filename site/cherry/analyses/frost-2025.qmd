@@ -1,0 +1,54 @@
+---
+title: "Cherry: the 2025 frost"
+title-tr: "Kiraz: 2025 donu"
+description: "How much of Turkey's cherry exports was left after the frost of April 2025, and did earlier frosts show?"
+description-tr: "Nisan 2025 donundan sonra Türkiye'nin kiraz ihracatından ne kaldı, önceki donlar ihracata yansıdı mı?"
+---
+
+```{python}
+from hazelnut.crops.cherry import analyses as own
+from hazelnut.site import analyses as an
+from hazelnut.site import charts
+from hazelnut.site import core_pages as cp
+from hazelnut.site import page_helpers as ph
+from hazelnut.site.i18n import t
+
+page = an.open_page("cherry", "frost-2025")
+w = page.words
+seasons = page.table("season_values", "year", "export_t", "export_usd_kg", "izmir_usd_kg")
+years = page.table("harvest_exports", "year", "export_t", "harvest_change", "export_change")
+page.head(None if years is None else own.frost_found(years))
+```
+
+::: {.dash}
+
+::: {#panel-exports .panel .span-6}
+```{python}
+cp.panel(w("exports_title"), w("exports_sub"), None if seasons is None else charts.yearly_lines(
+    seasons[["year", "export_t"]], {"export_t": w("exports_line")}))
+```
+:::
+
+::: {#panel-prices .panel .span-6}
+```{python}
+cp.panel(w("prices_title"), (None if seasons is None else own.prices_found(seasons)) or t("core.no_answer"),
+         None if seasons is None else charts.yearly_lines(
+             seasons, {"izmir_usd_kg": w("market_line"), "export_usd_kg": w("value_line")}, usd=True), w("prices_foot"))
+```
+:::
+
+::: {#panel-local .panel .span-12}
+```{python}
+title, text = (None, None) if years is None else own.local_frosts(years)
+ph.raw_html(ph.panel_head_html(title or w("local_title_large"), text or t("core.no_answer")))
+```
+:::
+
+:::
+
+```{python}
+ph.raw_html(an.events_html(page.events))
+page.limits()
+```
+
+{{< include ../../_shared/back.qmd >}}

@@ -1,0 +1,31 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Onion dashboard
+Turkish onion: the wholesale price in İzmir since 2005, trade partners and production.
+[aria-label] Onion
+OnionOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Onion
+Excel
+Crops / Onion / Dashboard
+The price, and what we can honestly say about it
+Data as of November 2026 · refreshed weekly
+Wholesale price in İzmir
+$0.494 per kg in November 2026. The highest month was April 2010, at $1.15.
+Solid: the average of the lowest and highest price of each market day at the İzmir wholesale market. Dashed: TÜİK farm price, until December 2025. A month with fewer than five market days is left empty. The TL view uses a log scale.
+Where the exports go
+Russia and Georgia took 25% of the onion exports in 2025.
+Share of export weight. Source: UN Comtrade.
+Where the imports come from
+Egypt and Uzbekistan supplied 98% of the onion imports in 2025.
+Share of import weight. Source: UN Comtrade.
+Bigger harvest, lower price?
+A bigger harvest than the year before has usually come with a lower price (correlation −0.64 over 20 yearly changes).
+Each dot is one year: how Turkey's production and the season's average price in US dollars changed from the year before. Seasons with fewer than 8 monthly prices are left out. The newest years can be estimates.
+Crop Markets · data refreshed weekly from public sources · Sources and credits

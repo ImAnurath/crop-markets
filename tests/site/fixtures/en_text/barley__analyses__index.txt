@@ -1,0 +1,29 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Barley analyses
+What the data says about the Turkish barley market, one question per page.
+[aria-label] Barley
+BarleyOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Barley
+Excel
+Crops / Barley / Analyses
+What the data says, and how sure we are
+Data as of November 2026 · refreshed weekly
+Each analysis opens with what we found in plain words, then shows the charts and tables behind it. Every number on these pages is computed from the same data the dashboard uses.
+[aria-label] Analyses
+Seasonality
+Does the price follow the harvest calendar?
+Trade
+Who buys, who sells, and at what value per kilo?
+The import duty
+What happened to imports and prices when the duty went from 0% to 130%?
+Harvest and trade
+Does Turkey buy more barley abroad after a short harvest?
+Crop Markets · data refreshed weekly from public sources · Sources and credits
