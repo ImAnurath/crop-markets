@@ -21,7 +21,7 @@ crop_data:
     rice: "pirinç"
   series:
     rice_thai5: "Tayland pirinci, %5 kırık (ihracat fiyatı)"
-    farm_paddy: "TÜİK çeltik üretici fiyatı, kavuzlu tane (aynı ürün değil)"
+    farm_paddy: "TÜİK çeltik üretici fiyatı (kavuzlu tane)"
 
 event:
   rice_duty_cut_2018: "Vergi %5–15'e indi"
@@ -53,11 +53,11 @@ rice:
       found_end: "Her indirimin bitiminden sonraki ay ithalat {low} ile {high} arasında düştü. Bu kadar sert bir düşüş {changes} ayın yalnızca {deep} tanesinde görüldü."
       import_title: "Aylara göre ithalat"
       rates: "Gölgeli alanlar: vergi indirimleri. Çeltik / kahverengi / işlenmiş pirinçte vergi: normalde %34 / %36 / %45. İlk iki indirimde: %5 / %10 / %15. Üçüncüsünde: %0."
-      table_title: "Ton olarak ithalat, indirimin tam ayları"
+      table_title: "İndirimde ithalat (ton), bir yıl önceki ve sonraki aynı aylarla"
       col_cut: "Aylar"
-      col_before: "Önceki yıl"
+      col_before: "Önce"
       col_during: "İndirimde"
-      col_after: "Sonraki yıl"
+      col_after: "Sonra"
       limits: "Üç indirim azdır; üretim ve dünya fiyatları da değişti. Normal oranlar 1 Eylül 2023'te geri geldi ve Ticaret Bakanlığının 27 Ağustos 2026 tarihli listesinde de aynıydı. 2018'den önceki değişikliklere bakmadık. TMO 2019'dan beri yılda 100 bin tonu vergisiz ithal edebiliyor. 9 Ekim 2026'dan beri pirinç ithalatı kayda alınıyor; vergi değişmedi. Gümrük antreposunda bekleyen pirinç, vergisi ödenmeden ithalat sayılıyor."
     in_and_out:
       title: "Giren ve çıkan pirinç"

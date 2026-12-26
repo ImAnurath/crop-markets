@@ -21,7 +21,7 @@ crop_data:
     rice: "rice"
   series:
     rice_thai5: "Thai rice, 5% broken (export price)"
-    farm_paddy: "TÜİK farm price of paddy, husk still on (not the same product)"
+    farm_paddy: "TÜİK farm price of paddy (husk still on)"
 
 event:
   rice_duty_cut_2018: "Duty cut to 5–15%"
@@ -53,11 +53,11 @@ rice:
       found_end: "The month after each cut ended, they fell {low} to {high}. A fall that deep came in only {deep} of {changes} months."
       import_title: "Imports by month"
       rates: "Shaded: duty cuts. Duty on paddy / husked / milled rice: normally 34% / 36% / 45%. First two cuts: 5% / 10% / 15%. Third cut: 0%."
-      table_title: "Imports in tonnes, whole months of each cut"
+      table_title: "Imports in tonnes, and in the same months a year before and after"
       col_cut: "Months"
-      col_before: "Year before"
-      col_during: "During the cut"
-      col_after: "Year after"
+      col_before: "Before"
+      col_during: "Cut"
+      col_after: "After"
       limits: "Three cuts are few, and harvests and world prices changed too. The normal rates came back on 1 September 2023 and still stood in the trade ministry's list of 27 August 2026. We did not check the steps before 2018. Since 2019 the state grain board (TMO) may import 100,000 t a year duty-free. Since 9 October 2026 rice imports must be registered; the duty did not change. Rice waiting in customs warehouses counts as imported before any duty is paid."
     in_and_out:
       title: "Rice in, rice out"
