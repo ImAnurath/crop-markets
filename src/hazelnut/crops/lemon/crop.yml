@@ -1,0 +1,26 @@
+slug: lemon
+name: Lemon
+order: 19
+country: Turkey
+group: fruit
+season_start: 9
+exchanges: []
+sections: [overview, dashboard, analyses, explorer]
+analyses: [seasonality, trade, permit-2020, frost-2025, unusual-months]
+left_out: {outlook: "a permit rule and a frost broke the export pattern twice in five years"}
+range_currencies: []
+local_currency: {label: TL, column: try_kg}
+photo:
+  author: Özgür Esen
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0/
+  page: https://commons.wikimedia.org/wiki/File:Limon_ağacı_2_adana_2022.jpg
+  change: photo_cropped
+outlook: {export: lemon, clue: clue_past}
+fetch:
+  trade: {codes: ["080550"]}
+  # One plain kind a day: LIMON DIGER (2005, 2024 on), LIMON DOKME (2006-2021), LIMON (2022-2023). Lamas and
+  # Mayer are fetched too, but data.py leaves them out of the price.
+  izmir: {lemon: [LIMON DOKME, LIMON, LIMON DIGER, LIMON LAMAS, LIMON YENI (MAYER)]}
+  farm: {lemon: "Limon Ve Misket Limonu"}
+  faostat: ["Lemons and limes"]
