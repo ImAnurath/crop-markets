@@ -16,10 +16,13 @@ core:
 
 data_made:
   product:
-    dried_fig: "Taze ve kuru incir"
+    dried-fig:
+      dried_fig: "Taze ve kuru incir"
 
 crop_data:
   product:
+    dried_fig: "incir"
+  goods:
     dried_fig: "incir"
 
 event:
@@ -33,6 +36,7 @@ dried-fig:
   page:
     name: "Kuru incir"
     thing: "kuru incir"
+    goods: "incir"
   source:
     tobb: "Aydın ve Nazilli borsalarında natürel kuru incirin günlük fiyatı, 2010'dan bu yana; borsa sayfası için. Üçten az işlem günü olan aylar alınmadı"
     comtrade_totals: "Türkiye'nin aylık ihracatı ve ithalatı, her yılın en büyük on ortak ülkesiyle. Taze ve kuru incir aynı gümrük kodunda: ihracatçıların verisine göre 2025'te ihraç edilen ağırlığın %25'i tazeydi"
@@ -50,7 +54,7 @@ dried-fig:
       export_name: "İhracat değeri"
       share_title: "Aydın fiyatının ihracat değerine oranı"
       share_sub: "Ağustos ve eylül dışında her yılın ortanca ayı; en az beş ay fiyatı olan yıllar."
-      limits: "İhraç edilen incir ayıklanmış ve paketlenmiştir; ihracat kodunda taze incir de vardır (2025'te ağırlığın %25'i). Taze incir ağustos ve eylülde ihracat değerini düşürür; ikinci grafikte bu aylar bu yüzden yok. Aydın'da farklı kalitede partiler satılır; yıllar içinde kalitenin değişip değişmediği veride görünmez. Aradaki fark kimsenin kârı değildir."
+      limits: "İhraç edilen incir ayıklanmış ve paketlenmiştir; ihracat kodunda taze incir de vardır (2025'te ağırlığın %25'i). Taze incir genellikle ağustos ve eylülde ihracat değerini düşürür; ikinci grafikte bu aylar bu yüzden yok. Aydın'da farklı kalitede partiler satılır; yıllar içinde kalitenin değişip değişmediği veride görünmez. Aradaki fark kimsenin kârı değildir."
     eu_checks:
       title: "AB kontrolleri"
       summary: "AB aflatoksin (küf zehri) için daha çok incir kontrol edince ihracat değişti mi?"
@@ -73,7 +77,7 @@ dried-fig:
   overview:
     h1: "Dünyada en çok incir Türkiye'de yetişiyor."
     h1_em: "İhraç ettiğinin çoğu kuru."
-    lede: "Bir kilo incirin yurt dışında kazandırdığı; taze incir de dahil ve ağustos ile eylülde değeri düşürüyor."
+    lede: "Bir kilo incirin yurt dışında kazandırdığı; taze incir de dahil ve genellikle ağustos ile eylülde değeri düşürüyor."
     analyses_text: "Borsa fiyatı ve ihracat değeri, AB kontrolleri, ihracatta olağan dışı aylar."
     photo_alt: "Yakından çekilmiş bir yığın açık kahverengi kuru incir"
     photo_caption: "Kuru incir."
