@@ -1,0 +1,27 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Tomato and paste: farm and market prices
+How far is the tomato’s farm price from its market price? Farm price, wholesale price and export value side by side.
+[aria-label] Tomato + paste
+Tomato + pasteOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Tomato + paste
+Excel
+Crops / Tomato + paste / Analyses / Farm and market prices
+How far is the farm price from the market price?
+Data as of November 2026 · refreshed weekly
+What we found
+The farm price was 69% of the İzmir price of vine tomatoes in 2024 and 75% in 2011. The lowest was 52%, in 2021. Against the export value it was 71% and 109%.
+The farm price as a share of the other two
+Yearly averages in US dollars, vine tomatoes in İzmir, years with all 12 months. Above 100%, the farm price was the higher one.
+One kilogram at three points
+Solid: İzmir wholesale price. Dashed: farm price. Dotted: export value, which is dollars divided by kilos and not a market price.
+What this cannot show: These are not the same tomatoes. The İzmir average covers only vine, greenhouse and 'other' tomatoes, the farm price covers all table tomatoes, and the export value includes packing. In 2024 İzmir listed no greenhouse tomatoes, and its average rose about 10% against vine tomatoes. The gap also pays for transport and losses, so it is not the traders' profit. Tomatoes grown for paste are not included.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

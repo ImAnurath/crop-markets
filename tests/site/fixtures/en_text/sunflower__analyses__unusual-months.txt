@@ -17,7 +17,7 @@ Crops / Sunflower / Analyses / Unusual months
 Which months were far from normal?
 Data as of November 2026 · refreshed weekly
 What we found
-In August 2026, sunflower oil exports were in their normal range. Since January 2012, 6 of 176 months were unusual.
+In August 2026, sunflower oil exports were in their normal range. Since January 2012, 5 of 176 months were unusual.
 Sunflower oil exports and their normal range
 The band is where a month should fall, judging by the season and the months before it.
 Monthly price changes and their normal range
@@ -25,10 +25,9 @@ Change in the US dollar price from one month to the next.
 The latest unusual months
 The newest first, up to six each.
 Exports, against the expected amount
-March 2023: +151%
-June 2022: +125%
-March 2022: −59%
-June 2016: +143%
+March 2023: +147%
+June 2022: +128%
+March 2022: −60%
 November 2013: +115%
 May 2013: +114%
 Price, against the month before

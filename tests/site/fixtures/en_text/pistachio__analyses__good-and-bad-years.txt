@@ -1,0 +1,29 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Pistachio: Good and bad years
+Does a poor pistachio harvest follow a good one, and do exports and the farm price react?
+[aria-label] Pistachio
+PistachioOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Pistachio
+Excel
+Crops / Pistachio / Analyses / Good and bad years
+Does a poor harvest follow a good one?
+Data as of November 2026 · refreshed weekly
+What we found
+Usually: since 2005, 9 of 11 larger harvests were followed by a smaller one (82%). Exports usually grow more after a good harvest (correlation 0.69 over 13 seasons). The farm price loosely moves the other way (−0.39, 19 seasons).
+Harvest and exports
+Tonnes, as in-shell weight. Exports run from September to August.
+Harvest and farm price
+One dot per season; the newest is named.
+Harvest and exports, yearly change
+One dot per season; the newest is named.
+What this cannot show: 1 kg of kernels counts as 2 kg in shell, an assumption. Exports start in 2012, when customs first counted kernels apart. Harvests in random order would also show a fall after about 67% of rises.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

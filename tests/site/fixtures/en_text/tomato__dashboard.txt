@@ -1,0 +1,28 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Tomato and paste dashboard
+Turkish tomato: the wholesale price in İzmir since 2005, trade partners and production.
+[aria-label] Tomato + paste
+Tomato + pasteOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Tomato + paste
+Excel
+Crops / Tomato + paste / Dashboard
+The price, and what we can honestly say about it
+Data as of November 2026 · refreshed weekly
+Wholesale price in İzmir
+$1.26 per kg in November 2026. The highest month was October 2010, at $2.05.
+Solid: the average of the lowest and highest price of each market day at the İzmir wholesale market. Dashed: TÜİK farm price (table tomatoes), until December 2025. A month with fewer than five market days is left empty. The TL view uses a log scale.
+Where the fresh tomato exports go
+Ukraine and Romania took 33% of the fresh tomato exports in 2025.
+Share of export weight. Source: UN Comtrade. Turkey imports almost no fresh tomatoes: 297 t in 2025, against 402,089 t exported.
+Bigger harvest, lower price?
+A bigger harvest than the year before has only loosely gone with a lower price (correlation −0.37 over 19 yearly changes). 2010 is left out: with that one extreme year it would be −0.48.
+Each dot is one year: how Turkey's production and the season's average price in US dollars changed from the year before. Seasons with fewer than 8 monthly prices are left out. The newest years can be estimates.
+Crop Markets · data refreshed weekly from public sources · Sources and credits
