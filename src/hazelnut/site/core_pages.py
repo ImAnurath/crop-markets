@@ -53,6 +53,12 @@ def has_harvest(crop: CropConfig) -> bool:
     return spec is None or has_production(crop, spec)
 
 
+def compares_harvest_with_price(crop: CropConfig, spec: TableSpec) -> bool:
+    """Whether the dashboard sets the harvest against the price. A crop sold in a few months of the
+    year never has the priced months that a season's average needs."""
+    return has_production(crop, spec) and crop.export_view != "season"
+
+
 def own_text(slug: str, key: str) -> str | None:
     """An optional text of the crop's own, ``<slug>.<key>``; None if it has none."""
     return t(f"{slug}.{key}") if has(f"{slug}.{key}") else None
