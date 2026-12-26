@@ -63,9 +63,9 @@ table-olive:
       gap_sub: "Above zero, black costs more. Dashed: the middle month since October 2017."
       limits: "Edremit sold only 958 t of green and 164 t of black in 2025. Months with one or two trading days are left out. Sizes and qualities are mixed, and we found no source that explains the change."
   overview:
-    h1: "The olives Turkey eats and exports, harvest by harvest."
+    h1: "Turkey's olives for the table."
     h1_em: "What they earn abroad, and who buys them."
-    lede: "Export value and farm price since 2005, beside the harvest."
+    lede: "Export value and farm price since 2005; the export code counts green and black olives together."
     analyses_text: "The harvest of 2023, green against black, unusual months."
     photo_alt: "Tubs of green, purple and black olives side by side on a market stall in Ankara, Turkey"
     photo_caption: "Olives at a market in Ankara, 2018."
