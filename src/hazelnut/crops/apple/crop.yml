@@ -1,0 +1,30 @@
+slug: apple
+name: Apple + juice
+order: 12
+country: Turkey
+group: fruit
+season_start: 9
+exchanges: []
+sections: [overview, dashboard, analyses, explorer]
+analyses: [seasonality, trade, frost-2025, harvest-use, unusual-months, outlook]
+range_currencies: []
+local_currency: {label: TL, column: try_kg}
+photo:
+  author: Zeynel Cebeci
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0/
+  page: https://commons.wikimedia.org/wiki/File:Apple_Niğde_-_Niğde_Elması_2017-08-05_00-1.jpg
+  change: photo_cropped
+outlook: {export: apple_juice, clue: clue_past}
+fetch:
+  trade: {codes: ["080810", "200971", "200979"]}
+  # Golden is the headline: it and Starking both have every month, but Golden has more farm price months.
+  # Imported apples (ITHAL) are never joined.
+  izmir:
+    golden: [ELMA GOLDEN]
+    starking: [ELMA STARKING]
+    granny: [ELMA GSMIT]
+    amasya: [ELMA AMASYA]
+    argentine: [ELMA ARJANTIN]
+  farm: {golden: "Elma (Golden)", starking: "Elma (Starking)"}
+  faostat: [Apples]
