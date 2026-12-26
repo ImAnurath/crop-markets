@@ -63,16 +63,6 @@ def edremit_green(tables: ct.Tables) -> pd.DataFrame:
     return ct.prices_monthly(tables, GREEN, CROP.season_start)
 
 
-def june_november(tables: ct.Tables) -> pd.DataFrame:
-    """The export value in June beside the November before it and the one after, one row per season that has
-    the first two. ``year`` is the year the season began in."""
-    value = ct.headline_monthly(tables, CROP, SPEC).set_index("month")["usd_kg"]
-    years = range(int(value.index.min()[:4]), int(value.index.max()[:4]) + 1)
-    out = pd.DataFrame({"year": y, "november_usd": value.get(f"{y}-11"), "june_usd": value.get(f"{y + 1}-06"),
-                        "next_november_usd": value.get(f"{y + 1}-11")} for y in years).astype({"next_november_usd": float})
-    return out.dropna(subset=["november_usd", "june_usd"]).reset_index(drop=True)
-
-
 def harvest_seasons(tables: ct.Tables) -> pd.DataFrame:
     """Each harvest and the October to September after it: tonnes exported, export value and average farm
     price, in USD per kg (the farm price in lira too). A season needs all 12 months."""
@@ -97,7 +87,6 @@ def harvest_seasons(tables: ct.Tables) -> pd.DataFrame:
 PRICED = (*ct.TRADED, "fx_daily")
 BUILDERS = ct.core_builders(CROP, SPEC) | {
     "edremit_green": (edremit_green, ("tobb", "fx_daily")),
-    "june_november": (june_november, PRICED),
     "harvest_seasons": (harvest_seasons, ("faostat_crops", *PRICED, "farm")),
 }
 

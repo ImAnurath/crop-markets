@@ -6,8 +6,8 @@ group: fruit
 season_start: 10
 exchanges: []  # Edremit sells too little for a monthly price; see data.py
 sections: [overview, dashboard, analyses, explorer]
-analyses: [trade, harvest-2023, june-november, unusual-months, outlook]
-left_out: {seasonality: "no month is the lowest in most seasons; june-november shows the pattern that holds"}
+analyses: [trade, harvest-2023, unusual-months, outlook]
+left_out: {seasonality: "no month is the lowest or the highest in most seasons"}
 range_currencies: []
 local_currency: {label: TL, column: try_kg}
 photo:

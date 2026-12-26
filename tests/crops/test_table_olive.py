@@ -59,15 +59,6 @@ def test_a_harvest_is_followed_by_its_full_october_to_september_season():
     assert d.loc[2023, "harvest_t"] == 400 and d.loc[2023, ["export_t", "export_usd_kg", "farm_usd_kg"]].isna().all()
 
 
-def test_june_stands_beside_the_november_before_and_after_it():
-    tables = season_tables()
-    tables["comtrade"].loc[tables["comtrade"]["date"] == "2023-06", "usd"] = 15000.0
-    d = olive_data.june_november(tables)
-    assert d["year"].tolist() == [2022, 2023]
-    assert d.iloc[0].tolist() == pytest.approx([2022, 2.0, 3.0, 2.0])
-    assert pd.isna(d.iloc[1]["next_november_usd"])  # November 2024 is still to come
-
-
 # --- what the analysis pages say ---
 
 SEASONS = pd.DataFrame({"year": [2021, 2022, 2023, 2024], "harvest_t": [500.0, 1000.0, 600.0, 1100.0],
@@ -89,18 +80,6 @@ def test_harvest_sentence_without_the_later_season():
     assert own.harvest_2023_found(SEASONS[SEASONS["year"] < 2023]) is None
 
 
-def june(wins, losses):
-    return pd.DataFrame({"year": range(wins + losses), "november_usd": 1.0, "june_usd": [1.1] * wins + [0.9] * losses,
-                         "next_november_usd": 1.0})
-
-
-def test_june_is_called_higher_only_when_it_usually_was():
-    text = own.june_november_found(june(8, 2))
-    assert text.startswith("Usually. In 80% of 10 seasons") and "+10.0%" in text
-    assert own.june_november_found(june(6, 4)).startswith("Not reliably.")
-    assert own.june_november_found(june(0, 0)) is None and own.june_above_next(june(3, 1)) == "75%"
-
-
 # --- the committed data ---
 
 @pytest.mark.committed_data
@@ -111,10 +90,3 @@ def test_the_exporters_union_reported_the_same_season():
     assert d.loc[2023, "export_t"] / d.loc[2022, "export_t"] - 1 == pytest.approx(-0.22, abs=0.02)
     assert d.loc[2023, "export_usd_kg"] / d.loc[2022, "export_usd_kg"] - 1 == pytest.approx(0.46, abs=0.03)
     assert d.loc[2023, "export_usd_kg"] == pytest.approx(2.70, abs=0.1)
-
-
-@pytest.mark.committed_data
-def test_june_beats_november_whichever_season_is_left_out():
-    d = pd.read_csv(SITE_DIR / "data" / "table-olive" / "june_november.csv")
-    up = d["june_usd"] > d["november_usd"]
-    assert up.sum() >= 17 and all(up.drop(i).mean() >= own.USUALLY for i in d.index)
