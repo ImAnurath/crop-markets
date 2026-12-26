@@ -20,6 +20,11 @@ crop_data:
   series:
     farm_cherry: "TÜİK çiftçi fiyatı (kiraz)"
 
+# USDA counts more cherries in China than in Turkey; FAO does not, so the text names FAO.
+catalogue:
+  role:
+    cherry_producer_fao: "FAO verilerine göre üretimde {rank} sırada, {year}"
+
 # Dated events with a source (events.csv).
 event:
   cherry_frost_2014: "Isparta'da don"
