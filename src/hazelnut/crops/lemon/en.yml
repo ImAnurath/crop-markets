@@ -48,7 +48,7 @@ lemon:
     thing: "lemon"
     goods: "lemons"
   source:
-    izmir: "Daily prices of ordinary lemons at the İzmir wholesale market. The market renamed them three times (Diğer, Dökme, Limon, Diğer); we join the names, and at each change the quoted price range stayed the same. Lamas and Mayer lemons, listed apart in some years, are left out: in 2020 Lamas sold at 2.7 times the ordinary price. The market sometimes repeats one price range for months"
+    izmir: "Daily prices of ordinary lemons at the İzmir wholesale market. The market changed their name (Dökme until 2021, Limon in 2022 and 2023, Diğer since 2024); we join the names, and at each change the quoted price range stayed the same. Lamas and Mayer lemons, listed apart in some years, are left out: in 2020 Lamas sold at 2.7 times the ordinary price. Our price starts in September 2007: before that the quote hardly moved and stood at about half the farm price. Later too the market sometimes repeats one range for months"
     comtrade_totals: "Monthly imports and exports of lemons and limes, and yearly figures by country. The agriculture ministry's export totals (July 2026 report) are 2% to 5% higher than ours counted from October to September"
   dashboard:
     price_note: "The İzmir line joins the market's three names for ordinary lemons; Lamas and Mayer lemons are left out."
@@ -66,7 +66,7 @@ lemon:
       window_line: "April to July"
       weak_before: "The season was weak before the rule too: from September 2019 to March 2020 exports were {gap} below the season before."
       price_title: "And the price in İzmir?"
-      price_sub: "The market quoted the same range, 0.80 to 2.50 TL per kg, on every market day from 10 February to 22 May 2020. A quote that does not move cannot show what the rule did to prices."
+      price_sub: "The market quoted the same range, 0.80 to 2.50 TL per kg, on every market day from 10 February to 22 May 2020. Such a quote cannot show what the rule did to prices."
       limits: "From 7 April 2020 every export of fresh lemons needed a permit from the agriculture ministry. The rule was to run until 31 August and was dropped on 7 August. We found no count of the permits given. The pandemic began in the same weeks, but other fresh exports went on: from April to July 2020 tomatoes were 6% below 2019 and cherries 9% above."
     frost_2025:
       title: "The frosts of 2025"

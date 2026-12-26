@@ -48,7 +48,7 @@ lemon:
     thing: "limon"
     goods: "limon"
   source:
-    izmir: "İzmir toptancı halinde sıradan limonun günlük fiyatları. Hal bu limonun adını üç kez değiştirdi (Diğer, Dökme, Limon, Diğer); adları birleştirdik, her değişiklikte fiyat aralığı aynı kaldı. Bazı yıllarda ayrı listelenen Lamas ve Mayer dahil değildir: 2020'de Lamas, sıradan limonun 2,7 katına satıldı. Hal bazen aylarca aynı fiyat aralığını yineler"
+    izmir: "İzmir toptancı halinde sıradan limonun günlük fiyatları. Hal bu limonun adını değiştirdi (2021'e kadar Dökme, 2022 ve 2023'te Limon, 2024'ten beri Diğer); adları birleştirdik, her değişiklikte fiyat aralığı aynı kaldı. Bazı yıllarda ayrı listelenen Lamas ve Mayer dahil değildir: 2020'de Lamas, sıradan limonun 2,7 katına satıldı. Fiyat serimiz Eylül 2007'de başlar: daha önce hal fiyatı neredeyse hiç değişmiyordu ve çiftçi fiyatının yaklaşık yarısıydı. Hal sonraki yıllarda da bazen aylarca aynı fiyat aralığını yineler"
     comtrade_totals: "Limon ve misket limonunun aylık ithalatı ve ihracatı, ülkelere göre yıllık rakamlar. Tarım ve Orman Bakanlığının ihracat toplamları (Temmuz 2026 raporu), ekimden eylüle sayıldığında bizimkilerden %2 ile %5 arasında daha yüksek"
   dashboard:
     price_note: "İzmir çizgisi, halin sıradan limon için kullandığı üç adı birleştirir; Lamas ve Mayer dahil değildir."

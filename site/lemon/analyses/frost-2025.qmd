@@ -52,7 +52,10 @@ cp.panel(w("falls_title"), (None if seasons is None else own.shrunk_text(seasons
 
 ::: {#panel-imports .panel .span-6}
 ```{python}
-ph.raw_html(ph.panel_head_html(w("imports_title"), (None if flows is None else own.imports_text(flows)) or t("core.no_answer")))
+near = None if flows is None else flows[flows["month"] >= "2023-01"]
+cp.panel(w("imports_title"), (None if flows is None else own.imports_text(flows)) or t("core.no_answer"),
+         None if near is None else charts.monthly_bars(
+             near["month"], near["import_t"], [e for e in page.events if e.key.startswith("lemon_duty")]))
 ```
 :::
 

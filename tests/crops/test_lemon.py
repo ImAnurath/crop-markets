@@ -62,10 +62,10 @@ def test_months_without_trade_are_empty_not_zero(tables):
     assert np.isnan(f.loc["2011-02", "import_t"])
 
 
-def test_lamas_and_mayer_stay_out_of_the_price(tmp_path):
+def test_lamas_mayer_and_the_first_years_stay_out_of_the_price(tmp_path):
     folder = tmp_path / "izmir" / "lemon"
     folder.mkdir(parents=True)
-    pd.concat([market({"2024-04": 10.0}, "LIMON DIGER"), market({"2024-04": 30.0}, "LIMON LAMAS"),
+    pd.concat([market({"2007-07": 1.0, "2024-04": 10.0}, "LIMON DIGER"), market({"2024-04": 30.0}, "LIMON LAMAS"),
                market({"2024-04": 20.0}, "LIMON YENI (MAYER)")]).to_csv(folder / "2024.csv", index=False)
     assert lemon.load_store("lemon", tmp_path)["izmir"]["low"].unique().tolist() == [10.0]
 
@@ -138,6 +138,16 @@ def test_joining_the_names_makes_no_jump(plain):
         ["2006-01-02", "LIMON DOKME"], ["2022-01-03", "LIMON"], ["2024-01-02", "LIMON DIGER"]]
     before = plain[["low", "high"]].shift()[change]
     assert (plain.loc[change, ["low", "high"]] == before).all(axis=None)
+
+
+@pytest.mark.committed_data
+def test_the_quotes_before_september_2007_stood_at_half_the_farm_price(plain):
+    farm = store.read("farm", "lemon")
+    farm = farm.assign(month=farm["date"].str[:7]).set_index("month")["try_kg"]
+    mid = ((plain["low"] + plain["high"]) / 2).groupby(plain["date"].str[:7]).mean()
+    ratio = (mid / farm).dropna()
+    assert ratio[:"2007-07"].median() == pytest.approx(0.5, abs=0.05)
+    assert ratio["2007-09":"2008-12"].median() == pytest.approx(1.0, abs=0.1)
 
 
 @pytest.mark.committed_data

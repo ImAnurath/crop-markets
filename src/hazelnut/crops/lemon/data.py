@@ -35,15 +35,18 @@ PRICED, TRADED = ct.PRICE_KINDS[SPEC.price], ct.TRADED
 # The market's name for its ordinary lemons, one at a time: DIGER in 2005 and since 2024, DOKME 2006-2021, LIMON
 # 2022-2023. At each change the quoted range was the same on both sides, so the join makes no jump (the crop's test).
 ORDINARY = ("LIMON DOKME", "LIMON", "LIMON DIGER")
+# Until July 2007 the quote hardly moved (0.35 to 0.40 TL for most of 2006 and 2007) and stood at half the farm price;
+# in September 2007, after a month without quotes, it was 1.07 TL and level with the farm price.
+FIRST_DAY = "2007-09-01"
 
 
 def load_store(slug: str, root: Path = store.STORE, today: dt.date | None = None) -> ct.Tables:
     """The stored tables. Lamas and Mayer lemons are left out of the price: they are listed apart in some years only,
-    and Lamas sold at 2.7 times the ordinary price in 2020."""
+    and Lamas sold at 2.7 times the ordinary price in 2020. So are the frozen quotes before ``FIRST_DAY``."""
     tables = ct.load_store(slug, root, today)
     if "izmir" in tables:
         market = tables["izmir"]
-        tables["izmir"] = market[market["name"].isin(ORDINARY)].reset_index(drop=True)
+        tables["izmir"] = market[market["name"].isin(ORDINARY) & (market["date"] >= FIRST_DAY)].reset_index(drop=True)
     return tables
 
 

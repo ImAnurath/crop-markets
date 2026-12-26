@@ -11,10 +11,12 @@ from hazelnut.site import analyses as an
 from hazelnut.site import charts
 from hazelnut.site import core_pages as cp
 from hazelnut.site import page_helpers as ph
+from hazelnut.site.i18n import t
 
 page = an.open_page("lemon", "permit-2020")
 w = page.words
 flows = page.table("flows_monthly", "month", "export_t", "import_t")
+prices = page.table("prices_monthly", "month", "try_kg", "usd_kg", "usd_try")
 events = [e for e in page.events if e.key.startswith("lemon_permit")]
 page.head(None if flows is None else own.permit_found(flows), None if flows is None else flows["month"].max())
 ```
@@ -28,16 +30,18 @@ cp.panel(w("export_title"), "", None if near is None else charts.monthly_bars(ne
 ```
 :::
 
-::: {#panel-window .panel .span-6}
+::: {#panel-window .panel .span-12}
 ```{python}
 cp.panel(w("window_title"), (None if flows is None else own.weak_before(flows)) or "", None if flows is None else charts.yearly_lines(
     own.rule_months(flows), {"export_t": w("window_line")}))
 ```
 :::
 
-::: {#panel-price .panel .span-6}
+::: {#panel-price .panel .span-12}
 ```{python}
-ph.raw_html(ph.panel_head_html(w("price_title"), w("price_sub")))
+near = None if prices is None else prices[prices["month"].between("2018-01", "2022-12")]
+cp.panel(w("price_title"), w("price_sub"), None if near is None else charts.price_lines(
+    near, ("try",), events=events, name=t("core.price.wholesale.local_name")))
 ```
 :::
 
