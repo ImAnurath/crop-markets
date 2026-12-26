@@ -16,8 +16,7 @@ from hazelnut.site import page_helpers as ph
 page = an.open_page("maize", "duty")
 w = page.words
 duty = page.table("duty_months", "month", "imported_t", "exported_t", "rule")
-effects = page.table("event_effects", "event_key", "flow", "product", "gap", "share_as_big")
-page.head(None if duty is None else own.duty_found(duty, effects))
+page.head(None if duty is None else own.duty_found(duty))
 ```
 
 ::: {.dash}

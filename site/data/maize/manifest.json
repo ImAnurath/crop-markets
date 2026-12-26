@@ -1,6 +1,6 @@
 {
   "crop": "maize",
-  "built_at": "2026-12-26T06:31:53.311772+00:00",
+  "built_at": "2026-12-26T11:25:14.996984+00:00",
   "as_of": "2026-11",
   "outputs": {
     "prices_monthly": {
@@ -15,7 +15,7 @@
     },
     "premium_monthly": {
       "as_of": "2026-11",
-      "rows": 206,
+      "rows": 194,
       "stale": false
     },
     "trade_monthly": {
@@ -40,7 +40,7 @@
     },
     "unit_values": {
       "as_of": "2026-08",
-      "rows": 518,
+      "rows": 350,
       "stale": false
     },
     "production_by_year": {
@@ -55,47 +55,47 @@
     },
     "ex_eskisehir": {
       "as_of": "2026-11",
-      "rows": 103,
+      "rows": 70,
       "stale": false
     },
     "ex_konya": {
-      "as_of": "2026-05",
-      "rows": 93,
+      "as_of": "2017-04",
+      "rows": 74,
       "stale": false
     },
     "ex_adana": {
-      "as_of": "2025-09",
-      "rows": 73,
+      "as_of": "2015-07",
+      "rows": 69,
       "stale": false
     },
     "ex_nazilli": {
-      "as_of": "2026-11",
-      "rows": 24,
+      "as_of": "2019-09",
+      "rows": 13,
       "stale": false
     },
     "ex_ilgin": {
-      "as_of": "2026-11",
-      "rows": 27,
+      "as_of": "2026-02",
+      "rows": 13,
       "stale": false
     },
     "ex_bandirma": {
       "as_of": "2026-11",
-      "rows": 51,
+      "rows": 28,
       "stale": false
     },
     "ex_denizli": {
-      "as_of": "2018-02",
-      "rows": 79,
+      "as_of": "2017-12",
+      "rows": 63,
       "stale": false
     },
     "ex_sakarya": {
-      "as_of": "2010-04",
-      "rows": 45,
+      "as_of": "2009-11",
+      "rows": 37,
       "stale": false
     },
     "ex_sanliurfa": {
-      "as_of": "2011-10",
-      "rows": 30,
+      "as_of": "2011-02",
+      "rows": 9,
       "stale": false
     },
     "duty_months": {

@@ -5,12 +5,13 @@ from __future__ import annotations
 import pandas as pd
 
 from hazelnut.site import analyses as an
-from hazelnut.site import i18n, outlook_pages as op
+from hazelnut.site import i18n
 from hazelnut.site import page_helpers as ph
 from hazelnut.site.i18n import month_label, t
 
-SAME_MONTHS = (5, 6, 7)  # months a quota has covered in full; it is closed for the harvest
+SAME_MONTHS = (5, 6, 7)  # months a quota has covered in full
 JUMP = ("2023-08", "2023-12")
+EARLY = (1, 2, 3)  # months in which no quota was open for half the month
 DUTY = "maize.analyses.duty"
 
 
@@ -18,16 +19,30 @@ def _millions(tonnes: float) -> str:
     return i18n.fmt_number(tonnes / 1e6, 2)
 
 
-def _years(items: list[tuple[int, float]]) -> str:
-    said = [an.say(DUTY, "year_item", tonnes=_millions(v), year=y) for y, v in items]
-    return an.say(DUTY, "year_and").join([", ".join(said[:-1]), said[-1]] if len(said) > 1 else said)
+def _list(items: list) -> str:
+    said = [str(v) for v in items]
+    return an.say(DUTY, "list_and").join([", ".join(said[:-1]), said[-1]] if len(said) > 1 else said)
+
+
+def _in(year) -> str:
+    """A year as "in 2023" ends: Turkish says it with an ending (2023'te, 2026'da), English with none."""
+    if i18n.LANG != "tr":
+        return str(year)
+    n = int(year)
+    return f"{n}'" + {3: "te", 4: "te", 5: "te", 6: "da", 9: "da"}.get(n % 10, "da" if n in (2010, 2030) else "de")
+
+
+def _with_years(duty: pd.DataFrame) -> pd.DataFrame:
+    months = duty["month"].astype(str)
+    d = duty.assign(year=months.str[:4].astype(int), mm=months.str[5:7].astype(int))
+    return d[d["year"] >= 2024].dropna(subset=["imported_t", "rule"])
 
 
 def may_to_july(duty: pd.DataFrame) -> tuple[list, list]:
     """Imports of May to July by year: the years under the full duty and those with a quota, 2024 on.
     2023 is left out: the duty began in that May. So is a year with a missing month or a mix of rules."""
-    d = duty.assign(year=duty["month"].astype(str).str[:4].astype(int), mm=duty["month"].astype(str).str[5:7].astype(int))
-    d = d[(d["year"] >= 2024) & d["mm"].isin(SAME_MONTHS)].dropna(subset=["imported_t", "rule"])
+    d = _with_years(duty)
+    d = d[d["mm"].isin(SAME_MONTHS)]
     full, quota = [], []
     for year, g in d.groupby("year"):
         if len(g) == len(SAME_MONTHS) and g["rule"].nunique() == 1:
@@ -35,23 +50,26 @@ def may_to_july(duty: pd.DataFrame) -> tuple[list, list]:
     return full, quota
 
 
-def rise_found(effects: pd.DataFrame | None) -> str:
-    """Whether imports fell in the 12 months after the duty rose; nothing if they were not compared."""
-    if effects is None or effects.empty:
-        return ""
-    e = effects.iloc[0]
-    if e["share_as_big"] > op.CLEAR or e["gap"] >= 0:
-        return " " + an.say(DUTY, "rise_hidden")
-    return " " + an.say(DUTY, "rise_seen", gap=ph.fmt_pct(-e["gap"]))
+def high_without_quota(duty: pd.DataFrame) -> int | None:
+    """The newest year, if its January to March imports, with no quota open, were above those of the years before."""
+    d = _with_years(duty)
+    d = d[d["mm"].isin(EARLY) & (d["rule"] == "full")].groupby("year")["imported_t"].agg(["sum", "count"])
+    totals = d.loc[d["count"] == len(EARLY), "sum"]
+    return int(totals.index[-1]) if len(totals) > 1 and totals.iloc[-1] > totals.iloc[:-1].max() else None
 
 
-def duty_found(duty: pd.DataFrame, effects: pd.DataFrame | None = None) -> str | None:
+def duty_found(duty: pd.DataFrame) -> str | None:
     full, quota = may_to_july(duty)
     if not full or not quota:
         return None
-    more = min(v for _, v in quota) > max(v for _, v in full)
-    return an.say(DUTY, "found_more" if more else "found_mixed", full=_years(full),
-                  quota=_years(quota)) + rise_found(effects)
+    more, early = min(v for _, v in quota) > max(v for _, v in full), high_without_quota(duty)
+    answer = "found_mixed" if not more else "found_unclear" if early else "found_more"
+    fields = {}
+    for name, items in (("full", full), ("quota", quota)):
+        years = [y for y, _ in items]
+        fields |= {name: _list([_millions(v) for _, v in items]), f"{name}_years": _list([*years[:-1], _in(years[-1])])}
+    text = f"{an.say(DUTY, answer)} {an.say(DUTY, 'found', **fields)}"
+    return f"{text} {an.say(DUTY, 'early', year=early)}" if more and early else text
 
 
 def export_jump(duty: pd.DataFrame) -> str | None:
@@ -71,8 +89,14 @@ def price_gap_found(premium: pd.DataFrame) -> str | None:
     yearly = yearly.loc[yearly["count"] >= an.FULL_YEAR, "median"]
     if yearly.empty:
         return None
-    side = lambda r: t("core.above" if r >= 1 else "core.below", gap=ph.fmt_pct(abs(r - 1)))  # noqa: E731
+
+    def side(r: float) -> str:
+        if i18n.LANG == "tr":  # "+%26", not "%26 üzerinde": the sentence speaks of the gap itself
+            return i18n.fmt_pct(r - 1, signed=True)
+        return t("core.above" if r >= 1 else "core.below", gap=ph.fmt_pct(abs(r - 1)))
+
     last = float(p["ratio"].iloc[-1])
     return an.say("maize.analyses.price_gap", "found_more" if last >= 1 else "found_less",
                   month=month_label(p["month"].iloc[-1]), gap=ph.fmt_pct(abs(last - 1)),
-                  low=side(yearly.min()), low_year=yearly.idxmin(), high=side(yearly.max()), high_year=yearly.idxmax())
+                  low=side(yearly.min()), low_year=_in(yearly.idxmin()),
+                  high=side(yearly.max()), high_year=_in(yearly.idxmax()))

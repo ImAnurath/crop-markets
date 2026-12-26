@@ -35,14 +35,16 @@ MIN_TRADE_DAYS = 3
 QUOTAS = (("2024-10-10", "2024-12-31"), ("2025-03-19", "2025-07-31"), ("2026-04-20", "2026-07-31"))
 RULES_CHECKED = "2026-12"  # the last month QUOTAS was checked for; later months have no rule yet
 DUTY_FROM, FULL_DUTY = "2022-01", "2023-05"
+UNIT_VALUES_FROM = "2012-01"
 
 
 def one_grade(tobb: pd.DataFrame) -> pd.DataFrame:
-    """Yellow and dry maize as one product, in the months with at least ``MIN_TRADE_DAYS`` trading days.
+    """Yellow and dry maize as one product, without the months of an exchange with fewer than
+    ``MIN_TRADE_DAYS`` trading days: one or two sales are not a month's price.
 
     They are two names for the same goods: most exchanges use only one, and Adana wrote "dry" until 2010
     and "yellow" in 2012. In the 19 months in which one exchange has both, the median price ratio is 1.01."""
-    days = tobb.groupby(tobb["date"].astype(str).str[:7])["date"].transform("nunique")
+    days = tobb.groupby(["exchange", tobb["date"].astype(str).str[:7]])["date"].transform("nunique")
     return tobb[days >= MIN_TRADE_DAYS].assign(product=SPEC.headline).reset_index(drop=True)
 
 
@@ -63,6 +65,13 @@ def quota_open(month: pd.Period) -> bool:
     return 2 * days >= month.days_in_month
 
 
+def unit_values(tables: ct.Tables) -> pd.DataFrame:
+    """The export and import value per kilo from 2012 on: before, a few small loads, likely seed, were worth
+    up to $3.50 a kilo and hide every later change."""
+    values = ct.unit_values(ct.trade_monthly(tables, SPEC.products))
+    return values[values["month"].astype(str) >= UNIT_VALUES_FROM].reset_index(drop=True)
+
+
 def duty_months(tables: ct.Tables) -> pd.DataFrame:
     """Maize bought and sold abroad each month, in tonnes, and the import duty that applied: "before"
     May 2023, "full" (130%), "quota" (a low-duty quota was open), or empty where it was not checked."""
@@ -76,7 +85,8 @@ def duty_months(tables: ct.Tables) -> pd.DataFrame:
     return out.rename_axis("month").reset_index().astype({"month": str})
 
 
-BUILDERS = ct.core_builders(CROP, SPEC) | {"duty_months": (duty_months, ct.TRADED)}
+BUILDERS = ct.core_builders(CROP, SPEC) | {
+    "duty_months": (duty_months, ct.TRADED), "unit_values": (unit_values, ct.TRADED)}
 
 AS_OF = ct.as_of_overrides(SPEC)
 

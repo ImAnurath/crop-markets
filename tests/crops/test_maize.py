@@ -25,10 +25,12 @@ def summer(year, tonnes, rule):
 
 
 def test_yellow_and_dry_are_one_product_and_thin_months_go():
-    days = [sale("2024-01-02", "yellow"), sale("2024-01-03", "dry", "ADANA"), sale("2024-01-04", "yellow"),
+    days = [sale("2024-01-02", "yellow"), sale("2024-01-03", "yellow", "ADANA"), sale("2024-01-04", "dry"),
+            sale("2024-01-05", "yellow"),
             sale("2024-02-01", "yellow"), sale("2024-02-02", "yellow"), sale("2024-02-02", "dry", "ADANA")]
     out = maize_data.one_grade(pd.DataFrame(days))
-    assert set(out["product"]) == {"maize"} and list(out["date"]) == ["2024-01-02", "2024-01-03", "2024-01-04"]
+    assert set(out["product"]) == {"maize"} and set(out["exchange"]) == {"KONYA"}  # Adana: 1 day a month
+    assert list(out["date"]) == ["2024-01-02", "2024-01-04", "2024-01-05"]
 
 
 @pytest.mark.parametrize("month, is_open", [
@@ -49,11 +51,11 @@ def test_each_month_gets_its_duty_and_an_unchecked_one_none():
     assert pd.isna(out.loc["2027-01", "rule"])
 
 
-@pytest.mark.parametrize("quota_t, start", [(700_000.0, "When quotas opened, yes."), (100_000.0, "Not every time.")])
+@pytest.mark.parametrize("quota_t, start", [(700_000.0, "So far, yes."), (100_000.0, "Not every time.")])
 def test_duty_sentence_compares_the_same_months(quota_t, start):
     both = pd.concat([summer(2023, 9e6, "full"), summer(2024, 400_000.0, "full"), summer(2025, quota_t, "quota")])
     text = own.duty_found(both)
-    assert text.startswith(start) and "1.20 million t in 2024" in text and "2023" not in text
+    assert text.startswith(start) and "1.20 million t in 2024, without a quota" in text and "2023" not in text
     assert own.duty_found(summer(2024, 1.0, "full")) is None
 
 
@@ -62,10 +64,18 @@ def test_a_year_with_two_rules_or_a_missing_month_is_left_out():
     assert own.may_to_july(pd.concat([mixed, summer(2026, 1.0, "quota").iloc[:2]])) == ([], [])
 
 
-@pytest.mark.parametrize("gap, chance, words", [(0.01, 0.9, "did not clearly cut"), (-0.6, 0.01, "60% below"),
-                                                (0.6, 0.01, "did not clearly cut")])
-def test_the_duty_rise_has_a_sentence_for_each_result(gap, chance, words):
-    assert words in own.rise_found(pd.DataFrame({"gap": [gap], "share_as_big": [chance]}))
+def test_a_high_start_without_a_quota_makes_the_answer_unclear():
+    early = pd.concat([duty([f"{y}-{m:02d}" for m in (1, 2, 3)], t, "full") for y, t in ((2024, 1e5), (2025, 2e5))])
+    both = pd.concat([early, summer(2024, 4e5, "full"), summer(2025, 7e5, "quota")])
+    assert own.duty_found(both).startswith("Not clear.") and own.duty_found(both).endswith("early 2025 was also high without a quota.")
+    assert own.high_without_quota(early[early["month"] < "2025"]) is None
+
+
+@pytest.mark.parametrize("year, said", [(2005, "te"), (2023, "te"), (2026, "da"), (2027, "de"), (2010, "da"), (2020, "de"), (2030, "da")])
+def test_turkish_ending_of_a_year(monkeypatch, year, said):
+    assert own._in(year) == str(year)
+    monkeypatch.setattr(own.i18n, "LANG", "tr")
+    assert own._in(year) == f"{year}'{said}"
 
 
 @pytest.mark.parametrize("ratio, words", [(1.3, "30% more in Turkey"), (0.9, "10% less in Turkey")])
