@@ -80,13 +80,33 @@ def test_harvest_sentence_in_turkish(monkeypatch):
     assert "10 sezonun 9'unda (%90)" in own.harvest_found(seasons(*[(0.1, 0.2)] * 9, (-0.3, 0.1)))
 
 
-def test_exchange_sentence():
-    prices = pd.DataFrame({"month": pd.period_range("2015-01", "2017-02", freq="M").astype(str),
-                           "of_exchange": [1.1] * 12 + [1.3] * 12 + [None] * 2})
-    sales = pd.DataFrame({"year": [2016, 2017], "last_sale": ["2016-12-30", "2017-01-02"]})
-    text = own.exchange_found(prices, sales)
-    assert "January 2017" in text and "typically 120%" in text and text.endswith("between 110% and 130%.")
-    assert own.exchange_found(prices[:5], sales) is None
+MONTHS = pd.period_range("2014-01", "2017-05", freq="M").astype(str)
+PRICES = pd.DataFrame({"month": MONTHS, "of_exchange": [1.1] * 24 + [1.56] * 12 + [1.52] * 5})
+SALES = pd.DataFrame({"year": [2014, 2015, 2016, 2017], "days": [150, 120, 80, 30],
+                      "last_sale": ["2014-12-30", "2015-12-30", "2016-12-30", "2017-08-02"]})
+
+
+def test_exchange_sentence_names_the_last_sale_and_the_break():
+    text = own.exchange_found(PRICES, SALES)
+    assert "is of 2 August 2017" in text and "typically 110%" in text
+    assert text.endswith("In 2016 and 2017, with few sales left, it was over 150%.")
+    assert own.exchange_found(PRICES[:5], SALES) is None
+
+
+@pytest.mark.parametrize("prices, sales", [
+    (PRICES.assign(of_exchange=1.2), SALES), (PRICES, SALES.assign(days=[150, 70, 80, 30]))])
+def test_no_break_is_claimed_without_one(prices, sales):
+    assert own.late_break(prices, sales) is None and "few sales" not in own.exchange_found(prices, sales)
+
+
+def test_exchange_sentence_in_turkish(turkish):
+    text = own.exchange_found(PRICES, SALES)
+    assert "%110'una denk geliyordu" in text and "2016 ve 2017 yıllarında ise %150'sinden fazlaydı" in text
+
+
+def test_the_note_says_why_the_line_ends_before_the_last_sale():
+    assert own.line_end(PRICES, SALES) == "The line ends in May 2017: later months had fewer than three trading days."
+    assert own.line_end(PRICES, SALES.assign(last_sale="2017-05-30")) == ""
 
 
 # --- the committed data ---
@@ -110,8 +130,18 @@ def test_published_figures():
 def test_the_headline_is_true():
     d = table("harvest_and_exports").set_index("year")
     assert own.harvest_found(d.reset_index()).startswith("Usually: in 16 of 18 seasons")
-    assert d.loc[2024, "exported_t"] / d.loc[2022, "exported_t"] == pytest.approx(2 / 3, abs=0.01)
-    assert 1.9 < d.loc[2024, "usd_kg"] / d.loc[2022, "usd_kg"] < 2
+    assert d["exported_t"].last_valid_index() == 2025  # the headline names the newest whole season
+    assert 1 - d.loc[2025, "exported_t"] / d.loc[2022, "exported_t"] == pytest.approx(0.39, abs=0.005)
+    assert d.loc[2025, "harvest_t"] / d.loc[2022, "harvest_t"] < 0.5
+    assert raisin.load_store("raisin")["drying_grapes"].set_index("year")["fresh_t"].idxmax() == 2022
+    for lang in ("en", "tr"):
+        assert all(part in i18n.strings(lang)["raisin.overview.h1_em"] for part in ("2025/26", "2022/23", "39"))
+
+
+@pytest.mark.committed_data
+def test_the_exchange_page_on_the_stored_prices():
+    text = own.exchange_found(table("exchange_and_export"), table("exchange_sales"))
+    assert "22 August 2017" in text and "typically 120%" in text and "2016 and 2017" in text and "over 150%" in text
 
 
 @pytest.mark.parametrize("weight, missing", [(None, True), (5.0, False)])

@@ -1,8 +1,8 @@
 ---
-title: "Raisins: The exchange price that stopped"
-title-tr: "Kuru üzüm: Sona eren borsa fiyatı"
-description: "What did raisins cost at the İzmir exchange, and until when?"
-description-tr: "Kuru üzüm İzmir borsasında kaça satılıyordu, bu veri ne zaman bitti?"
+title: "Raisins: Exchange price until 2017"
+title-tr: "Kuru üzüm: 2017'ye kadar borsa fiyatı"
+description: "What did raisins cost at the İzmir exchange, as far as our data goes?"
+description-tr: "Verimizin yettiği kadarıyla, kuru üzüm İzmir borsasında kaça satılıyordu?"
 ---
 
 ```{python}
@@ -15,7 +15,7 @@ page = an.open_page("raisin", "exchange-price")
 w = page.words
 both = page.table("exchange_and_export", "month", "try_kg", "usd_kg", "eur_kg", "usd_try", "exchange_usd_kg",
                   "exchange_eur_kg", "exchange_try_kg", "of_exchange")
-sales = page.table("exchange_sales", "year", "sold_t", "last_sale")
+sales = page.table("exchange_sales", "year", "sold_t", "days", "last_sale")
 page.head(None if both is None or sales is None else own.exchange_found(both, sales))
 ```
 
@@ -26,7 +26,8 @@ page.head(None if both is None or sales is None else own.exchange_found(both, sa
 cp.panel(w("price_title"), "", None if both is None else charts.price_lines(
     both, ("usd", "eur", "try"), name=w("export_name"), farm_name=w("exchange_name"),
     farm=both[["month", *(f"exchange_{c}_kg" for c in ("usd", "eur", "try"))]].rename(
-        columns=lambda c: c.removeprefix("exchange_"))), w("price_foot"))
+        columns=lambda c: c.removeprefix("exchange_"))), 
+    "" if both is None or sales is None else w("price_foot", end=own.line_end(both, sales)))
 ```
 :::
 
