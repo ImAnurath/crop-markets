@@ -152,7 +152,7 @@ def test_text(test: pd.DataFrame) -> str:
     d = test[test["horizon"] <= ol.PASS_HORIZONS]
     error, last_year = misses(d["error"].mean(), d["last_year_error"].mean())
     if not ol.passes(test):
-        return t(f"{O}.test_no", error=error, last_year=last_year)
+        return t(f"{O}.test_{'same' if error == last_year else 'no'}", error=error, last_year=last_year)
     behind = test.loc[test["error"] >= test["last_year_error"], "horizon"]
     if behind.empty:
         return t(f"{O}.test_yes", error=error, last_year=last_year)
@@ -166,10 +166,15 @@ def outlook_band(normal: pd.DataFrame, outlook: pd.DataFrame) -> pd.DataFrame:
     return pd.concat([past, ahead[["month", "expected", "low", "high"]]], ignore_index=True)
 
 
+MIN_TEST_YEARS = 5  # with fewer tested harvests neither a score nor an estimate is shown
+
+
 def harvest_text(slug: str, estimates: pd.DataFrame) -> str:
     score = ol.harvest_score(estimates)
+    if score["years"] < MIN_TEST_YEARS:
+        return t(f"{O}.harvest_few")
     error, simple = misses(score["error"], score["simple_error"])
-    tested = t(f"{O}.harvest_test", years=score["years"], error=error, simple=simple)
+    tested = t(f"{O}.harvest_test{'_same' if error == simple else ''}", years=score["years"], error=error, simple=simple)
     clue = t(clue_key(slug))
     if not score["passes"]:
         return " ".join([t(f"{O}.harvest_none"), clue, tested])
@@ -198,7 +203,8 @@ def harvest_panel(slug: str, estimates: pd.DataFrame | None, seasons: pd.DataFra
     if seasons is not None:
         estimates = estimates[estimates["actual"].notna() | (estimates["year"] > seasons["year"].max())]
     text = harvest_text(slug, estimates)
-    if not ol.harvest_score(estimates)["passes"]:
+    score = ol.harvest_score(estimates)
+    if not score["passes"] or score["years"] < MIN_TEST_YEARS:
         ph.raw_html(ph.panel_head_html(title, text))
         return
     d = estimates.tail(25)
@@ -227,31 +233,39 @@ def effect_band(paths: pd.DataFrame, trade: pd.DataFrame, effect: pd.Series) -> 
     return pd.concat([past, p[["month", "actual_t", "expected_t", "low_t", "high_t"]]], ignore_index=True)
 
 
-def effect_panel(slug: str, flow: str, product_key: str, title: str | None = None) -> None:
+def effect_panel(slug: str, flow: str, product_key: str, title: str | None = None, event: str | None = None) -> None:
     """The trade after an event beside what the months before pointed to. ``title`` can name the event;
-    the shared one only says "without the event"."""
+    the shared one only says "without the event". ``event`` is one event's key; without it every event of
+    the product is drawn, and where there are several each title names its own."""
     from hazelnut.site import charts
 
     title = title or t(f"{E}.title_{flow}", product=t(f"{E}.product.{product_key}"))
     effects = table(slug, "event_effects", "event_key", "flow", "product", "gap", "share_as_big")
     paths = table(slug, "event_paths", "month", "actual_t", "expected_t")
     trade = table(slug, "trade_monthly", "month", "flow", "product", "partner", "net_kg")
-    found = None if effects is None else effects[(effects["flow"] == flow) & (effects["product"] == product_key)]
+    found = None if effects is None else effects[(effects["flow"] == flow) & (effects["product"] == product_key)
+                                                 & (event is None or effects["event_key"] == event)]
     if found is None or found.empty or paths is None or trade is None:
         cp.panel(title, t("core.no_answer"))
         return
-    d = effect_band(paths, trade, found.iloc[0])
-    cp.panel(title, effect_text(found.iloc[0]),
-             charts.normal_band(d["month"], d["actual_t"], d["low_t"], d["high_t"], d["expected_t"]), t(f"{E}.foot"))
+    for _, effect in found.iterrows():
+        d = effect_band(paths, trade, effect)
+        own = f"{title} ({t('event.' + effect['event_key'])})" if len(found) > 1 else title
+        cp.panel(own, effect_text(effect),
+                 charts.normal_band(d["month"], d["actual_t"], d["low_t"], d["high_t"], d["expected_t"]), t(f"{E}.foot"))
 
 
 def effects_found(slug: str) -> str | None:
-    """Every effect of the crop's event in one line, for the head of its page."""
+    """Every effect of the crop's events, one sentence per event, for the head of their page."""
     effects = table(slug, "event_effects", "event_key", "flow", "product", "gap", "share_as_big")
-    if effects is None:
+    if effects is None or effects.empty:
         return None
-    gaps = ", ".join(t(f"{E}.short_{e['flow']}", product=product_inside(e["product"], f"{E}.product.{e['product']}"),
-                       gap=fmt_pct(e["gap"], signed=True)) for _, e in effects.iterrows())
-    first = effects.iloc[0]
-    found = t(f"{E}.found", months=int(first["months"]), month=month_label(first["first_month"]), gaps=gaps)
+
+    def sentence(own: pd.DataFrame) -> str:
+        gaps = ", ".join(t(f"{E}.short_{e['flow']}", product=product_inside(e["product"], f"{E}.product.{e['product']}"),
+                           gap=fmt_pct(e["gap"], signed=True)) for _, e in own.iterrows())
+        first = own.iloc[0]
+        return t(f"{E}.found", months=int(first["months"]), month=month_label(first["first_month"]), gaps=gaps)
+
+    found = " ".join(sentence(own) for _, own in effects.groupby("event_key", sort=False))
     return found + (" " + t(f"{E}.found_clear") if (effects["share_as_big"] <= CLEAR).all() else "")

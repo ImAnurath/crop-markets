@@ -183,8 +183,31 @@ def test_strip_with_missing_changes_and_peak():
     stats = dict(STATS, usd_mom=None, try_mom=None, from_peak=None, peak_usd=None, peak_month=None)
     html = strip(stats)
     assert "None" not in html
-    assert html.count("<span>N/A</span> on August") == 2
+    assert html.count("no price in August") == 2 and "N/A</span> on" not in html
     assert "class=\"down\"" not in html.split("From the peak")[0]
+
+
+def test_strip_says_when_a_harvest_change_is_left_out_on_purpose():
+    stats = dict(STATS, crop_yoy=None)
+    year = STATS["crop_year"] - 1
+    show = lambda **kw: ph.market_strip_html(stats, local_name="TL", local=LocalCurrency("TL", "try_kg"), **kw)  # noqa: E731
+    assert f"not comparable with {year}" in show(year_before=True) and "no earlier year" not in show(year_before=True)
+    assert "no earlier year to compare" in show()
+
+
+def test_strip_of_a_trade_value_never_speaks_of_a_price_before():
+    html = ph.market_strip_html(dict(STATS, usd_mom=None), local_name="TL", local=LocalCurrency("TL", "try_kg"),
+                                kind="export_value")
+    assert "no figure for August" in html
+
+
+def test_a_sign_stays_with_its_turkish_percent():
+    assert ph._keep_signs("<b>−%20,3</b> +%5 −5% 100%2") == "<b>−\u2060%20,3</b> +\u2060%5 −5% 100%2"
+    assert ph._keep_signs("(15,33 $) for 5 $4.28") == "(15,33\u00a0$) for 5 $4.28"
+
+
+def test_a_page_can_give_its_own_last_month():
+    assert ph.as_of_stamp(manifest(), "2025-02").startswith("Data as of February 2025")
 
 
 def test_strip_escapes_text():

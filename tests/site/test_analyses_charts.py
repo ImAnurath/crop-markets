@@ -26,7 +26,7 @@ def test_season_profile_bars_and_middle_half_whiskers():
     assert _roles(fig) == ["fg", "fg"]
     # one vertical segment per month, separated by None
     assert list(whiskers.y) == [-0.1, 0.02, None, -0.05, 0.05, None, -0.02, 0.1, None]
-    assert fig.layout.yaxis.tickformat.endswith("%")
+    assert "0%" in fig.layout.yaxis.ticktext
 
 
 def test_share_lines_one_line_per_partner_with_end_labels_and_highlight():
@@ -62,7 +62,7 @@ def test_gap_line_has_zero_and_median_reference():
     assert fig.data[0].meta == "fg"
     ref = [t for t in fig.data if t.name and t.name.startswith("Median")]
     assert len(ref) == 1 and ref[0].meta == "accent" and set(ref[0].y) == {-0.1}
-    assert fig.layout.yaxis.tickformat.endswith("%")
+    assert "0%" in fig.layout.yaxis.ticktext
 
 
 def test_labeled_scatter_labels_highlighted_points_in_amber():

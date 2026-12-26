@@ -49,7 +49,8 @@ def what_it_is(kind: str) -> str:
 
 
 def chart_foot(spec, farm_month: str | None = None, crop=None) -> str:
-    """The note under the price chart: what each line is. ``farm_month`` is the farm price's last month."""
+    """The note under the price chart: what each line is. ``farm_month`` is the farm price's last month.
+    A crop can add a note of its own: ``<slug>.dashboard.price_note``."""
     others = []
     if spec.world_series:
         others.append(t("core.price.dotted", world=t(f"crop_data.series.{spec.world_series}")))
@@ -57,4 +58,6 @@ def chart_foot(spec, farm_month: str | None = None, crop=None) -> str:
         others.append(t("core.price.farm.foot", farm=farm_name(spec.farm), month=i18n.month_label(farm_month)))
     text = exchange_words(f"core.price.{spec.price}.foot", crop, series=line_name(spec), tonnes=i18n.fmt_number(spec.min_tonnes, 0),
              others=" ".join(others))
+    if crop is not None and has(own := f"{crop.slug}.dashboard.price_note"):
+        text += " " + t(own)
     return " ".join(text.split())

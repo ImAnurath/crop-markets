@@ -218,6 +218,23 @@ def test_render_site_renders_english_before_turkish():
     assert [c[-2:] for c in cmds] == [["--profile", "en"], ["--profile", "tr"]]
     assert all(c[:2] == ["quarto", "render"] and c[2].endswith("site") for c in cmds)
     assert render_site.render_commands("quarto", ["tr"]) == [cmds[1]]
+    assert render_site.render_commands("quarto", ["tr"], "wheat")[0][2].endswith("wheat")
+
+
+def test_render_site_deletes_what_one_crop_leaves_behind(tmp_path):
+    render_site = _load("render_site")
+    pages = tmp_path / "analyses"
+    (pages / "trade_files").mkdir(parents=True)
+    for name in ("trade.qmd", "trade.html", "own.html"):
+        (pages / name).write_text("x", encoding="utf-8")
+    render_site.clear_leftovers(tmp_path)
+    assert sorted(p.name for p in pages.iterdir()) == ["own.html", "trade.qmd"]
+
+
+def test_only_a_named_crop_may_lose_rows(capsys):
+    with pytest.raises(SystemExit):
+        _load("build_site_data").main(["--may-shrink", "event_effects"])
+    assert "--may-shrink needs --crop" in capsys.readouterr().err
 
 
 def test_render_site_moves_the_turkish_sitemap_to_the_root_robots_and_drops_root_files(tmp_path):

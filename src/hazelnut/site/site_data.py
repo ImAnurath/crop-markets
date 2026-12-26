@@ -16,6 +16,7 @@ import math
 import os
 import shutil
 import tempfile
+from collections.abc import Collection
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -207,12 +208,17 @@ def _stale_entry(prev: dict, name: str) -> dict:
 
 
 def write_site_data(
-    crop: CropConfig, tables: dict, out_dir: Path, now: datetime, notes: list[str] | None = None
+    crop: CropConfig, tables: dict, out_dir: Path, now: datetime, notes: list[str] | None = None,
+    may_shrink: Collection[str] = (),
 ) -> dict:
     """Build every output, write the files and the manifest, and return the manifest.
 
-    ``notes``, if given, receives one line per output kept stale, with the reason.
+    ``notes``, if given, receives one line per output kept stale, with the reason. ``may_shrink`` names
+    the outputs that lost rows on purpose (a crop dropped an event); any other that did keeps its last copy.
     """
+    def suspect(name: str, df: pd.DataFrame) -> str | None:
+        return None if name in may_shrink else lost_rows(out_dir, name, prev.get(name), df)
+
     out_dir = Path(out_dir)
     mod = crop_module(crop.slug)
     extra = getattr(mod, "OUTLOOK_BUILDERS", {})
@@ -241,7 +247,7 @@ def write_site_data(
         try:
             name = getattr(mod, "STATS_CROP_TABLE", "crop_by_year")
             crop_table = frames.get(name)
-            if crop_table is None or lost_rows(out_dir, name, prev.get(name), crop_table):
+            if crop_table is None or suspect(name, crop_table):
                 crop_table = _kept_table(out_dir, name)
             stats = stat_strip(frames["prices_monthly"], crop_table,
                                local=crop.local_currency, crop_col=getattr(mod, "STATS_CROP_COL", None))
@@ -254,7 +260,7 @@ def write_site_data(
             errors.setdefault(name, "prices_monthly unavailable")
 
     for name in list(frames):
-        drop = lost_rows(out_dir, name, prev.get(name), frames[name])
+        drop = suspect(name, frames[name])
         if drop:
             errors[name] = drop
             del frames[name]
