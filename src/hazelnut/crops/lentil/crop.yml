@@ -1,0 +1,30 @@
+slug: lentil
+name: Lentils
+order: 17
+country: Turkey
+group: pulses
+season_start: 6  # red lentils are harvested from May, green ones from July
+exchanges: []
+sections: [overview, dashboard, analyses, explorer]
+analyses: [trade, home-grown, export-limits]
+left_out:
+  seasonality: "no pattern: the highest month (September) is 1.9% above the season's mean and beat the lowest (June) in 12 of 21 seasons"
+  unusual-months: "6 of 176 export months and 5 of 259 values were flagged, no more than chance gives"
+  outlook: "from the third month on, the export forecast misses by about as much as repeating last year does (34% against 35%)"
+range_currencies: []
+local_currency: {label: TL, column: try_kg}
+photo:
+  author: Justinc
+  licence: CC BY-SA 2.0
+  licence_url: https://creativecommons.org/licenses/by-sa/2.0/
+  page: https://commons.wikimedia.org/wiki/File:3_types_of_lentil.jpg
+  change: photo_cropped
+outlook: {export: lentil, clue: clue_past}
+fetch:
+  tobb:
+    red_split: {group: 3, codes: [602]}
+    red: {group: 3, codes: [601]}
+    green: {group: 3, codes: [609]}
+  trade: {codes: ["071340"]}
+  farm: {red: "Mercimek, Kuru (Kırmızı)", green: "Mercimek, Kuru (Yeşil)"}
+  faostat: ["Lentils, dry"]

@@ -1,0 +1,89 @@
+crop:
+  lentil:
+    name: "Lentils"
+    country: "Turkey"
+    local_name: "TL"
+
+core:
+  outlook:
+    product:
+      lentil: "Lentil"
+    harvest:
+      lentil: "Lentils"
+  effect:
+    product:
+      lentil: "Lentil"
+
+data_made:
+  product:
+    lentil:
+      lentil: "Lentils"
+
+crop_data:
+  product:
+    lentil: "lentil"
+  goods:
+    lentil: "lentils"
+  series:
+    farm_lentil_red: "TÜİK farm price of red lentils"
+
+event:
+  lentil_red_ban: "Red lentil ban"
+  lentil_import_first: "Import, then export"
+  lentil_register: "Exports registered"
+  lentil_green_limit: "Green lentil limit"
+  lentil_not_allowed: "Exports not allowed"
+
+lentil:
+  # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
+  page:
+    name: "Lentils"
+    thing: "lentil"
+    goods: "lentils"
+  source:
+    faostat: "Lentil harvest until 2023 and Turkey's world rank. FAOSTAT's 2024 figure leaves out green lentils, so the ministry's is used"
+    tuik: "Lentil harvest, red and green, from 2024"
+  analyses:
+    home_grown:
+      title: "Home-grown or imported?"
+      summary: "Could Turkey's harvest fill its lentil exports?"
+      h1: "Are Turkey's lentil exports home-grown?"
+      found: "Not all of them. In the {n} seasons to {last} Turkey harvested {grown} t and exported {sold} t. Even if it had sold its whole harvest abroad, about {least} of the exports would have been imported lentils, or {least_stock} if a whole earlier harvest was still in store."
+      covered: "The harvest was large enough to fill them: in the {n} seasons to {last} Turkey harvested {grown} t and exported {sold} t."
+      mixed: "If home-grown and imported lentils are used alike, the share is {mixed}."
+      grown_title: "Harvest against exports"
+      grown_sub: "Each season runs from June to May and is named after its harvest year."
+      grown_source: "Sources: UN Comtrade; harvest from FAOSTAT until 2023, then the agriculture ministry."
+      sellers_first_time: "In {year}, {share} came from {top}, the largest seller for the first time since at least {first}. {other} sold {other_share}."
+      sellers_found: "In {year}, {share} came from {top} and {other_share} from {other}, which was the largest seller in {n} of the {years} years since {first}."
+      sellers_always: "In {year}, {share} came from {top}, the largest seller every year since {first}."
+      harvest_name: "Harvested"
+      out_name: "Exported"
+      trade_title: "Imports against exports"
+      trade_sub: "Imports were larger in {n} of {seasons} seasons."
+      in_name: "Imported"
+      checks: "The same sum for {first} and {last} gives {red} with the ministry's own table, red lentils only, and {ours} with our data."
+      limits: "Trade data does not say where an exported lentil grew, and does not separate red from green. Seed and the weight lost in splitting are ignored; both would raise the share."
+    export_limits:
+      title: "Export limits"
+      summary: "Did Turkey's limits on lentil exports show in the trade?"
+      h1: "Did the export limits show?"
+      ban_above_normal: "Not in the totals. In the {months} months after the ban of February 2022, exports were {gap} above the expected line, which is within normal swings."
+      ban_below_normal: "Not clearly. In the {months} months after the ban of February 2022, exports were {gap} below the expected line, which is within normal swings."
+      ban_above_clear: "Not as a fall. In the {months} months after the ban of February 2022, exports were {gap} above the expected line."
+      ban_below_clear: "Yes, in 2022. In the {months} months after the ban, exports were {gap} below the expected line, more than normal swings explain."
+      notice: "From April to {last}, after the ministry said lentil exports were not allowed, Turkey sold {sold} t, against {before} t in the same months of {year_before}. That is more than in {n} of the {years} years before."
+      month_title: "Exports by month since 2021"
+      rules: "The 2022 ban was on red lentils and did not cover imported lentils that are processed and sold on. Since August 2022 that route requires the import to come first. The rule behind the ban was repealed on 8 March 2023."
+      ban_title: "After the 2022 ban"
+      notice_title: "After the 2026 notice"
+      notice_sub: "Exports from April to {last}, and in the same months of earlier years."
+      out_name: "Exported"
+      limits: "The data does not show how much was sold under an exception and does not separate red from green. The 2026 notice gives no start date for the rule, so it may be older."
+  overview:
+    h1: "Turkey sells more lentils abroad than it grows."
+    h1_em: "Every season since 2021/22, exports were larger than the harvest."
+    lede: "Imports fill the gap, in 2025 mostly from Kazakhstan and Canada."
+    analyses_text: "Home-grown against imported, the export limits, the trade."
+    photo_alt: "Three small heaps of lentils on a white surface: dark green, light green and red"
+    photo_caption: "Puy, green and red lentils."

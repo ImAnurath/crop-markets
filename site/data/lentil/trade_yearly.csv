@@ -1,0 +1,492 @@
+year,flow,product,partner,net_kg,usd
+2005,export,lentil,Egypt,12417653.0,7027984.0
+2005,export,lentil,Germany,4322472.0,3922497.0
+2005,export,lentil,Iraq,52663090.0,31474919.0
+2005,export,lentil,Israel,3330683.0,1735085.0
+2005,export,lentil,Italy,1713628.0,1135666.0
+2005,export,lentil,Netherlands,1111487.0,874153.0
+2005,export,lentil,Other,9482914.0,6562739.0
+2005,export,lentil,Saudi Arabia,2455274.0,1401671.0
+2005,export,lentil,Sri Lanka,5840656.0,2660294.0
+2005,export,lentil,Sudan (...2011),17612350.0,9112261.0
+2005,export,lentil,United Kingdom,7471271.0,5107193.0
+2005,export,lentil,World,118421478.0,71014462.0
+2005,import,lentil,Canada,43792650.0,20096595.0
+2005,import,lentil,Ethiopia,904000.0,494822.0
+2005,import,lentil,India,579290.0,294246.0
+2005,import,lentil,Iraq,4344600.0,1965257.0
+2005,import,lentil,Italy,93610.0,47741.0
+2005,import,lentil,Other,123991.0,65831.0
+2005,import,lentil,Russian Federation,123000.0,51494.0
+2005,import,lentil,Spain,81237.0,52829.0
+2005,import,lentil,Sri Lanka,128742.0,87189.0
+2005,import,lentil,Syria,13990360.0,5947524.0
+2005,import,lentil,USA,119210.0,58448.0
+2005,import,lentil,World,64280690.0,29161976.0
+2006,export,lentil,Bangladesh,40696308.0,20289125.0
+2006,export,lentil,Egypt,25461144.0,12573160.0
+2006,export,lentil,Germany,5776663.0,4455960.0
+2006,export,lentil,Iraq,95021357.0,53016009.0
+2006,export,lentil,Israel,7766862.0,3542687.0
+2006,export,lentil,Other,42043683.0,22416291.0
+2006,export,lentil,Saudi Arabia,14286204.0,7141851.0
+2006,export,lentil,Sri Lanka,23210970.0,10572762.0
+2006,export,lentil,Sudan (...2011),26519950.0,13640102.0
+2006,export,lentil,Syria,11290055.0,5554014.0
+2006,export,lentil,United Kingdom,9256320.0,5171542.0
+2006,export,lentil,World,301329516.0,158373503.0
+2006,import,lentil,Australia,5797890.0,2688023.0
+2006,import,lentil,Brazil,88724.0,47081.0
+2006,import,lentil,Canada,58162405.0,25588295.0
+2006,import,lentil,Germany,20000.0,32960.0
+2006,import,lentil,Iraq,1361700.0,680988.0
+2006,import,lentil,Lebanon,22000.0,11684.0
+2006,import,lentil,Syria,3050450.0,1350675.0
+2006,import,lentil,USA,568304.0,260232.0
+2006,import,lentil,World,69071473.0,30659938.0
+2007,export,lentil,Bangladesh,28445221.0,18468687.0
+2007,export,lentil,Egypt,17126590.0,12533629.0
+2007,export,lentil,Eritrea,4550000.0,2824700.0
+2007,export,lentil,Germany,4335300.0,4301000.0
+2007,export,lentil,Iraq,16752933.0,9664697.0
+2007,export,lentil,Israel,6451211.0,3634755.0
+2007,export,lentil,Other,33347002.0,24906203.0
+2007,export,lentil,Saudi Arabia,5729688.0,4552581.0
+2007,export,lentil,Sri Lanka,37733552.0,23575176.0
+2007,export,lentil,Sudan (...2011),19969085.0,13400137.0
+2007,export,lentil,United Kingdom,11830267.0,8857389.0
+2007,export,lentil,World,186270849.0,126718954.0
+2007,import,lentil,Canada,21291566.0,12584663.0
+2007,import,lentil,Germany,25000.0,29734.0
+2007,import,lentil,Iraq,3457370.0,1913617.0
+2007,import,lentil,Spain,100.0,129.0
+2007,import,lentil,Syria,4976079.0,3237386.0
+2007,import,lentil,USA,1229158.0,698481.0
+2007,import,lentil,World,30979273.0,18464010.0
+2008,export,lentil,Egypt,6635069.0,7141512.0
+2008,export,lentil,Eritrea,3825000.0,5705750.0
+2008,export,lentil,Germany,3901503.0,7013462.0
+2008,export,lentil,Iraq,3172396.0,5136116.0
+2008,export,lentil,Kuwait,5625743.0,12377097.0
+2008,export,lentil,Other,19043952.0,28282284.0
+2008,export,lentil,Saudi Arabia,2797974.0,3541320.0
+2008,export,lentil,Sri Lanka,12500002.0,14339128.0
+2008,export,lentil,Sudan (...2011),4098870.0,5454038.0
+2008,export,lentil,Syria,2694740.0,3148926.0
+2008,export,lentil,United Kingdom,6045028.0,9109627.0
+2008,export,lentil,World,70340277.0,101249260.0
+2008,import,lentil,Australia,2750938.0,3854016.0
+2008,import,lentil,Canada,174319921.0,218629152.0
+2008,import,lentil,China,480000.0,416550.0
+2008,import,lentil,Egypt,2493570.0,3683878.0
+2008,import,lentil,Ethiopia,545445.0,703979.0
+2008,import,lentil,Iraq,2987519.0,4269753.0
+2008,import,lentil,Nepal,5064064.0,8963298.0
+2008,import,lentil,Other,700249.0,747284.0
+2008,import,lentil,Russian Federation,378000.0,629832.0
+2008,import,lentil,Syria,335700.0,419945.0
+2008,import,lentil,USA,1627103.0,1649201.0
+2008,import,lentil,World,191682509.0,243966888.0
+2009,export,lentil,Bangladesh,4188941.0,4690061.0
+2009,export,lentil,Egypt,23228405.0,27800529.0
+2009,export,lentil,Germany,4897583.0,8405657.0
+2009,export,lentil,Iraq,33828422.0,45013454.0
+2009,export,lentil,Israel,3846028.0,5050822.0
+2009,export,lentil,Jordan,3555761.0,5030415.0
+2009,export,lentil,Other,20484692.0,29811739.0
+2009,export,lentil,Saudi Arabia,12167711.0,16752928.0
+2009,export,lentil,Sri Lanka,3549920.0,4473107.0
+2009,export,lentil,Sudan (...2011),11539236.0,15232851.0
+2009,export,lentil,United Kingdom,8777251.0,12702394.0
+2009,export,lentil,World,130063950.0,174963957.0
+2009,import,lentil,Argentina,124648.0,105971.0
+2009,import,lentil,Australia,872180.0,1007799.0
+2009,import,lentil,Bulgaria,44000.0,41900.0
+2009,import,lentil,Canada,132820843.0,123899149.0
+2009,import,lentil,Egypt,138000.0,124459.0
+2009,import,lentil,Ethiopia,2890208.0,2906161.0
+2009,import,lentil,Iraq,3020000.0,3699500.0
+2009,import,lentil,Nepal,162073.0,261163.0
+2009,import,lentil,Other,76446.0,62227.0
+2009,import,lentil,Russian Federation,441750.0,352234.0
+2009,import,lentil,USA,951172.0,1058585.0
+2009,import,lentil,World,141541320.0,133519148.0
+2010,export,lentil,Bangladesh,20844130.0,20821467.0
+2010,export,lentil,Egypt,41221982.0,45069769.0
+2010,export,lentil,Germany,5830043.0,7859512.0
+2010,export,lentil,Iraq,43128474.0,45542814.0
+2010,export,lentil,Israel,4441100.0,4844576.0
+2010,export,lentil,Jordan,2807929.0,2968012.0
+2010,export,lentil,Kuwait,4003020.0,5665612.0
+2010,export,lentil,Other,24602815.0,28449788.0
+2010,export,lentil,Saudi Arabia,9680738.0,11089070.0
+2010,export,lentil,Sudan (...2011),29765603.0,34952674.0
+2010,export,lentil,United Kingdom,8093237.0,9112775.0
+2010,export,lentil,World,194419071.0,216376069.0
+2010,import,lentil,Australia,3257150.0,3021810.0
+2010,import,lentil,Austria,475410.0,412374.0
+2010,import,lentil,Canada,195785491.0,180269270.0
+2010,import,lentil,China,50000.0,41530.0
+2010,import,lentil,Egypt,230000.0,230521.0
+2010,import,lentil,Ethiopia,6947650.0,6444813.0
+2010,import,lentil,USA,3518067.0,3391061.0
+2010,import,lentil,World,210288668.0,193831106.0
+2010,import,lentil,Yemen,24900.0,19727.0
+2011,export,lentil,Egypt,42254992.0,37261045.0
+2011,export,lentil,Eritrea,4000000.0,3722000.0
+2011,export,lentil,Germany,6424624.0,7982443.0
+2011,export,lentil,Iraq,53675776.0,49254074.0
+2011,export,lentil,Israel,4515947.0,4087318.0
+2011,export,lentil,Jordan,4649470.0,4817270.0
+2011,export,lentil,Kuwait,6737929.0,7506832.0
+2011,export,lentil,Other,32860142.0,33404582.0
+2011,export,lentil,Saudi Arabia,18681861.0,17167239.0
+2011,export,lentil,Sudan (...2011),31960271.0,28657910.0
+2011,export,lentil,United Kingdom,6567462.0,6746299.0
+2011,export,lentil,World,212328474.0,200607012.0
+2011,import,lentil,Argentina,115000.0,116373.0
+2011,import,lentil,Australia,14903000.0,9486712.0
+2011,import,lentil,Canada,282360970.0,186042255.0
+2011,import,lentil,Ethiopia,322000.0,272834.0
+2011,import,lentil,Israel,107400.0,86004.0
+2011,import,lentil,Russian Federation,4111520.0,2461586.0
+2011,import,lentil,USA,7518195.0,6943786.0
+2011,import,lentil,United Kingdom,23000.0,45829.0
+2011,import,lentil,World,309560685.0,205554662.0
+2011,import,lentil,Yemen,99600.0,99283.0
+2012,export,lentil,Bangladesh,8187156.0,6318114.0
+2012,export,lentil,Egypt,24833380.0,19273275.0
+2012,export,lentil,Free Zones,13645219.0,12432660.0
+2012,export,lentil,Germany,6347731.0,6767456.0
+2012,export,lentil,Iraq,49678160.0,38584949.0
+2012,export,lentil,Israel,3553958.0,2760959.0
+2012,export,lentil,Kuwait,4120704.0,3142421.0
+2012,export,lentil,Other,33933434.0,29531707.0
+2012,export,lentil,Saudi Arabia,9404252.0,7567111.0
+2012,export,lentil,Sudan,36509268.0,28838545.0
+2012,export,lentil,United Kingdom,7155818.0,6083289.0
+2012,export,lentil,World,197369080.0,161300486.0
+2012,import,lentil,Australia,15017560.0,9416067.0
+2012,import,lentil,Belarus,108500.0,60520.0
+2012,import,lentil,Canada,143348329.0,89862266.0
+2012,import,lentil,Germany,22000.0,60072.0
+2012,import,lentil,Italy,106778.0,92058.0
+2012,import,lentil,Kazakhstan,244500.0,135180.0
+2012,import,lentil,Morocco,438300.0,248697.0
+2012,import,lentil,Other,76291.0,83025.0
+2012,import,lentil,Russian Federation,4914137.0,2980236.0
+2012,import,lentil,Syria,2832660.0,1620956.0
+2012,import,lentil,USA,1696617.0,1565389.0
+2012,import,lentil,World,168805672.0,106124466.0
+2013,export,lentil,Azerbaijan,3370933.0,3119125.0
+2013,export,lentil,Egypt,17014158.0,15446343.0
+2013,export,lentil,Germany,7170442.0,8501874.0
+2013,export,lentil,Iraq,52267596.0,50930030.0
+2013,export,lentil,Kuwait,4539844.0,3875138.0
+2013,export,lentil,Lebanon,7417438.0,5329005.0
+2013,export,lentil,Other,39896047.0,38513081.0
+2013,export,lentil,Saudi Arabia,9181388.0,8025410.0
+2013,export,lentil,Sudan,40120301.0,34517102.0
+2013,export,lentil,Syria,27813261.0,19336852.0
+2013,export,lentil,United Kingdom,9029656.0,8070254.0
+2013,export,lentil,World,217821064.0,195664214.0
+2013,import,lentil,Argentina,288945.0,209014.0
+2013,import,lentil,Canada,244463210.0,161790378.0
+2013,import,lentil,"China, Hong Kong SAR",262755.0,183929.0
+2013,import,lentil,Kazakhstan,370420.0,189170.0
+2013,import,lentil,Morocco,1288000.0,729953.0
+2013,import,lentil,Other,486837.0,449381.0
+2013,import,lentil,Russian Federation,1465120.0,918985.0
+2013,import,lentil,Syria,5188895.0,3780529.0
+2013,import,lentil,USA,2064550.0,1668366.0
+2013,import,lentil,Ukraine,178902.0,154875.0
+2013,import,lentil,Uzbekistan,886000.0,605162.0
+2013,import,lentil,World,256943634.0,170679742.0
+2014,export,lentil,Egypt,9809596.0,10558112.0
+2014,export,lentil,Germany,7987664.0,10797381.0
+2014,export,lentil,Iran,5396460.0,4575258.0
+2014,export,lentil,Iraq,58165907.0,56158343.0
+2014,export,lentil,Lebanon,11938000.0,8677242.0
+2014,export,lentil,Other,47791948.0,52784986.0
+2014,export,lentil,Saudi Arabia,7887067.0,7480373.0
+2014,export,lentil,Sri Lanka,9123000.0,8521760.0
+2014,export,lentil,Sudan,43330900.0,41507771.0
+2014,export,lentil,Syria,42242064.0,34316852.0
+2014,export,lentil,United Kingdom,5744599.0,6322680.0
+2014,export,lentil,World,249417205.0,241700758.0
+2014,import,lentil,Australia,4487830.0,3505359.0
+2014,import,lentil,Canada,376895731.0,243284560.0
+2014,import,lentil,Egypt,918420.0,993510.0
+2014,import,lentil,Germany,169587.0,189949.0
+2014,import,lentil,Iraq,391580.0,208898.0
+2014,import,lentil,Kazakhstan,2524200.0,1571236.0
+2014,import,lentil,Morocco,440000.0,262135.0
+2014,import,lentil,Other,301978.0,240570.0
+2014,import,lentil,Russian Federation,3862392.0,3037169.0
+2014,import,lentil,Syria,4210083.0,2779077.0
+2014,import,lentil,USA,3696330.0,2679904.0
+2014,import,lentil,World,397898131.0,258752367.0
+2015,export,lentil,Egypt,28664350.0,32241419.0
+2015,export,lentil,Eritrea,8940000.0,10290248.0
+2015,export,lentil,Germany,9616906.0,14406707.0
+2015,export,lentil,India,17600975.0,16295132.0
+2015,export,lentil,Iran,12445300.0,12394073.0
+2015,export,lentil,Iraq,44539659.0,51668137.0
+2015,export,lentil,Other,68629355.0,83798447.0
+2015,export,lentil,Saudi Arabia,10732476.0,11756179.0
+2015,export,lentil,Sudan,33152800.0,36948867.0
+2015,export,lentil,Syria,22225787.0,25347136.0
+2015,export,lentil,United Kingdom,7475728.0,9015584.0
+2015,export,lentil,World,264023336.0,304161929.0
+2015,import,lentil,Australia,10272600.0,9664931.0
+2015,import,lentil,Bulgaria,138000.0,131100.0
+2015,import,lentil,Canada,330094232.0,257570504.0
+2015,import,lentil,Germany,306520.0,472399.0
+2015,import,lentil,Kazakhstan,4904179.0,3120456.0
+2015,import,lentil,Morocco,782000.0,610859.0
+2015,import,lentil,Other,419627.0,541657.0
+2015,import,lentil,Russian Federation,3065830.0,2594902.0
+2015,import,lentil,Syria,2255780.0,2331154.0
+2015,import,lentil,USA,5582076.0,5001273.0
+2015,import,lentil,Ukraine,242858.0,205671.0
+2015,import,lentil,World,358063702.0,282244906.0
+2016,export,lentil,Bangladesh,10257920.0,10601607.0
+2016,export,lentil,Egypt,29753000.0,30063403.0
+2016,export,lentil,Germany,12257965.0,19127343.0
+2016,export,lentil,India,12355885.0,10393524.0
+2016,export,lentil,Iran,18801792.0,19762061.0
+2016,export,lentil,Iraq,57280724.0,64394283.0
+2016,export,lentil,Lebanon,17113060.0,16570320.0
+2016,export,lentil,Other,89112009.0,104805725.0
+2016,export,lentil,Saudi Arabia,13240980.0,13992827.0
+2016,export,lentil,Sudan,43490000.0,45865743.0
+2016,export,lentil,Syria,54770425.0,52993959.0
+2016,export,lentil,World,358433760.0,388570795.0
+2016,import,lentil,Algeria,92000.0,104236.0
+2016,import,lentil,Australia,1371980.0,1139078.0
+2016,import,lentil,Canada,382352281.0,318466651.0
+2016,import,lentil,Germany,48000.0,111261.0
+2016,import,lentil,India,531864.0,538483.0
+2016,import,lentil,Kazakhstan,28684650.0,18321204.0
+2016,import,lentil,Lebanon,1820200.0,1809316.0
+2016,import,lentil,Other,352954.0,364769.0
+2016,import,lentil,Russian Federation,5294870.0,4035260.0
+2016,import,lentil,Syria,6145254.0,6168107.0
+2016,import,lentil,USA,8452384.0,7690221.0
+2016,import,lentil,World,435146437.0,358748586.0
+2017,export,lentil,Egypt,42162942.0,32941632.0
+2017,export,lentil,Germany,13649301.0,17053320.0
+2017,export,lentil,Iran,11430190.0,11739760.0
+2017,export,lentil,Iraq,69329674.0,59557890.0
+2017,export,lentil,Italy,9859780.0,10413683.0
+2017,export,lentil,Lebanon,22086918.0,16712482.0
+2017,export,lentil,Netherlands,5882647.0,7563219.0
+2017,export,lentil,Other,86626621.0,75028709.0
+2017,export,lentil,Saudi Arabia,13993506.0,11061470.0
+2017,export,lentil,Sudan,37492200.0,33365627.0
+2017,export,lentil,Syria,43789445.0,33610317.0
+2017,export,lentil,World,356303224.0,309048109.0
+2017,import,lentil,Australia,90426610.0,57005885.0
+2017,import,lentil,Canada,299124214.0,195167815.0
+2017,import,lentil,Egypt,96000.0,92950.0
+2017,import,lentil,Germany,201179.0,308540.0
+2017,import,lentil,Iraq,178980.0,79050.0
+2017,import,lentil,Kazakhstan,95851298.0,51631025.0
+2017,import,lentil,Netherlands,73748.0,162944.0
+2017,import,lentil,Other,141568.0,113538.0
+2017,import,lentil,Russian Federation,29051450.0,20288064.0
+2017,import,lentil,Syria,10178500.0,4334232.0
+2017,import,lentil,USA,12202821.0,11385906.0
+2017,import,lentil,World,537526368.0,340569949.0
+2018,export,lentil,Egypt,66923000.0,35600388.0
+2018,export,lentil,Germany,12125059.0,10881949.0
+2018,export,lentil,Iraq,56924836.0,34480209.0
+2018,export,lentil,Italy,9192945.0,7145679.0
+2018,export,lentil,Libya,7718856.0,7588539.0
+2018,export,lentil,Other,93860104.0,64480021.0
+2018,export,lentil,Saudi Arabia,14796745.0,8664935.0
+2018,export,lentil,Sudan,57593210.0,36489935.0
+2018,export,lentil,Syria,18518227.0,11086091.0
+2018,export,lentil,Venezuela,11391300.0,9534164.0
+2018,export,lentil,World,363706327.0,232128529.0
+2018,export,lentil,Yemen,14662045.0,6176619.0
+2018,import,lentil,Australia,2191600.0,1149650.0
+2018,import,lentil,Canada,230034943.0,102386665.0
+2018,import,lentil,Italy,159875.0,258878.0
+2018,import,lentil,Kazakhstan,132946251.0,47821359.0
+2018,import,lentil,Netherlands,71414.0,126621.0
+2018,import,lentil,Other,787606.0,520799.0
+2018,import,lentil,Rep. of Moldova,1339970.0,499756.0
+2018,import,lentil,Russian Federation,21612740.0,10645705.0
+2018,import,lentil,Syria,4726990.0,1643871.0
+2018,import,lentil,USA,659180.0,471992.0
+2018,import,lentil,Ukraine,4059380.0,1409020.0
+2018,import,lentil,World,398589949.0,166934316.0
+2019,export,lentil,Algeria,12207665.0,7302112.0
+2019,export,lentil,Egypt,24800500.0,14490382.0
+2019,export,lentil,Germany,14069838.0,11885882.0
+2019,export,lentil,India,15830890.0,5891483.0
+2019,export,lentil,Iraq,71986837.0,45892995.0
+2019,export,lentil,Italy,9444398.0,7135681.0
+2019,export,lentil,Netherlands,6138595.0,5148256.0
+2019,export,lentil,Other,88810137.0,55768109.0
+2019,export,lentil,Sudan,38686263.0,23108638.0
+2019,export,lentil,Syria,17727739.0,7822763.0
+2019,export,lentil,United Kingdom,8862365.0,5576425.0
+2019,export,lentil,World,308565227.0,190022726.0
+2019,import,lentil,Australia,4505900.0,2016062.0
+2019,import,lentil,Canada,222440838.0,95901758.0
+2019,import,lentil,Italy,395960.0,356181.0
+2019,import,lentil,Kazakhstan,133568979.0,42222860.0
+2019,import,lentil,Kyrgyzstan,631460.0,245942.0
+2019,import,lentil,Other,930967.0,800330.0
+2019,import,lentil,Russian Federation,21354813.0,8091765.0
+2019,import,lentil,Sudan,625000.0,373013.0
+2019,import,lentil,Syria,11082850.0,4916302.0
+2019,import,lentil,USA,1360644.0,593825.0
+2019,import,lentil,Ukraine,4271220.0,1475285.0
+2019,import,lentil,World,401168631.0,156993323.0
+2020,export,lentil,Algeria,12342185.0,8470458.0
+2020,export,lentil,Djibouti,17367420.0,11690674.0
+2020,export,lentil,Egypt,23778820.0,18001558.0
+2020,export,lentil,Germany,20426075.0,21134126.0
+2020,export,lentil,Iraq,65474377.0,49816746.0
+2020,export,lentil,Italy,14283445.0,14290751.0
+2020,export,lentil,Other,132444573.0,101272661.0
+2020,export,lentil,Saudi Arabia,13255878.0,9101228.0
+2020,export,lentil,Sudan,65588367.0,46918373.0
+2020,export,lentil,Syria,26677140.0,13938675.0
+2020,export,lentil,United Kingdom,14526995.0,10899156.0
+2020,export,lentil,World,406165275.0,305534406.0
+2020,import,lentil,Australia,8485610.0,3916346.0
+2020,import,lentil,Canada,522972655.0,262359846.0
+2020,import,lentil,Germany,194303.0,269067.0
+2020,import,lentil,Iraq,838972.0,329929.0
+2020,import,lentil,Kazakhstan,53510390.0,22152252.0
+2020,import,lentil,Other,782438.0,614198.0
+2020,import,lentil,Russian Federation,21874550.0,10914003.0
+2020,import,lentil,Sudan,725000.0,642358.0
+2020,import,lentil,Syria,13548040.0,7168359.0
+2020,import,lentil,USA,5576369.0,2900580.0
+2020,import,lentil,Ukraine,1027372.0,522748.0
+2020,import,lentil,World,629535699.0,311789686.0
+2021,export,lentil,Algeria,9666180.0,9366500.0
+2021,export,lentil,Egypt,25901617.0,24893230.0
+2021,export,lentil,Germany,17808027.0,21603042.0
+2021,export,lentil,Iraq,60980867.0,53054812.0
+2021,export,lentil,Italy,13874940.0,16481196.0
+2021,export,lentil,Lebanon,9736843.0,8573226.0
+2021,export,lentil,Netherlands,6900804.0,8170099.0
+2021,export,lentil,Other,78438595.0,74780141.0
+2021,export,lentil,Sudan,25684840.0,23797903.0
+2021,export,lentil,Syria,25016291.0,16688215.0
+2021,export,lentil,United Kingdom,15446996.0,14775729.0
+2021,export,lentil,World,289456000.0,272184093.0
+2021,import,lentil,Australia,30323116.0,18081067.0
+2021,import,lentil,Canada,401977716.0,279910831.0
+2021,import,lentil,Italy,308800.0,334243.0
+2021,import,lentil,Kazakhstan,35423979.0,25178147.0
+2021,import,lentil,Netherlands,32011.0,36840.0
+2021,import,lentil,Other,93094.0,98273.0
+2021,import,lentil,Russian Federation,49009393.0,43827427.0
+2021,import,lentil,Syria,9690105.0,5635903.0
+2021,import,lentil,USA,7134267.0,4451403.0
+2021,import,lentil,Ukraine,2545670.0,2135705.0
+2021,import,lentil,United Kingdom,164339.0,253034.0
+2021,import,lentil,World,536702490.0,379942873.0
+2022,export,lentil,Algeria,16074490.0,16591101.0
+2022,export,lentil,Egypt,23048345.0,23952501.0
+2022,export,lentil,Germany,15637602.0,21479263.0
+2022,export,lentil,Iran,9018380.0,10285547.0
+2022,export,lentil,Iraq,219375651.0,231819885.0
+2022,export,lentil,Italy,11226893.0,13852039.0
+2022,export,lentil,Lebanon,12246602.0,12766797.0
+2022,export,lentil,Other,83766518.0,96059719.0
+2022,export,lentil,Sudan,75680200.0,78358062.0
+2022,export,lentil,Syria,21658566.0,18771813.0
+2022,export,lentil,United Kingdom,11486461.0,13206237.0
+2022,export,lentil,World,499219708.0,537142964.0
+2022,import,lentil,Argentina,124860.0,155613.0
+2022,import,lentil,Australia,5652940.0,5171990.0
+2022,import,lentil,Canada,403108846.0,336096257.0
+2022,import,lentil,Germany,85098.0,105018.0
+2022,import,lentil,Kazakhstan,59409221.0,42192164.0
+2022,import,lentil,Other,252016.0,345448.0
+2022,import,lentil,Russian Federation,33150881.0,25374655.0
+2022,import,lentil,Sudan,585840.0,782808.0
+2022,import,lentil,Syria,4825620.0,3266700.0
+2022,import,lentil,USA,1028663.0,1005383.0
+2022,import,lentil,Ukraine,367170.0,143460.0
+2022,import,lentil,World,508591155.0,414639496.0
+2023,export,lentil,Algeria,99117310.0,109149401.0
+2023,export,lentil,Egypt,34347010.0,30293075.0
+2023,export,lentil,Germany,21095128.0,27970591.0
+2023,export,lentil,India,8783529.0,8600680.0
+2023,export,lentil,Iraq,178812618.0,163342379.0
+2023,export,lentil,Italy,15207994.0,16750970.0
+2023,export,lentil,Lebanon,11787995.0,10185391.0
+2023,export,lentil,Netherlands,6680118.0,7849597.0
+2023,export,lentil,Other,114180577.0,109791061.0
+2023,export,lentil,Sudan,64882200.0,59226572.0
+2023,export,lentil,United Kingdom,14404981.0,14618310.0
+2023,export,lentil,World,569299460.0,557778027.0
+2023,import,lentil,Australia,71927300.0,50609911.0
+2023,import,lentil,Canada,529765527.0,379815543.0
+2023,import,lentil,France,63000.0,126539.0
+2023,import,lentil,Germany,186250.0,311615.0
+2023,import,lentil,Kazakhstan,119317573.0,77369306.0
+2023,import,lentil,Other,153804.0,147157.0
+2023,import,lentil,Russian Federation,131641638.0,100553278.0
+2023,import,lentil,Sudan,375000.0,513462.0
+2023,import,lentil,Syria,5920230.0,3417892.0
+2023,import,lentil,USA,69752.0,81666.0
+2023,import,lentil,Ukraine,850760.0,520137.0
+2023,import,lentil,World,860270834.0,613466506.0
+2024,export,lentil,Algeria,81937745.0,86740093.0
+2024,export,lentil,Egypt,55049082.0,46011326.0
+2024,export,lentil,Germany,20298936.0,25610287.0
+2024,export,lentil,Iran,20096370.0,25210242.0
+2024,export,lentil,Iraq,218783599.0,200416992.0
+2024,export,lentil,Italy,24503062.0,25535597.0
+2024,export,lentil,Jordan,9426899.0,8522906.0
+2024,export,lentil,Lebanon,8893076.0,8108730.0
+2024,export,lentil,Other,114114941.0,113169898.0
+2024,export,lentil,Sudan,79039518.0,71650552.0
+2024,export,lentil,United Kingdom,16053031.0,15566102.0
+2024,export,lentil,World,648196259.0,626542725.0
+2024,import,lentil,Argentina,120000.0,135675.0
+2024,import,lentil,Australia,27622120.0,20685989.0
+2024,import,lentil,Bulgaria,120000.0,99356.0
+2024,import,lentil,Canada,322284766.0,249784097.0
+2024,import,lentil,Iraq,2933400.0,2604110.0
+2024,import,lentil,Kazakhstan,180943845.0,99637300.0
+2024,import,lentil,Other,200536.0,225729.0
+2024,import,lentil,Russian Federation,95267732.0,76073542.0
+2024,import,lentil,Syria,6676010.0,3550629.0
+2024,import,lentil,USA,799893.0,873766.0
+2024,import,lentil,Ukraine,9562537.0,6147933.0
+2024,import,lentil,World,646530839.0,459818126.0
+2025,export,lentil,Algeria,53860715.0,51610379.0
+2025,export,lentil,Egypt,39592431.0,31218053.0
+2025,export,lentil,Germany,19291580.0,26127167.0
+2025,export,lentil,Iraq,119776396.0,98137129.0
+2025,export,lentil,Italy,19109558.0,20405319.0
+2025,export,lentil,Netherlands,10826316.0,12490840.0
+2025,export,lentil,Other,135559757.0,124488715.0
+2025,export,lentil,State of Palestine,13681845.0,12000293.0
+2025,export,lentil,Sudan,90757378.0,75411203.0
+2025,export,lentil,Syria,15733681.0,11310699.0
+2025,export,lentil,United Kingdom,17765772.0,16099647.0
+2025,export,lentil,World,535955429.0,479299444.0
+2025,import,lentil,Belgium,240005.0,331324.0
+2025,import,lentil,Bulgaria,46000.0,45286.0
+2025,import,lentil,Canada,222894750.0,157545511.0
+2025,import,lentil,Italy,140002.0,221913.0
+2025,import,lentil,Kazakhstan,386672831.0,192827079.0
+2025,import,lentil,Other,174665.0,167089.0
+2025,import,lentil,Rep. of Moldova,3959305.0,2328451.0
+2025,import,lentil,Russian Federation,156260175.0,95833209.0
+2025,import,lentil,Syria,17565095.0,14055661.0
+2025,import,lentil,USA,1782371.0,1815155.0
+2025,import,lentil,Ukraine,5431360.0,3084035.0
+2025,import,lentil,World,795166559.0,468254713.0

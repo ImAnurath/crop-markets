@@ -1,0 +1,27 @@
+---
+title: "Lentils data explorer"
+title-tr: "Mercimek: veri gezgini"
+description: "Monthly lentil figures (export value per kilogram), filtered in the browser and downloadable as Excel."
+description-tr: "Aylık mercimek rakamları (kilogram başına ihracat değeri); tarayıcıda filtreleyip Excel olarak indirebilirsiniz."
+---
+
+```{python}
+SLUG = "lentil"
+```
+
+{{< include ../_shared/explorer-setup.qmd >}}
+
+```{python}
+ph.raw_html(cp.explorer_lede_html(crop))
+```
+
+```{ojs}
+//| output: false
+// FileAttachment takes only literal paths, so this page names its files here.
+attachments = new Map([
+  ["../data/lentil/prices_monthly.csv", FileAttachment("../data/lentil/prices_monthly.csv")],
+  ["../data/lentil/farm_monthly.csv", FileAttachment("../data/lentil/farm_monthly.csv")],
+])
+```
+
+{{< include ../_shared/explorer.qmd >}}
