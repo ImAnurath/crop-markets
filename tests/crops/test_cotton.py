@@ -74,18 +74,19 @@ FLOWS = pd.DataFrame({"year": [2022, 2023, 2024], "cotton_in_t": 1000.0, "yarn_i
 def test_cotton_to_yarn_says_whether_more_yarn_was_sold_than_bought():
     text = own.cotton_to_yarn_found(FLOWS)
     assert "In 2024 Turkey bought 1,000 t of raw cotton at $1.70" in text and "70 t of yarn at $3.00" in text
-    assert "It sold more yarn than it bought (40 t), as in 1 of the 3 years since 2022" in text
+    assert "By weight it sold more yarn than it bought (40 t), as in 1 of the 3 years since 2022" in text
     before = own.cotton_to_yarn_found(FLOWS[FLOWS["year"] < 2024])
-    assert "It bought more yarn than it sold (60 t), as in 2 of the 2 years" in before
+    assert "By weight it bought more yarn than it sold (60 t), as in 2 of the 2 years" in before
 
 
 def test_duty_found_leaves_out_the_month_it_began_in():
-    m = pd.DataFrame({"month": months("2007-07", "2009-07")})
-    m["tonnes"] = [10.0] * 12 + [999.0] + [4.0] * 12
+    m = pd.DataFrame({"month": months("2007-07", "2010-07")})
+    m["tonnes"] = [10.0] * 12 + [999.0] + [4.0] * 12 + [7.0] * 12
     text = own.duty_found(m)
-    assert "fell 60%, from 120 t to 48 t" in text
-    assert own.duty_found(m.assign(tonnes=[4.0] * 13 + [10.0] * 12)) is None  # no fall
+    assert "fell 60%, from 120 t to 48 t" in text and "risen to 84 t" in text
+    assert own.duty_found(m.assign(tonnes=[4.0] * 13 + [10.0] * 24)) is None  # no fall
     assert own.duty_found(m.drop(index=3)) is None  # a month is missing
+    assert own.duty_found(m.assign(tonnes=[10.0] * 13 + [4.0] * 12 + [3.0] * 12)) is None  # no rise after it
 
 
 def fit(best):
@@ -95,15 +96,22 @@ def fit(best):
 def test_import_price_found_names_the_lag_that_fits_best():
     prices = pd.DataFrame({"gap": [-0.02, -0.01, 0.05]})
     text = own.import_price_found(fit(3), prices)
-    assert "In about 3 months" in text and "0.90, against 0.50" in text and "1.0% below" in text
+    assert "In about 3 months" in text and "0.90, against 0.50" in text and "more than 1.0% below" in text
     assert "above" in own.import_price_found(fit(3), -prices)
     assert "In about 2 months" in own.import_price_found(fit(2), prices)
     assert "Within the month" in own.import_price_found(fit(0), prices)
 
 
+def test_import_price_found_gives_a_range_when_neighbours_fit_as_well():
+    near = fit(3)
+    near.loc[near["lag"].isin([2, 4]), "r"] = 0.88
+    assert "In 2 to 4 months, best at about 3 (" in own.import_price_found(near, pd.DataFrame({"gap": [0.01]}))
+
+
 def test_turkish_puts_the_percent_sign_first(monkeypatch):
     monkeypatch.setattr(i18n, "LANG", "tr")
-    assert "%1,0 altındaydı" in own.import_price_found(fit(3), pd.DataFrame({"gap": [-0.01]}))
+    assert "3 yılın 1'inde" in own.cotton_to_yarn_found(FLOWS)
+    assert "%1,0 altından" in own.import_price_found(fit(3), pd.DataFrame({"gap": [-0.01]}))
 
 
 # --- the committed data ---
