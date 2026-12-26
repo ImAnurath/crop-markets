@@ -1,6 +1,6 @@
 {
   "crop": "tomato",
-  "built_at": "2026-12-25T23:19:44.964601+00:00",
+  "built_at": "2026-12-26T01:17:49.900305+00:00",
   "as_of": "2026-11",
   "outputs": {
     "prices_monthly": {
@@ -49,8 +49,8 @@
       "stale": false
     },
     "farm_shares": {
-      "as_of": "2025",
-      "rows": 15,
+      "as_of": "2024",
+      "rows": 14,
       "stale": false
     },
     "russia_yearly": {

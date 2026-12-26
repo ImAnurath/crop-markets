@@ -1,6 +1,6 @@
 ---
 title: "Tomato and paste: the Russian ban"
-title-tr: "Domates ve salça: Rusya yasağı"
+title-tr: "Domates ve salça: Rusya'nın domates yasağı"
 description: "Where did Turkey's fresh tomatoes go when Russia closed its door in 2016?"
 description-tr: "Rusya 2016'da kapıyı kapatınca Türkiye'nin taze domatesleri nereye gitti?"
 ---
@@ -15,8 +15,9 @@ from hazelnut.site import page_helpers as ph
 
 page = an.open_page("tomato", "russian-ban")
 w = page.words
+trade = page.table("trade_yearly", "year", "flow", "product", "partner", "net_kg")
 yearly = page.table("russia_yearly", "year", "russia_t", "others_t", "total_t", "usd")
-page.head(None if yearly is None else own.russian_ban_found(yearly))
+page.head(None if yearly is None or trade is None else own.russian_ban_found(yearly, trade))
 ```
 
 ::: {.dash}
