@@ -1,0 +1,24 @@
+slug: walnut
+name: Walnut
+order: 24
+country: Turkey
+group: nuts
+season_start: 9
+exchanges: []
+sections: [overview, dashboard, analyses, explorer]
+analyses: [trade, home-or-imported, frost-2025, import-duty, seasonality, unusual-months, outlook]
+range_currencies: []
+local_currency: {label: TL, column: try_kg}
+photo:
+  author: Zeynel Cebeci
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0/
+  page: https://commons.wikimedia.org/wiki/File:Cevizler_-_Wallnuts.jpg
+  change: photo_cropped
+outlook: {export: walnut_inshell, clue: clue_past}
+fetch:
+  tobb:
+    kernel: {group: 9, codes: [802]}
+  trade: {codes: ["080231", "080232"]}  # in shell and kernels: never added without the factor
+  farm: {walnut: "Ceviz"}
+  faostat: ["Walnuts, in shell"]

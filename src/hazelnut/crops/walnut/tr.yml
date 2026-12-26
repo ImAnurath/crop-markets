@@ -1,0 +1,110 @@
+crop:
+  walnut:
+    name: "Ceviz"
+    country: "Türkiye"
+    local_name: "TL"
+
+core:
+  outlook:
+    product:
+      walnut_inshell: "Kabuklu ceviz"
+    harvest:
+      walnut: "Ceviz"
+  effect:
+    product:
+      walnut_inshell: "Kabuklu ceviz"
+
+data_made:
+  product:
+    walnut:
+      kernel: "İç ceviz"
+
+crop_data:
+  product:
+    walnut_inshell: "kabuklu ceviz"
+    walnut_kernel: "iç ceviz"
+  goods:
+    walnut_inshell: "kabuklu ceviz"
+    walnut_kernel: "iç ceviz"
+
+event:
+  walnut_duty_2018: "Vergi %43,2→%15"
+  walnut_us_duty: "ABD'ye ek vergi"
+  walnut_duty_2023: "Vergi %15 + 416 $/t"
+  walnut_frost_2025: "Nisan donu"
+  walnut_us_duty_end: "ABD ek vergisi bitti"
+  walnut_duty_2026: "Vergi %20 + 451 $/t"
+  walnut_levy_2026: "Ek tutar 738 $/t"
+
+walnut:
+  # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
+  page:
+    name: "Ceviz"
+    thing: "ceviz"
+    goods: "ceviz"
+  dashboard:
+    price_note: "İthalat değeri kabuklu ceviz içindir ve Mart 2011'de başlar. Daha önce hemen hemen her sevkiyat aynı değerle kayıtlı (2007-2010 arasında 1,84 $); bu, fiyattan çok gümrükte uygulanan bir alt sınıra benziyor."
+  source:
+    tuik: "2025'ten itibaren kabuklu ceviz hasadı"
+    faostat: "2024'e kadar kabuklu ceviz hasadı ve Türkiye'nin dünya sırası"
+  analyses:
+    home_or_imported:
+      title: "Yerli mi, ithal mi?"
+      summary: "Türkiye'deki cevizin ne kadarı yurt dışından geliyor?"
+      h1: "Türkiye'deki cevizin ne kadarı ithal?"
+      found: "Hasadı kimin saydığına bağlı. {season} sezonunda ithalatın toplam cevizdeki payı, resmî hasada göre ({harvest} t) {official}, ABD Tarım Bakanlığının (USDA) tahminine göre ({usda_t} t) {usda}. Bir önceki sezonda bu paylar {official_before} ve {usda_before} idi."
+      found_official: "Resmî hasada göre ({harvest} t) {season} sezonunda ithalatın toplam cevizdeki payı {official}."
+      supply_title: "Hasat ve ithalat"
+      supply_sub: "Pay = ithalat ÷ (hasat + ithalat). İthalat = kabuklu + 2 × iç."
+      harvest_name: "Hasat, resmî"
+      import_name: "İthalat, kabuklu karşılığı"
+      supply_source: "Kaynaklar: UN Comtrade; hasat 2024'e kadar FAOSTAT, sonrası TÜİK. Sezon eylülden ağustosa sürer."
+      counts_title: "Aynı hasat, iki ayrı rakam"
+      counts_sub: "Resmî rakam, USDA'nın rakamının {low} ila {high} katı."
+      usda_name: "Hasat, USDA"
+      counts_source: "Kaynaklar: FAOSTAT ve TÜİK; USDA, Kasım 2025. İkisi de kabuklu ağırlık."
+      balance: "Resmî hasadı kullanan TÜİK ürün denge tablosuna göre yerli ceviz, yayımlanan son sezon olan 2023/24'te kullanımın %80'ini karşıladı; on yıl önce bu oran %93'tü (bakanlık raporu, Aralık 2025)."
+      limits: "İki rakam arasındaki farkı açıklayan bir kaynak bulamadık. 2 katsayısı FAO'nun Türkiye için verdiği katsayıdır."
+      exports: "İhracat ({season} sezonunda kabuklu karşılığı {exported} t) düşülmedi, çünkü gümrük kayıtları cevizin nerede yetiştiğini göstermez."
+    frost_2025:
+      title: "2025 donu"
+      summary: "Don hasadı düşürdükten sonra ithalat arttı mı?"
+      h1: "2025 donundan sonra ithalat arttı mı?"
+      found_up: "Evet, ama tek neden don olmayabilir. Hasat {fall} azalarak {harvest} tona indi. {season} sezonunda ithalat bir önceki sezondan {change} fazlaydı; bu artış, eksilen cevizin {cover:'ini} karşıladı."
+      found_down: "Hayır. Hasat {fall} azalarak {harvest} tona indi; {season} sezonunda ithalat da bir önceki sezondan {change} azdı."
+      earlier: "Daha önceki kötü hasatlarda belirli bir düzen yok: {list}."
+      earlier_item: "{season}: hasat {harvest}, ithalat {imports}"
+      larger: "En büyük artış ({imports}) kötü bir hasattan sonra değil, {season} sezonunda görüldü."
+      scatter_title: "Hasat ve ithalat, yıllık değişim"
+      scatter_sub: "Her nokta bir sezon. İşaretliler: hasadın %5'ten fazla düştüğü yıllar."
+      x: "Hasattaki değişim"
+      y: "İthalattaki değişim"
+      scatter_source: "İthalat = kabuklu + 2 × iç, eylülden ağustosa."
+      effect_title: "2025 hasadından sonra kabuklu ceviz ithalatı"
+      limits: "Aynı sezonda ABD cevizine uygulanan ek vergi kalktı (22 Eylül 2025) ve gümrük vergisi artışı duyuruldu (31 Aralık 2025; 31 Ocak'a kadar eski oran geçerliydi). Böyle bir duyuru alımları öne çekebilir. Hasat resmî rakamdır; USDA'nın rakamı çok daha düşük, ama 2025'te o da geriliyor."
+    import_duty:
+      title: "İthalat vergisi"
+      summary: "Türkiye ithal cevizden ne kadar vergi alıyor?"
+      h1: "İthalat vergisi maliyeti ne kadar artırıyor?"
+      found: "Son kurala göre değerin {now:'i} kadar; Temmuz 2021 kuralında bu oran {old} olurdu. Hesap, kilosu {value} olan kabuklu ceviz için yapıldı ({month} ile biten 12 ayın ortalaması)."
+      value_title: "Vergisiz ve vergili ithalat değeri"
+      value_sub: "Vergi = oran × değer + ek tutar"
+      value_name: "İthalat değeri, kabuklu"
+      duty_name: "Vergi dahil"
+      value_source: "Son ek tutar grafikte henüz yok: 10 Ağustos 2026'ya kadar beyan edilen mallar eski tutarı ödedi."
+      steps_title: "2018'den bu yana kurallar"
+      steps_sub: "Kabuklu ceviz. 2018'den önce oran %43,2 idi."
+      col_start: "Yürürlük"
+      col_rate: "Oran"
+      col_levy: "Ton başına ek tutar"
+      col_share: "Bugünkü değere oranı"
+      steps_source: "Kaynak Resmî Gazete; Ağustos 2020 basından, Ocak 2021 USDA'dan. İç cevizde ek tutar daha yüksek, şu an 1.772 $."
+      effect_title: "Ekim 2023 artışından sonra kabuklu ceviz ithalatı"
+      limits: "ABD cevizi Haziran 2018'den Eylül 2025'e kadar 10 puan, Ağustos 2018 ile Mayıs 2019 arasında 20 puan daha fazla ödedi; bu fark rakamlarda yok. Bosna-Hersek, Kosova ve Birleşik Arap Emirlikleri daha az öder. 2021'in başında %15'lik vergi, kilo başına en az 3,50 $ üzerinden alınıyordu."
+  overview:
+    h1: "Ceviz hasadı büyük,"
+    h1_em: "ithalatı da."
+    lede: "2005'ten bu yana Türkiye'nin ceviz ithalatı, değeri, vergisi ve hasadı."
+    analyses_text: "Yerli ve ithal ceviz, 2025 donu, ithalat vergisi."
+    photo_alt: "Koyu renkli masada, açık renkli ahşap kâsede kabuklu cevizler"
+    photo_caption: "Kabuklu ceviz."

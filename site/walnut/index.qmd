@@ -1,0 +1,12 @@
+---
+title: "Walnut overview"
+title-tr: "Ceviz: genel bakış"
+description: "Turkish walnut market: import value, trade, production and what drives them, updated every week."
+description-tr: "Türkiye ceviz piyasası: ithalat değeri, dış ticaret, üretim ve bunların arkasındaki etkenler; her hafta güncellenir."
+---
+
+```{python}
+SLUG = "walnut"
+```
+
+{{< include ../_shared/overview.qmd >}}

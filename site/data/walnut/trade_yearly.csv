@@ -1,0 +1,938 @@
+year,flow,product,partner,net_kg,usd
+2005,export,walnut_inshell,Cyprus,790.0,3002.0
+2005,export,walnut_inshell,Greece,5000.0,16256.0
+2005,export,walnut_inshell,Lebanon,300.0,900.0
+2005,export,walnut_inshell,World,6090.0,20158.0
+2005,export,walnut_kernel,Algeria,30190.0,152055.0
+2005,export,walnut_kernel,Bulgaria,56050.0,265730.0
+2005,export,walnut_kernel,Cyprus,16534.0,130365.0
+2005,export,walnut_kernel,Egypt,1500.0,14331.0
+2005,export,walnut_kernel,Free Zones,11310.0,41873.0
+2005,export,walnut_kernel,Germany,9835.0,52721.0
+2005,export,walnut_kernel,Iraq,38827.0,179205.0
+2005,export,walnut_kernel,Netherlands,3278.0,29728.0
+2005,export,walnut_kernel,Other,7335.0,62675.0
+2005,export,walnut_kernel,Switzerland,33228.0,256221.0
+2005,export,walnut_kernel,United Arab Emirates,2000.0,20000.0
+2005,export,walnut_kernel,World,210087.0,1204904.0
+2005,import,walnut_inshell,Afghanistan,62040.0,39360.0
+2005,import,walnut_inshell,Bulgaria,1308389.0,943175.0
+2005,import,walnut_inshell,Kyrgyzstan,27348.0,20664.0
+2005,import,walnut_inshell,Rep. of Moldova,295494.0,212201.0
+2005,import,walnut_inshell,Romania,434308.0,303466.0
+2005,import,walnut_inshell,Tajikistan,78360.0,53303.0
+2005,import,walnut_inshell,USA,1182585.0,850872.0
+2005,import,walnut_inshell,Ukraine,1076670.0,767465.0
+2005,import,walnut_inshell,Uzbekistan,1955.0,1504.0
+2005,import,walnut_inshell,World,4467149.0,3192010.0
+2005,import,walnut_kernel,Afghanistan,420190.0,1194201.0
+2005,import,walnut_kernel,Bulgaria,342521.0,939098.0
+2005,import,walnut_kernel,China,315200.0,896918.0
+2005,import,walnut_kernel,Free Zones,3900.0,10826.0
+2005,import,walnut_kernel,Iran,50100.0,138982.0
+2005,import,walnut_kernel,Kyrgyzstan,549520.0,1456350.0
+2005,import,walnut_kernel,Rep. of Moldova,1038800.0,2224745.0
+2005,import,walnut_kernel,Romania,3319118.0,8010961.0
+2005,import,walnut_kernel,Ukraine,2517399.0,5813081.0
+2005,import,walnut_kernel,Uzbekistan,1336003.0,3716288.0
+2005,import,walnut_kernel,World,9892751.0,24401450.0
+2006,export,walnut_inshell,Cyprus,3840.0,7958.0
+2006,export,walnut_inshell,United Kingdom,500.0,7050.0
+2006,export,walnut_inshell,World,4340.0,15008.0
+2006,export,walnut_kernel,Algeria,47890.0,270855.0
+2006,export,walnut_kernel,Cyprus,28542.0,211692.0
+2006,export,walnut_kernel,Egypt,28800.0,154910.0
+2006,export,walnut_kernel,Free Zones,10290.0,52762.0
+2006,export,walnut_kernel,Germany,19611.0,208261.0
+2006,export,walnut_kernel,Iraq,54420.0,295504.0
+2006,export,walnut_kernel,Libya,6000.0,36000.0
+2006,export,walnut_kernel,Netherlands,29173.0,159800.0
+2006,export,walnut_kernel,Other,4060.0,50331.0
+2006,export,walnut_kernel,Switzerland,32831.0,304957.0
+2006,export,walnut_kernel,United Arab Emirates,2000.0,20752.0
+2006,export,walnut_kernel,World,263617.0,1765824.0
+2006,import,walnut_inshell,Bosnia Herzegovina,19000.0,35469.0
+2006,import,walnut_inshell,Bulgaria,1628116.0,2695186.0
+2006,import,walnut_inshell,Rep. of Moldova,158000.0,165014.0
+2006,import,walnut_inshell,Romania,283436.0,517529.0
+2006,import,walnut_inshell,USA,2973278.0,2514310.0
+2006,import,walnut_inshell,Ukraine,3518604.0,3051047.0
+2006,import,walnut_inshell,Uzbekistan,39800.0,72004.0
+2006,import,walnut_inshell,World,8620234.0,9050559.0
+2006,import,walnut_kernel,Afghanistan,356400.0,1548293.0
+2006,import,walnut_kernel,Bulgaria,229638.0,932055.0
+2006,import,walnut_kernel,China,157833.0,453587.0
+2006,import,walnut_kernel,Kazakhstan,20000.0,59586.0
+2006,import,walnut_kernel,Kyrgyzstan,762852.0,3270755.0
+2006,import,walnut_kernel,Other,150.0,2196.0
+2006,import,walnut_kernel,Rep. of Moldova,1219400.0,4404464.0
+2006,import,walnut_kernel,Romania,1563393.0,5706712.0
+2006,import,walnut_kernel,USA,10000.0,77700.0
+2006,import,walnut_kernel,Ukraine,2786245.0,8308482.0
+2006,import,walnut_kernel,Uzbekistan,1845181.0,6235273.0
+2006,import,walnut_kernel,World,8951092.0,30999103.0
+2007,export,walnut_kernel,Algeria,73480.0,750720.0
+2007,export,walnut_kernel,Austria,44980.0,494780.0
+2007,export,walnut_kernel,Cyprus,51520.0,427554.0
+2007,export,walnut_kernel,France,10288.0,83660.0
+2007,export,walnut_kernel,Germany,10480.0,138381.0
+2007,export,walnut_kernel,Iraq,327891.0,3327984.0
+2007,export,walnut_kernel,Libya,31200.0,339000.0
+2007,export,walnut_kernel,Other,5213.0,59801.0
+2007,export,walnut_kernel,Portugal,10000.0,110000.0
+2007,export,walnut_kernel,Switzerland,19354.0,211576.0
+2007,export,walnut_kernel,United Arab Emirates,3500.0,46103.0
+2007,export,walnut_kernel,World,587906.0,5989559.0
+2007,import,walnut_inshell,Afghanistan,105000.0,110252.0
+2007,import,walnut_inshell,Bulgaria,1000174.0,1614772.0
+2007,import,walnut_inshell,Chile,663975.0,1218546.0
+2007,import,walnut_inshell,France,828000.0,1535193.0
+2007,import,walnut_inshell,Kyrgyzstan,60450.0,104628.0
+2007,import,walnut_inshell,Other,98520.0,178164.0
+2007,import,walnut_inshell,Rep. of Moldova,209240.0,357521.0
+2007,import,walnut_inshell,Romania,208095.0,349828.0
+2007,import,walnut_inshell,USA,4127857.0,7677067.0
+2007,import,walnut_inshell,Ukraine,1150631.0,2085133.0
+2007,import,walnut_inshell,Uzbekistan,104780.0,173689.0
+2007,import,walnut_inshell,World,8556722.0,15404793.0
+2007,import,walnut_kernel,Afghanistan,1216800.0,7080674.0
+2007,import,walnut_kernel,Bosnia Herzegovina,108502.0,637298.0
+2007,import,walnut_kernel,Bulgaria,78991.0,447317.0
+2007,import,walnut_kernel,Chile,82020.0,539773.0
+2007,import,walnut_kernel,Kyrgyzstan,1277430.0,7123995.0
+2007,import,walnut_kernel,Other,23020.0,131352.0
+2007,import,walnut_kernel,Rep. of Moldova,646300.0,3713779.0
+2007,import,walnut_kernel,Romania,1019426.0,5682758.0
+2007,import,walnut_kernel,USA,91482.0,531857.0
+2007,import,walnut_kernel,Ukraine,824852.0,4640487.0
+2007,import,walnut_kernel,Uzbekistan,2293018.0,12795260.0
+2007,import,walnut_kernel,World,7661841.0,43324550.0
+2008,export,walnut_inshell,Belgium,110.0,313.0
+2008,export,walnut_inshell,Cyprus,2250.0,5253.0
+2008,export,walnut_inshell,Free Zones,13.0,313.0
+2008,export,walnut_inshell,World,2373.0,5879.0
+2008,export,walnut_kernel,Algeria,94370.0,928700.0
+2008,export,walnut_kernel,Cyprus,44608.0,374147.0
+2008,export,walnut_kernel,Egypt,93700.0,896140.0
+2008,export,walnut_kernel,Germany,134943.0,1224060.0
+2008,export,walnut_kernel,Iran,180008.0,1499076.0
+2008,export,walnut_kernel,Iraq,160020.0,1323614.0
+2008,export,walnut_kernel,Italy,43830.0,446382.0
+2008,export,walnut_kernel,Libya,35200.0,352200.0
+2008,export,walnut_kernel,Other,122732.0,1273904.0
+2008,export,walnut_kernel,Spain,230927.0,2165772.0
+2008,export,walnut_kernel,USA,332898.0,2809938.0
+2008,export,walnut_kernel,World,1473236.0,13293933.0
+2008,import,walnut_inshell,Bosnia Herzegovina,177484.0,342524.0
+2008,import,walnut_inshell,Bulgaria,598081.0,1084086.0
+2008,import,walnut_inshell,Chile,1211850.0,2234934.0
+2008,import,walnut_inshell,China,151708.0,274282.0
+2008,import,walnut_inshell,France,210000.0,407815.0
+2008,import,walnut_inshell,Kyrgyzstan,702056.0,903207.0
+2008,import,walnut_inshell,Other,474250.0,752044.0
+2008,import,walnut_inshell,Rep. of Moldova,237383.0,432227.0
+2008,import,walnut_inshell,Syria,173311.0,313569.0
+2008,import,walnut_inshell,USA,8621191.0,15885042.0
+2008,import,walnut_inshell,Ukraine,3894333.0,5615273.0
+2008,import,walnut_inshell,World,16451647.0,28245003.0
+2008,import,walnut_kernel,Afghanistan,717100.0,4194816.0
+2008,import,walnut_kernel,Bosnia Herzegovina,546043.0,3123186.0
+2008,import,walnut_kernel,Chile,123000.0,574068.0
+2008,import,walnut_kernel,China,106590.0,590583.0
+2008,import,walnut_kernel,Iran,198000.0,1171910.0
+2008,import,walnut_kernel,Kyrgyzstan,2351026.0,13313688.0
+2008,import,walnut_kernel,Other,79000.0,459359.0
+2008,import,walnut_kernel,Rep. of Moldova,487333.0,2736608.0
+2008,import,walnut_kernel,Romania,613328.0,3419524.0
+2008,import,walnut_kernel,Ukraine,1839861.0,10429780.0
+2008,import,walnut_kernel,Uzbekistan,1192460.0,6735333.0
+2008,import,walnut_kernel,World,8253741.0,46748855.0
+2009,export,walnut_inshell,Azerbaijan,10.0,126.0
+2009,export,walnut_inshell,Cyprus,4350.0,13267.0
+2009,export,walnut_inshell,Saudi Arabia,17.0,180.0
+2009,export,walnut_inshell,United Kingdom,14868.0,27952.0
+2009,export,walnut_inshell,World,19245.0,41525.0
+2009,export,walnut_kernel,Cyprus,44383.0,369601.0
+2009,export,walnut_kernel,Egypt,14100.0,123798.0
+2009,export,walnut_kernel,France,121659.0,1209893.0
+2009,export,walnut_kernel,Free Zones,53118.0,552462.0
+2009,export,walnut_kernel,Germany,170592.0,1292428.0
+2009,export,walnut_kernel,Iran,454457.0,3793360.0
+2009,export,walnut_kernel,Iraq,232252.0,2017636.0
+2009,export,walnut_kernel,Lebanon,8802.0,81859.0
+2009,export,walnut_kernel,Other,34776.0,320382.0
+2009,export,walnut_kernel,Serbia,24140.0,180033.0
+2009,export,walnut_kernel,Spain,51870.0,518700.0
+2009,export,walnut_kernel,World,1210149.0,10460152.0
+2009,import,walnut_inshell,Australia,380780.0,700954.0
+2009,import,walnut_inshell,Bosnia Herzegovina,255695.0,514297.0
+2009,import,walnut_inshell,Bulgaria,358470.0,649342.0
+2009,import,walnut_inshell,Chile,4845440.0,8903335.0
+2009,import,walnut_inshell,France,249600.0,497009.0
+2009,import,walnut_inshell,Other,313450.0,575403.0
+2009,import,walnut_inshell,Rep. of Moldova,276821.0,506283.0
+2009,import,walnut_inshell,Romania,337150.0,609615.0
+2009,import,walnut_inshell,USA,14548023.0,26732936.0
+2009,import,walnut_inshell,Ukraine,1214117.0,2288770.0
+2009,import,walnut_inshell,Uzbekistan,135600.0,246915.0
+2009,import,walnut_inshell,World,22915146.0,42224859.0
+2009,import,walnut_kernel,Afghanistan,113000.0,654956.0
+2009,import,walnut_kernel,Bosnia Herzegovina,2016991.0,11866000.0
+2009,import,walnut_kernel,Bulgaria,20664.0,114990.0
+2009,import,walnut_kernel,Chile,157270.0,1044631.0
+2009,import,walnut_kernel,Kyrgyzstan,949950.0,5339296.0
+2009,import,walnut_kernel,Other,9000.0,55733.0
+2009,import,walnut_kernel,Rep. of Moldova,602519.0,3416342.0
+2009,import,walnut_kernel,Romania,976401.0,5452262.0
+2009,import,walnut_kernel,USA,653217.0,3796573.0
+2009,import,walnut_kernel,Ukraine,1382462.0,7837919.0
+2009,import,walnut_kernel,Uzbekistan,1010290.0,5743162.0
+2009,import,walnut_kernel,World,7891764.0,45321864.0
+2010,export,walnut_inshell,Cyprus,5720.0,15290.0
+2010,export,walnut_inshell,Germany,20.0,117.0
+2010,export,walnut_inshell,Poland,470.0,2738.0
+2010,export,walnut_inshell,Switzerland,931.0,4433.0
+2010,export,walnut_inshell,Turkmenistan,299.0,1001.0
+2010,export,walnut_inshell,United Arab Emirates,100.0,336.0
+2010,export,walnut_inshell,World,7540.0,23915.0
+2010,export,walnut_kernel,Algeria,93627.0,702348.0
+2010,export,walnut_kernel,France,68649.0,483907.0
+2010,export,walnut_kernel,Germany,165895.0,1088255.0
+2010,export,walnut_kernel,Iran,839753.0,5822292.0
+2010,export,walnut_kernel,Iraq,682478.0,5588601.0
+2010,export,walnut_kernel,Italy,121700.0,1039453.0
+2010,export,walnut_kernel,Other,375527.0,2947074.0
+2010,export,walnut_kernel,Spain,239380.0,1608147.0
+2010,export,walnut_kernel,Tunisia,91720.0,689432.0
+2010,export,walnut_kernel,USA,239501.0,1733800.0
+2010,export,walnut_kernel,United Kingdom,252736.0,1794575.0
+2010,export,walnut_kernel,World,3170966.0,23497884.0
+2010,import,walnut_inshell,Australia,416760.0,798361.0
+2010,import,walnut_inshell,Bulgaria,159693.0,289514.0
+2010,import,walnut_inshell,Chile,4235740.0,7720337.0
+2010,import,walnut_inshell,France,317370.0,586211.0
+2010,import,walnut_inshell,Iran,328932.0,666456.0
+2010,import,walnut_inshell,Other,252923.0,462121.0
+2010,import,walnut_inshell,Romania,478676.0,994956.0
+2010,import,walnut_inshell,Spain,115375.0,216282.0
+2010,import,walnut_inshell,Syria,108280.0,195111.0
+2010,import,walnut_inshell,USA,18456272.0,33886897.0
+2010,import,walnut_inshell,Ukraine,2499168.0,4703030.0
+2010,import,walnut_inshell,World,27369189.0,50519276.0
+2010,import,walnut_kernel,Bosnia Herzegovina,933472.0,5606637.0
+2010,import,walnut_kernel,Bulgaria,59169.0,332086.0
+2010,import,walnut_kernel,Iran,261999.0,1478542.0
+2010,import,walnut_kernel,Kyrgyzstan,86504.0,478964.0
+2010,import,walnut_kernel,Other,84300.0,485899.0
+2010,import,walnut_kernel,Rep. of Moldova,74610.0,425180.0
+2010,import,walnut_kernel,Romania,601900.0,3401536.0
+2010,import,walnut_kernel,Syria,98860.0,535329.0
+2010,import,walnut_kernel,USA,54956.0,306696.0
+2010,import,walnut_kernel,Ukraine,837577.0,4906097.0
+2010,import,walnut_kernel,Uzbekistan,197750.0,1123722.0
+2010,import,walnut_kernel,World,3291097.0,19080688.0
+2011,export,walnut_inshell,Cyprus,500.0,2655.0
+2011,export,walnut_inshell,France,28.0,626.0
+2011,export,walnut_inshell,Iran,20000.0,131129.0
+2011,export,walnut_inshell,World,20528.0,134410.0
+2011,export,walnut_kernel,Algeria,250402.0,2147902.0
+2011,export,walnut_kernel,Free Zones,61887.0,697164.0
+2011,export,walnut_kernel,Germany,214417.0,1998945.0
+2011,export,walnut_kernel,Iran,1348429.0,13559063.0
+2011,export,walnut_kernel,Iraq,850526.0,8182780.0
+2011,export,walnut_kernel,Italy,156100.0,2106052.0
+2011,export,walnut_kernel,Netherlands,147000.0,1447167.0
+2011,export,walnut_kernel,Other,398885.0,3744219.0
+2011,export,walnut_kernel,Spain,60300.0,707517.0
+2011,export,walnut_kernel,Tunisia,92890.0,745606.0
+2011,export,walnut_kernel,United Kingdom,121539.0,1067300.0
+2011,export,walnut_kernel,World,3702375.0,36403715.0
+2011,import,walnut_inshell,Bulgaria,300850.0,548763.0
+2011,import,walnut_inshell,Chile,4041499.0,15003510.0
+2011,import,walnut_inshell,France,234150.0,842953.0
+2011,import,walnut_inshell,Iran,514775.0,940737.0
+2011,import,walnut_inshell,Kyrgyzstan,110480.0,209385.0
+2011,import,walnut_inshell,Other,157161.0,298769.0
+2011,import,walnut_inshell,Rep. of Moldova,61000.0,111220.0
+2011,import,walnut_inshell,Romania,189000.0,414455.0
+2011,import,walnut_inshell,USA,17948862.0,53894203.0
+2011,import,walnut_inshell,Ukraine,1817554.0,3918076.0
+2011,import,walnut_inshell,Uzbekistan,1966883.0,3698789.0
+2011,import,walnut_inshell,World,27342214.0,79880860.0
+2011,import,walnut_kernel,Bulgaria,12920.0,73282.0
+2011,import,walnut_kernel,Chile,74300.0,861097.0
+2011,import,walnut_kernel,Iran,265650.0,1607029.0
+2011,import,walnut_kernel,Kyrgyzstan,86075.0,479703.0
+2011,import,walnut_kernel,Other,5000.0,27010.0
+2011,import,walnut_kernel,Rep. of Moldova,128387.0,731875.0
+2011,import,walnut_kernel,Romania,101923.0,575255.0
+2011,import,walnut_kernel,Syria,18000.0,97200.0
+2011,import,walnut_kernel,USA,4500.0,33294.0
+2011,import,walnut_kernel,Ukraine,260840.0,1498998.0
+2011,import,walnut_kernel,Uzbekistan,183300.0,1079059.0
+2011,import,walnut_kernel,World,1140895.0,7063802.0
+2012,export,walnut_inshell,Cyprus,1000.0,1146.0
+2012,export,walnut_inshell,Singapore,200.0,1312.0
+2012,export,walnut_inshell,Switzerland,1175.0,7466.0
+2012,export,walnut_inshell,USA,79700.0,333146.0
+2012,export,walnut_inshell,World,82075.0,343070.0
+2012,export,walnut_kernel,Algeria,370697.0,3521633.0
+2012,export,walnut_kernel,Canada,238138.0,2046285.0
+2012,export,walnut_kernel,China,452646.0,4741893.0
+2012,export,walnut_kernel,Egypt,149830.0,1584761.0
+2012,export,walnut_kernel,Germany,469947.0,4609032.0
+2012,export,walnut_kernel,Iran,461828.0,6204300.0
+2012,export,walnut_kernel,Iraq,1160834.0,14450869.0
+2012,export,walnut_kernel,Italy,111000.0,1620269.0
+2012,export,walnut_kernel,Netherlands,480240.0,4717944.0
+2012,export,walnut_kernel,Other,1424825.0,14549943.0
+2012,export,walnut_kernel,Rep. of Korea,120000.0,1710000.0
+2012,export,walnut_kernel,World,5439985.0,59756929.0
+2012,import,walnut_inshell,Bulgaria,362883.0,658614.0
+2012,import,walnut_inshell,Chile,3322852.0,12616113.0
+2012,import,walnut_inshell,France,175000.0,537261.0
+2012,import,walnut_inshell,Iran,1346883.0,3002384.0
+2012,import,walnut_inshell,Other,298380.0,705472.0
+2012,import,walnut_inshell,Rep. of Moldova,386110.0,707529.0
+2012,import,walnut_inshell,Romania,489900.0,1084038.0
+2012,import,walnut_inshell,Syria,288254.0,526840.0
+2012,import,walnut_inshell,USA,16337406.0,61301327.0
+2012,import,walnut_inshell,Ukraine,7161901.0,14931422.0
+2012,import,walnut_inshell,Uzbekistan,1967694.0,3658947.0
+2012,import,walnut_inshell,World,32137263.0,99729947.0
+2012,import,walnut_kernel,Bulgaria,13150.0,74555.0
+2012,import,walnut_kernel,China,22200.0,126750.0
+2012,import,walnut_kernel,Iran,851205.0,4946400.0
+2012,import,walnut_kernel,Kyrgyzstan,351560.0,1971379.0
+2012,import,walnut_kernel,Other,21815.0,129588.0
+2012,import,walnut_kernel,Rep. of Moldova,674271.0,3848467.0
+2012,import,walnut_kernel,Romania,1035000.0,5793214.0
+2012,import,walnut_kernel,Syria,59000.0,346880.0
+2012,import,walnut_kernel,USA,37951.0,224852.0
+2012,import,walnut_kernel,Ukraine,2079700.0,11833860.0
+2012,import,walnut_kernel,Uzbekistan,2354618.0,12930257.0
+2012,import,walnut_kernel,World,7500470.0,42226202.0
+2013,export,walnut_inshell,Algeria,24740.0,215297.0
+2013,export,walnut_inshell,"Areas, nes",75363.0,375111.0
+2013,export,walnut_inshell,China,55872.0,229600.0
+2013,export,walnut_inshell,Iran,202259.0,576353.0
+2013,export,walnut_inshell,Iraq,3707500.0,14846635.0
+2013,export,walnut_inshell,Israel,40000.0,196992.0
+2013,export,walnut_inshell,Italy,91700.0,329871.0
+2013,export,walnut_inshell,Morocco,307498.0,1083042.0
+2013,export,walnut_inshell,Other,184554.0,581038.0
+2013,export,walnut_inshell,Spain,244380.0,1015866.0
+2013,export,walnut_inshell,Tunisia,120000.0,349864.0
+2013,export,walnut_inshell,World,5053866.0,19799669.0
+2013,export,walnut_kernel,Algeria,144692.0,1609208.0
+2013,export,walnut_kernel,"China, Hong Kong SAR",361224.0,4040613.0
+2013,export,walnut_kernel,Germany,169927.0,1904765.0
+2013,export,walnut_kernel,Iran,210230.0,2319717.0
+2013,export,walnut_kernel,Iraq,1093018.0,13237387.0
+2013,export,walnut_kernel,Israel,346347.0,2127993.0
+2013,export,walnut_kernel,Lao People's Dem. Rep.,169840.0,1745721.0
+2013,export,walnut_kernel,Netherlands,269113.0,2022208.0
+2013,export,walnut_kernel,Other,1278738.0,12316126.0
+2013,export,walnut_kernel,Syria,285148.0,2093507.0
+2013,export,walnut_kernel,Viet Nam,986396.0,10318385.0
+2013,export,walnut_kernel,World,5314673.0,53735630.0
+2013,import,walnut_inshell,Argentina,200000.0,1029888.0
+2013,import,walnut_inshell,Australia,452560.0,1555488.0
+2013,import,walnut_inshell,Bulgaria,1391322.0,2634077.0
+2013,import,walnut_inshell,Chile,6445341.0,27089265.0
+2013,import,walnut_inshell,Iran,903493.0,2492017.0
+2013,import,walnut_inshell,Other,309812.0,653652.0
+2013,import,walnut_inshell,Rep. of Moldova,148000.0,269763.0
+2013,import,walnut_inshell,Romania,458500.0,851866.0
+2013,import,walnut_inshell,USA,17862702.0,63216162.0
+2013,import,walnut_inshell,Ukraine,2500551.0,4266451.0
+2013,import,walnut_inshell,Uzbekistan,3113620.0,5720102.0
+2013,import,walnut_inshell,World,33785901.0,109778731.0
+2013,import,walnut_kernel,Afghanistan,25310.0,142867.0
+2013,import,walnut_kernel,Bulgaria,40423.0,234977.0
+2013,import,walnut_kernel,Chile,42000.0,602790.0
+2013,import,walnut_kernel,Iran,491980.0,2671097.0
+2013,import,walnut_kernel,Kyrgyzstan,984940.0,5184217.0
+2013,import,walnut_kernel,Other,97878.0,459091.0
+2013,import,walnut_kernel,Rep. of Moldova,394964.0,2193840.0
+2013,import,walnut_kernel,Romania,808000.0,4932590.0
+2013,import,walnut_kernel,USA,62108.0,824148.0
+2013,import,walnut_kernel,Ukraine,1644848.0,8744422.0
+2013,import,walnut_kernel,Uzbekistan,863630.0,4608152.0
+2013,import,walnut_kernel,World,5456081.0,30598191.0
+2014,export,walnut_inshell,"Areas, nes",158543.0,821668.0
+2014,export,walnut_inshell,"China, Hong Kong SAR",59874.0,282096.0
+2014,export,walnut_inshell,Iran,676565.0,3367993.0
+2014,export,walnut_inshell,Iraq,5714070.0,27950004.0
+2014,export,walnut_inshell,Italy,40000.0,231514.0
+2014,export,walnut_inshell,Lebanon,59874.0,318247.0
+2014,export,walnut_inshell,Morocco,20000.0,69248.0
+2014,export,walnut_inshell,Other,33342.0,120201.0
+2014,export,walnut_inshell,Romania,82798.0,428413.0
+2014,export,walnut_inshell,Spain,50000.0,199638.0
+2014,export,walnut_inshell,Syria,301075.0,1065947.0
+2014,export,walnut_inshell,World,7196141.0,34854969.0
+2014,export,walnut_kernel,Algeria,170260.0,2610034.0
+2014,export,walnut_kernel,"China, Hong Kong SAR",272033.0,1402370.0
+2014,export,walnut_kernel,Egypt,165800.0,2003480.0
+2014,export,walnut_kernel,Iran,1707453.0,23221118.0
+2014,export,walnut_kernel,Iraq,830802.0,11169280.0
+2014,export,walnut_kernel,Israel,196894.0,833182.0
+2014,export,walnut_kernel,Other,608453.0,5771990.0
+2014,export,walnut_kernel,Syria,606977.0,2968968.0
+2014,export,walnut_kernel,Thailand,226073.0,2527833.0
+2014,export,walnut_kernel,Tunisia,178900.0,2437193.0
+2014,export,walnut_kernel,Viet Nam,2480576.0,26556780.0
+2014,export,walnut_kernel,World,7444221.0,81502228.0
+2014,import,walnut_inshell,Argentina,492200.0,2849661.0
+2014,import,walnut_inshell,Bulgaria,1096390.0,2081364.0
+2014,import,walnut_inshell,Chile,5889799.0,32125299.0
+2014,import,walnut_inshell,France,147870.0,802715.0
+2014,import,walnut_inshell,Iran,640510.0,1377847.0
+2014,import,walnut_inshell,Other,470545.0,1433223.0
+2014,import,walnut_inshell,Rep. of Moldova,683855.0,1311488.0
+2014,import,walnut_inshell,Romania,731900.0,1471982.0
+2014,import,walnut_inshell,USA,20785105.0,89854338.0
+2014,import,walnut_inshell,Ukraine,1585282.0,2846680.0
+2014,import,walnut_inshell,Uzbekistan,2872620.0,5113610.0
+2014,import,walnut_inshell,World,35396076.0,141268207.0
+2014,import,walnut_kernel,Afghanistan,60161.0,430901.0
+2014,import,walnut_kernel,Bulgaria,92500.0,527554.0
+2014,import,walnut_kernel,Iran,212367.0,1364455.0
+2014,import,walnut_kernel,Italy,23010.0,256226.0
+2014,import,walnut_kernel,Kyrgyzstan,723135.0,3905288.0
+2014,import,walnut_kernel,Other,82313.0,658929.0
+2014,import,walnut_kernel,Rep. of Moldova,425298.0,2251121.0
+2014,import,walnut_kernel,Romania,1358180.0,8577331.0
+2014,import,walnut_kernel,USA,120046.0,870712.0
+2014,import,walnut_kernel,Ukraine,1444050.0,7738177.0
+2014,import,walnut_kernel,Uzbekistan,520640.0,2847898.0
+2014,import,walnut_kernel,World,5061700.0,29428592.0
+2015,export,walnut_inshell,Cyprus,35809.0,116465.0
+2015,export,walnut_inshell,Egypt,7000.0,27773.0
+2015,export,walnut_inshell,Iran,2041748.0,10179285.0
+2015,export,walnut_inshell,Iraq,4279533.0,19706869.0
+2015,export,walnut_inshell,Kyrgyzstan,22000.0,15400.0
+2015,export,walnut_inshell,Lebanon,120299.0,587011.0
+2015,export,walnut_inshell,Other,2527.0,4450.0
+2015,export,walnut_inshell,Rep. of Moldova,87000.0,192000.0
+2015,export,walnut_inshell,Romania,285086.0,1102713.0
+2015,export,walnut_inshell,Syria,216100.0,827963.0
+2015,export,walnut_inshell,Tunisia,31000.0,151924.0
+2015,export,walnut_inshell,World,7128102.0,32911853.0
+2015,export,walnut_kernel,Algeria,150300.0,1922800.0
+2015,export,walnut_kernel,Egypt,174300.0,2138150.0
+2015,export,walnut_kernel,Iran,2615307.0,32368061.0
+2015,export,walnut_kernel,Iraq,1399480.0,18150323.0
+2015,export,walnut_kernel,Lebanon,75021.0,1054332.0
+2015,export,walnut_kernel,Other,757488.0,4518008.0
+2015,export,walnut_kernel,"Other Asia, nes",190238.0,2596617.0
+2015,export,walnut_kernel,Syria,235627.0,998936.0
+2015,export,walnut_kernel,Tunisia,231106.0,3079308.0
+2015,export,walnut_kernel,United Arab Emirates,201146.0,2781859.0
+2015,export,walnut_kernel,Viet Nam,111316.0,1460271.0
+2015,export,walnut_kernel,World,6141329.0,71068665.0
+2015,import,walnut_inshell,Argentina,196025.0,913762.0
+2015,import,walnut_inshell,Bulgaria,3158671.0,5735627.0
+2015,import,walnut_inshell,Chile,6840745.0,32753077.0
+2015,import,walnut_inshell,Iran,950070.0,1778094.0
+2015,import,walnut_inshell,Kyrgyzstan,1131235.0,1634763.0
+2015,import,walnut_inshell,Other,569885.0,1025749.0
+2015,import,walnut_inshell,Rep. of Moldova,798907.0,1482039.0
+2015,import,walnut_inshell,Romania,1324493.0,2820142.0
+2015,import,walnut_inshell,USA,18213830.0,74633795.0
+2015,import,walnut_inshell,Ukraine,2459947.0,4349216.0
+2015,import,walnut_inshell,Uzbekistan,11048831.0,19683677.0
+2015,import,walnut_inshell,World,46692639.0,146809941.0
+2015,import,walnut_kernel,American Samoa,20000.0,423750.0
+2015,import,walnut_kernel,Bulgaria,80166.0,451377.0
+2015,import,walnut_kernel,Chile,74011.0,983985.0
+2015,import,walnut_kernel,Iran,422771.0,2459866.0
+2015,import,walnut_kernel,Kyrgyzstan,882923.0,4145166.0
+2015,import,walnut_kernel,Other,67857.0,876035.0
+2015,import,walnut_kernel,Rep. of Moldova,735288.0,4078415.0
+2015,import,walnut_kernel,Romania,361504.0,2149618.0
+2015,import,walnut_kernel,USA,1445482.0,9212852.0
+2015,import,walnut_kernel,Ukraine,768741.0,3599135.0
+2015,import,walnut_kernel,Uzbekistan,387732.0,1902058.0
+2015,import,walnut_kernel,World,5246475.0,30282257.0
+2016,export,walnut_inshell,"Areas, nes",90000.0,242155.0
+2016,export,walnut_inshell,Azerbaijan,678011.0,2048310.0
+2016,export,walnut_inshell,Cyprus,63750.0,224406.0
+2016,export,walnut_inshell,Iran,2693970.0,8332614.0
+2016,export,walnut_inshell,Iraq,7053900.0,21140890.0
+2016,export,walnut_inshell,Morocco,106000.0,304611.0
+2016,export,walnut_inshell,Other,412504.0,1075871.0
+2016,export,walnut_inshell,Rep. of Moldova,109980.0,199586.0
+2016,export,walnut_inshell,Syria,276325.0,881761.0
+2016,export,walnut_inshell,Ukraine,103803.0,295241.0
+2016,export,walnut_inshell,United Arab Emirates,224904.0,703111.0
+2016,export,walnut_inshell,World,11813147.0,35448556.0
+2016,export,walnut_kernel,Algeria,495619.0,3939472.0
+2016,export,walnut_kernel,Cyprus,38236.0,336288.0
+2016,export,walnut_kernel,Egypt,49972.0,424506.0
+2016,export,walnut_kernel,Iran,1551703.0,13719003.0
+2016,export,walnut_kernel,Iraq,692450.0,5277042.0
+2016,export,walnut_kernel,Jordan,30304.0,280821.0
+2016,export,walnut_kernel,Other,146336.0,1142296.0
+2016,export,walnut_kernel,Saudi Arabia,111558.0,666643.0
+2016,export,walnut_kernel,Syria,631529.0,2778607.0
+2016,export,walnut_kernel,Tunisia,241000.0,1934581.0
+2016,export,walnut_kernel,USA,80075.0,642729.0
+2016,export,walnut_kernel,World,4068782.0,31141988.0
+2016,import,walnut_inshell,Bulgaria,919362.0,1627536.0
+2016,import,walnut_inshell,Chile,14947610.0,38046607.0
+2016,import,walnut_inshell,China,1345112.0,1336218.0
+2016,import,walnut_inshell,Iran,1276196.0,2708435.0
+2016,import,walnut_inshell,Kyrgyzstan,414140.0,743820.0
+2016,import,walnut_inshell,Other,1036198.0,1929374.0
+2016,import,walnut_inshell,Rep. of Moldova,1266381.0,2303224.0
+2016,import,walnut_inshell,Romania,651575.0,1176771.0
+2016,import,walnut_inshell,USA,33771002.0,92779888.0
+2016,import,walnut_inshell,Ukraine,8376480.0,14369127.0
+2016,import,walnut_inshell,Uzbekistan,11343400.0,20296741.0
+2016,import,walnut_inshell,World,75347456.0,177317741.0
+2016,import,walnut_kernel,Bulgaria,27859.0,155793.0
+2016,import,walnut_kernel,Chile,39710.0,345455.0
+2016,import,walnut_kernel,China,254800.0,632151.0
+2016,import,walnut_kernel,Iran,563630.0,3326241.0
+2016,import,walnut_kernel,Kyrgyzstan,89010.0,413398.0
+2016,import,walnut_kernel,Other,252.0,2177.0
+2016,import,walnut_kernel,Rep. of Moldova,556786.0,3042939.0
+2016,import,walnut_kernel,Romania,291434.0,1706348.0
+2016,import,walnut_kernel,USA,920503.0,4216087.0
+2016,import,walnut_kernel,Ukraine,1933319.0,8651471.0
+2016,import,walnut_kernel,Uzbekistan,2725980.0,15118152.0
+2016,import,walnut_kernel,World,7403283.0,37610212.0
+2017,export,walnut_inshell,Azerbaijan,2226565.0,7671439.0
+2017,export,walnut_inshell,India,737782.0,2604712.0
+2017,export,walnut_inshell,Iran,6676920.0,24275526.0
+2017,export,walnut_inshell,Iraq,7957860.0,26698473.0
+2017,export,walnut_inshell,Lebanon,168000.0,480407.0
+2017,export,walnut_inshell,Lithuania,240000.0,944001.0
+2017,export,walnut_inshell,Morocco,195469.0,744104.0
+2017,export,walnut_inshell,Other,501102.0,1612294.0
+2017,export,walnut_inshell,Saudi Arabia,118800.0,445760.0
+2017,export,walnut_inshell,Syria,288300.0,844681.0
+2017,export,walnut_inshell,United Arab Emirates,354700.0,1279493.0
+2017,export,walnut_inshell,World,19465498.0,67600890.0
+2017,export,walnut_kernel,Azerbaijan,268076.0,1839297.0
+2017,export,walnut_kernel,Iran,2908280.0,23074224.0
+2017,export,walnut_kernel,Iraq,899236.0,6727430.0
+2017,export,walnut_kernel,Israel,139606.0,1104373.0
+2017,export,walnut_kernel,Lithuania,116015.0,1068169.0
+2017,export,walnut_kernel,Other,1072711.0,9025286.0
+2017,export,walnut_kernel,Saudi Arabia,471990.0,5100425.0
+2017,export,walnut_kernel,Syria,384923.0,1790827.0
+2017,export,walnut_kernel,Tunisia,265900.0,2968717.0
+2017,export,walnut_kernel,USA,385382.0,2351030.0
+2017,export,walnut_kernel,United Kingdom,235633.0,1967272.0
+2017,export,walnut_kernel,World,7147752.0,57017050.0
+2017,import,walnut_inshell,Argentina,280625.0,930086.0
+2017,import,walnut_inshell,Australia,780800.0,2893120.0
+2017,import,walnut_inshell,Chile,14231070.0,47683721.0
+2017,import,walnut_inshell,China,1617680.0,3069665.0
+2017,import,walnut_inshell,Iran,2542270.0,5103552.0
+2017,import,walnut_inshell,Kyrgyzstan,585180.0,1056444.0
+2017,import,walnut_inshell,Other,1346098.0,2866932.0
+2017,import,walnut_inshell,Tajikistan,3818100.0,7012227.0
+2017,import,walnut_inshell,USA,32079196.0,107113906.0
+2017,import,walnut_inshell,Ukraine,1311340.0,2671491.0
+2017,import,walnut_inshell,Uzbekistan,12329600.0,25343188.0
+2017,import,walnut_inshell,World,70921959.0,205744332.0
+2017,import,walnut_kernel,Chile,277587.0,1532819.0
+2017,import,walnut_kernel,China,226093.0,1332939.0
+2017,import,walnut_kernel,Iran,1454036.0,8284158.0
+2017,import,walnut_kernel,Kyrgyzstan,707443.0,4767376.0
+2017,import,walnut_kernel,Other,16466.0,176784.0
+2017,import,walnut_kernel,Rep. of Moldova,558099.0,3486055.0
+2017,import,walnut_kernel,Romania,85007.0,410972.0
+2017,import,walnut_kernel,USA,967428.0,3380521.0
+2017,import,walnut_kernel,Ukraine,766766.0,4040606.0
+2017,import,walnut_kernel,United Arab Emirates,34140.0,195193.0
+2017,import,walnut_kernel,Uzbekistan,3661153.0,21530145.0
+2017,import,walnut_kernel,World,8754218.0,49137568.0
+2018,export,walnut_inshell,Algeria,427325.0,1513053.0
+2018,export,walnut_inshell,Iran,686730.0,2589260.0
+2018,export,walnut_inshell,Iraq,6990590.0,23712263.0
+2018,export,walnut_inshell,Kazakhstan,197580.0,611051.0
+2018,export,walnut_inshell,Lebanon,69142.0,241515.0
+2018,export,walnut_inshell,Morocco,82000.0,322175.0
+2018,export,walnut_inshell,Other,291926.0,865315.0
+2018,export,walnut_inshell,Rep. of Moldova,308500.0,1109280.0
+2018,export,walnut_inshell,Saudi Arabia,97358.0,384952.0
+2018,export,walnut_inshell,Syria,593289.0,1903912.0
+2018,export,walnut_inshell,United Arab Emirates,354550.0,1291666.0
+2018,export,walnut_inshell,World,10098990.0,34544442.0
+2018,export,walnut_kernel,Azerbaijan,336616.0,3064144.0
+2018,export,walnut_kernel,Egypt,297200.0,3657542.0
+2018,export,walnut_kernel,Iran,288327.0,3193157.0
+2018,export,walnut_kernel,Iraq,797360.0,6251643.0
+2018,export,walnut_kernel,Libya,96864.0,1174383.0
+2018,export,walnut_kernel,Other,624533.0,5322829.0
+2018,export,walnut_kernel,Saudi Arabia,859819.0,9106238.0
+2018,export,walnut_kernel,Spain,289412.0,2591454.0
+2018,export,walnut_kernel,Syria,653159.0,3170065.0
+2018,export,walnut_kernel,Tunisia,170500.0,837463.0
+2018,export,walnut_kernel,USA,178013.0,1827883.0
+2018,export,walnut_kernel,World,4591803.0,40196801.0
+2018,import,walnut_inshell,Argentina,697240.0,1799186.0
+2018,import,walnut_inshell,Chile,19998635.0,62936478.0
+2018,import,walnut_inshell,China,680000.0,2036556.0
+2018,import,walnut_inshell,Other,295570.0,362451.0
+2018,import,walnut_inshell,Poland,297480.0,304275.0
+2018,import,walnut_inshell,Rep. of Moldova,263146.0,351286.0
+2018,import,walnut_inshell,South Africa,85125.0,274925.0
+2018,import,walnut_inshell,Syria,339700.0,687020.0
+2018,import,walnut_inshell,USA,31377236.0,109879655.0
+2018,import,walnut_inshell,Ukraine,4820842.0,4891761.0
+2018,import,walnut_inshell,Uzbekistan,2339030.0,5192094.0
+2018,import,walnut_inshell,World,61194004.0,188715687.0
+2018,import,walnut_kernel,Azerbaijan,127900.0,319750.0
+2018,import,walnut_kernel,Chile,151610.0,695053.0
+2018,import,walnut_kernel,China,1963252.0,6411768.0
+2018,import,walnut_kernel,Iran,330285.0,895690.0
+2018,import,walnut_kernel,Kyrgyzstan,789875.0,2211303.0
+2018,import,walnut_kernel,Other,2010.0,20162.0
+2018,import,walnut_kernel,Rep. of Moldova,276308.0,1189660.0
+2018,import,walnut_kernel,Romania,21000.0,29662.0
+2018,import,walnut_kernel,USA,229725.0,792666.0
+2018,import,walnut_kernel,Ukraine,4393699.0,13941102.0
+2018,import,walnut_kernel,Uzbekistan,1989920.0,5984637.0
+2018,import,walnut_kernel,World,10275584.0,32491453.0
+2019,export,walnut_inshell,Algeria,572675.0,1285212.0
+2019,export,walnut_inshell,"Areas, nes",228039.0,730324.0
+2019,export,walnut_inshell,Azerbaijan,1579293.0,4550901.0
+2019,export,walnut_inshell,Egypt,109525.0,344336.0
+2019,export,walnut_inshell,Iran,1262472.0,3272410.0
+2019,export,walnut_inshell,Iraq,10137410.0,27024635.0
+2019,export,walnut_inshell,Lebanon,139508.0,366586.0
+2019,export,walnut_inshell,Morocco,426672.0,1391260.0
+2019,export,walnut_inshell,Other,503414.0,1211749.0
+2019,export,walnut_inshell,Syria,1390488.0,3126764.0
+2019,export,walnut_inshell,United Arab Emirates,237436.0,535726.0
+2019,export,walnut_inshell,World,16586932.0,43839903.0
+2019,export,walnut_kernel,Azerbaijan,971112.0,6752248.0
+2019,export,walnut_kernel,Egypt,268391.0,2366747.0
+2019,export,walnut_kernel,Germany,213572.0,1136036.0
+2019,export,walnut_kernel,India,485220.0,4242619.0
+2019,export,walnut_kernel,Iran,1122880.0,8214773.0
+2019,export,walnut_kernel,Iraq,577073.0,3976892.0
+2019,export,walnut_kernel,Libya,174548.0,1505590.0
+2019,export,walnut_kernel,Other,825526.0,5754194.0
+2019,export,walnut_kernel,Saudi Arabia,866427.0,7504216.0
+2019,export,walnut_kernel,Spain,190396.0,1095517.0
+2019,export,walnut_kernel,Syria,507531.0,2134765.0
+2019,export,walnut_kernel,World,6202676.0,44683597.0
+2019,import,walnut_inshell,Argentina,1901492.0,4661804.0
+2019,import,walnut_inshell,Chile,18066860.0,47704336.0
+2019,import,walnut_inshell,China,6652160.0,12741630.0
+2019,import,walnut_inshell,Iran,2823440.0,1520241.0
+2019,import,walnut_inshell,Kyrgyzstan,754870.0,399694.0
+2019,import,walnut_inshell,Other,1117751.0,1556842.0
+2019,import,walnut_inshell,Rep. of Moldova,1669545.0,2275132.0
+2019,import,walnut_inshell,South Africa,252325.0,523236.0
+2019,import,walnut_inshell,USA,31553979.0,86718004.0
+2019,import,walnut_inshell,Ukraine,16837374.0,15278002.0
+2019,import,walnut_inshell,Uzbekistan,6423030.0,3296923.0
+2019,import,walnut_inshell,World,88052826.0,176675844.0
+2019,import,walnut_kernel,Chile,510695.0,1565943.0
+2019,import,walnut_kernel,China,1001540.0,2554399.0
+2019,import,walnut_kernel,India,29100.0,232440.0
+2019,import,walnut_kernel,Iran,1941385.0,2972004.0
+2019,import,walnut_kernel,Kyrgyzstan,214340.0,331728.0
+2019,import,walnut_kernel,Other,129614.0,323990.0
+2019,import,walnut_kernel,Rep. of Moldova,803660.0,2987148.0
+2019,import,walnut_kernel,Spain,122360.0,276711.0
+2019,import,walnut_kernel,USA,192843.0,550035.0
+2019,import,walnut_kernel,Ukraine,10221241.0,15652334.0
+2019,import,walnut_kernel,Uzbekistan,1810950.0,3367730.0
+2019,import,walnut_kernel,World,16977728.0,30814462.0
+2020,export,walnut_inshell,Algeria,490288.0,1297033.0
+2020,export,walnut_inshell,"Areas, nes",92900.0,273003.0
+2020,export,walnut_inshell,Azerbaijan,2094942.0,7168850.0
+2020,export,walnut_inshell,Iran,167500.0,541523.0
+2020,export,walnut_inshell,Iraq,8881806.0,24791321.0
+2020,export,walnut_inshell,Kyrgyzstan,251853.0,817970.0
+2020,export,walnut_inshell,Lebanon,351945.0,979452.0
+2020,export,walnut_inshell,Morocco,519025.0,1405335.0
+2020,export,walnut_inshell,Other,652937.0,1577213.0
+2020,export,walnut_inshell,Syria,1358020.0,3468585.0
+2020,export,walnut_inshell,United Arab Emirates,400660.0,1011672.0
+2020,export,walnut_inshell,World,15261876.0,43331957.0
+2020,export,walnut_kernel,Algeria,134135.0,1345869.0
+2020,export,walnut_kernel,Azerbaijan,1558326.0,14128883.0
+2020,export,walnut_kernel,Egypt,544996.0,5475099.0
+2020,export,walnut_kernel,India,496467.0,4099425.0
+2020,export,walnut_kernel,Iraq,697661.0,5884166.0
+2020,export,walnut_kernel,Israel,428102.0,3657727.0
+2020,export,walnut_kernel,Libya,126811.0,1378430.0
+2020,export,walnut_kernel,Other,1091522.0,5743782.0
+2020,export,walnut_kernel,Saudi Arabia,512038.0,4504313.0
+2020,export,walnut_kernel,Spain,278417.0,2071532.0
+2020,export,walnut_kernel,USA,379770.0,2442299.0
+2020,export,walnut_kernel,World,6248245.0,50731525.0
+2020,import,walnut_inshell,Argentina,525496.0,1056194.0
+2020,import,walnut_inshell,Australia,432000.0,1005235.0
+2020,import,walnut_inshell,Chile,11162530.0,26700953.0
+2020,import,walnut_inshell,China,11696540.0,25212227.0
+2020,import,walnut_inshell,Iran,438881.0,221223.0
+2020,import,walnut_inshell,Other,304401.0,253197.0
+2020,import,walnut_inshell,Rep. of Moldova,166015.0,169495.0
+2020,import,walnut_inshell,South Africa,109500.0,225595.0
+2020,import,walnut_inshell,USA,29222922.0,82068613.0
+2020,import,walnut_inshell,Ukraine,4530977.0,3571202.0
+2020,import,walnut_inshell,Uzbekistan,4902695.0,2438744.0
+2020,import,walnut_inshell,World,63491957.0,142922678.0
+2020,import,walnut_kernel,Bulgaria,32990.0,73579.0
+2020,import,walnut_kernel,Chile,149656.0,470954.0
+2020,import,walnut_kernel,China,1079145.0,3897762.0
+2020,import,walnut_kernel,Iran,1074640.0,1302135.0
+2020,import,walnut_kernel,Kyrgyzstan,360032.0,558155.0
+2020,import,walnut_kernel,Other,1795.0,7988.0
+2020,import,walnut_kernel,Rep. of Moldova,204152.0,925324.0
+2020,import,walnut_kernel,Syria,12000.0,78000.0
+2020,import,walnut_kernel,USA,297041.0,1624058.0
+2020,import,walnut_kernel,Ukraine,4630011.0,5663423.0
+2020,import,walnut_kernel,Uzbekistan,1329195.0,2014026.0
+2020,import,walnut_kernel,World,9170657.0,16615404.0
+2021,export,walnut_inshell,Algeria,210504.0,550995.0
+2021,export,walnut_inshell,"Areas, nes",599715.0,1266526.0
+2021,export,walnut_inshell,Azerbaijan,2748327.0,5906717.0
+2021,export,walnut_inshell,Egypt,268666.0,601107.0
+2021,export,walnut_inshell,India,148000.0,428780.0
+2021,export,walnut_inshell,Iraq,6950468.0,16420014.0
+2021,export,walnut_inshell,Libya,168599.0,430809.0
+2021,export,walnut_inshell,Morocco,807958.0,2110840.0
+2021,export,walnut_inshell,Other,631521.0,1645211.0
+2021,export,walnut_inshell,Syria,1893078.0,4059743.0
+2021,export,walnut_inshell,Tunisia,332116.0,629351.0
+2021,export,walnut_inshell,World,14758952.0,34050093.0
+2021,export,walnut_kernel,Azerbaijan,1193208.0,7596753.0
+2021,export,walnut_kernel,Egypt,715402.0,5375837.0
+2021,export,walnut_kernel,Germany,300608.0,2141942.0
+2021,export,walnut_kernel,India,337560.0,1888116.0
+2021,export,walnut_kernel,Iraq,441742.0,3359677.0
+2021,export,walnut_kernel,Israel,230092.0,1676861.0
+2021,export,walnut_kernel,Libya,493811.0,4062269.0
+2021,export,walnut_kernel,Other,2154873.0,12450484.0
+2021,export,walnut_kernel,Rep. of Moldova,363713.0,1487798.0
+2021,export,walnut_kernel,USA,387654.0,2867289.0
+2021,export,walnut_kernel,United Arab Emirates,319469.0,2472685.0
+2021,export,walnut_kernel,World,6938132.0,45379711.0
+2021,import,walnut_inshell,Argentina,678520.0,1657248.0
+2021,import,walnut_inshell,Australia,597380.0,1260583.0
+2021,import,walnut_inshell,Chile,17228074.0,44247162.0
+2021,import,walnut_inshell,China,13329789.0,25428234.0
+2021,import,walnut_inshell,Iran,1952849.0,922368.0
+2021,import,walnut_inshell,Other,223834.0,187638.0
+2021,import,walnut_inshell,Rep. of Moldova,302500.0,384891.0
+2021,import,walnut_inshell,South Africa,90275.0,206852.0
+2021,import,walnut_inshell,USA,34444867.0,74849412.0
+2021,import,walnut_inshell,Ukraine,1433228.0,1155181.0
+2021,import,walnut_inshell,Uzbekistan,7808557.0,4248653.0
+2021,import,walnut_inshell,World,78089873.0,154548222.0
+2021,import,walnut_kernel,Chile,756377.0,2612839.0
+2021,import,walnut_kernel,China,3377533.0,7871506.0
+2021,import,walnut_kernel,Iran,1494547.0,1243397.0
+2021,import,walnut_kernel,Kyrgyzstan,401570.0,969685.0
+2021,import,walnut_kernel,Other,42308.0,112527.0
+2021,import,walnut_kernel,Rep. of Moldova,155940.0,685661.0
+2021,import,walnut_kernel,Spain,29476.0,81157.0
+2021,import,walnut_kernel,Syria,20000.0,192700.0
+2021,import,walnut_kernel,USA,621032.0,3303410.0
+2021,import,walnut_kernel,Ukraine,1615898.0,1899220.0
+2021,import,walnut_kernel,Uzbekistan,694981.0,2009809.0
+2021,import,walnut_kernel,World,9209662.0,20981911.0
+2022,export,walnut_inshell,Algeria,1992618.0,4986778.0
+2022,export,walnut_inshell,Azerbaijan,1591010.0,3613274.0
+2022,export,walnut_inshell,Iran,215736.0,579166.0
+2022,export,walnut_inshell,Iraq,9461394.0,24526317.0
+2022,export,walnut_inshell,Lebanon,296336.0,704295.0
+2022,export,walnut_inshell,Libya,494790.0,1375901.0
+2022,export,walnut_inshell,Morocco,529875.0,1587459.0
+2022,export,walnut_inshell,Other,810274.0,1990705.0
+2022,export,walnut_inshell,Russian Federation,121192.0,274848.0
+2022,export,walnut_inshell,Syria,3172903.0,7839439.0
+2022,export,walnut_inshell,United Arab Emirates,587808.0,1917616.0
+2022,export,walnut_inshell,World,19273936.0,49395798.0
+2022,export,walnut_kernel,Azerbaijan,1458895.0,12194190.0
+2022,export,walnut_kernel,Egypt,502309.0,3087318.0
+2022,export,walnut_kernel,Germany,802355.0,5305330.0
+2022,export,walnut_kernel,Iran,390255.0,1939003.0
+2022,export,walnut_kernel,Iraq,1266911.0,8022674.0
+2022,export,walnut_kernel,Israel,375334.0,2452739.0
+2022,export,walnut_kernel,Libya,379139.0,3110930.0
+2022,export,walnut_kernel,Other,2318135.0,12943980.0
+2022,export,walnut_kernel,Qatar,161221.0,1408149.0
+2022,export,walnut_kernel,Saudi Arabia,199840.0,1593816.0
+2022,export,walnut_kernel,United Arab Emirates,399960.0,3034078.0
+2022,export,walnut_kernel,World,8254354.0,55092207.0
+2022,import,walnut_inshell,Argentina,418718.0,788104.0
+2022,import,walnut_inshell,Australia,943440.0,1519834.0
+2022,import,walnut_inshell,Chile,21298842.0,47854879.0
+2022,import,walnut_inshell,China,10136283.0,25693677.0
+2022,import,walnut_inshell,Iran,3117480.0,2617073.0
+2022,import,walnut_inshell,Kyrgyzstan,21630.0,31843.0
+2022,import,walnut_inshell,Other,35004.0,25844.0
+2022,import,walnut_inshell,Rep. of Moldova,869170.0,1287164.0
+2022,import,walnut_inshell,Romania,53600.0,138617.0
+2022,import,walnut_inshell,USA,31356229.0,78455393.0
+2022,import,walnut_inshell,Ukraine,1528623.0,1759324.0
+2022,import,walnut_inshell,World,69779019.0,160171752.0
+2022,import,walnut_kernel,Argentina,103000.0,203280.0
+2022,import,walnut_kernel,Australia,112001.0,332604.0
+2022,import,walnut_kernel,Chile,903652.0,2530900.0
+2022,import,walnut_kernel,China,6020287.0,24257749.0
+2022,import,walnut_kernel,Iran,2221845.0,3286377.0
+2022,import,walnut_kernel,Kyrgyzstan,1321019.0,3490472.0
+2022,import,walnut_kernel,Other,72231.0,196486.0
+2022,import,walnut_kernel,Rep. of Moldova,428162.0,1962020.0
+2022,import,walnut_kernel,USA,1701100.0,6114034.0
+2022,import,walnut_kernel,Ukraine,1830962.0,3912962.0
+2022,import,walnut_kernel,Uzbekistan,94011.0,315725.0
+2022,import,walnut_kernel,World,14808270.0,46602609.0
+2023,export,walnut_inshell,Afghanistan,196175.0,421953.0
+2023,export,walnut_inshell,Algeria,4986570.0,6839745.0
+2023,export,walnut_inshell,"Areas, nes",138000.0,271656.0
+2023,export,walnut_inshell,Egypt,478700.0,904206.0
+2023,export,walnut_inshell,Iran,458250.0,806218.0
+2023,export,walnut_inshell,Iraq,14340380.0,23752282.0
+2023,export,walnut_inshell,Kazakhstan,818592.0,1231126.0
+2023,export,walnut_inshell,Lebanon,212500.0,267556.0
+2023,export,walnut_inshell,Other,742051.0,1508599.0
+2023,export,walnut_inshell,Syria,4093840.0,6319304.0
+2023,export,walnut_inshell,Turkmenistan,713379.0,1074184.0
+2023,export,walnut_inshell,World,27178437.0,43396829.0
+2023,export,walnut_kernel,Algeria,725314.0,2052497.0
+2023,export,walnut_kernel,Azerbaijan,334992.0,1682869.0
+2023,export,walnut_kernel,Egypt,338390.0,1589327.0
+2023,export,walnut_kernel,Iran,528290.0,2875924.0
+2023,export,walnut_kernel,Iraq,1610678.0,8762269.0
+2023,export,walnut_kernel,Libya,223610.0,1316003.0
+2023,export,walnut_kernel,Other,1730158.0,7977128.0
+2023,export,walnut_kernel,Qatar,237487.0,1484728.0
+2023,export,walnut_kernel,Russian Federation,324802.0,1716411.0
+2023,export,walnut_kernel,Saudi Arabia,338460.0,1886212.0
+2023,export,walnut_kernel,Turkmenistan,613094.0,2677907.0
+2023,export,walnut_kernel,World,7005275.0,34021275.0
+2023,import,walnut_inshell,Argentina,839550.0,1478962.0
+2023,import,walnut_inshell,Australia,589460.0,875187.0
+2023,import,walnut_inshell,Chile,26831315.0,50583057.0
+2023,import,walnut_inshell,China,5938325.0,9590871.0
+2023,import,walnut_inshell,Iran,2493400.0,2210341.0
+2023,import,walnut_inshell,Kyrgyzstan,135952.0,125164.0
+2023,import,walnut_inshell,Other,156565.0,236366.0
+2023,import,walnut_inshell,Portugal,361331.0,269792.0
+2023,import,walnut_inshell,Rep. of Moldova,1258700.0,2314125.0
+2023,import,walnut_inshell,USA,41757894.0,62648889.0
+2023,import,walnut_inshell,Ukraine,1635114.0,1412104.0
+2023,import,walnut_inshell,World,81997606.0,131744858.0
+2023,import,walnut_kernel,Australia,285591.0,307399.0
+2023,import,walnut_kernel,Chile,2141329.0,5780544.0
+2023,import,walnut_kernel,China,3436725.0,11529577.0
+2023,import,walnut_kernel,Iran,2090940.0,3667555.0
+2023,import,walnut_kernel,Kyrgyzstan,101620.0,289756.0
+2023,import,walnut_kernel,Other,151413.0,478143.0
+2023,import,walnut_kernel,Rep. of Moldova,889681.0,3683624.0
+2023,import,walnut_kernel,Syria,29600.0,313600.0
+2023,import,walnut_kernel,USA,3424538.0,9501691.0
+2023,import,walnut_kernel,Ukraine,2326602.0,4375295.0
+2023,import,walnut_kernel,Uzbekistan,1784805.0,6046783.0
+2023,import,walnut_kernel,World,16662844.0,45973967.0
+2024,export,walnut_inshell,Algeria,4816896.0,7996852.0
+2024,export,walnut_inshell,"Areas, nes",91775.0,199229.0
+2024,export,walnut_inshell,Azerbaijan,198915.0,367824.0
+2024,export,walnut_inshell,Egypt,572507.0,1146400.0
+2024,export,walnut_inshell,Iran,455025.0,825781.0
+2024,export,walnut_inshell,Iraq,8157924.0,16959287.0
+2024,export,walnut_inshell,Lebanon,161475.0,358647.0
+2024,export,walnut_inshell,Libya,293874.0,485290.0
+2024,export,walnut_inshell,Other,531874.0,1096679.0
+2024,export,walnut_inshell,Russian Federation,766470.0,1328898.0
+2024,export,walnut_inshell,Syria,5872450.0,10886690.0
+2024,export,walnut_inshell,World,21919185.0,41651577.0
+2024,export,walnut_kernel,Algeria,409583.0,1297351.0
+2024,export,walnut_kernel,Egypt,494158.0,2995731.0
+2024,export,walnut_kernel,Iran,443256.0,2056884.0
+2024,export,walnut_kernel,Iraq,1082989.0,5025219.0
+2024,export,walnut_kernel,Kyrgyzstan,377000.0,1749626.0
+2024,export,walnut_kernel,Lebanon,353361.0,2949409.0
+2024,export,walnut_kernel,Other,2035553.0,11187793.0
+2024,export,walnut_kernel,Qatar,238910.0,1498845.0
+2024,export,walnut_kernel,Saudi Arabia,504445.0,2778165.0
+2024,export,walnut_kernel,Syria,333351.0,1405842.0
+2024,export,walnut_kernel,United Arab Emirates,289300.0,2005388.0
+2024,export,walnut_kernel,World,6561906.0,34950253.0
+2024,import,walnut_inshell,Argentina,544275.0,1084320.0
+2024,import,walnut_inshell,Australia,208640.0,417280.0
+2024,import,walnut_inshell,Chile,9748052.0,21439523.0
+2024,import,walnut_inshell,China,17591130.0,34864240.0
+2024,import,walnut_inshell,Iran,4309568.0,3374157.0
+2024,import,walnut_inshell,Kyrgyzstan,106450.0,120187.0
+2024,import,walnut_inshell,Other,117810.0,269376.0
+2024,import,walnut_inshell,Rep. of Moldova,422810.0,722756.0
+2024,import,walnut_inshell,Romania,140000.0,354217.0
+2024,import,walnut_inshell,USA,48979320.0,84557384.0
+2024,import,walnut_inshell,Ukraine,957897.0,1177202.0
+2024,import,walnut_inshell,World,83125952.0,148380642.0
+2024,import,walnut_kernel,Chile,880504.0,1701704.0
+2024,import,walnut_kernel,China,7020785.0,30247516.0
+2024,import,walnut_kernel,Iran,1345133.0,2150763.0
+2024,import,walnut_kernel,Kyrgyzstan,2145879.0,4207596.0
+2024,import,walnut_kernel,Lebanon,44370.0,354220.0
+2024,import,walnut_kernel,Other,221523.0,689596.0
+2024,import,walnut_kernel,Rep. of Moldova,88184.0,337531.0
+2024,import,walnut_kernel,Syria,567400.0,5222781.0
+2024,import,walnut_kernel,USA,729327.0,2590288.0
+2024,import,walnut_kernel,Ukraine,611487.0,1618904.0
+2024,import,walnut_kernel,Uzbekistan,3316586.0,10999536.0
+2024,import,walnut_kernel,World,16971178.0,60120435.0
+2025,export,walnut_inshell,Algeria,2740432.0,6094314.0
+2025,export,walnut_inshell,"Areas, nes",80350.0,225558.0
+2025,export,walnut_inshell,Egypt,529925.0,1302214.0
+2025,export,walnut_inshell,Germany,162934.0,491146.0
+2025,export,walnut_inshell,India,140000.0,487202.0
+2025,export,walnut_inshell,Iran,1049305.0,3454922.0
+2025,export,walnut_inshell,Iraq,4846643.0,13422920.0
+2025,export,walnut_inshell,Lebanon,380406.0,925159.0
+2025,export,walnut_inshell,Morocco,878425.0,2353923.0
+2025,export,walnut_inshell,Other,207739.0,650179.0
+2025,export,walnut_inshell,Syria,3976869.0,9322242.0
+2025,export,walnut_inshell,World,14993028.0,38729779.0
+2025,export,walnut_kernel,Algeria,669191.0,3737558.0
+2025,export,walnut_kernel,Bosnia Herzegovina,282500.0,1305386.0
+2025,export,walnut_kernel,Egypt,336899.0,2186844.0
+2025,export,walnut_kernel,Iran,296953.0,1297692.0
+2025,export,walnut_kernel,Iraq,1340756.0,7729679.0
+2025,export,walnut_kernel,Italy,708852.0,3684473.0
+2025,export,walnut_kernel,Lebanon,272231.0,1342320.0
+2025,export,walnut_kernel,Libya,218981.0,1313586.0
+2025,export,walnut_kernel,Other,2814095.0,17908237.0
+2025,export,walnut_kernel,Romania,552664.0,3558487.0
+2025,export,walnut_kernel,Syria,669819.0,2814057.0
+2025,export,walnut_kernel,World,8162941.0,46878319.0
+2025,import,walnut_inshell,Argentina,730250.0,2194060.0
+2025,import,walnut_inshell,Australia,812930.0,1461692.0
+2025,import,walnut_inshell,Chile,15565664.0,48867166.0
+2025,import,walnut_inshell,China,42519487.0,101747805.0
+2025,import,walnut_inshell,Iran,5260768.0,3412725.0
+2025,import,walnut_inshell,Other,128001.0,134079.0
+2025,import,walnut_inshell,Rep. of Moldova,92000.0,181210.0
+2025,import,walnut_inshell,Romania,60000.0,252324.0
+2025,import,walnut_inshell,USA,17920461.0,50523362.0
+2025,import,walnut_inshell,Ukraine,133000.0,315282.0
+2025,import,walnut_inshell,Uzbekistan,77500.0,175750.0
+2025,import,walnut_inshell,World,83300061.0,209265455.0
+2025,import,walnut_kernel,Australia,89090.0,124192.0
+2025,import,walnut_kernel,Chile,230280.0,1254414.0
+2025,import,walnut_kernel,China,19386035.0,91336461.0
+2025,import,walnut_kernel,Iran,1065855.0,1776610.0
+2025,import,walnut_kernel,Kyrgyzstan,115100.0,361526.0
+2025,import,walnut_kernel,Other,7146.0,18626.0
+2025,import,walnut_kernel,Rep. of Moldova,69824.0,401772.0
+2025,import,walnut_kernel,South Africa,72000.0,183189.0
+2025,import,walnut_kernel,USA,88147.0,430100.0
+2025,import,walnut_kernel,Ukraine,87350.0,244172.0
+2025,import,walnut_kernel,Uzbekistan,788673.0,3319064.0
+2025,import,walnut_kernel,World,21999500.0,99450126.0

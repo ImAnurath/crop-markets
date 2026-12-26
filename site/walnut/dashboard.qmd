@@ -1,0 +1,12 @@
+---
+title: "Walnut dashboard"
+title-tr: "Ceviz: gösterge paneli"
+description: "Turkish walnut: the import value per kilogram since 2005, trade partners and production."
+description-tr: "Türkiye'de ceviz: 2005'ten bu yana kilogram başına ithalat değeri, ticaret ortakları ve üretim."
+---
+
+```{python}
+SLUG = "walnut"
+```
+
+{{< include ../_shared/dashboard.qmd >}}

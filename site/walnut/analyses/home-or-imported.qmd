@@ -1,0 +1,46 @@
+---
+title: "Walnut: Home-grown or imported?"
+title-tr: "Ceviz: Yerli mi, ithal mi?"
+description: "How much of Turkey's walnuts come from abroad?"
+description-tr: "Türkiye'deki cevizin ne kadarı yurt dışından geliyor?"
+---
+
+```{python}
+from hazelnut.crops.walnut import analyses as own
+from hazelnut.site import analyses as an
+from hazelnut.site import charts
+from hazelnut.site import core_pages as cp
+from hazelnut.site import page_helpers as ph
+
+page = an.open_page("walnut", "home-or-imported")
+w = page.words
+supply = page.table("season_supply", "year", "harvest_t", "imported_t", "exported_t", "usda_t")
+page.head(None if supply is None else own.home_found(supply))
+```
+
+::: {.dash}
+
+::: {#panel-supply .panel .span-12}
+```{python}
+cp.panel(w("supply_title"), w("supply_sub"), None if supply is None else charts.yearly_lines(
+    supply, {"harvest_t": w("harvest_name"), "imported_t": w("import_name")}), w("supply_source"))
+```
+:::
+
+::: {#panel-counts .panel .span-12}
+```{python}
+both = None if supply is None else supply.dropna(subset=["usda_t"])
+cp.panel(w("counts_title"), "" if both is None else own.counts_sub(both), None if both is None else charts.yearly_lines(
+    both, {"harvest_t": w("harvest_name"), "usda_t": w("usda_name")}), w("counts_source"))
+```
+:::
+
+:::
+
+```{python}
+ph.raw_html(f'<p class="foot">{w("balance")}</p>')
+ph.raw_html("" if supply is None else f'<p class="foot">{own.exports_note(supply)}</p>')
+page.limits()
+```
+
+{{< include ../../_shared/back.qmd >}}
