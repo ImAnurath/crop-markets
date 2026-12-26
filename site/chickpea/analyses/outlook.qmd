@@ -1,0 +1,12 @@
+---
+title: "Chickpeas: outlook"
+title-tr: "Nohut: beklentiler"
+description: "Chickpeas. What may come next for exports and the harvest?"
+description-tr: "Nohut. İhracatta ve hasatta sırada ne olabilir?"
+---
+
+```{python}
+SLUG = "chickpea"
+```
+
+{{< include ../../_shared/outlook.qmd >}}

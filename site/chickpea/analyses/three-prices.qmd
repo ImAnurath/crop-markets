@@ -1,0 +1,51 @@
+---
+title: "Chickpeas: Farm, exchange, export"
+title-tr: "Nohut: Tarla, borsa, ihracat"
+description: "What is a kilogram worth at the farm, the exchange and the border?"
+description-tr: "Bir kilo nohut tarlada, borsada ve sınırda ne ediyor?"
+---
+
+```{python}
+from hazelnut.crops.chickpea import analyses as own
+from hazelnut.site import analyses as an
+from hazelnut.site import charts
+from hazelnut.site import core_pages as cp
+from hazelnut.site.i18n import month_label
+from hazelnut.site.price_words import farm_name
+
+page = an.open_page("chickpea", "three-prices")
+w = page.words
+three = page.table("three_prices", "month", "export_usd", "export_eur", "exchange_ratio", "export_ratio")
+prices = page.table("prices_monthly", "month", "try_kg", "usd_kg", "eur_kg", "usd_try")
+farm = page.table("farm_monthly", "month", "try_kg", "usd_kg", "eur_kg")
+ready = three is not None and prices is not None and farm is not None
+page.head(None if three is None else own.three_prices_found(three))
+```
+
+::: {.dash}
+
+::: {#panel-prices .panel .span-12}
+```{python}
+cp.panel(w("price_title"), "", None if not ready else charts.price_lines(
+    prices, ("usd", "eur", "try"), three.rename(columns={"export_usd": "usd_kg", "export_eur": "eur_kg"}),
+    w("export_name"), name=w("exchange_name"), farm=farm, farm_name=farm_name("chickpea")),
+    "" if not ready else w("price_foot", month=month_label(farm["month"].max())))
+```
+:::
+
+::: {#panel-ratio .panel .span-12}
+```{python}
+ratios = None if three is None else three.dropna(subset=["export_ratio"])
+cp.panel(w("ratio_title"), w("ratio_sub"), None if ratios is None else charts.compare_lines(
+    ratios["month"], ratios["exchange_ratio"], ratios["export_ratio"], w("exchange_name"), w("export_name"),
+    prefix="", suffix="×"))
+```
+:::
+
+:::
+
+```{python}
+page.limits()
+```
+
+{{< include ../../_shared/back.qmd >}}

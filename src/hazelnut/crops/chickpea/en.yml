@@ -1,0 +1,68 @@
+crop:
+  chickpea:
+    name: "Chickpeas"
+    country: "Turkey"
+    local_name: "TL"
+
+core:
+  outlook:
+    product:
+      chickpea: "Chickpea"
+    harvest:
+      chickpea: "Chickpeas"
+  effect:
+    product:
+      chickpea: "Chickpea"
+
+data_made:
+  product:
+    chickpea: "Chickpeas"
+
+crop_data:
+  product:
+    chickpea: "chickpea"
+
+event:
+  chickpea_export_register: "Exports must be registered"
+  chickpea_import_check_lifted: "Price check on imports lifted"
+  chickpea_export_limited: "Ministry says exports are limited"
+
+chickpea:
+  # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
+  page:
+    name: "Chickpeas"
+    thing: "chickpea"
+  source:
+    tobb: "Daily prices at the Turkish commodity exchanges. Natural and standard grades are joined; Denizli and Bandırma, which sell a dearer grade, are left out"
+  analyses:
+    three_prices:
+      title: "Farm, exchange, export"
+      summary: "What is a kilogram worth at the farm, the exchange and the border?"
+      h1: "What is a kilogram worth on its way out?"
+      found: "In the middle month since {first}, the exchange price was {exchange} of the farm price and the export value {export}. In {year} they were {exchange_last} and {export_last}."
+      price_title: "The three side by side"
+      price_foot: "Solid: exchanges. Dashed: farm price, until {month}. Dotted: export value, which is dollars divided by kilos."
+      export_name: "Export value"
+      ratio_title: "Against the farm price"
+      ratio_sub: "At 1× it equals the farm price."
+      exchange_name: "Exchange price"
+      limits: "Each covers a different mix of sizes and qualities, and exports can include imported chickpeas. The gaps are not anyone's profit."
+    in_and_out:
+      title: "Imports against exports"
+      summary: "Does Turkey still sell more chickpeas than it buys?"
+      h1: "Does Turkey sell more chickpeas than it buys?"
+      found: "In {year} Turkey bought {imported} t and sold {exported} t: imports were {ratio} of exports, up from {first_ratio} in {first_year}."
+      flow_title: "Bought and sold by year"
+      in_name: "Imported"
+      out_name: "Exported"
+      rule_export: "Exports after registration began, October 2021"
+      rule_import: "Imports after the price check ended, November 2025"
+      limits: "Trade data counts weight. It cannot tell whether an exported chickpea was grown in Turkey."
+  overview:
+    h1: "Turkey grows chickpeas, buys them and sells them."
+    h1_em: "The busiest exchange is in Çorum."
+    lede: "Exchange and farm prices since 2005, beside the trade and the harvest."
+    analyses_text: "Farm to border prices, imports against exports, unusual months."
+    photo_alt: "A man in rubber boots walks across chickpeas spread out to dry beside a road in Çorum, Turkey"
+    photo_caption: "Chickpeas drying in Çorum, 2004."
+    exchanges: "Turkish exchanges"

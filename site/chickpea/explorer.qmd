@@ -1,0 +1,30 @@
+---
+title: "Chickpeas data explorer"
+title-tr: "Nohut: veri gezgini"
+description: "Monthly chickpea prices from each Turkish exchange, filtered in the browser and downloadable as Excel."
+description-tr: "Türkiye borsalarının aylık nohut fiyatları; tarayıcıda filtreleyip Excel olarak indirebilirsiniz."
+---
+
+```{python}
+SLUG = "chickpea"
+```
+
+{{< include ../_shared/explorer-setup.qmd >}}
+
+```{python}
+ph.raw_html(cp.explorer_lede_html(crop))
+```
+
+```{ojs}
+//| output: false
+// FileAttachment takes only literal paths, so this page names its files here.
+attachments = new Map([
+  ["../data/chickpea/ex_corum.csv", FileAttachment("../data/chickpea/ex_corum.csv")],
+  ["../data/chickpea/ex_sungurlu.csv", FileAttachment("../data/chickpea/ex_sungurlu.csv")],
+  ["../data/chickpea/ex_alaca.csv", FileAttachment("../data/chickpea/ex_alaca.csv")],
+  ["../data/chickpea/ex_gaziantep.csv", FileAttachment("../data/chickpea/ex_gaziantep.csv")],
+  ["../data/chickpea/farm_monthly.csv", FileAttachment("../data/chickpea/farm_monthly.csv")],
+])
+```
+
+{{< include ../_shared/explorer.qmd >}}

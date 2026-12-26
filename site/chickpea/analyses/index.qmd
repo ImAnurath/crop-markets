@@ -1,0 +1,12 @@
+---
+title: "Chickpeas analyses"
+title-tr: "Nohut analizleri"
+description: "What the data says about the Turkish chickpea market, one question per page."
+description-tr: "Verinin Türkiye nohut piyasası hakkında söyledikleri, her sayfada bir soru."
+---
+
+```{python}
+SLUG = "chickpea"
+```
+
+{{< include ../../_shared/analyses-index.qmd >}}

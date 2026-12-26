@@ -1,0 +1,12 @@
+---
+title: "Chickpeas trade"
+title-tr: "Nohut: dış ticaret"
+description: "Who buys chickpea from Turkey, who sells it to Turkey, and at what price per kg."
+description-tr: "Türkiye'den nohut alanlar, Türkiye'ye satanlar ve kilogram başına değer."
+---
+
+```{python}
+SLUG = "chickpea"
+```
+
+{{< include ../../_shared/trade.qmd >}}
