@@ -9,7 +9,7 @@ from hazelnut.site import i18n
 from hazelnut.site import page_helpers as ph
 
 FROST = 2025  # the harvest that followed the big frost
-LOCAL_FROSTS = (2014, 2016, 2021)  # frosts that hurt cherries in some places (events.csv)
+LOCAL_FROSTS = (2014, 2016, 2021)  # earlier frosts that hurt cherries (events.csv)
 
 
 def ordinary_changes(d: pd.DataFrame) -> pd.DataFrame:
@@ -45,7 +45,7 @@ def prices_found(seasons: pd.DataFrame) -> str | None:
 
 
 def local_frosts(d: pd.DataFrame) -> tuple[str, str] | tuple[None, None]:
-    """How exports changed in the years of the smaller frosts, beside the size of an ordinary yearly change:
+    """How exports changed in the years of the earlier frosts, beside the size of an ordinary yearly change:
     the panel's title and text."""
     changes = ordinary_changes(d).set_index("year")["export_change"]
     if not set(LOCAL_FROSTS) <= set(changes.index):

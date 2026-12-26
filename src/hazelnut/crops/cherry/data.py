@@ -81,9 +81,11 @@ def harvest_exports(tables: ct.Tables) -> pd.DataFrame:
 
 
 def unit_values(tables: ct.Tables) -> pd.DataFrame:
-    """Dollars per kilo of the months with real trade: a few parcels out of season say nothing about the value."""
+    """Dollars per kilo of the season's months with real trade: the little sold out of season says nothing
+    about the value."""
     trade = _trade(tables)
-    return ct.unit_values(trade[trade["net_kg"] >= SPEC.min_tonnes * 1000])
+    in_season = trade["month"].str[5:7].astype(int).isin(CROP.season_months)
+    return ct.unit_values(trade[in_season & (trade["net_kg"] >= SPEC.min_tonnes * 1000)])
 
 
 NEEDS_HARVEST = ("faostat_crops", *PRICED, *TRADED)

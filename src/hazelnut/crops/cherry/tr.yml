@@ -27,9 +27,9 @@ catalogue:
 
 # Dated events with a source (events.csv).
 event:
-  cherry_frost_2014: "Isparta'da don"
+  cherry_frost_2014: "Yaygın don"
   cherry_frost_2016: "Sultandağı'nda don"
-  cherry_frost_2021: "İzmir çevresinde don"
+  cherry_frost_2021: "Batıda don"
   cherry_frost_2025: "Türkiye genelinde don"
 
 cherry:
@@ -39,8 +39,8 @@ cherry:
     thing: "kiraz"
     goods: "kiraz"
   source:
-    izmir: "İzmir toptancı halinin günlük kiraz fiyatları, mayıs-ağustos. Daha pahalı olan Salihli kirazı halde ayrı listelenir ve bu fiyata dahil değildir"
-    comtrade_totals: "Aylık ithalat ve ihracat, ülkelere göre yıllık rakamlar. 2011'e kadar vişne de dahildir. Kilogram başına değerlerde 5 tonun altındaki aylar yer almaz"
+    izmir: "İzmir toptancı halinin günlük kiraz fiyatları, mayıs-ağustos. Daha pahalı olan Salihli kirazı dahil değildir; ancak 2025 gibi bazı yıllarda hal onu ayrı listelemedi"
+    comtrade_totals: "Aylık ithalat ve ihracat, ülkelere göre yıllık rakamlar. 2011'e kadar vişne de dahildir. Kilogram başına değerler, nisan-ağustos döneminin en az 5 tonluk aylarını kapsar"
   analyses:
     frost_2025:
       title: "2025 donu"
@@ -54,11 +54,11 @@ cherry:
       exports_line: "İhracat"
       prices_title: "Hal fiyatı ve ihracat değeri"
       prices_sub: "2025'te kirazın kilosu İzmir'de {market} oldu; önceki sezon {market_before} idi. İhracat değeri ise {value_before} iken {value} oldu."
-      prices_foot: "ABD doları. İzmir: mayıs, haziran ve temmuz ortalaması. İhracat değeri: nisan-ağustos ihracatının dolar tutarının kilograma bölünmesi; piyasa fiyatı değildir."
+      prices_foot: "ABD doları. İzmir: mayıs, haziran ve temmuz ortalaması; daha pahalı olan Salihli kirazı dahil değildir, ancak hal onu 2025'te ayrı listelemedi. İhracat değeri: nisan-ağustos ihracatının dolar tutarının kilograma bölünmesi; piyasa fiyatı değildir."
       market_line: "İzmir toptan fiyatı"
       value_line: "İhracat değeri"
-      local_title: "Daha küçük donlar belirgin iz bırakmadı"
-      local_title_large: "Daha küçük donlar ve ihracat"
+      local_title: "Önceki donlar ihracatta belirgin iz bırakmadı"
+      local_title_large: "Önceki donlar ve ihracat"
       local_year: "{year} yılında {change}"
       local_sub: "Daha önceki üç don, kiraza bazı bölgelerde zarar verdi. İhracatın bir önceki yıla göre değişimi: {years}."
       local_usual: "Bu büyüklükte değişimler olağandır: burada don kaydı bulunmayan yıllarda da ihracat, artı ya da eksi yönde, tipik olarak {usual} değişti."
@@ -74,7 +74,7 @@ cherry:
       found_record_estimate: "Ancak {year} hasadının bugüne kadarki en büyük hasat olduğu tahmin edilirken ihracat, {best} rekorunun {gap} altında kaldı."
       found_record: "Ancak {year} hasadı bugüne kadarki en büyük hasat olduğu halde ihracat, {best} rekorunun {gap} altında kaldı."
       scatter_title: "Hasat ve ihracatta yıllık değişim"
-      scatter_sub: "{n} yılın {same} tanesinde yön aynı; yalnızca rastlantıyla yaklaşık {chance} yıl beklenirdi. Korelasyon {r}. {frost} ve {next}, değişimleri çok daha büyük olduğu için dışarıda bırakıldı."
+      scatter_sub: "{n} yılın {same:'inde} yön aynı; rastlantıyla yaklaşık {chance} yıl beklenirdi. Korelasyon {r}. {frost} ve {next}, değişimleri çok daha büyük olduğu için dışarıda bırakıldı."
       harvest_axis: "Hasat, yıllık değişim"
       exports_axis: "İhracat, yıllık değişim"
       share_title: "Hasadın ihraç edilen payı"

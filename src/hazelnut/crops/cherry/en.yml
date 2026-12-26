@@ -27,9 +27,9 @@ catalogue:
 
 # Dated events with a source (events.csv).
 event:
-  cherry_frost_2014: "Frost in Isparta"
+  cherry_frost_2014: "Widespread frost"
   cherry_frost_2016: "Frost in Sultandağı"
-  cherry_frost_2021: "Frost around İzmir"
+  cherry_frost_2021: "Frost in the west"
   cherry_frost_2025: "Frost across Turkey"
 
 cherry:
@@ -39,8 +39,8 @@ cherry:
     thing: "cherry"
     goods: "cherries"
   source:
-    izmir: "Daily prices at the İzmir wholesale market, May to August, for the market's general cherry listing. The dearer Salihli cherries are listed apart and are not included"
-    comtrade_totals: "Monthly imports and exports, and yearly figures by country. Until 2011 sour cherries are included. Values per kg leave out months with less than 5 tonnes"
+    izmir: "Daily prices at the İzmir wholesale market, May to August, for the market's general cherry listing. The dearer Salihli cherries are left out; in some years, 2025 among them, the market did not list them apart"
+    comtrade_totals: "Monthly imports and exports, and yearly figures by country. Until 2011 sour cherries are included. Values per kg: April to August, months of at least 5 tonnes"
   analyses:
     frost_2025:
       title: "The 2025 frost"
@@ -54,11 +54,11 @@ cherry:
       exports_line: "Exports"
       prices_title: "Market price and export value"
       prices_sub: "In 2025 a kilo cost {market} in İzmir, against {market_before} the season before. The export value was {value}, against {value_before}."
-      prices_foot: "US dollars. İzmir: average of May, June and July. Export value: dollars divided by kilos from April to August, not a market price."
+      prices_foot: "US dollars. İzmir: average of May, June and July; the dearer Salihli cherries are left out, but in 2025 the market did not list them apart. Export value: dollars divided by kilos from April to August, not a market price."
       market_line: "İzmir wholesale price"
       value_line: "Export value"
-      local_title: "Smaller frosts left no clear mark"
-      local_title_large: "Smaller frosts and exports"
+      local_title: "Earlier frosts left no clear mark on exports"
+      local_title_large: "Earlier frosts and exports"
       local_year: "{change} in {year}"
       local_sub: "Three earlier frosts hurt cherries in some regions. Exports against the year before: {years}."
       local_usual: "Changes of that size are common: in years without a frost listed here the typical change was {usual}, up or down."

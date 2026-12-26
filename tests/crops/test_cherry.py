@@ -59,6 +59,7 @@ def test_unit_values_leave_out_a_few_parcels(tables):
     tables["comtrade"].loc[0, ["net_kg", "usd"]] = [100.0, 900.0]
     months = cherry.unit_values(tables)["month"]
     assert "2011-04" not in set(months) and "2011-05" in set(months)
+    assert "2011-12" not in set(months)  # real trade, but out of season
 
 
 def test_harvest_exports_gives_share_and_changes(tables):
@@ -102,7 +103,7 @@ def test_the_frost_sentence_says_whether_exports_came_back():
     assert own.frost_found(d.assign(export_change=0.1)) is None
 
 
-def test_smaller_frosts_are_called_usual_only_within_the_other_years():
+def test_earlier_frosts_are_called_usual_only_within_the_other_years():
     d = years([(2013, 0.1, 0.3), (2014, 0.1, -0.1), (2015, 0.1, -0.2), (2016, 0.1, 0.2), (2021, 0.1, -0.25)])
     assert "common" in own.local_frosts(d)[1] and "no clear mark" in own.local_frosts(d)[0]
     d.loc[d["year"] == 2021, "export_change"] = -0.6
@@ -133,6 +134,13 @@ def test_the_typed_claims_hold(committed):
     assert t.loc[month.between(5, 8), "net_kg"].sum() / t["net_kg"].sum() > 0.99
     by_year = t.assign(year=t["month"].str[:4], inside=t["net_kg"].where(month.between(4, 8), 0)).groupby("year")
     assert (by_year["inside"].sum() / by_year["net_kg"].sum()).min() > 0.985
+
+
+@pytest.mark.committed_data
+def test_the_market_listed_no_salihli_cherries_apart_in_2025():
+    """The price source and the frost page say so."""
+    names = {y: set(pd.read_csv(store.STORE / "izmir" / "cherry" / f"{y}.csv")["product"]) for y in (2024, 2025, 2026)}
+    assert "salihli" not in names[2025] and "salihli" in names[2024] & names[2026]
 
 
 @pytest.mark.committed_data
