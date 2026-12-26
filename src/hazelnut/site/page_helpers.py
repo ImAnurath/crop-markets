@@ -229,8 +229,9 @@ def raw_html(html: str) -> None:
 
 
 def _keep_signs(html: str) -> str:
-    """No line break between a sign and a Turkish percent: "−%20,3" gets a word joiner after its sign."""
-    return re.sub(r"(?<=[−+])%(?=\d)", "\u2060%", html)
+    """No line break inside a Turkish figure: "−%20,3" gets a word joiner after its sign, "15,33 $" a
+    space that does not break."""
+    return re.sub(r"(?<=\d) \$(?!\d)", "\u00a0$", re.sub(r"(?<=[−+])%(?=\d)", "\u2060%", html))
 
 
 # --- Dashboard --------------------------------------------------------------------------

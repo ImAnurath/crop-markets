@@ -203,6 +203,7 @@ def test_strip_of_a_trade_value_never_speaks_of_a_price_before():
 
 def test_a_sign_stays_with_its_turkish_percent():
     assert ph._keep_signs("<b>−%20,3</b> +%5 −5% 100%2") == "<b>−\u2060%20,3</b> +\u2060%5 −5% 100%2"
+    assert ph._keep_signs("(15,33 $) for 5 $4.28") == "(15,33\u00a0$) for 5 $4.28"
 
 
 def test_a_page_can_give_its_own_last_month():

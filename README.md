@@ -135,7 +135,8 @@ shared file lists the crops. For the slug `black-fig` (the Python folder name ha
      | `black-fig.dashboard.price_note` | a sentence at the end of the note under the dashboard's price chart | "Fresh figs share the customs code." |
      | `black-fig.outlook.note` | a sentence near the end of the outlook page | |
 
-     Run `new_crop.py` after setting `world_price`: the page descriptions use it.
+     Set `page.world_price` before running `new_crop.py`: the page descriptions use it. If the pages are there
+     already, change the two descriptions in `dashboard.qmd` by hand; a test says what they should be.
    - `data.py`: the tables behind the pages, built by `crop_tables` from a `SPEC` (see
      `wheat/data.py`): `BUILDERS`, `INPUT_FILES`, `PRICE_COLUMNS`, workbook and explorer sheets.
      `price` in the `SPEC` says what the headline price is: `exchange` (the default), `wholesale`
