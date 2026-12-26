@@ -1,0 +1,12 @@
+---
+title: "Lemon overview"
+title-tr: "Limon: genel bakış"
+description: "Turkish lemon market: wholesale prices in İzmir, trade, production and what drives them, updated every week."
+description-tr: "Türkiye limon piyasası: İzmir'deki toptan fiyatlar, dış ticaret, üretim ve bunların arkasındaki etkenler; her hafta güncellenir."
+---
+
+```{python}
+SLUG = "lemon"
+```
+
+{{< include ../_shared/overview.qmd >}}

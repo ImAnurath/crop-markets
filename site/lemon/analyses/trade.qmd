@@ -1,0 +1,12 @@
+---
+title: "Lemon trade"
+title-tr: "Limon: dış ticaret"
+description: "Who buys lemons from Turkey, who sells them to Turkey, and at what value per kg."
+description-tr: "Türkiye'den limon alanlar, Türkiye'ye satanlar ve kilogram başına değer."
+---
+
+```{python}
+SLUG = "lemon"
+```
+
+{{< include ../../_shared/trade.qmd >}}
