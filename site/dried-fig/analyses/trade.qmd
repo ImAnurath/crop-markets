@@ -1,0 +1,12 @@
+---
+title: "Dried figs trade"
+title-tr: "Kuru incir: dış ticaret"
+description: "Who buys figs from Turkey, who sells them to Turkey, and what a kilogram is worth."
+description-tr: "Türkiye'den kuru incir alanlar, Türkiye'ye satanlar ve kilogram başına değer."
+---
+
+```{python}
+SLUG = "dried-fig"
+```
+
+{{< include ../../_shared/trade.qmd >}}
