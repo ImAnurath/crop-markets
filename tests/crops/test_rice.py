@@ -42,7 +42,7 @@ def test_a_missing_weight_is_not_a_zero():
 
 def cut(during, before, after, change):
     return {"first": "2018-01", "last": "2018-06", "during_t": during, "before_t": before, "after_t": after,
-            "change": change, "as_deep": 2, "changes": 100}
+            "change": change, "as_deep": 2, "changes": 100, "higher_years": ""}
 
 
 def test_the_duty_sentence_names_the_cuts_that_did_not_raise_imports():
@@ -52,18 +52,32 @@ def test_the_duty_sentence_names_the_cuts_that_did_not_raise_imports():
     assert some.startswith("Not always: in 1 of 2") and "fell" not in some and "above the year before" not in some
 
 
-def kinds(**changes):
-    row = {"year": 2020, "paddy_in_kg": 100.0, "paddy_in_usd": 30.0, "rice_in_kg": 300.0, "rice_in_usd": 150.0,
-           "rice_out_kg": 150.0, "rice_out_usd": 90.0, "source_url": ""}
-    return rice.kinds({"kinds": pd.DataFrame([row, row | {"year": 2021} | changes])})
+def shares(**second):
+    """Two years of a quarter paddy, the second year changed as given: tonnes and dollars by kind."""
+    base = {"paddy": (100.0, 30.0), "milled": (270.0, 140.0), "husked": (30.0, 10.0)}
+    rows = [{"year": y, "kind": k, "import_kg": kg, "import_usd": usd, "source_url": ""}
+            for y, year in ((2020, base), (2021, base | second)) for k, (kg, usd) in year.items()]
+    rows.append(rows[0] | {"kind": "broken", "import_kg": 0.0, "import_usd": 0.0})
+    return rice.kind_shares({"kinds_un": pd.DataFrame(rows)})
 
 
-def test_kinds_are_added_up_only_in_the_figure_that_says_so():
-    k = kinds().iloc[0]
-    assert k["paddy_share"] == 0.25 and k["rice_usd_kg"] == 0.5 and k["paddy_usd_kg"] == pytest.approx(0.3)
-    assert k["all_usd_kg"] == pytest.approx(0.45)
-    assert "by 10% at most (2020/21)" in own.mix_found(kinds(paddy_in_kg=10.0, paddy_in_usd=3.0))
-    assert "lifts it above" in own.mix_found(kinds(paddy_in_usd=200.0))
+def test_the_value_without_paddy_leaves_only_the_paddy_out():
+    k = shares().iloc[0]
+    assert k["paddy"] == 0.25 and k["broken"] == 0 and k["rice_usd_kg"] == 0.5 and k["all_usd_kg"] == pytest.approx(0.45)
+
+
+def test_the_mix_sentence_names_the_years_of_mostly_paddy():
+    assert "more than half" not in own.mix_found(shares())
+    much = own.mix_found(shares(paddy=(900.0, 270.0)))
+    assert "more than half in 2021" in much and "by 30% in 2021, the most in any year" in much
+    assert "lifts our import value above" in own.mix_found(shares(paddy=(100.0, 200.0)))
+    assert own._years([2012, 2010, 2011]) == "2010–2012" and own._years([2010, 2012]) == "2010 and 2012"
+
+
+def test_a_cut_names_the_years_nearby_that_imported_more_without_one():
+    cuts = rice.duty_cuts(imports(steady(m2018_06=40.0, m2020_05=90.0)))
+    assert cuts["higher_years"].tolist() == ["2020", "", "2020"]
+    assert "the same months of 2020 saw more" in own.import_duty_found(cuts)
 
 
 def changes(paddy, thai):
@@ -80,7 +94,7 @@ def test_a_link_that_one_year_carries_is_not_called_a_link():
 
 def test_turkish_sentences_have_no_gaps(monkeypatch):
     monkeypatch.setattr(i18n, "LANG", "tr")
-    text = own.mix_found(kinds()) + own.import_duty_found(pd.DataFrame([cut(20, 10, 15, -0.5)]))
+    text = own.mix_found(shares()) + own.import_duty_found(pd.DataFrame([cut(20, 10, 15, -0.5)]))
     assert "{" not in text and "%25" in text and "%10" in text
 
 
@@ -106,11 +120,17 @@ def test_the_typed_figures_match_the_data():
     harvest = stored("production_by_year").set_index("year")["production_t"]
     assert harvest.loc[2019:2026].between(0.9e6, 1.1e6).all()  # "about a million tonnes of paddy a year"
     assert round(harvest[2025], -3) == 998_000                 # beside the 836,000 t of the US agriculture department
-    assert stored("kind_shares")["milled"].min() > 0.75        # "mostly milled"
+    k = stored("kind_shares").set_index("year")
+    assert k["milled"].loc[2013:].min() > 0.5                  # "mostly milled now"
+    assert k.index[k["paddy"] > 0.5].tolist() == [2010, 2011, 2012]  # "mostly paddy in 2010–2012"
+    assert k.loc[[2006, 2007], "all_usd_kg"].round(2).tolist() == [0.33, 0.58]  # the jump the page describes
+    assert k.loc[[2006, 2007], "milled"].round(2).tolist() == [0.42, 0.94]
 
 
 @pytest.mark.committed_data
 def test_the_stored_findings():
     duty = own.import_duty_found(stored("duty_cuts"))
     assert duty.startswith("Yes, in all 3 cuts") and "fell 78% to 89%" in duty and "10 of 259" in duty
+    assert "the same months of 2015 and 2020 saw more" in duty
+    assert "by 32% in 2012, the most in any year" in own.mix_found(stored("kind_shares"))
     assert own.link(stored("price_changes"))["year"] == 2008

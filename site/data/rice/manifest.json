@@ -1,6 +1,6 @@
 {
   "crop": "rice",
-  "built_at": "2026-12-26T23:38:38.802142+00:00",
+  "built_at": "2026-12-26T23:54:13.251988+00:00",
   "as_of": "2026-08",
   "outputs": {
     "prices_monthly": {
@@ -60,7 +60,7 @@
     },
     "kind_shares": {
       "as_of": "2025",
-      "rows": 5,
+      "rows": 21,
       "stale": false
     },
     "price_changes": {

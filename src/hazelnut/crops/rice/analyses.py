@@ -33,6 +33,10 @@ def import_duty_found(cuts: pd.DataFrame) -> str:
     gain = cuts["during_t"] / cuts["before_t"] - 1
     if gain.min() > 0:
         text += " " + an.say(DUTY, "found_gain", low=fmt_pct(gain.min()), high=fmt_pct(gain.max()))
+    for c in cuts.itertuples():
+        if str(c.higher_years or "").strip() not in ("", "nan"):
+            years = i18n.join_names([y.removesuffix(".0") for y in str(c.higher_years).split()])
+            text += " " + an.say(DUTY, "found_higher", cut=_span(c.first, c.last), years=years)
     if (cuts["change"] < 0).all():
         low, high = sorted(-cuts["change"])[0], sorted(-cuts["change"])[-1]
         text += " " + an.say(DUTY, "found_end", low=fmt_pct(low), high=fmt_pct(high),
@@ -70,16 +74,25 @@ def in_and_out_found(kinds: pd.DataFrame) -> str:
                   low=fmt_pct(share.min()), high=fmt_pct(share.max()), n=len(k))
 
 
-def mix_found(kinds: pd.DataFrame) -> str:
-    """How much the paddy in the mix moves the import value of all rice together."""
-    k = kinds.assign(gap=kinds["all_usd_kg"] / kinds["rice_usd_kg"] - 1).sort_values("year")
-    low, high, deep = (k.loc[i] for i in (k["paddy_share"].idxmin(), k["paddy_share"].idxmax(), k["gap"].abs().idxmax()))
-    way = "mix_below" if deep["gap"] < 0 else "mix_above"
-    return " ".join([
-        an.say(KINDS, "mix", low=fmt_pct(low["paddy_share"]), low_season=season(low["year"]),
-               high=fmt_pct(high["paddy_share"]), high_season=season(high["year"])),
-        an.say(KINDS, way, gap=fmt_pct(abs(deep["gap"])), season=season(deep["year"]),
-               last=fmt_pct(abs(k["gap"].iloc[-1])), last_season=season(k["year"].iloc[-1]))])
+def _years(years: list[int]) -> str:
+    """"2010–2012" for years in a row, else their names."""
+    years = sorted(int(y) for y in years)
+    in_a_row = len(years) > 1 and years[-1] - years[0] == len(years) - 1
+    return f"{years[0]}–{years[-1]}" if in_a_row else i18n.join_names(years)
+
+
+def mix_found(shares: pd.DataFrame) -> str:
+    """How much the paddy in the mix moves the import value of all rice together, in any calendar year."""
+    k = shares.assign(gap=shares["all_usd_kg"] / shares["rice_usd_kg"] - 1).sort_values("year")
+    low, high, deep = (k.loc[i] for i in (k["paddy"].idxmin(), k["paddy"].idxmax(), k["gap"].abs().idxmax()))
+    mostly = k.loc[k["paddy"] > 0.5, "year"].tolist()
+    text = [an.say(KINDS, "mix", low=fmt_pct(low["paddy"]), low_year=int(low["year"]), high=fmt_pct(high["paddy"]),
+                   high_year=int(high["year"]))]
+    if mostly:
+        text.append(an.say(KINDS, "mix_mostly", years=_years(mostly)))
+    text.append(an.say(KINDS, "mix_below" if deep["gap"] < 0 else "mix_above", gap=fmt_pct(abs(deep["gap"])),
+                       year=int(deep["year"]), last=fmt_pct(abs(k["gap"].iloc[-1])), last_year=int(k["year"].iloc[-1])))
+    return " ".join(text)
 
 
 def shares_found(shares: pd.DataFrame) -> str:

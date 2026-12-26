@@ -58,38 +58,42 @@ def imports_monthly(tables: ct.Tables) -> pd.DataFrame:
 
 def duty_cuts(tables: ct.Tables) -> pd.DataFrame:
     """For each duty cut: imports during it and in the same months a year before and after (tonnes), its last
-    month and the month that followed, the fall between them, and how many of all month-to-month changes were
-    at least as deep a fall."""
+    month and the month that followed, the fall between them, how many of all month-to-month changes were at
+    least as deep a fall, and the years up to three before or after, without any cut in those months, that
+    imported more."""
     s = imports_monthly(tables).set_index("month")["tonnes"]
     s.index = pd.PeriodIndex(s.index, freq="M")
     change = (s / s.shift(1) - 1).dropna()
+    in_cuts = {m for first, last, _ in CUTS for m in pd.period_range(first, last, freq="M")}
     rows = []
     for first, last, duty in CUTS:
         a, b = pd.Period(first, "M"), pd.Period(last, "M")
         same = {name: s.loc[a + 12 * k:b + 12 * k].sum(min_count=len(pd.period_range(a, b)))
                 for name, k in (("during_t", 0), ("before_t", -1), ("after_t", 1))}
         fall = s[b + 1] / s[b] - 1
+        near = [pd.period_range(a + 12 * k, b + 12 * k, freq="M") for k in (-3, -2, -1, 1, 2, 3)]
+        higher = [m[0].year for m in near if not in_cuts & set(m) and s.reindex(m).sum(min_count=len(m)) > same["during_t"]]
         rows.append({"first": first, "last": last, "duty": duty, **same, "last_month_t": s[b], "next_month_t": s[b + 1],
-                     "change": fall, "as_deep": int((change <= fall).sum()), "changes": len(change)})
+                     "change": fall, "as_deep": int((change <= fall).sum()), "changes": len(change),
+                     "higher_years": " ".join(map(str, higher))})
     return pd.DataFrame(rows)
 
 
 def kinds(tables: ct.Tables) -> pd.DataFrame:
-    """Paddy and rice (husked, milled and broken) by season, named after its September: tonnes in and out, the
-    import value of each per kilo, and that of all of it together, which is how our monthly figure is made."""
+    """Paddy and rice (husked, milled and broken) by season, named after its September: tonnes in and out."""
     k = tables["kinds"]
-    both_kg, both_usd = k["paddy_in_kg"] + k["rice_in_kg"], k["paddy_in_usd"] + k["rice_in_usd"]
-    return pd.DataFrame({
-        "year": k["year"], "paddy_in_t": k["paddy_in_kg"] / 1000, "rice_in_t": k["rice_in_kg"] / 1000,
-        "rice_out_t": k["rice_out_kg"] / 1000, "paddy_share": k["paddy_in_kg"] / both_kg,
-        "paddy_usd_kg": k["paddy_in_usd"] / k["paddy_in_kg"], "rice_usd_kg": k["rice_in_usd"] / k["rice_in_kg"],
-        "all_usd_kg": both_usd / both_kg})
+    return pd.DataFrame({"year": k["year"], "paddy_in_t": k["paddy_in_kg"] / 1000,
+                         "rice_in_t": k["rice_in_kg"] / 1000, "rice_out_t": k["rice_out_kg"] / 1000})
 
 
 def kind_shares(tables: ct.Tables) -> pd.DataFrame:
-    """Each kind's share of the import weight by calendar year."""
-    wide = tables["kinds_un"].pivot(index="year", columns="kind", values="import_kg")
-    return wide.div(wide.sum(axis=1), axis=0)[["milled", "husked", "paddy", "broken"]].reset_index()
+    """Each kind's share of the import weight by calendar year, and the import value per kilo of all kinds
+    together, which is how our monthly figure is made, and of all but the paddy."""
+    wide = tables["kinds_un"].pivot(index="year", columns="kind", values=["import_kg", "import_usd"]).fillna(0)
+    kg, usd = wide["import_kg"], wide["import_usd"]
+    out = kg.div(kg.sum(axis=1), axis=0)[["milled", "husked", "paddy", "broken"]]
+    return out.assign(all_usd_kg=usd.sum(axis=1) / kg.sum(axis=1), rice_usd_kg=usd.drop(columns="paddy").sum(axis=1)
+                      / kg.drop(columns="paddy").sum(axis=1)).reset_index()
 
 
 def price_changes(tables: ct.Tables) -> pd.DataFrame:
