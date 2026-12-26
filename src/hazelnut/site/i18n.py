@@ -135,6 +135,12 @@ def crop_name(crop) -> str:
     return t(f"crop.{crop.slug}.name")
 
 
+def crop_inside(crop) -> str:
+    """A crop's name inside a sentence: ``<slug>.page.thing``, else its name without the first capital."""
+    key = f"{crop.slug}.page.thing"
+    return t(key) if has(key) else lower_first(crop_name(crop))
+
+
 def crop_country(crop) -> str:
     """A crop's country in the active language (``crop.<slug>.country``)."""
     return t(f"crop.{crop.slug}.country")
@@ -199,6 +205,13 @@ def lower(text: str) -> str:
     if LANG == "tr":
         text = "".join(_TR_LOWER.get(c, c) for c in text)
     return text.lower()
+
+
+def lower_first(text: str) -> str:
+    """``text`` with only its first letter in lower case, for a title used inside a sentence ("İç Antep
+    fıstığı" -> "iç Antep fıstığı"): the other capitals are names. ``str.lower`` would turn İ into two
+    characters."""
+    return lower(text[:1]) + text[1:]
 
 
 def plural(key: str, n: int, **values) -> str:
