@@ -1,30 +1,30 @@
 {
-  "inshell": {
-    "rows": 705,
-    "unit_fixed": 0,
-    "dropped": 1,
-    "dropped_kg_share": 8.972373622048975e-05,
-    "months_missing": 180
-  },
   "inshell_open": {
-    "rows": 147,
+    "rows": 115,
     "unit_fixed": 0,
     "dropped": 0,
     "dropped_kg_share": 0.0,
-    "months_missing": 216
+    "months_missing": 200
   },
   "kernel": {
-    "rows": 805,
+    "rows": 790,
     "unit_fixed": 0,
     "dropped": 0,
     "dropped_kg_share": 0.0,
-    "months_missing": 177
+    "months_missing": 188
   },
-  "kernel_green": {
-    "rows": 165,
+  "inshell": {
+    "rows": 679,
     "unit_fixed": 0,
     "dropped": 1,
-    "dropped_kg_share": 0.09850608928859335,
-    "months_missing": 204
+    "dropped_kg_share": 9.05769107081851e-05,
+    "months_missing": 201
+  },
+  "kernel_green": {
+    "rows": 113,
+    "unit_fixed": 0,
+    "dropped": 1,
+    "dropped_kg_share": 0.11835549644342915,
+    "months_missing": 242
   }
 }

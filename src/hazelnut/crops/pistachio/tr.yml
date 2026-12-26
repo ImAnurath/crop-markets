@@ -40,10 +40,12 @@ pistachio:
     thing: "Antep fıstığı"
   outlook:
     clue_cycle: "Beş yıllık ortalamanın altında kalan hasattan sonra artış, üstündekinden sonra düşüş bekler."
+  source:
+    tobb: "Gaziantep borsasının günlük fiyatları. 3 günden az işlem olan aylar dahil değildir"
   overview:
     h1: "Bir yıl bol hasat,"
     h1_em: "ertesi yıl az."
-    lede: "2005'ten bu yana Türkiye'de Antep fıstığının fiyatı, dış ticareti ve hasadı; 2011 sonundan 2023 başına kadar borsa fiyatı yok."
+    lede: "2005'ten bu yana Türkiye'de Antep fıstığının fiyatı, dış ticareti ve hasadı; borsa fiyatı yalnızca 2008-2009 için ve Mart 2023'ten itibaren var."
     analyses_text: "Var ve yok yılları, ithal fıstık, olağan dışı aylar."
     photo_alt: "Adıyaman Gölbaşı'nda fıstık bahçesinin önünde kurumaya serilmiş kırmızı Antep fıstıkları"
     photo_caption: "Kurutulan Antep fıstığı, Gölbaşı, Adıyaman."
