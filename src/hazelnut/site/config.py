@@ -113,8 +113,8 @@ def _left_out(key: str, entry: dict) -> dict[str, str]:
     pages = entry.get("left_out") or {}
     if not isinstance(pages, dict) or not all(isinstance(why, str) and why.strip() for why in pages.values()):
         raise ValueError(f"crop '{key}' (crop.yml): 'left_out' must give a reason for every page")
-    if not set(pages) <= {"seasonality", "unusual-months"}:
-        raise ValueError(f"crop '{key}' (crop.yml): 'left_out' can only name seasonality or unusual-months")
+    if not set(pages) <= {"seasonality", "unusual-months", "outlook"}:
+        raise ValueError(f"crop '{key}' (crop.yml): 'left_out' can only name seasonality, unusual-months or outlook")
     if both := set(pages) & set(entry["analyses"]):
         raise ValueError(f"crop '{key}' (crop.yml): {', '.join(sorted(both))} is in 'analyses' and in 'left_out'")
     return pages
