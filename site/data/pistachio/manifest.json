@@ -1,6 +1,6 @@
 {
   "crop": "pistachio",
-  "built_at": "2026-12-26T01:20:05.074490+00:00",
+  "built_at": "2026-12-26T06:02:31.042544+00:00",
   "as_of": "2026-11",
   "outputs": {
     "prices_monthly": {
@@ -45,7 +45,7 @@
     },
     "ex_gaziantep": {
       "as_of": "2026-11",
-      "rows": 81,
+      "rows": 62,
       "stale": false
     },
     "harvest_years": {
@@ -70,7 +70,7 @@
     },
     "price_moves": {
       "as_of": "2026-11",
-      "rows": 259,
+      "rows": 226,
       "stale": false
     },
     "export_normal": {

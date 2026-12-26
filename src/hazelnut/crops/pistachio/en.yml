@@ -40,10 +40,12 @@ pistachio:
     thing: "pistachio"
   outlook:
     clue_cycle: "It expects more after a harvest below the five-year average and less after one above it."
+  source:
+    tobb: "Daily prices at the Gaziantep exchange. Months with fewer than 3 trading days are left out"
   overview:
     h1: "A big harvest one year,"
     h1_em: "a small one the next."
-    lede: "Turkey's pistachio prices, trade and harvest since 2005, with no exchange prices from late 2011 to early 2023."
+    lede: "Turkey's pistachio prices, trade and harvest since 2005, with exchange prices only for 2008–2009 and from March 2023."
     analyses_text: "Good and bad years, imported nuts, unusual months."
     photo_alt: "Red pistachios spread out to dry in front of an orchard in Gölbaşı, Turkey"
     photo_caption: "Pistachios drying, Gölbaşı, Adıyaman."
