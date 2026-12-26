@@ -1,0 +1,82 @@
+crop:
+  onion:
+    name: "Kuru soğan"
+    country: "Türkiye"
+    local_name: "TL"
+
+core:
+  outlook:
+    product:
+      onion: "Kuru soğan"
+    harvest:
+      onion: "Kuru soğan"
+  effect:
+    product:
+      onion: "Kuru soğan"
+
+data_made:
+  product:
+    onion:
+      onion: "Kuru soğan"
+
+crop_data:
+  product:
+    onion: "kuru soğan"
+  goods:
+    onion: "kuru soğan"
+
+event:
+  onion_import_free: "İthalat vergisi 0"
+  onion_import_free_end: "Sıfır vergi bitti"
+  onion_permit: "İhracata ön izin"
+  onion_permit_end: "Ön izin kalktı"
+  onion_export_ban: "İhracat yasağı"
+  onion_register: "İhracata kayıt şartı"
+  onion_reopened: "Açıldığı bildirildi"
+  onion_duty_5: "İthalat vergisi %5"
+  onion_duty_longer: "%5 vergi uzatıldı"
+
+onion:
+  # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
+  page:
+    name: "Kuru soğan"
+    thing: "kuru soğan"
+    goods: "kuru soğan"
+  source:
+    izmir: "İzmir toptancı halinde kuru soğanın günlük fiyatları. Kırmızı soğan ayrı listelenir ve dahil değildir"
+  analyses:
+    export_ban:
+      title: "2022 ihracat yasağı"
+      summary: "İhracat yasaklanınca soğan ucuzladı mı?"
+      h1: "2022'deki ihracat yasağı soğanı ucuzlattı mı?"
+      found_above: "Fiyatlarda böyle bir düşüş görünmüyor. Aralık 2022'den Eylül 2023'e kadar İzmir fiyatı her ay Kasım 2022'deki düzeyinin üzerinde kaldı; hem lira hem dolar olarak."
+      found_mixed: "Net değil. Aralık 2022 ile Eylül 2023 arasındaki {months} ayda İzmir fiyatının Kasım 2022'deki düzeyinin altında kaldığı ay sayısı lira olarak {lira}, dolar olarak {dollars}."
+      found_exports_least: "Bu aylarda ihracat {exported} tona indi: önceki beş yılın ortalamasından {gap} az ve o yılların hepsinden düşük."
+      found_exports: "Bu aylarda ihracat {exported} tona indi: önceki beş yılın ortalamasından {gap} az."
+      found_no_fall: "Bu aylardaki {exported} tonluk ihracat, önceki beş yılın ortalamasının altında değildi."
+      export_title: "Aylara göre ihracat"
+      price_title: "İzmir fiyatı"
+      price_foot: "Düz çizgi: İzmir toptan fiyatı. Kesikli: çiftçi fiyatı. Bunlar farklı yerlerin farklı soğanlarıdır; aradaki fark kimsenin kârı değildir."
+      limits: "Yasak olmasaydı fiyatın ne olacağı bilinmiyor. İhracat hemen durmadı: bazı kuru soğan türleri için ihracat kotası ancak 23 Şubat 2023'te sona erdi. İhracatın yeniden açıldığını tüccarlar bildirdi; resmî bir duyuru bulamadık."
+    import_waves:
+      title: "İthalat dalgaları"
+      summary: "Türkiye ne zaman yurt dışından soğan alıyor?"
+      h1: "Türkiye ne zaman yurt dışından soğan alıyor?"
+      found: "Nadiren. {first} yılından bu yana ithalat yalnızca {n} yılda 10.000 tonu aştı: {years}."
+      found_none: "Neredeyse hiç: {first} yılından bu yana ithalat hiçbir yıl 10.000 tonu aşmadı."
+      year: "{year} yılında {tonnes} ton"
+      year_so_far: "{month} dahil bu yıl {tonnes} ton"
+      found_duty: "Her iki yılda da %49,5 olan ithalat vergisi düşürülmüştü."
+      found_harvest: "İkisinde de hasat azalmıştı: 2018'de {fall_2018}, 2026'da tahminen {fall_2026}."
+      import_title: "Aylara göre ithalat"
+      origins: "2019'da ithalatın {share:'i} iki ülkeden geldi: {names}."
+      price_title: "İzmir fiyatı"
+      price_text: "2019'da verginin sıfır olduğu dönemde fiyat ocakta {start} TL, nisanda {end} TL idi."
+      limits: "İki dalgadan kural çıkmaz. 2026'daki soğanın bir bölümü, vergi 11 Temmuz'da düşürülmeden önce geldi. 2026 ithalatının hangi ülkelerden yapıldığı henüz bilinmiyor."
+  overview:
+    h1: "Soğanın fiyatı birkaç ayda ikiye katlanabiliyor."
+    h1_em: "2018, 2022 ve 2026'daki sıçramaların ardından dış ticaret kuralları değişti."
+    lede: "İzmir toptan fiyatı ve çiftçi fiyatı, dış ticaret, hasat."
+    analyses_text: "2022 ihracat yasağı, ithalat dalgaları, mevsimler ve olağandışı aylar."
+    photo_alt: "Yarısı toprağın üstünde, uzun yeşil yapraklı sarı soğan sıraları"
+    photo_caption: "Tarlada soğan."

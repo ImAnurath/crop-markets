@@ -1,0 +1,49 @@
+---
+title: "Onion: the import waves"
+title-tr: "Kuru soğan: ithalat dalgaları"
+description: "When does Turkey buy onions abroad? Imports by month, the customs duty and the İzmir price."
+description-tr: "Türkiye ne zaman yurt dışından soğan alıyor? Aylık ithalat, gümrük vergisi ve İzmir fiyatı."
+---
+
+```{python}
+from hazelnut.crops.onion import analyses as own
+from hazelnut.site import analyses as an
+from hazelnut.site import charts
+from hazelnut.site import core_pages as cp
+from hazelnut.site import page_helpers as ph
+from hazelnut.site.i18n import t
+
+page = an.open_page("onion", "import-waves")
+w = page.words
+flows = page.table("flows_monthly", "month", "export_t", "import_t")
+harvest = page.table("production_by_year", "year", "production_t")
+trade = page.table("trade_yearly", "year", "flow", "product", "partner", "net_kg")
+prices = page.table("prices_monthly", "month", "try_kg", "usd_kg", "usd_try")
+cuts = [e for e in page.events if e.key in ("onion_import_free", "onion_duty_5")]
+page.head(None if flows is None or harvest is None else own.waves_found(flows, harvest))
+```
+
+::: {.dash}
+
+::: {#panel-imports .panel .span-12}
+```{python}
+cp.panel(w("import_title"), "" if trade is None else own.origins_text(trade),
+         None if flows is None else charts.monthly_bars(flows["month"], flows["import_t"], cuts), t("core.dashboard.trade_source"))
+```
+:::
+
+::: {#panel-price .panel .span-12}
+```{python}
+cp.panel(w("price_title"), "" if prices is None else own.duty_free_price_text(prices), None if prices is None else charts.price_lines(
+    prices, ("try", "usd"), events=cuts, name=t("core.price.wholesale.local_name")))
+```
+:::
+
+:::
+
+```{python}
+ph.raw_html(an.events_html([e for e in page.events if "import" in e.key or "duty" in e.key]))
+page.limits()
+```
+
+{{< include ../../_shared/back.qmd >}}

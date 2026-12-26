@@ -1,0 +1,12 @@
+---
+title: "Onion analyses"
+title-tr: "Kuru soğan analizleri"
+description: "What the data says about the Turkish onion market, one question per page."
+description-tr: "Verinin Türkiye kuru soğan piyasası hakkında söyledikleri, her sayfada bir soru."
+---
+
+```{python}
+SLUG = "onion"
+```
+
+{{< include ../../_shared/analyses-index.qmd >}}
