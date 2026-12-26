@@ -1,0 +1,12 @@
+---
+title: "Pistachio: outlook"
+title-tr: "Antep fıstığı: beklentiler"
+description: "Pistachio. What may come next for exports and the harvest?"
+description-tr: "Antep fıstığı. İhracatta ve hasatta sırada ne olabilir?"
+---
+
+```{python}
+SLUG = "pistachio"
+```
+
+{{< include ../../_shared/outlook.qmd >}}

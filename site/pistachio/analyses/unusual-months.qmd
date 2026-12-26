@@ -1,0 +1,12 @@
+---
+title: "Pistachio: unusual months"
+title-tr: "Antep fıstığı: olağan dışı aylar"
+description: "Pistachio. Which months were far from normal for the season?"
+description-tr: "Antep fıstığı. Hangi aylar mevsim normallerinin çok dışında kaldı?"
+---
+
+```{python}
+SLUG = "pistachio"
+```
+
+{{< include ../../_shared/unusual-months.qmd >}}

@@ -1,8 +1,8 @@
 ---
 title: "Chickpeas: Imports against exports"
 title-tr: "Nohut: İthalat ve ihracat"
-description: "Does Turkey still sell more chickpeas than it buys?"
-description-tr: "Türkiye hâlâ aldığından çok nohut satıyor mu?"
+description: "Does Turkey sell more chickpeas than it buys?"
+description-tr: "Türkiye aldığından çok nohut satıyor mu?"
 ---
 
 ```{python}

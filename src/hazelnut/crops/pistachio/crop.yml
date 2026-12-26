@@ -1,0 +1,28 @@
+slug: pistachio
+name: Pistachio
+order: 5
+country: Turkey
+group: nuts
+season_start: 9
+gaps_before: "2023-03"  # few trades were reported before; none from late 2011 to early 2023
+exchanges: [Gaziantep]
+sections: [overview, dashboard, analyses, explorer]
+analyses: [seasonality, trade, good-and-bad-years, imported-nuts, unusual-months, outlook]
+range_currencies: []
+local_currency: {label: TL, column: try_kg}
+photo:
+  author: Uslmz
+  licence: CC BY-SA 3.0
+  licence_url: https://creativecommons.org/licenses/by-sa/3.0/
+  page: https://commons.wikimedia.org/wiki/File:F%C4%B1st%C4%B1k.jpg
+  change: photo_cropped
+outlook: {export: pistachio_kernel, clue: clue_cycle}
+fetch:
+  faostat: ["Pistachios, in shell"]
+  tobb:
+    inshell: {group: 9, codes: [903]}
+    kernel: {group: 9, codes: [106]}  # "boz iç", the most traded kernel
+    kernel_green: {group: 9, codes: [105]}
+    inshell_open: {group: 9, codes: [102]}
+  trade: {codes: ["080250", "080251", "080252"]}  # one code until 2011, then in shell and shelled
+  farm: {pistachio: "Şam Fıstığı (Antep Fıstığı)"}
