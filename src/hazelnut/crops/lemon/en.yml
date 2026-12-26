@@ -46,6 +46,7 @@ lemon:
   page:
     name: "Lemon"
     thing: "lemon"
+    since: "2007"
     goods: "lemons"
   source:
     izmir: "Daily prices of ordinary lemons at the İzmir wholesale market. The yearly files call them Dökme until 2021, Limon in 2022 and 2023, and Diğer since 2024. We join the three: the market's online service lists them as one kind, and the quoted range did not change with the name. Lamas, Mayer, Enter and boxed lemons are listed apart and left out: in 2020 Lamas sold at 2.7 times the ordinary price. Our price starts in September 2007: before that the quote hardly moved and stood at about half the farm price. Later too the market sometimes repeats one range for months"

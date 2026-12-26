@@ -1,8 +1,8 @@
 ---
 title: "Lemon dashboard"
 title-tr: "Limon: gösterge paneli"
-description: "Turkish lemon: the wholesale price in İzmir since 2005, trade partners and production."
-description-tr: "Türkiye'de limon: 2005'ten bu yana İzmir'deki toptan fiyat, ticaret ortakları ve üretim."
+description: "Turkish lemon: the wholesale price in İzmir since 2007, trade partners and production."
+description-tr: "Türkiye'de limon: 2007'den bu yana İzmir'deki toptan fiyat, ticaret ortakları ve üretim."
 ---
 
 ```{python}

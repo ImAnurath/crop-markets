@@ -46,6 +46,7 @@ lemon:
   page:
     name: "Limon"
     thing: "limon"
+    since: "2007'den"
     goods: "limon"
   source:
     izmir: "İzmir toptancı halinde sıradan limonun günlük fiyatları. Yıllık dosyalarda adı 2021'e kadar Dökme, 2022 ve 2023'te Limon, 2024'ten beri Diğer. Üçünü birleştirdik: halin çevrimiçi servisi hepsini tek tür olarak veriyor, ad değişirken fiyat aralığı da değişmedi. Ayrı listelenen Lamas, Mayer, Enter ve kasalık limon dahil değildir: 2020'de Lamas, sıradan limonun 2,7 katına satıldı. Fiyat serimiz Eylül 2007'de başlar: daha önce hal fiyatı neredeyse hiç değişmiyordu ve çiftçi fiyatının yaklaşık yarısıydı. Hal sonraki yıllarda da bazen aylarca aynı fiyat aralığını yineler"

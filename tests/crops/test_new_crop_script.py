@@ -39,8 +39,8 @@ def test_a_page_is_never_overwritten(new_crop, tmp_path):
 
 
 def test_what_is_missing_is_named(new_crop, tmp_path, capsys):
-    with pytest.raises(ValueError, match="no crop 'pepper'"):
-        new_crop.write_pages("pepper", tmp_path)
+    with pytest.raises(ValueError, match="no crop 'quinoa'"):
+        new_crop.write_pages("quinoa", tmp_path)
     with pytest.raises(ValueError, match=r"hazelnut.page.name \(en\)"):
         new_crop.write_pages("hazelnut", tmp_path)  # its pages are its own, so it has no page texts
-    assert new_crop.main(["pepper"]) == 1 and "pepper" in capsys.readouterr().err
+    assert new_crop.main(["quinoa"]) == 1 and "quinoa" in capsys.readouterr().err

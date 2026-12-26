@@ -189,6 +189,9 @@ def write_pages(slug: str, site: Path = SITE_DIR) -> list[Path]:
         changes += OWN_WORLD
         for lang in texts:
             words[lang]["world"] = texts[lang][f"{slug}.page.world_price"]
+    if all(f"{slug}.page.since" in texts[lang] for lang in texts):  # a price that starts later than 2005
+        changes += (("since 2005", f"since {texts['en'][f'{slug}.page.since']}"),
+                    ("2005'ten", texts["tr"][f"{slug}.page.since"]))
     if kind == "exchange" and not has_world_price(slug):
         own["dashboard"] = NO_WORLD
     if len(crop.exchanges) == 1:
