@@ -13,11 +13,14 @@ core:
 
 data_made:
   product:
-    green_table_olive: "Yeşil sofralık zeytin"
-    black_table_olive: "Siyah sofralık zeytin"
+    table-olive:
+      green_table_olive: "Yeşil sofralık zeytin"
+      black_table_olive: "Siyah sofralık zeytin"
 
 crop_data:
   product:
+    table_olive: "sofralık zeytin"
+  goods:
     table_olive: "sofralık zeytin"
 
 event:
@@ -29,6 +32,7 @@ table-olive:
   page:
     name: "Sofralık zeytin"
     thing: "sofralık zeytin"
+    goods: "sofralık zeytin"
   source:
     tobb: "Edremit Ticaret Borsası'nda yeşil ve siyah sofralık zeytinin günlük fiyatları. Yalnızca bir iki gün işlem gören aylar çıkarıldı. Yaklaşık %13 daha ucuza ve her ay satış yapmayan Aydın dışarıda bırakıldı"
     tuik: "Sofralık zeytin hasadı. Yağlık zeytin dahil değildir"

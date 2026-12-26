@@ -13,12 +13,15 @@ core:
 
 data_made:
   product:
-    green_table_olive: "Green table olives"
-    black_table_olive: "Black table olives"
+    table-olive:
+      green_table_olive: "Green table olives"
+      black_table_olive: "Black table olives"
 
 crop_data:
   product:
     table_olive: "table olive"
+  goods:
+    table_olive: "table olives"
 
 event:
   table_olive_crop_warning: "Poor crop warning"
@@ -29,6 +32,7 @@ table-olive:
   page:
     name: "Table olives"
     thing: "table olive"
+    goods: "table olives"
   source:
     tobb: "Daily prices of green and black table olives at the Edremit exchange. Months with one or two trading days are dropped. Aydın, about 13% cheaper and not on sale every month, is left out"
     tuik: "Table olive harvest. Olives pressed for oil are not in it"
