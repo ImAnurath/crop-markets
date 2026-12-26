@@ -7,6 +7,7 @@ from pathlib import Path
 import pandas as pd
 
 from hazelnut import crops as crop_folders
+from hazelnut.site.seasons import check_export_season
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 SITE_DIR = REPO_ROOT / "site"
@@ -70,6 +71,9 @@ class CropConfig:
     order: int = 0  # place on the site
     photo: Photo | None = None
     outlook: OutlookWords | None = None
+    # "season": exported only in season_months, so its pages compare seasons and forecast no months.
+    export_view: str = "month"
+    season_months: tuple[int, ...] = ()
     # Trade partners are kept by year, not by month (``fetch.trade.detail: totals``, the default).
     yearly_partners: bool = False
 
@@ -99,6 +103,22 @@ def _words(cls, slug: str, name: str, entry: dict):
     if not all(isinstance(v, str) and v for v in vars(made).values()):
         raise ValueError(f"crop '{slug}' (crop.yml): every '{name}' value must be text")
     return made
+
+
+def _export_season(key: str, entry: dict) -> dict:
+    """``export_view`` and ``season_months``, which come together or not at all."""
+    view, months = entry.get("export_view", "month"), entry.get("season_months")
+    if view not in ("month", "season"):
+        raise ValueError(f"crop '{key}' (crop.yml): 'export_view' must be month or season")
+    if view == "month":
+        if months is not None:
+            raise ValueError(f"crop '{key}' (crop.yml): 'season_months' needs export_view: season")
+        return {}
+    try:
+        check_export_season(months)
+    except ValueError as exc:
+        raise ValueError(f"crop '{key}' (crop.yml): {exc}") from None
+    return {"export_view": view, "season_months": tuple(months)}
 
 
 def _crop(key: str, entry: dict) -> CropConfig:
@@ -140,5 +160,6 @@ def _crop(key: str, entry: dict) -> CropConfig:
         order=entry["order"],
         photo=_words(Photo, key, "photo", entry),
         outlook=_words(OutlookWords, key, "outlook", entry),
+        **_export_season(key, entry),
         yearly_partners=trade is not None and trade.get("detail", "totals") == "totals",
     )

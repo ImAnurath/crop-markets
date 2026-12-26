@@ -20,6 +20,15 @@ NULLABLE_STATS = {"crop_estimate_t", "crop_yoy", "crop_year"}
 RANGE_COLS = ("q05", "q10", "q50", "q90", "q95")
 
 
+def _oldest_allowed(crop: CropConfig, cutoff: pd.Period) -> pd.Period:
+    """The month the newest price must reach: ``cutoff``, or on a crop with an export season the last
+    month up to it that must have a price. So a closed season is not "too old", and a missed one is."""
+    if not crop.season_months:
+        return cutoff
+    due = (cutoff - back for back in range(12))
+    return next((m for m in due if m.month in crop.season_months and not crop.may_be_unpriced(m)), cutoff)
+
+
 def _finite_number(x) -> bool:
     return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
 
@@ -64,7 +73,9 @@ def _check_prices(
         return
     span = df[(df["_m"] >= FIRST_CONTIGUOUS) & (df["_m"] <= as_of)]
     expected = pd.period_range(FIRST_CONTIGUOUS, as_of, freq="M")
-    absent = [str(m) for m in expected.difference(pd.PeriodIndex(span["_m"]))]
+    # The table starts at its first price: earlier months may be left out if they may have no price.
+    absent = [str(m) for m in expected.difference(pd.PeriodIndex(span["_m"]))
+              if span.empty or m > span["_m"].min() or not (gaps_allowed or crop.may_be_unpriced(m))]
     if absent:
         problems.append(f"prices_monthly.csv: missing months {', '.join(absent[:6])}")
     if span["_m"].duplicated().any():
@@ -157,7 +168,7 @@ def validate_site_data(
             if name not in outputs:
                 problems.append(f"manifest.json: no entry for core output {name}")
     if as_of is not None:
-        cutoff = pd.Period(today, "M") - max_lag_months
+        cutoff = _oldest_allowed(crop, pd.Period(today, "M") - max_lag_months)
         if as_of < cutoff:
             problems.append(f"manifest.json: as_of {as_of} is older than {max_lag_months} months before {today}")
 

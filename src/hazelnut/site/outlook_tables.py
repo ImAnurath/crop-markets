@@ -44,6 +44,14 @@ def world_tonnes(trade: pd.DataFrame, flow: str | None = None, product: str | No
     return pd.Series(total.to_numpy() / 1000, index=pd.PeriodIndex(total.index, freq="M"))
 
 
+def reported_tonnes(trade: pd.DataFrame, flow: str | None = None, product: str | None = None) -> pd.Series:
+    """``world_tonnes`` for every month from the first to the last of ``trade``. A month without a row is
+    zero when any later month is in: Turkey's UN data has had every month since 2005, and leaves out only
+    what was not traded. After the last month nothing is known, and a missing weight stays missing."""
+    months = pd.PeriodIndex(trade["month"], freq="M")
+    return world_tonnes(trade, flow, product).reindex(pd.period_range(months.min(), months.max(), freq="M"), fill_value=0.0)
+
+
 def price_series(prices: pd.DataFrame) -> pd.Series:
     return pd.Series(prices["usd_kg"].to_numpy(dtype=float), index=pd.PeriodIndex(prices["month"], freq="M"))
 
@@ -75,9 +83,13 @@ def _filled(name: str, build: Callable[[Tables], pd.DataFrame]) -> Callable[[Tab
 
 def builders(prices: Callable[[Tables], pd.DataFrame], trade: Callable[[Tables], pd.DataFrame],
              needs_prices: Sequence[str], needs_trade: Sequence[str], export: tuple[str | None, str | None],
-             harvest: tuple[Callable[[Tables], pd.DataFrame], Sequence[str]] | None, effects: Sequence[Effect] = ()) -> dict:
+             harvest: tuple[Callable[[Tables], pd.DataFrame], Sequence[str]] | None, effects: Sequence[Effect] = (),
+             season_months: Sequence[int] = ()) -> dict:
     """OUTLOOK_BUILDERS entries. ``harvest`` builds the estimates: (builder, tables it needs), or None for a crop without
-    harvest figures. ``export`` is the (flow, product) of the crop's main export."""
+    harvest figures. ``export`` is the (flow, product) of the crop's main export. ``season_months`` (crop.yml) puts
+    season totals in place of the monthly forecast."""
+    if season_months and effects:
+        raise ValueError("event effects need the monthly forecast, which a crop with an export season does not have")
     exports = lambda tables: world_tonnes(trade(tables), *export)  # noqa: E731
 
     def events(tables: Tables) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -90,6 +102,11 @@ def builders(prices: Callable[[Tables], pd.DataFrame], trade: Callable[[Tables],
         "export_outlook": (lambda tables: ol.outlook(exports(tables)), tuple(needs_trade)),
         "export_test": (lambda tables: ol.outlook_test(exports(tables)), tuple(needs_trade)),
     }
+    if season_months:
+        for name in ("export_normal", "export_outlook", "export_test"):
+            del out[name]
+        out["season_exports"] = (
+            lambda tables: ol.season_totals(reported_tonnes(trade(tables), *export), season_months), tuple(needs_trade))
     if harvest:
         out["harvest_estimate"] = (harvest[0], tuple(harvest[1]))
     if effects:

@@ -1,6 +1,7 @@
 ```{python}
 from hazelnut.site import core_pages as cp
 from hazelnut.site import i18n
+from hazelnut.site import outlook_pages as op
 from hazelnut.site import page_helpers as ph
 from hazelnut.site.config import SITE_DIR, load_crops
 from hazelnut.site.i18n import t
@@ -13,7 +14,7 @@ manifest = ph.read_json_or_none(SITE_DIR / "data" / crop.slug / "manifest.json")
 # trade are the same page everywhere ("core.<slug>").
 def entry(slug):
     own = f"{crop.slug}.analyses.{slug.replace('-', '_')}"
-    key = own if i18n.has(f"{own}.title") else f"core.{slug.replace('-', '_')}"
+    key = own if i18n.has(f"{own}.title") else op.page_words(crop, slug)
     return (t(f"{key}.title"), words(f"{key}.summary", price_kind(crop.slug)))
 
 ph.raw_html(ph.crop_nav_html(crop, "analyses", depth=2))

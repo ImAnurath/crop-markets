@@ -50,8 +50,10 @@ def test_small_prices_show_three_decimals():
 def test_every_crop_has_its_core_pages(slug):
     crop = load_crops()[slug]
     assert crop.sections == ("overview", "dashboard", "analyses", "explorer")
-    assert crop.analyses[:2] == ("seasonality", "trade")
-    for page in CORE_PAGES:
+    every_month = "seasonality" in crop.analyses  # a crop with an export season may leave that page out
+    assert every_month or crop.season_months
+    assert crop.analyses[:2] == ("seasonality", "trade") or crop.analyses[0] == "trade"
+    for page in CORE_PAGES if every_month else [p for p in CORE_PAGES if "seasonality" not in p]:
         text = (SITE_DIR / slug / page).read_text(encoding="utf-8")
         assert f'SLUG = "{slug}"' in text, page
         for key in ("title", "title-tr", "description", "description-tr"):

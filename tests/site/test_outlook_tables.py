@@ -19,7 +19,9 @@ COMMON = {"price_moves", "export_normal", "export_outlook", "export_test", "harv
 def test_every_crop_has_the_outlook_tables_and_none_is_a_core_output(slug):
     mod = crop_module(slug)
     events = {"event_effects", "event_paths"} if getattr(mod, "EFFECTS", ()) else set()
-    assert set(mod.OUTLOOK_BUILDERS) == COMMON | events
+    monthly = {"export_normal", "export_outlook", "export_test"}
+    common = COMMON - monthly | {"season_exports"} if load_crops()[slug].season_months else COMMON
+    assert set(mod.OUTLOOK_BUILDERS) == common | events
     assert not set(mod.OUTLOOK_BUILDERS) & (set(mod.BUILDERS) | set(mod.CORE_OUTPUTS))
 
 

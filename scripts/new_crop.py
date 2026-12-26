@@ -55,6 +55,16 @@ PAGES = {
         "{name}. What may come next for exports and the harvest?",
         "{name}. İhracatta ve hasatta sırada ne olabilir?"),
 }
+# The two pages a crop with an export season (crop.yml: export_view: season) has other titles for.
+SEASON_PAGES = {
+    "analyses/unusual-months": (
+        "{name}: unusual seasons", "{name}: olağan dışı sezonlar",
+        "{name}. Which seasons were far from normal?", "{name}. Hangi sezonlar normalin çok dışındaydı?"),
+    "analyses/outlook": (
+        "{name}: seasons and harvest", "{name}: sezonlar ve hasat",
+        "{name}. How was the last season?", "{name}. Son sezon nasıl geçti?"),
+}
+
 # What the four pages that talk about the price say when it is not an exchange price: (English, Turkish).
 OTHER_PRICES = {
     "wholesale": {
@@ -121,9 +131,10 @@ def _attachment(slug: str, file: str) -> str:
     return f'  ["{path}", FileAttachment("{path}")],'
 
 
-def page_text(page: str, slug: str, words: dict[str, dict[str, str]], files: list[str], kind: str) -> str:
+def page_text(page: str, slug: str, words: dict[str, dict[str, str]], files: list[str], kind: str,
+              by_season: bool = False) -> str:
     """One page: its titles and descriptions, then the shared page it includes."""
-    title, title_tr, *descriptions = PAGES[page]
+    title, title_tr, *descriptions = (SEASON_PAGES if by_season else {}).get(page, PAGES[page])
     description, description_tr = OTHER_PRICES.get("value" if kind in VALUE_FLOWS else kind, {}).get(page, descriptions)
     en, tr = words["en"], words["tr"]
     folder, _, name = page.rpartition("/")
@@ -149,13 +160,16 @@ def write_pages(slug: str, site: Path = SITE_DIR) -> list[Path]:
     if kind in VALUE_FLOWS:
         for lang in texts:
             words[lang]["value"] = texts[lang][f"core.price.{kind}.name"]
-    paths = {page: site / slug / f"{page}.qmd" for page in PAGES}
+    crop = crops[slug]
+    paths = {page: site / slug / f"{page}.qmd" for page in PAGES
+             if page.removeprefix("analyses/") in ("index", "dashboard", "explorer", *crop.analyses)}
     there = [path.as_posix() for path in paths.values() if path.exists()]
     if there:
         raise ValueError(f"already there, not overwritten: {', '.join(there)}")
     for page, path in paths.items():
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(page_text(page, slug, words, files, kind), encoding="utf-8", newline="\n")
+        text = page_text(page, slug, words, files, kind, bool(crop.season_months))
+        path.write_text(text, encoding="utf-8", newline="\n")
     return list(paths.values())
 
 

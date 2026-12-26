@@ -23,7 +23,7 @@ import copy
 import hashlib
 import html
 import math
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from functools import lru_cache
 
 import numpy as np
@@ -762,6 +762,39 @@ def monthly_bars(x, tonnes, events: Sequence = ()) -> go.Figure:
         lowest = min(a["y"] for a in marks["annotations"])
         yaxis["range"] = [0, float(pd.Series(tonnes).max()) / (lowest - 0.08)]
     fig.update_layout(layout(height=300, bargap=0.2, xaxis=dict(type="date"), yaxis=yaxis, **marks))
+    return fig
+
+
+def _season_bars(seasons: pd.DataFrame, col: str, hover: Callable[[list[float]], dict]) -> list[go.Bar]:
+    """One bar a season, the unusual ones in amber; a season that is not in the table has none."""
+    odd = seasons["flag"].isin(["low", "high"])
+    return [go.Bar(x=[int(v) for v in d["year"]], y=[float(v) for v in d[col]], name=name, meta=meta,
+                   marker=dict(color=color, opacity=opacity, line=dict(width=0)), **hover(list(d[col])))
+            for d, name, meta, color, opacity in (
+                (seasons[~odd], t("core.season_outlook.season"), "fg", FG, 0.55),
+                (seasons[odd], t("core.season_outlook.unusual"), "accent", ACCENT, 1)) if len(d)]
+
+
+def season_totals(seasons: pd.DataFrame) -> go.Figure:
+    """Tonnes exported in each season (bars) and the average of the five seasons before (dotted)."""
+    tonnes = lambda _: dict(hovertemplate=f"%{{y:,.0f}} {t('unit.tonnes')}")  # noqa: E731
+    known = seasons.dropna(subset=["average_t"])
+    fig = go.Figure(_season_bars(seasons, "export_t", tonnes))
+    fig.add_trace(go.Scatter(x=[int(v) for v in known["year"]], y=[float(v) for v in known["average_t"]], mode="lines",
+                             name=t("core.season_outlook.average"), meta="fg", line=dict(color=FG, width=1.5, dash="dot"),
+                             **tonnes(None)))
+    fig.update_layout(layout(height=340, showlegend=True, barmode="overlay", bargap=0.25, hovermode="x unified",
+                             margin=dict(t=40), xaxis=dict(tickformat="d"),
+                             yaxis=dict(tickformat=t("chart.tonnes_tickformat"), ticksuffix=" " + t("unit.tonnes"))))
+    return fig
+
+
+def season_changes(seasons: pd.DataFrame) -> go.Figure:
+    """How far each season was from the average of the five before it."""
+    d = seasons.dropna(subset=["change"])
+    fig = go.Figure(_season_bars(d, "change", _pct_hover))
+    fig.update_layout(layout(height=300, showlegend=True, barmode="overlay", bargap=0.25, hovermode="x unified",
+                             margin=dict(t=40), xaxis=dict(tickformat="d"), yaxis=_pct_axis(*_span([0], d["change"]))))
     return fig
 
 
