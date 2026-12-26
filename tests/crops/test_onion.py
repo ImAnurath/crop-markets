@@ -54,6 +54,9 @@ def test_ban_compares_the_same_ten_months():
     assert "Not visibly" in text and "1,000 t" in text and "75% below" in text and "less than in any" in text
     assert "less than in any" not in own.ban_found(flows(before=(90.0, 300.0, 400.0, 500.0, 400.0)), prices())
     assert "were not below" in own.ban_found(flows(during=900.0), prices())
+    f = flows()
+    f.loc[f["month"] == "2023-01", "export_t"] = 250.0
+    assert "The largest month was January 2023, with 200 t." in own.ban_found(f, prices())
 
 
 def test_ban_counts_the_months_below_novembers_price():
@@ -65,6 +68,7 @@ def test_ban_counts_the_months_below_novembers_price():
 def test_waves_name_the_years_and_the_unfinished_one():
     text = own.waves_found(flows(), HARVEST)
     assert "in 2 years: 128,000 t in 2019 and 47,400 t in 2026 (to August 2026)" in text
+    assert "The next largest year was 2021, with 900 t." in text and "fell more" not in text
     assert "cut the import duty" in text and "down 10% in 2018, and an estimated 30% in 2026" in text
 
 
@@ -77,12 +81,18 @@ def test_waves_claim_the_duty_only_for_the_two_known_years():
     assert "harvest" not in own.waves_found(flows(), HARVEST.assign(production_t=2000.0))
 
 
+def test_waves_name_the_larger_harvest_falls_without_imports():
+    past = pd.DataFrame({"year": [2016, 2020, 2021, 2023, 2024], "production_t": [2000.0, 2000.0, 1000.0, 1000.0, 990.0]})
+    text = own.waves_found(flows(), pd.concat([HARVEST, past]))
+    assert "But after 2021, when" in text  # 2023 follows a gap, 2024 fell less
+
+
 def test_origins_and_the_duty_free_price():
     t = pd.DataFrame({"year": 2019, "flow": "import", "partner": ["World", "Egypt", "Uzbekistan", "Iran", "Other"],
                       "net_kg": [100.0, 45.0, 35.0, 5.0, 15.0]})
     assert own.origins_text(t) == "In 2019, 80% came from Egypt and Uzbekistan."
-    p = pd.DataFrame({"month": ["2019-01", "2019-04"], "try_kg": [2.0, 3.5]})
-    assert "2.00 TL in January to 3.50 TL in April" in own.duty_free_price_text(p)
+    p = pd.DataFrame({"month": ["2019-01", "2019-04", "2019-05"], "try_kg": [2.0, 3.5, 1.5]})
+    assert "2.00 TL in January to 3.50 TL in April. In May it was 1.50 TL." in own.duty_free_price_text(p)
     assert own.duty_free_price_text(p.iloc[:1]) == ""
 
 
@@ -105,6 +115,15 @@ def test_trade_matches_the_un_yearly_totals():
     assert f.loc[year == "2019", "import_t"].sum() == pytest.approx(127_966, rel=1e-3)
     assert f.loc[year == "2018", "export_t"].sum() == pytest.approx(sold, rel=1e-3)
     assert list(own.waves(f).index) == [2019, 2026]
+
+
+@pytest.mark.committed_data
+def test_typed_export_totals_match_the_data():
+    """The texts set the ministry's 91,000 t and 185,000 t beside our own totals of the same months."""
+    sold = onion.flows_monthly(onion.load_store("onion")).set_index("month")["export_t"]
+    assert sold[months("2022-09", "2023-08")].sum() == pytest.approx(75_000, abs=500)
+    assert sold[months("2025-09", "2026-08")].sum() == pytest.approx(112_000, abs=500)
+    assert sold["2023-09"] > sold["2023-08"] * 10
 
 
 @pytest.mark.committed_data
