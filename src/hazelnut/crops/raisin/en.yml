@@ -1,0 +1,77 @@
+crop:
+  raisin:
+    name: "Raisins"
+    country: "Turkey"
+    local_name: "TL"
+
+core:
+  outlook:
+    product:
+      raisin: "Raisin"
+
+# Methods page: the product as the exchange store names it.
+data_made:
+  product:
+    raisin:
+      seedless: "Seedless raisins, İzmir, until 2017"
+
+crop_data:
+  product:
+    raisin: "raisin"
+  goods:
+    raisin: "raisins"
+
+event:
+  raisin_frost_2025: "Frost in Manisa"
+
+raisin:
+  # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
+  page:
+    name: "Raisins"
+    thing: "raisin"
+    goods: "raisins"
+  source:
+    tobb: "Daily prices of seedless raisins at the İzmir exchange, until August 2017. Months with fewer than three trading days are left out"
+    tuik: "Yearly harvest of seedless grapes grown for drying"
+  analyses:
+    harvest_and_exports:
+      title: "Harvest and exports"
+      summary: "Does a bigger grape harvest mean more raisin exports?"
+      h1: "Does a bigger grape harvest mean more raisin exports?"
+      found: "Usually: in {n} of {total} seasons ({share}) exports rose or fell with the harvest just before."
+      found_weak: "Not reliably: exports rose or fell with the harvest just before in {n} of {total} seasons ({share})."
+      last: "The {year} harvest changed by {harvest}, and exports in {season} by {exports}."
+      change_title: "Change from the year before"
+      change_foot: "Each dot is a harvest and the season after it, September to August. 2023/24 is missing: Turkey reported no weight for August 2024."
+      harvest_change: "Harvest"
+      export_change: "Exports, tonnes"
+      harvest_title: "Grapes grown for drying"
+      harvest_sub: "Seedless grapes, weighed fresh. They lose most of their weight as they dry."
+      harvest: "Harvest"
+      export_title: "Raisin exports by season"
+      export_sub: "2025 is the season from September 2025 to August 2026."
+      exported: "Exports"
+      value_title: "Export value per kilogram"
+      value_foot: "Dollars divided by kilos, not a market price."
+      value: "Export value"
+      limits: "Exports also draw on fruit from earlier harvests and on imported raisins, and cover all raisins, not only seedless ones."
+    exchange_price:
+      title: "The exchange price that stopped"
+      summary: "What did raisins cost at the İzmir exchange, and until when?"
+      h1: "Raisins had an exchange price until 2017."
+      found: "The last sale at İzmir in our source was in {month}. Until then the export value was typically {ratio} of the exchange price; by year, between {low} and {high}."
+      price_title: "Exchange price and export value"
+      price_foot: "Solid: export value, which is dollars divided by kilos, not a market price. Dashed: seedless raisins at İzmir. Months with fewer than three trading days are left out."
+      export_name: "Export value"
+      exchange_name: "Exchange price, İzmir (ended 2017)"
+      sales_title: "Sold at the İzmir exchange"
+      sales_sub: "2005 starts in April; 2017 ends in August."
+      sold: "Sold"
+      limits: "Why the sales stop: the national price list gives no reason. Later prices may exist elsewhere. The export value also covers packing, transport and other kinds of raisin, so the gap is not anyone's profit."
+  overview:
+    h1: "Turkey's raisin exports follow its grape harvest."
+    h1_em: "In 2024/25 it sold a third less than in 2022/23, at almost twice the value per kilogram."
+    lede: "What a kilogram earns abroad, who buys it, and what the harvest changes."
+    analyses_text: "Harvest and exports, the exchange price that stopped, trade and unusual months."
+    photo_alt: "Close-up of brown and golden raisins"
+    photo_caption: "Raisins, close up."

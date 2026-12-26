@@ -1,0 +1,505 @@
+year,flow,product,partner,net_kg,usd
+2005,export,raisin,Australia,13449644.0,12978030.0
+2005,export,raisin,Belgium,8647549.0,8807899.0
+2005,export,raisin,France,15624138.0,16341169.0
+2005,export,raisin,Germany,41724506.0,44250771.0
+2005,export,raisin,Ireland,5749770.0,5842712.0
+2005,export,raisin,Italy,18233186.0,19648138.0
+2005,export,raisin,Netherlands,28122123.0,27239836.0
+2005,export,raisin,New Zealand,4323706.0,4540376.0
+2005,export,raisin,Other,26907797.0,29173102.0
+2005,export,raisin,Spain,3528765.0,3610276.0
+2005,export,raisin,United Kingdom,60286460.0,67296348.0
+2005,export,raisin,World,226597644.0,239728657.0
+2005,import,raisin,Afghanistan,102000.0,35700.0
+2005,import,raisin,France,38875.0,44300.0
+2005,import,raisin,Germany,230443.0,325307.0
+2005,import,raisin,Greece,563050.0,684681.0
+2005,import,raisin,Netherlands,152755.0,149856.0
+2005,import,raisin,Other,159486.0,113036.0
+2005,import,raisin,Poland,84000.0,79736.0
+2005,import,raisin,Portugal,37000.0,40898.0
+2005,import,raisin,Spain,41000.0,39513.0
+2005,import,raisin,United Kingdom,141229.0,222014.0
+2005,import,raisin,Uzbekistan,2873535.0,1098334.0
+2005,import,raisin,World,4423373.0,2833375.0
+2006,export,raisin,Australia,14454594.0,16527939.0
+2006,export,raisin,Belgium,8611556.0,10016900.0
+2006,export,raisin,Canada,3760423.0,4456114.0
+2006,export,raisin,France,15542411.0,18697692.0
+2006,export,raisin,Germany,45642816.0,52833428.0
+2006,export,raisin,Ireland,6590849.0,7218751.0
+2006,export,raisin,Italy,21794827.0,25595020.0
+2006,export,raisin,Netherlands,31685367.0,36278679.0
+2006,export,raisin,New Zealand,4182407.0,4923714.0
+2006,export,raisin,Other,29444628.0,36043253.0
+2006,export,raisin,United Kingdom,62503048.0,76639203.0
+2006,export,raisin,World,244212926.0,289230693.0
+2006,import,raisin,Afghanistan,455800.0,159530.0
+2006,import,raisin,France,76246.0,99862.0
+2006,import,raisin,Germany,121193.0,157079.0
+2006,import,raisin,Greece,691340.0,767927.0
+2006,import,raisin,India,44000.0,55812.0
+2006,import,raisin,Other,125322.0,139893.0
+2006,import,raisin,Portugal,41000.0,49359.0
+2006,import,raisin,Russian Federation,20000.0,30058.0
+2006,import,raisin,Serbia and Montenegro (...2005),20000.0,34387.0
+2006,import,raisin,United Kingdom,141915.0,479125.0
+2006,import,raisin,Uzbekistan,3523274.0,1300116.0
+2006,import,raisin,World,5260090.0,3273148.0
+2007,export,raisin,Australia,16960306.0,20575886.0
+2007,export,raisin,Belgium,9473642.0,12401304.0
+2007,export,raisin,Canada,5900736.0,7332311.0
+2007,export,raisin,France,16498908.0,21212716.0
+2007,export,raisin,Germany,40314427.0,52635015.0
+2007,export,raisin,Ireland,5872181.0,7117691.0
+2007,export,raisin,Italy,18964064.0,26829534.0
+2007,export,raisin,Netherlands,32413362.0,42064664.0
+2007,export,raisin,New Zealand,4254169.0,5460777.0
+2007,export,raisin,Other,26645576.0,36544624.0
+2007,export,raisin,United Kingdom,63301278.0,84652036.0
+2007,export,raisin,World,240598649.0,316826558.0
+2007,import,raisin,Afghanistan,570000.0,199500.0
+2007,import,raisin,France,27913.0,44770.0
+2007,import,raisin,Germany,177925.0,277460.0
+2007,import,raisin,Greece,899400.0,1193254.0
+2007,import,raisin,New Zealand,39776.0,49202.0
+2007,import,raisin,Other,98087.0,108058.0
+2007,import,raisin,Spain,114125.0,142306.0
+2007,import,raisin,Sweden,16926.0,36719.0
+2007,import,raisin,USA,74282.0,110242.0
+2007,import,raisin,United Kingdom,60000.0,109936.0
+2007,import,raisin,Uzbekistan,2722614.0,1030397.0
+2007,import,raisin,World,4801048.0,3301844.0
+2008,export,raisin,Australia,13145679.0,23418674.0
+2008,export,raisin,Belgium,7086398.0,12433449.0
+2008,export,raisin,Canada,5774680.0,9690852.0
+2008,export,raisin,France,14000014.0,24313140.0
+2008,export,raisin,Germany,30164704.0,52288587.0
+2008,export,raisin,Ireland,5079643.0,8748508.0
+2008,export,raisin,Italy,16097076.0,28731665.0
+2008,export,raisin,Netherlands,25918565.0,45815517.0
+2008,export,raisin,New Zealand,4065072.0,7419460.0
+2008,export,raisin,Other,29959939.0,51382050.0
+2008,export,raisin,United Kingdom,47942273.0,85297119.0
+2008,export,raisin,World,199234043.0,349539021.0
+2008,import,raisin,Afghanistan,341000.0,258830.0
+2008,import,raisin,Egypt,29300.0,37192.0
+2008,import,raisin,France,21500.0,31060.0
+2008,import,raisin,Germany,63000.0,126963.0
+2008,import,raisin,Greece,457500.0,782238.0
+2008,import,raisin,Italy,15165.0,32025.0
+2008,import,raisin,Kyrgyzstan,22000.0,36823.0
+2008,import,raisin,Other,86500.0,32603.0
+2008,import,raisin,USA,20408.0,35592.0
+2008,import,raisin,United Kingdom,36518.0,60032.0
+2008,import,raisin,Uzbekistan,2003715.0,1623397.0
+2008,import,raisin,World,3096606.0,3056755.0
+2009,export,raisin,Australia,15963370.0,23203230.0
+2009,export,raisin,Belgium,10729149.0,16268058.0
+2009,export,raisin,Canada,9320541.0,13692443.0
+2009,export,raisin,France,15974072.0,24665695.0
+2009,export,raisin,Germany,44560155.0,67696929.0
+2009,export,raisin,Italy,16536657.0,28124295.0
+2009,export,raisin,Netherlands,33702798.0,51913021.0
+2009,export,raisin,New Zealand,4700166.0,7348752.0
+2009,export,raisin,Other,51449310.0,75288338.0
+2009,export,raisin,Russian Federation,6517427.0,9442291.0
+2009,export,raisin,United Kingdom,57230898.0,89793368.0
+2009,export,raisin,World,266684543.0,407436420.0
+2009,import,raisin,Ecuador,20250.0,60750.0
+2009,import,raisin,Germany,48590.0,98856.0
+2009,import,raisin,Greece,1023440.0,2177468.0
+2009,import,raisin,Italy,25000.0,62643.0
+2009,import,raisin,Other,133708.0,262833.0
+2009,import,raisin,Poland,164950.0,224532.0
+2009,import,raisin,Saudi Arabia,39000.0,66581.0
+2009,import,raisin,Sweden,21600.0,65110.0
+2009,import,raisin,USA,58996.0,105933.0
+2009,import,raisin,United Kingdom,125096.0,239684.0
+2009,import,raisin,Uzbekistan,730930.0,1224075.0
+2009,import,raisin,World,2391560.0,4588465.0
+2010,export,raisin,Australia,8732861.0,17078744.0
+2010,export,raisin,Belgium,10360609.0,19977686.0
+2010,export,raisin,Canada,4953923.0,9205223.0
+2010,export,raisin,France,15119394.0,29911466.0
+2010,export,raisin,Germany,36380811.0,72677438.0
+2010,export,raisin,Ireland,4620001.0,8667932.0
+2010,export,raisin,Italy,16944123.0,33866245.0
+2010,export,raisin,Netherlands,27897851.0,54868161.0
+2010,export,raisin,New Zealand,4601118.0,8822482.0
+2010,export,raisin,Other,25049358.0,49469561.0
+2010,export,raisin,United Kingdom,57967937.0,113001187.0
+2010,export,raisin,World,212627986.0,417546125.0
+2010,import,raisin,Ecuador,27720.0,83160.0
+2010,import,raisin,Egypt,178000.0,343466.0
+2010,import,raisin,Free Zones,21875.0,61588.0
+2010,import,raisin,Germany,41000.0,97807.0
+2010,import,raisin,Greece,987200.0,1943742.0
+2010,import,raisin,Iran,61370.0,100110.0
+2010,import,raisin,Japan,193272.0,391599.0
+2010,import,raisin,Other,48281.0,100375.0
+2010,import,raisin,USA,60000.0,100500.0
+2010,import,raisin,United Kingdom,63088.0,128006.0
+2010,import,raisin,Uzbekistan,873108.0,1458105.0
+2010,import,raisin,World,2554914.0,4808458.0
+2011,export,raisin,Australia,13232647.0,30390895.0
+2011,export,raisin,Belgium,10404365.0,24385853.0
+2011,export,raisin,Canada,5981763.0,13764200.0
+2011,export,raisin,France,14250361.0,33961097.0
+2011,export,raisin,Germany,38786367.0,92253421.0
+2011,export,raisin,Ireland,4121983.0,9145747.0
+2011,export,raisin,Italy,16700897.0,39106857.0
+2011,export,raisin,Netherlands,24441603.0,57568178.0
+2011,export,raisin,Other,22648922.0,55073169.0
+2011,export,raisin,Spain,3941402.0,9404871.0
+2011,export,raisin,United Kingdom,59553808.0,141401397.0
+2011,export,raisin,World,214064118.0,506455685.0
+2011,import,raisin,Afghanistan,40000.0,81063.0
+2011,import,raisin,Australia,39600.0,156433.0
+2011,import,raisin,China,22510.0,52509.0
+2011,import,raisin,Germany,43750.0,113045.0
+2011,import,raisin,Greece,661360.0,1367017.0
+2011,import,raisin,Iran,378188.0,805575.0
+2011,import,raisin,Italy,22800.0,60573.0
+2011,import,raisin,Other,47000.0,107623.0
+2011,import,raisin,Poland,20000.0,59462.0
+2011,import,raisin,USA,413525.0,1070288.0
+2011,import,raisin,United Kingdom,50788.0,133726.0
+2011,import,raisin,World,1739521.0,4007314.0
+2012,export,raisin,Australia,11154820.0,24306210.0
+2012,export,raisin,Belgium,12770902.0,29053558.0
+2012,export,raisin,Canada,6761246.0,15089348.0
+2012,export,raisin,France,13487277.0,31751547.0
+2012,export,raisin,Germany,39962263.0,93367844.0
+2012,export,raisin,Ireland,4245933.0,9315440.0
+2012,export,raisin,Italy,16355452.0,35940629.0
+2012,export,raisin,Netherlands,25238045.0,57157759.0
+2012,export,raisin,New Zealand,4069893.0,9204654.0
+2012,export,raisin,Other,26500426.0,63055209.0
+2012,export,raisin,United Kingdom,64401142.0,151948485.0
+2012,export,raisin,World,224947399.0,520190683.0
+2012,import,raisin,Afghanistan,18750.0,35682.0
+2012,import,raisin,Germany,40400.0,117819.0
+2012,import,raisin,Greece,591963.0,1440491.0
+2012,import,raisin,Ireland,84000.0,196009.0
+2012,import,raisin,Italy,44400.0,125328.0
+2012,import,raisin,Other,1700.0,4009.0
+2012,import,raisin,Russian Federation,40000.0,145025.0
+2012,import,raisin,Slovakia,21000.0,53186.0
+2012,import,raisin,USA,509625.0,1370189.0
+2012,import,raisin,United Kingdom,48544.0,165418.0
+2012,import,raisin,Uzbekistan,244292.0,510069.0
+2012,import,raisin,World,1644674.0,4163225.0
+2013,export,raisin,Australia,11240950.0,23851288.0
+2013,export,raisin,Belgium,12433949.0,27179599.0
+2013,export,raisin,Canada,6921121.0,15533259.0
+2013,export,raisin,France,14477386.0,33785220.0
+2013,export,raisin,Germany,37893208.0,89223626.0
+2013,export,raisin,Ireland,3346525.0,7792083.0
+2013,export,raisin,Italy,15981170.0,37549263.0
+2013,export,raisin,Netherlands,26567094.0,58877916.0
+2013,export,raisin,Other,26584297.0,60371000.0
+2013,export,raisin,Spain,5094050.0,11863693.0
+2013,export,raisin,United Kingdom,64118238.0,142439073.0
+2013,export,raisin,World,224657988.0,508466020.0
+2013,import,raisin,Afghanistan,2419199.0,4787069.0
+2013,import,raisin,Chile,315765.0,1003800.0
+2013,import,raisin,France,128867.0,394103.0
+2013,import,raisin,Germany,684626.0,1967888.0
+2013,import,raisin,Greece,619596.0,1783897.0
+2013,import,raisin,India,318000.0,538932.0
+2013,import,raisin,Iran,9659202.0,19885388.0
+2013,import,raisin,Other,624422.0,1492791.0
+2013,import,raisin,Poland,108496.0,259027.0
+2013,import,raisin,USA,534269.0,1512624.0
+2013,import,raisin,Uzbekistan,3046199.0,5512423.0
+2013,import,raisin,World,18458641.0,39137942.0
+2014,export,raisin,Australia,10735150.0,21258784.0
+2014,export,raisin,Belgium,12522172.0,25630864.0
+2014,export,raisin,Canada,6594023.0,13143446.0
+2014,export,raisin,France,14399254.0,32634812.0
+2014,export,raisin,Germany,35837657.0,78676810.0
+2014,export,raisin,Italy,17392715.0,35145602.0
+2014,export,raisin,Netherlands,28334406.0,59936972.0
+2014,export,raisin,Other,38945609.0,81924948.0
+2014,export,raisin,Poland,5208670.0,8595772.0
+2014,export,raisin,Spain,8511560.0,18032767.0
+2014,export,raisin,United Kingdom,58693236.0,130447973.0
+2014,export,raisin,World,237174452.0,505428750.0
+2014,import,raisin,Afghanistan,1904896.0,4744999.0
+2014,import,raisin,Chile,422727.0,1243405.0
+2014,import,raisin,China,140232.0,305781.0
+2014,import,raisin,Germany,165188.0,493695.0
+2014,import,raisin,Greece,1222367.0,3755257.0
+2014,import,raisin,Iran,7922520.0,17662686.0
+2014,import,raisin,Other,189583.0,525348.0
+2014,import,raisin,Russian Federation,100000.0,328200.0
+2014,import,raisin,USA,940424.0,2791046.0
+2014,import,raisin,United Kingdom,53468.0,145312.0
+2014,import,raisin,Uzbekistan,2486818.0,5009040.0
+2014,import,raisin,World,15548223.0,37004769.0
+2015,export,raisin,Australia,12489800.0,22166943.0
+2015,export,raisin,Belgium,9142884.0,17970468.0
+2015,export,raisin,Canada,7136075.0,12773071.0
+2015,export,raisin,France,15016538.0,30071471.0
+2015,export,raisin,Germany,33067065.0,63325326.0
+2015,export,raisin,Ireland,5365200.0,10376470.0
+2015,export,raisin,Italy,17010295.0,34064195.0
+2015,export,raisin,Netherlands,29735236.0,56975709.0
+2015,export,raisin,Other,29823356.0,62512523.0
+2015,export,raisin,Spain,5788540.0,12152987.0
+2015,export,raisin,United Kingdom,67716851.0,127929450.0
+2015,export,raisin,World,232291840.0,450318613.0
+2015,import,raisin,Afghanistan,381673.0,592712.0
+2015,import,raisin,Chile,241508.0,578163.0
+2015,import,raisin,Germany,171549.0,432166.0
+2015,import,raisin,Greece,1285846.0,3286914.0
+2015,import,raisin,Iran,4413336.0,10644215.0
+2015,import,raisin,Netherlands,140372.0,440195.0
+2015,import,raisin,Other,452089.0,1158897.0
+2015,import,raisin,Spain,123449.0,369367.0
+2015,import,raisin,USA,1192719.0,3742779.0
+2015,import,raisin,United Kingdom,240762.0,753720.0
+2015,import,raisin,Uzbekistan,7048540.0,8578363.0
+2015,import,raisin,World,15691843.0,30577491.0
+2016,export,raisin,Australia,13324365.0,21483043.0
+2016,export,raisin,Belgium,8256775.0,14448010.0
+2016,export,raisin,Canada,9161997.0,15425734.0
+2016,export,raisin,France,16099121.0,31939118.0
+2016,export,raisin,Germany,29227686.0,55589898.0
+2016,export,raisin,Italy,19841050.0,33271367.0
+2016,export,raisin,Netherlands,25721149.0,47677543.0
+2016,export,raisin,Other,43876261.0,79939370.0
+2016,export,raisin,Poland,7105786.0,10896448.0
+2016,export,raisin,Spain,8415440.0,15225356.0
+2016,export,raisin,United Kingdom,63466562.0,120106394.0
+2016,export,raisin,World,244496192.0,446002281.0
+2016,import,raisin,Afghanistan,1732990.0,2958294.0
+2016,import,raisin,Chile,87000.0,252486.0
+2016,import,raisin,Germany,145374.0,489725.0
+2016,import,raisin,Greece,743300.0,2119304.0
+2016,import,raisin,Iran,4212870.0,8992215.0
+2016,import,raisin,Other,330828.0,931990.0
+2016,import,raisin,Spain,98150.0,354855.0
+2016,import,raisin,USA,804373.0,2527099.0
+2016,import,raisin,United Arab Emirates,84160.0,302400.0
+2016,import,raisin,United Kingdom,389140.0,1263192.0
+2016,import,raisin,Uzbekistan,3909023.0,5689123.0
+2016,import,raisin,World,12537208.0,25880683.0
+2017,export,raisin,Australia,17327893.0,23834374.0
+2017,export,raisin,Belgium,10181024.0,14620572.0
+2017,export,raisin,Canada,10071262.0,14540792.0
+2017,export,raisin,France,17893531.0,28048385.0
+2017,export,raisin,Germany,34990441.0,54681039.0
+2017,export,raisin,Italy,20545274.0,30309562.0
+2017,export,raisin,Netherlands,31128678.0,46359998.0
+2017,export,raisin,Other,49922325.0,80787401.0
+2017,export,raisin,Poland,7403088.0,10147697.0
+2017,export,raisin,Spain,6735100.0,11207754.0
+2017,export,raisin,United Kingdom,70759960.0,111213532.0
+2017,export,raisin,World,276958576.0,425751106.0
+2017,import,raisin,Afghanistan,877416.0,1254536.0
+2017,import,raisin,Chile,156260.0,374607.0
+2017,import,raisin,Germany,190100.0,561285.0
+2017,import,raisin,Greece,721255.0,2135111.0
+2017,import,raisin,India,148000.0,271466.0
+2017,import,raisin,Iran,3311508.0,6948710.0
+2017,import,raisin,Other,789140.0,2158115.0
+2017,import,raisin,South Africa,160000.0,337500.0
+2017,import,raisin,USA,605059.0,1882116.0
+2017,import,raisin,United Kingdom,141475.0,382714.0
+2017,import,raisin,Uzbekistan,6280825.0,9632022.0
+2017,import,raisin,World,13381038.0,25938182.0
+2018,export,raisin,Australia,18485730.0,31109910.0
+2018,export,raisin,Belgium,9791307.0,16136047.0
+2018,export,raisin,Canada,10247446.0,17450562.0
+2018,export,raisin,France,16898230.0,29527387.0
+2018,export,raisin,Germany,32664528.0,57981714.0
+2018,export,raisin,Italy,19487825.0,33200205.0
+2018,export,raisin,Japan,5547699.0,13617423.0
+2018,export,raisin,Netherlands,34420723.0,57672367.0
+2018,export,raisin,Other,60959692.0,121221393.0
+2018,export,raisin,Spain,8270990.0,15552831.0
+2018,export,raisin,United Kingdom,74597120.0,130233529.0
+2018,export,raisin,World,,523703368.0
+2018,import,raisin,Afghanistan,4903470.0,7186413.0
+2018,import,raisin,Chile,264640.0,660992.0
+2018,import,raisin,Germany,396269.0,861074.0
+2018,import,raisin,Greece,786310.0,2330680.0
+2018,import,raisin,India,605990.0,1521861.0
+2018,import,raisin,Iran,4548718.0,9114416.0
+2018,import,raisin,Other,852563.0,1718656.0
+2018,import,raisin,Poland,186932.0,297716.0
+2018,import,raisin,USA,80788.0,264590.0
+2018,import,raisin,United Kingdom,203155.0,476403.0
+2018,import,raisin,Uzbekistan,5869785.0,10296187.0
+2018,import,raisin,World,18698620.0,34728988.0
+2019,export,raisin,Australia,12035583.0,25714297.0
+2019,export,raisin,Belgium,6569451.0,13857716.0
+2019,export,raisin,Canada,8185672.0,17244709.0
+2019,export,raisin,France,16963466.0,36463968.0
+2019,export,raisin,Germany,30913544.0,66837678.0
+2019,export,raisin,Italy,18888500.0,39685350.0
+2019,export,raisin,Japan,5625696.0,14678920.0
+2019,export,raisin,Netherlands,25541676.0,54279783.0
+2019,export,raisin,Other,61280081.0,133134274.0
+2019,export,raisin,Spain,8852570.0,19883345.0
+2019,export,raisin,United Kingdom,72604801.0,152298029.0
+2019,export,raisin,World,267461040.0,574078069.0
+2019,import,raisin,Afghanistan,3285950.0,5301872.0
+2019,import,raisin,Chile,565540.0,1445986.0
+2019,import,raisin,France,353044.0,762365.0
+2019,import,raisin,Greece,638800.0,1860343.0
+2019,import,raisin,India,342720.0,610732.0
+2019,import,raisin,Iran,14092634.0,24728183.0
+2019,import,raisin,Netherlands,169698.0,415984.0
+2019,import,raisin,Other,909811.0,1972628.0
+2019,import,raisin,Switzerland,92990.0,306098.0
+2019,import,raisin,United Kingdom,223731.0,508996.0
+2019,import,raisin,Uzbekistan,9355169.0,14791423.0
+2019,import,raisin,World,30030087.0,52704610.0
+2020,export,raisin,Australia,14772142.0,27888353.0
+2020,export,raisin,Belgium,6143757.0,11867387.0
+2020,export,raisin,Canada,8210614.0,15757885.0
+2020,export,raisin,France,15252819.0,31219533.0
+2020,export,raisin,Germany,30352009.0,62843372.0
+2020,export,raisin,Italy,15818150.0,29307615.0
+2020,export,raisin,Japan,5102707.0,12295874.0
+2020,export,raisin,Netherlands,27435472.0,53217744.0
+2020,export,raisin,Other,53981410.0,105476874.0
+2020,export,raisin,Spain,6624370.0,13911076.0
+2020,export,raisin,United Kingdom,75321870.0,150242915.0
+2020,export,raisin,World,259015320.0,514028628.0
+2020,import,raisin,Afghanistan,2188509.0,3391439.0
+2020,import,raisin,Chile,630350.0,1561686.0
+2020,import,raisin,Germany,117455.0,254925.0
+2020,import,raisin,Greece,691000.0,1889217.0
+2020,import,raisin,Iran,18973151.0,30059104.0
+2020,import,raisin,Other,352562.0,748919.0
+2020,import,raisin,South Africa,118785.0,255030.0
+2020,import,raisin,Switzerland,62614.0,148096.0
+2020,import,raisin,USA,621349.0,1316244.0
+2020,import,raisin,United Kingdom,80984.0,193482.0
+2020,import,raisin,Uzbekistan,6004315.0,10160029.0
+2020,import,raisin,World,29841074.0,49978171.0
+2021,export,raisin,Australia,11935151.0,21141512.0
+2021,export,raisin,Canada,7325334.0,13239590.0
+2021,export,raisin,France,16787177.0,31637274.0
+2021,export,raisin,Germany,34811712.0,67967319.0
+2021,export,raisin,Italy,20832990.0,37893778.0
+2021,export,raisin,Japan,5150247.0,11560702.0
+2021,export,raisin,Morocco,7675070.0,10529432.0
+2021,export,raisin,Netherlands,26333596.0,50126668.0
+2021,export,raisin,Other,53850141.796000004,98449003.0
+2021,export,raisin,Spain,7297863.0,13929335.0
+2021,export,raisin,United Kingdom,65166800.0,122361009.0
+2021,export,raisin,World,257166081.796,478835622.0
+2021,import,raisin,Afghanistan,1964879.0,2414939.0
+2021,import,raisin,Australia,65261.0,119578.0
+2021,import,raisin,Chile,242102.0,581729.0
+2021,import,raisin,Germany,86193.0,254928.0
+2021,import,raisin,Greece,507403.0,1076117.0
+2021,import,raisin,Iran,22770457.0,30828725.0
+2021,import,raisin,Italy,87627.0,210713.0
+2021,import,raisin,Other,149838.0,351400.0
+2021,import,raisin,South Africa,339500.0,703856.0
+2021,import,raisin,USA,253706.0,575096.0
+2021,import,raisin,Uzbekistan,6542288.0,8651964.0
+2021,import,raisin,World,33009254.0,45769045.0
+2022,export,raisin,Australia,15420095.0,26149543.0
+2022,export,raisin,Canada,9126158.0,14821026.0
+2022,export,raisin,France,16460803.0,27936799.0
+2022,export,raisin,Germany,36833500.0,63455905.0
+2022,export,raisin,Italy,17629614.0,28897742.0
+2022,export,raisin,Japan,6647690.0,13764882.0
+2022,export,raisin,Morocco,6902227.0,9650625.0
+2022,export,raisin,Netherlands,29936980.0,51718310.0
+2022,export,raisin,Other,64646918.0,113645272.0
+2022,export,raisin,Spain,7503440.0,13616410.0
+2022,export,raisin,United Kingdom,67478692.0,114549597.0
+2022,export,raisin,World,278586117.0,478206111.0
+2022,import,raisin,Afghanistan,898954.0,1194271.0
+2022,import,raisin,Austria,120009.0,200877.0
+2022,import,raisin,Chile,764973.0,1801138.0
+2022,import,raisin,France,126235.0,231578.0
+2022,import,raisin,Germany,677962.0,1270175.0
+2022,import,raisin,Greece,421195.0,711453.0
+2022,import,raisin,Iran,12847824.0,24483917.0
+2022,import,raisin,Netherlands,110365.0,286034.0
+2022,import,raisin,Other,245060.0,561417.0
+2022,import,raisin,United Kingdom,135807.0,301632.0
+2022,import,raisin,Uzbekistan,8134231.0,11747433.0
+2022,import,raisin,World,24482615.0,42789925.0
+2023,export,raisin,Australia,14969986.0,25093347.0
+2023,export,raisin,Canada,9545672.0,17285319.0
+2023,export,raisin,France,16269775.0,28960109.0
+2023,export,raisin,Germany,31793582.0,59583220.0
+2023,export,raisin,Italy,18548950.0,35009995.0
+2023,export,raisin,Japan,9489390.0,20976748.0
+2023,export,raisin,Netherlands,36189791.0,66272748.0
+2023,export,raisin,Other,60305052.0,114406248.0
+2023,export,raisin,Poland,7027221.0,11435021.0
+2023,export,raisin,Spain,8508384.0,17125328.0
+2023,export,raisin,United Kingdom,64433201.0,112061310.0
+2023,export,raisin,World,277081004.0,508209393.0
+2023,import,raisin,Afghanistan,1845925.0,3031182.0
+2023,import,raisin,Australia,144241.0,394252.0
+2023,import,raisin,Chile,1059718.0,2137094.0
+2023,import,raisin,Germany,292610.0,621850.0
+2023,import,raisin,Greece,544005.0,947085.0
+2023,import,raisin,Iran,14219380.0,28405600.0
+2023,import,raisin,Other,1056969.0,2174955.0
+2023,import,raisin,South Africa,200453.0,385277.0
+2023,import,raisin,USA,177223.0,403878.0
+2023,import,raisin,United Kingdom,183331.0,402460.0
+2023,import,raisin,Uzbekistan,5731683.0,10640681.0
+2023,import,raisin,World,25455538.0,49544314.0
+2024,export,raisin,Australia,9541527.0,21465272.0
+2024,export,raisin,Belgium,4364000.0,12347655.0
+2024,export,raisin,Canada,6430068.0,19784411.0
+2024,export,raisin,France,12265777.0,36393629.0
+2024,export,raisin,Germany,19296601.0,57360017.0
+2024,export,raisin,Italy,15166193.0,49524288.0
+2024,export,raisin,Japan,7908489.0,23997911.0
+2024,export,raisin,Netherlands,26838563.0,77956066.0
+2024,export,raisin,Other,41693210.0,117461337.0
+2024,export,raisin,Spain,6555468.255,21335550.0
+2024,export,raisin,United Kingdom,55879550.0,161703081.0
+2024,export,raisin,World,205939446.255,599329217.0
+2024,import,raisin,Afghanistan,4553489.0,9631539.0
+2024,import,raisin,Belgium,130560.0,315461.0
+2024,import,raisin,Chile,989611.0,2336048.0
+2024,import,raisin,China,288650.0,589285.0
+2024,import,raisin,Germany,205836.0,487634.0
+2024,import,raisin,Greece,343484.0,995598.0
+2024,import,raisin,Iran,11429868.0,26698270.0
+2024,import,raisin,Other,354928.0,878346.0
+2024,import,raisin,South Africa,1691563.0,3920037.0
+2024,import,raisin,USA,196822.0,502045.0
+2024,import,raisin,Uzbekistan,9066922.0,20183433.0
+2024,import,raisin,World,29251733.0,66537696.0
+2025,export,raisin,Australia,4194937.0,14151206.0
+2025,export,raisin,Belgium,4682450.0,15715573.0
+2025,export,raisin,Canada,3847680.0,12836265.0
+2025,export,raisin,France,10117387.0,35864949.0
+2025,export,raisin,Germany,14920074.0,56299709.0
+2025,export,raisin,Italy,13248726.0,45784676.0
+2025,export,raisin,Japan,4622583.0,17382384.0
+2025,export,raisin,Netherlands,22696673.0,76921356.0
+2025,export,raisin,Other,40275764.0,121135078.0
+2025,export,raisin,Spain,5879429.0,22346553.0
+2025,export,raisin,United Kingdom,47051901.0,164953495.0
+2025,export,raisin,World,171537604.0,583391244.0
+2025,import,raisin,Afghanistan,5437882.0,11067197.0
+2025,import,raisin,Chile,1650152.0,5969953.0
+2025,import,raisin,Germany,290654.0,1162706.0
+2025,import,raisin,Greece,726880.0,2864170.0
+2025,import,raisin,Iran,13528586.0,29415481.0
+2025,import,raisin,Japan,178120.0,744045.0
+2025,import,raisin,Other,598822.0,1984530.0
+2025,import,raisin,South Africa,2057789.0,6872713.0
+2025,import,raisin,USA,636010.0,2281346.0
+2025,import,raisin,United Kingdom,114503.0,451014.0
+2025,import,raisin,Uzbekistan,13231316.0,23304941.0
+2025,import,raisin,World,38450714.0,86118096.0

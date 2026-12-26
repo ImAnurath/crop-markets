@@ -1,0 +1,24 @@
+slug: raisin
+name: Raisins
+order: 14
+country: Turkey
+group: fruit
+season_start: 9  # dried in August and September
+exchanges: []
+sections: [overview, dashboard, analyses, explorer]
+analyses: [trade, harvest-and-exports, exchange-price, unusual-months, outlook]
+range_currencies: []
+local_currency: {label: TL, column: try_kg}
+photo:
+  author: Jacek Halicki
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0/
+  page: https://commons.wikimedia.org/wiki/File:2023_Rodzynki_(2).jpg
+  change: photo_cropped
+outlook: {export: raisin, clue: clue_past}
+fetch:
+  tobb:
+    seedless: {group: 9, codes: [912]}   # sales end in August 2017; for the exchange-price page only
+    seeded: {group: 9, codes: [301, 916]}
+  trade: {codes: ["080620"]}
+  faostat: [Grapes]   # all grapes, for the table, wine and drying: not shown

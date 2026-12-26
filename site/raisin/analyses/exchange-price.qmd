@@ -1,0 +1,45 @@
+---
+title: "Raisins: The exchange price that stopped"
+title-tr: "Kuru üzüm: Sona eren borsa fiyatı"
+description: "What did raisins cost at the İzmir exchange, and until when?"
+description-tr: "Kuru üzüm İzmir borsasında kaça satılıyordu, bu veri ne zaman bitti?"
+---
+
+```{python}
+from hazelnut.crops.raisin import analyses as own
+from hazelnut.site import analyses as an
+from hazelnut.site import charts
+from hazelnut.site import core_pages as cp
+
+page = an.open_page("raisin", "exchange-price")
+w = page.words
+both = page.table("exchange_and_export", "month", "try_kg", "usd_kg", "eur_kg", "usd_try", "exchange_usd_kg",
+                  "exchange_eur_kg", "exchange_try_kg", "of_exchange")
+sales = page.table("exchange_sales", "year", "sold_t", "last_sale")
+page.head(None if both is None or sales is None else own.exchange_found(both, sales))
+```
+
+::: {.dash}
+
+::: {#panel-prices .panel .span-12}
+```{python}
+cp.panel(w("price_title"), "", None if both is None else charts.price_lines(
+    both, ("usd", "eur", "try"), name=w("export_name"), farm_name=w("exchange_name"),
+    farm=both[["month", *(f"exchange_{c}_kg" for c in ("usd", "eur", "try"))]].rename(
+        columns=lambda c: c.removeprefix("exchange_"))), w("price_foot"))
+```
+:::
+
+::: {#panel-sales .panel .span-12}
+```{python}
+cp.panel(w("sales_title"), w("sales_sub"), None if sales is None else charts.yearly_lines(sales, {"sold_t": w("sold")}))
+```
+:::
+
+:::
+
+```{python}
+page.limits()
+```
+
+{{< include ../../_shared/back.qmd >}}
