@@ -31,6 +31,7 @@ event:
   lentil_red_ban: "Red lentil ban"
   lentil_import_first: "Import, then export"
   lentil_register: "Exports registered"
+  lentil_green_limit: "Green lentil limit"
   lentil_not_allowed: "Exports not allowed"
 
 lentil:
@@ -73,12 +74,12 @@ lentil:
       ban_below_clear: "Yes, in 2022. In the {months} months after the ban, exports were {gap} below the expected line, more than normal swings explain."
       notice: "From April to {last}, after the ministry said lentil exports were not allowed, Turkey sold {sold} t, against {before} t in the same months of {year_before}. That is more than in {n} of the {years} years before."
       month_title: "Exports by month since 2021"
-      rules: "The 2022 ban was on red lentils and did not cover imported lentils that are processed and sold on. Since August 2022 that route requires the import to come first."
+      rules: "The 2022 ban was on red lentils and did not cover imported lentils that are processed and sold on. Since August 2022 that route requires the import to come first. The rule behind the ban was repealed on 8 March 2023."
       ban_title: "After the 2022 ban"
       notice_title: "After the 2026 notice"
       notice_sub: "Exports from April to {last}, and in the same months of earlier years."
       out_name: "Exported"
-      limits: "The data does not show how much was sold under an exception. The 2026 notice gives no start date for the rule."
+      limits: "The data does not show how much was sold under an exception and does not separate red from green. The 2026 notice gives no start date for the rule, so it may be older."
   overview:
     h1: "Turkey sells more lentils abroad than it grows."
     h1_em: "Every season since 2021/22, exports were larger than the harvest."

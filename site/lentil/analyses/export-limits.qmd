@@ -51,7 +51,8 @@ cp.panel(w("notice_title"), "" if after is None else own.notice_sub(after), None
 :::
 
 ```{python}
-ph.raw_html(f'<p class="foot">{w("rules")}</p>')
+repeal = "https://kpmgvergi.com/yayinlar/mali-bultenler/gumruk/bazi-tarim-urunlerinin-ihracatinda-tarim-ve-orman-bakanligi-na-donemsel-yetki-veren-teblig-yururlukten-kalkmistir/1911"
+ph.raw_html(f'<p class="foot">{w("rules")} (<a href="{repeal}">{t("core.source")}</a>)</p>')
 page.limits()
 ```
 
