@@ -1,0 +1,12 @@
+---
+title: "Barley seasonality"
+title-tr: "Arpa: mevsimsellik"
+description: "Does the Turkish barley price follow the harvest calendar? Average price by month of the season."
+description-tr: "Türkiye arpa fiyatı hasat takvimini izliyor mu? Sezonun aylarına göre ortalama fiyat."
+---
+
+```{python}
+SLUG = "barley"
+```
+
+{{< include ../../_shared/seasonality.qmd >}}

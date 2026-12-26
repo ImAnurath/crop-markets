@@ -1,0 +1,50 @@
+---
+title: "Barley: The import duty"
+title-tr: "Arpa: Gümrük vergisi"
+description: "What happened to imports and prices when the duty went from 0% to 130%?"
+description-tr: "Vergi %0'dan %130'a çıkınca ithalat ve fiyat ne oldu?"
+---
+
+```{python}
+from hazelnut.crops.barley import analyses as own
+from hazelnut.crops.barley.data import monthly_tonnes
+from hazelnut.site import analyses as an
+from hazelnut.site import charts
+from hazelnut.site import core_pages as cp
+from hazelnut.site import page_helpers as ph
+from hazelnut.site.i18n import t
+
+page = an.open_page("barley", "import-duty")
+w = page.words
+trade = page.table("trade_monthly", "month", "flow", "partner", "net_kg")
+premium = page.table("premium_monthly", "month", "ratio")
+effects = page.table("event_effects", "gap", "share_as_big")
+rules = [e for e in page.events if e.key != "barley_export_tender"]
+page.head(None if trade is None or premium is None else own.duty_found(trade, premium))
+```
+
+::: {.dash}
+
+::: {#panel-imports .panel .span-12}
+```{python}
+bought = None if trade is None else monthly_tonnes(trade, "import")
+cp.panel(w("bars_title"), "" if effects is None else own.swing_text(effects), None if bought is None else charts.monthly_bars(
+    bought.index.astype(str), bought, rules), t("core.dashboard.trade_source"))
+ph.raw_html(an.events_html(rules))
+```
+:::
+
+::: {#panel-ratio .panel .span-12}
+```{python}
+cp.panel(w("ratio_title"), w("ratio_sub"), None if premium is None else charts.premium_line(
+    premium, [e for e in rules if e.key in ("barley_duty_0_2021", "barley_duty_130")]))
+```
+:::
+
+:::
+
+```{python}
+page.limits()
+```
+
+{{< include ../../_shared/back.qmd >}}

@@ -1,0 +1,30 @@
+slug: barley
+name: Barley
+order: 15
+country: Turkey
+group: cereals
+season_start: 6
+exchanges: [Çorum, Eskişehir, Ilgın, Sungurlu, Alaca, Akşehir]
+sections: [overview, dashboard, analyses, explorer]
+analyses: [seasonality, trade, import-duty, harvest-and-trade]
+left_out:
+  outlook: "exports come in bursts: on past data the outlook typically missed by a factor of six, and the harvest estimate barely beat a simple rule (12% against 13%)"
+  unusual-months: "exports come in bursts, so the normal range of a month reaches 14 million tonnes, more than a whole harvest, and tells a reader nothing"
+range_currencies: []
+local_currency: {label: TL, column: try_kg}
+photo:
+  author: Ali Riza
+  licence: CC BY 2.0
+  licence_url: https://creativecommons.org/licenses/by/2.0/
+  page: https://commons.wikimedia.org/wiki/File:Barley-Turkyurdu_Village-Gaziantep-ali_riza.jpg
+  change: photo_resized
+outlook: {export: barley, clue: clue_past}
+fetch:
+  faostat: [Barley]
+  tobb:
+    feed: {group: 1, codes: [102]}   # data.py joins feed and white
+    white: {group: 1, codes: [802, 804, 805]}
+  trade: {codes: ["1003"]}
+  world:
+    rouen_barley: {source: ec_cereal, id: "FR|Rouen|Feed barley|Rendu Port - Delivered", currency: EUR}
+  farm: {barley: "Arpa (Diğer)"}

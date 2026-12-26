@@ -1,0 +1,12 @@
+---
+title: "Barley trade"
+title-tr: "Arpa: dış ticaret"
+description: "Who buys barley from Turkey, who sells them to Turkey, and at what value per kg."
+description-tr: "Türkiye'den arpa alanlar, Türkiye'ye satanlar ve kilogram başına değer."
+---
+
+```{python}
+SLUG = "barley"
+```
+
+{{< include ../../_shared/trade.qmd >}}
