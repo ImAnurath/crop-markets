@@ -321,6 +321,15 @@ def test_a_season_crop_s_pages_survive_a_missing_table(page, monkeypatch):
     assert i18n.strings("en")["core.no_answer"] in shown(page, monkeypatch, "en", {})
 
 
+@pytest.mark.parametrize("lang, word", [("en", "production"), ("tr", "üretim")])
+def test_a_season_crop_s_dashboard_card_promises_no_harvest(monkeypatch, lang, word):
+    monkeypatch.setattr(i18n, "LANG", lang)
+    wheat = op.load_crops()["wheat"]
+    assert word in cp.explore_html(wheat).split("explorer")[0]
+    season = replace(wheat, export_view="season", season_months=(5, 6, 7, 8))
+    assert word not in cp.explore_html(season).split("explorer")[0]
+
+
 def test_a_crop_sold_in_season_is_not_set_against_a_yearly_price():
     from hazelnut.crops.wheat.data import SPEC
     wheat = op.load_crops()["wheat"]
