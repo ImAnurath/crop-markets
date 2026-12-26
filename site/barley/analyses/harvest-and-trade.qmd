@@ -27,7 +27,7 @@ page.head(None if seasons is None else own.harvest_found(seasons))
 ::: {#panel-lines .panel .span-6}
 ```{python}
 cp.panel(w("lines_title"), w("lines_sub"), None if seasons is None else charts.yearly_lines(
-    seasons, {"harvest_t": w("harvest_name"), "imported_t": w("import_name")}), t("core.dashboard.trade_source"))
+    seasons, {"harvest_t": w("harvest_name"), "imported_t": w("import_name")}), w("lines_foot"))
 ```
 :::
 

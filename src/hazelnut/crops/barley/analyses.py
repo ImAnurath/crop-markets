@@ -27,6 +27,13 @@ def duty_found(trade: pd.DataFrame, premium: pd.DataFrame) -> str | None:
             + " " + say("found_price", since=ph.fmt_pct(since.median()), zero=ph.fmt_pct(zero.median())))
 
 
+def swing_text(effects: pd.DataFrame) -> str:
+    """How far the first 12 months of the duty fell from the expected line, and how common such a gap is."""
+    e = effects.iloc[0]
+    return an.say("barley.analyses.import_duty", "swing_below" if e["gap"] < 0 else "swing_above",
+                  gap=ph.fmt_pct(abs(e["gap"])), share=ph.fmt_pct(e["share_as_big"]))
+
+
 def harvest_found(d: pd.DataFrame) -> str | None:
     """The smallest harvest and what was bought after it, and how closely the two move together."""
     d = d.dropna(subset=["harvest_t", "imported_t"]).sort_values("year")
