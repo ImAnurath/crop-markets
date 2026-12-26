@@ -4,8 +4,10 @@ import pytest
 from hazelnut import crops
 from hazelnut.crops.dried_apricot import analyses as own
 from hazelnut.crops.dried_apricot import data as apricot
+from hazelnut.forecast.dataset import DATA_DIR
 from hazelnut.site import crop_tables as ct
 from hazelnut.site import i18n
+from hazelnut.site.config import SITE_DIR
 
 PARTNERS = pd.DataFrame({"partner": [0], "name": ["World"]})
 
@@ -16,16 +18,29 @@ def trade(first, last, tonnes=100.0, usd=200_000.0):
                         columns=["date", "flow", "hs_code", "partner", "net_kg", "usd"])
 
 
+def farm(months, usd=0.5):
+    """Fresh apricots at the given dollars, with a dollar at 2 TL."""
+    days = pd.date_range("2020-01-01", "2021-12-31")
+    return {"farm": pd.DataFrame({"date": months, "product": "fresh", "try_kg": usd * 2}), "partners": PARTNERS,
+            "fx_daily": pd.DataFrame({"date": days.strftime("%Y-%m-%d"), "usd_try": 2.0, "eur_try": 4.0, "eur_usd": 2.0})}
+
+
 def test_a_season_runs_from_august_to_july_and_must_be_whole():
-    s = apricot.season_trade({"comtrade": trade("2020-07", "2021-09"), "partners": PARTNERS})
+    s = apricot.season_trade({"comtrade": trade("2020-07", "2021-09"), **farm(["2020-06", "2020-07", "2020-08"])})
     assert s["year"].tolist() == [2020]
     assert s.iloc[0][["exported_t", "export_usd", "usd_kg"]].tolist() == [1200, 2_400_000, 2]
+    assert s["fresh_usd_kg"].tolist() == [0.5]
+
+
+def test_a_harvest_without_all_three_months_has_no_farm_price():
+    s = apricot.season_trade({"comtrade": trade("2020-08", "2021-07"), **farm(["2020-05", "2020-06", "2020-07"])})
+    assert s["fresh_usd_kg"].isna().all()
 
 
 def test_a_season_with_an_unknown_weight_has_no_weight():
     t = trade("2020-08", "2021-07")
     t.loc[3, "net_kg"] = None
-    s = apricot.season_trade({"comtrade": t, "partners": PARTNERS})
+    s = apricot.season_trade({"comtrade": t, **farm(["2020-06"])})
     assert s["exported_t"].isna().all() and s["usd_kg"].isna().all()
 
 
@@ -74,9 +89,18 @@ def test_world_share_compares_the_last_two_years():
 
 # --- the committed data ---
 
+@pytest.mark.committed_data
+def test_the_next_harvest_has_a_range():
+    e = pd.read_csv(SITE_DIR / "data" / "dried-apricot" / "harvest_estimate.csv")
+    assert e.iloc[-1][["estimate", "low", "high"]].notna().all()
+
+
 @pytest.fixture(scope="module")
 def tables():
-    return apricot.load_store("dried-apricot")
+    fx = DATA_DIR / "fx_daily.csv"
+    if not fx.exists():
+        pytest.skip("the exchange rates are not in git")
+    return apricot.load_store("dried-apricot") | {"fx_daily": pd.read_csv(fx)}
 
 
 @pytest.mark.committed_data

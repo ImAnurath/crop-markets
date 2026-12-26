@@ -13,6 +13,8 @@ core:
   outlook:
     product:
       dried_apricot: "Kuru kayısı"
+    harvest:
+      dried-apricot: "Yaş kayısı"
 
 crop_data:
   product:
@@ -29,6 +31,7 @@ dried-apricot:
     name: "Kuru kayısı"
     thing: "kuru kayısı"
   source:
+    farm: "Aylık yaş kayısı çiftçi fiyatı"
     faostat: "Yıllık yaş kayısı hasadı"
     tuik: "En yeni yaş kayısı hasatları"
   analyses:
@@ -40,9 +43,10 @@ dried-apricot:
       weight_title: "Sezonlara göre kuru kayısı ihracatı"
       weight_sub: "Sezon ağustosta başlar, temmuzda biter. 2025, Ağustos 2025'te başlayan sezondur."
       exported: "İhracat"
-      value_title: "Sezonlara göre kilogram başına ihracat değeri"
-      value_foot: "Doların kilograma bölümüdür, piyasa fiyatı değildir."
-      value: "İhracat değeri"
+      value_title: "Kuru ve yaş kayısının kilogramı kaç dolar?"
+      value_foot: "İhracat değeri doların kilograma bölümüdür, piyasa fiyatı değildir. Çiftçi fiyatı, sezondan hemen önceki hasadın haziran-ağustos ortalamasıdır."
+      value: "İhracat değeri, kuru"
+      fresh: "Çiftçi fiyatı, yaş"
       harvest_title: "Yaş kayısı hasadı"
       harvest_sub: "Taze tüketilenler dahil bütün kayısılar. 2026 rakamı tahmindir."
       harvest: "Yaş kayısı"

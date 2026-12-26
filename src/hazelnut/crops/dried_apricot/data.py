@@ -9,11 +9,12 @@ import pandas as pd
 
 from hazelnut.ingest import store
 from hazelnut.site import crop_tables as ct
+from hazelnut.site import outlook as ol
 from hazelnut.site import outlook_tables as ot
 from hazelnut.site.config import load_crops
 
 CROP = load_crops()["dried-apricot"]
-# No ``fao_item`` and no farm price: both are of fresh apricots, and the shared pages would show them as dried ones.
+# No ``fao_item`` and no ``farm``: both are of fresh apricots, and the shared pages would show them as dried ones.
 SPEC = ct.TableSpec(
     price="export_value",
     headline="dried_apricot",
@@ -29,6 +30,7 @@ quality = ct.quality
 
 PRICED, TRADED = ct.PRICE_KINDS[SPEC.price], ct.TRADED
 FOLDER = Path(__file__).parent
+HARVEST_MONTHS = ("06", "07", "08")
 SHOWN = 8  # exporting countries named in the world chart
 
 
@@ -40,7 +42,8 @@ def load_store(slug: str, root: Path = store.STORE, today: dt.date | None = None
 
 
 def season_trade(tables: ct.Tables) -> pd.DataFrame:
-    """Exports and imports by season (August to July; ``year`` is the one it starts in), whole seasons only."""
+    """Exports by season (August to July; ``year`` is the one it starts in), whole seasons only, beside the farm
+    price of the fresh apricots picked just before: the mean of June, July and August, empty if one is missing."""
     t = ct.trade_monthly(tables, SPEC.products)
     t = t[t["partner"] == "World"]
     month = pd.PeriodIndex(t["month"], freq="M")
@@ -51,8 +54,12 @@ def season_trade(tables: ct.Tables) -> pd.DataFrame:
     sold = whole.xs("export", level="flow")
     if sold.empty:
         raise ValueError("no season has 12 months of exports")
-    return pd.DataFrame({"exported_t": sold["net_kg"] / 1000, "export_usd": sold["usd"],
-                         "usd_kg": sold["usd"] / sold["net_kg"]}).reset_index()
+    farm = ct.farm_monthly(tables, "fresh")
+    farm = farm[farm["month"].str[5:].isin(HARVEST_MONTHS)].dropna(subset=["usd_kg"])
+    picked = farm.groupby(farm["month"].str[:4].astype(int))["usd_kg"]
+    fresh = picked.mean()[picked.size() == len(HARVEST_MONTHS)]
+    return pd.DataFrame({"exported_t": sold["net_kg"] / 1000, "export_usd": sold["usd"], "usd_kg": sold["usd"] / sold["net_kg"],
+                         "fresh_usd_kg": fresh.reindex(sold.index)}).reset_index()
 
 
 def fresh_harvest(tables: ct.Tables) -> pd.DataFrame:
@@ -62,8 +69,12 @@ def fresh_harvest(tables: ct.Tables) -> pd.DataFrame:
     fao = pd.DataFrame({"year": f["year"].astype(int), "fresh_t": f["value"].astype(float)})
     newer = tables["fresh_harvest"]
     newer = newer[newer["year"] > fao["year"].max()][["year", "fresh_t"]]
-    out = pd.concat([fao, newer]).sort_values("year")
-    return out[out["year"] >= int(ct.FIRST_MONTH[:4])].reset_index(drop=True)
+    return pd.concat([fao, newer]).sort_values("year").reset_index(drop=True)
+
+
+def recent_harvest(tables: ct.Tables) -> pd.DataFrame:
+    """The harvests since the export data starts, for the chart."""
+    return fresh_harvest(tables).query(f"year >= {ct.FIRST_MONTH[:4]}").reset_index(drop=True)
 
 
 def world_shares(tables: ct.Tables) -> pd.DataFrame:
@@ -77,17 +88,24 @@ def world_shares(tables: ct.Tables) -> pd.DataFrame:
 
 
 BUILDERS = ct.core_builders(CROP, SPEC) | {
-    "season_trade": (season_trade, TRADED),
-    "fresh_harvest": (fresh_harvest, ("faostat_crops", "fresh_harvest")),
+    "season_trade": (season_trade, (*TRADED, "farm", "fx_daily")),
+    "fresh_harvest": (recent_harvest, ("faostat_crops", "fresh_harvest")),
     "world_shares": (world_shares, ("world_exports",)),
 }
 AS_OF = ct.as_of_overrides(SPEC)
 
+
+def harvest_estimate(tables: ct.Tables) -> pd.DataFrame:
+    """The harvest of fresh apricots from all harvests before (its range needs a long history)."""
+    return ol.harvest_estimate(fresh_harvest(tables).set_index("year")["fresh_t"])
+
+
 OUTLOOK_BUILDERS = ot.builders(
     lambda tables: ct.headline_monthly(tables, CROP, SPEC), lambda tables: ct.trade_monthly(tables, SPEC.products),
-    PRICED, TRADED, ("export", "dried_apricot"), None)
+    PRICED, TRADED, ("export", "dried_apricot"),
+    (harvest_estimate, ("faostat_crops", "fresh_harvest")))
 
-SOURCES = ("comtrade_totals", "faostat", "tuik", "ecb")
+SOURCES = ("comtrade_totals", "farm", "faostat", "tuik", "ecb")
 # The trade page's unit values: (flow, product), at most two lines.
 UNIT_VALUE_LINES = (("export", "dried_apricot"), ("import", "dried_apricot"))
 workbook_values = ct.workbook_values

@@ -1,6 +1,6 @@
 {
   "crop": "dried-apricot",
-  "built_at": "2026-12-26T01:11:31.268660+00:00",
+  "built_at": "2026-12-26T01:34:48.660786+00:00",
   "as_of": "2026-08",
   "outputs": {
     "prices_monthly": {
@@ -66,6 +66,11 @@
     "export_test": {
       "as_of": null,
       "rows": 12,
+      "stale": false
+    },
+    "harvest_estimate": {
+      "as_of": "2026",
+      "rows": 50,
       "stale": false
     },
     "stats": {

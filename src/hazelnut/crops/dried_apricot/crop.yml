@@ -18,7 +18,7 @@ photo:
 outlook: {export: dried_apricot, clue: clue_past}
 fetch:
   trade: {codes: ["081310"]}
-  farm: {fresh: "Kayısı"}   # kept in the store, not on the site: it is the price of fresh apricots
-  faostat: [Apricots]       # fresh apricots, for the frost page only
+  farm: {fresh: "Kayısı"}   # fresh apricots, for the frost page only
+  faostat: [Apricots]       # fresh apricots too
   ranks:
     dried_apricot_exporter: {flow: X, codes: ["081310"]}

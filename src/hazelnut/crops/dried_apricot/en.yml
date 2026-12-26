@@ -13,6 +13,8 @@ core:
   outlook:
     product:
       dried_apricot: "Dried apricot"
+    harvest:
+      dried-apricot: "Fresh apricots"
 
 crop_data:
   product:
@@ -29,6 +31,7 @@ dried-apricot:
     name: "Dried apricots"
     thing: "dried apricot"
   source:
+    farm: "Monthly farm price of fresh apricots"
     faostat: "Yearly harvest of fresh apricots"
     tuik: "The newest harvests of fresh apricots"
   analyses:
@@ -40,9 +43,10 @@ dried-apricot:
       weight_title: "Dried apricot exports by season"
       weight_sub: "A season runs from August to July. 2025 is the season that began in August 2025."
       exported: "Exports"
-      value_title: "Export value per kilogram by season"
-      value_foot: "Dollars divided by kilos, not a market price."
-      value: "Export value"
+      value_title: "Dollars per kilogram, dried and fresh"
+      value_foot: "Export value: dollars divided by kilos, not a market price. Farm price: the average of June to August, the harvest just before the season."
+      value: "Export value, dried"
+      fresh: "Farm price, fresh"
       harvest_title: "The harvest of fresh apricots"
       harvest_sub: "All apricots, those eaten fresh too. The figure for 2026 is an estimate."
       harvest: "Fresh apricots"
