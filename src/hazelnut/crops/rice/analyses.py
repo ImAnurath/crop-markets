@@ -20,7 +20,7 @@ def _rounded(tonnes: float) -> str:
 
 
 def season(year: int) -> str:
-    return f"{year}/{(int(year) + 1) % 100:02d}"
+    return f"{int(year)}/{(int(year) + 1) % 100:02d}"
 
 
 # The import duty
@@ -30,6 +30,9 @@ def import_duty_found(cuts: pd.DataFrame) -> str:
     more = (cuts["during_t"] > cuts[["before_t", "after_t"]].max(axis=1)).sum()
     n = len(cuts)
     text = an.say(DUTY, "found_all" if more == n else "found_some", n=n, more=more)
+    gain = cuts["during_t"] / cuts["before_t"] - 1
+    if gain.min() > 0:
+        text += " " + an.say(DUTY, "found_gain", low=fmt_pct(gain.min()), high=fmt_pct(gain.max()))
     if (cuts["change"] < 0).all():
         low, high = sorted(-cuts["change"])[0], sorted(-cuts["change"])[-1]
         text += " " + an.say(DUTY, "found_end", low=fmt_pct(low), high=fmt_pct(high),
@@ -101,10 +104,9 @@ def paddy_price_found(changes: pd.DataFrame) -> str:
                      an.say(PADDY, "same_way", same=f["same"], years=f["years"], share=fmt_pct(f["same"] / f["years"]))])
 
 
-def paddy_since(changes: pd.DataFrame) -> str:
-    """The two prices in the last full year against the first, each against itself."""
-    c = changes.sort_values("year")
-    first, last = c.iloc[0], c.iloc[-1]
-    return an.say(PADDY, "since", first=int(first["year"]), last=int(last["year"]),
-                  **{k: fmt_pct(last[f"{k}_multiple"] - 1, signed=True) for k in ("paddy", "thai")},
-                  usd=fmt_usd(last["paddy_usd_kg"]))
+def paddy_range(changes: pd.DataFrame) -> str:
+    """The farm price of paddy: its lowest, highest and newest yearly mean."""
+    s = changes.sort_values("year").set_index("year")["paddy_usd_kg"]
+    years = {"low": s.idxmin(), "high": s.idxmax(), "last": s.index[-1]}
+    return an.say(PADDY, "range", **{k: fmt_usd(s[y]) for k, y in years.items()},
+                  **{f"{k}_year": int(y) for k, y in years.items()})

@@ -1,0 +1,49 @@
+---
+title: "Rice: The import duty"
+title-tr: "Pirinç: Gümrük vergisi"
+description: "What did imports do when Turkey cut its rice duty, and when the cut ended?"
+description-tr: "Türkiye pirinçte vergiyi indirince ithalat ne yaptı, indirim bitince ne oldu?"
+---
+
+```{python}
+from hazelnut.crops.rice import analyses as own
+from hazelnut.site import analyses as an
+from hazelnut.site import charts
+from hazelnut.site import core_pages as cp
+from hazelnut.site import page_helpers as ph
+
+page = an.open_page("rice", "import-duty")
+w = page.words
+imports = page.table("imports_monthly", "month", "tonnes")
+cuts = page.table("duty_cuts", "first", "last", "during_t", "before_t", "after_t", "change", "as_deep", "changes")
+page.head(None if cuts is None else own.import_duty_found(cuts))
+```
+
+::: {.dash}
+
+::: {#panel-imports .panel .span-12}
+```{python}
+steps = [e for e in page.events if e.key.startswith("rice_duty")]
+if imports is not None:
+    imports = imports[imports["month"] >= "2017-01"]
+cp.panel(w("import_title"), "", None if imports is None else charts.monthly_bars(
+    imports["month"], imports["tonnes"], steps), w("rates"))
+```
+:::
+
+::: {#panel-cuts .panel .span-12}
+```{python}
+cp.panel(w("table_title"), "")
+if cuts is not None:
+    ph.raw_html(own.cuts_table_html(cuts))
+```
+:::
+
+:::
+
+```{python}
+ph.raw_html(an.events_html([e for e in page.events if e.key != "rice_india_ban"]))
+page.limits()
+```
+
+{{< include ../../_shared/back.qmd >}}

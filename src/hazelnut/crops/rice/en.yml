@@ -51,6 +51,7 @@ rice:
       h1: "Do imports rise when the duty is cut?"
       found_all: "Yes, in all {n} cuts since 2018: imports were higher than in the same months a year before and a year after."
       found_some: "Not always: in {more} of {n} cuts since 2018 imports were higher than in the same months a year before and a year after."
+      found_gain: "They were {low} to {high} above the year before."
       found_end: "The month after each cut ended, they fell {low} to {high}. A fall that deep came in only {deep} of {changes} months."
       import_title: "Imports by month"
       rates: "Duty on paddy / husked / milled rice: normally 34% / 36% / 45%. First two cuts: 5% / 10% / 15%. Third cut: 0%."
@@ -96,7 +97,7 @@ rice:
       lines_sub: "1× is each price's own 2005 mean, in dollars. The lines do not show which one costs more."
       paddy_name: "Paddy, Turkish farms"
       thai_name: "Milled rice, Thailand"
-      since: "From {first} to {last}: paddy {paddy}, Thai rice {thai}. Farmers got {usd} a kilo of paddy in {last}."
+      range: "Paddy at Turkish farms, yearly mean per kilo: lowest {low} ({low_year}), highest {high} ({high_year}), last {last} ({last_year})."
       limits: "Paddy still has its husk and bran: about 60% of its weight becomes milled rice. So we compare changes, never the prices themselves. Thai rice is long-grain; Turkish households mostly eat medium-grain types."
   overview:
     h1: "Turkey grows about a million tonnes of paddy a year"

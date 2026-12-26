@@ -6,7 +6,11 @@ group: cereals
 season_start: 9
 exchanges: []
 sections: [overview, dashboard, analyses, explorer]
-analyses: [seasonality, trade, import-duty, in-and-out, paddy-price, unusual-months, outlook]
+analyses: [trade, import-duty, in-and-out, paddy-price]
+left_out:
+  seasonality: "no clear pattern: shuffling the months within each season gives as wide a spread in 13% of cases"
+  unusual-months: "none of 176 export months and 3 of 259 import values were flagged, no more than chance gives"
+  outlook: "over the first six months ahead the export forecast's typical miss was 61%, too wide to be of use"
 range_currencies: []
 local_currency: {label: TL, column: try_kg}
 photo:
