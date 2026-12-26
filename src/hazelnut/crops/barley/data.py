@@ -35,6 +35,7 @@ quality = ct.quality
 # 0 to 2% more at six of the eight exchanges with a year or more of such months (median month),
 # 4% at Kütahya and 6% at Ankara. Feed barley alone rests on a single exchange in some months.
 JOINED = ("feed", "white")
+MIN_TONNES = 100  # a trade value per kg needs this much trade in the month
 
 
 def join_grades(tobb: pd.DataFrame) -> pd.DataFrame:
@@ -67,6 +68,12 @@ def season_tonnes(trade: pd.DataFrame, flow: str) -> pd.Series:
     return seasons.sum(min_count=12).where(seasons.count() == 12)[seasons.size() == 12]
 
 
+def unit_values(tables: ct.Tables) -> pd.DataFrame:
+    """Trade value per kg, without the months of tiny shipments: one of them came to 18 dollars a kilo."""
+    trade = ct.trade_monthly(tables, SPEC.products)
+    return ct.unit_values(trade[~(trade["net_kg"] < MIN_TONNES * 1000)])
+
+
 def harvest_trade(tables: ct.Tables) -> pd.DataFrame:
     """Each harvest beside the barley bought and sold abroad in the 12 months from that June, in tonnes."""
     trade = ct.trade_monthly(tables, SPEC.products)
@@ -77,6 +84,7 @@ def harvest_trade(tables: ct.Tables) -> pd.DataFrame:
 
 
 BUILDERS = ct.core_builders(CROP, SPEC) | {
+    "unit_values": (unit_values, ct.TRADED),
     "harvest_trade": (harvest_trade, ("faostat_crops", *ct.TRADED)),
 }
 

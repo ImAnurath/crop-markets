@@ -34,6 +34,11 @@ def test_a_month_without_trade_is_zero_and_one_without_a_weight_is_unknown():
     assert tonnes.iloc[:2].tolist() == [5.0, 0.0] and pd.isna(tonnes.iloc[2])
 
 
+def test_a_tiny_shipment_gives_no_value_per_kilo():
+    rows = [{"date": m, "flow": "M", "hs_code": "1003", "partner": 0, "net_kg": kg, "usd": 1000.0} for m, kg in (("2024-01", 50.0), ("2024-02", 200_000.0))]
+    assert barley_data.unit_values({"comtrade": pd.DataFrame(rows), "partners": PARTNERS})["month"].tolist() == ["2024-02"]
+
+
 def test_seasons_start_in_june_and_must_be_complete():
     rows = pd.DataFrame([trade(m, "import", 1000.0) for m in months("2020-01", "2022-08")])
     assert barley_data.season_tonnes(rows, "import").to_dict() == {2020: 12.0, 2021: 12.0}

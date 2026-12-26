@@ -44,6 +44,7 @@ barley:
     goods: "arpa"
   source:
     tobb: "Türkiye ticaret borsalarının günlük fiyatları. Yemlik ve beyaz arpa birleştirildi: aynı borsada fiyatları genellikle birbirine %2'den yakın"
+    comtrade_totals: "Aylık ithalat ve ihracat, ülkelere göre yıllık rakamlar. Kilo başına değer yalnızca en az 100 t'luk aylar için"
     ec_cereal_name: "Avrupa Komisyonu tahıl fiyatları"
     ec_cereal_what: "Fransa'nın Rouen limanında haftalık yemlik arpa fiyatı, avro"
     ec_cereal_terms: "Kaynak gösterilerek kullanılabilir"
@@ -84,7 +85,7 @@ barley:
     h1: "Türkiye arpasının çoğunu kendi yetiştiriyor."
     h1_em: "İthalat 2021 kuraklığından sonra sıçradı, 2023 vergisinden sonra düştü."
     lede: "2005'ten bu yana borsa ve çiftçi fiyatları; Fransa'daki Rouen limanının fiyatı, dış ticaret ve hasatla yan yana."
-    analyses_text: "%130 gümrük vergisi, kötü hasat ve ithalat, olağan dışı aylar."
+    analyses_text: "%130 gümrük vergisi, kötü hasat ve ithalat, dalga dalga gelen ihracat."
     photo_alt: "Gaziantep'te bulutlu akşam göğü altında altın sarısı arpa tarlasının kenarında bir biçerdöver"
     photo_caption: "Arpa hasadı, Türkyurdu, Gaziantep, 2008."
     exchanges: "Türkiye borsaları"
