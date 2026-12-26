@@ -372,26 +372,6 @@ def exports_subtitle(top: pd.DataFrame, period_end: str, n: int = 2) -> str:
              share=fmt_pct(float(named["share"].sum())), period=period_end)
 
 
-def season_months(prices: pd.DataFrame, season: str) -> list[str]:
-    """The months of ``season`` that have a price, in order."""
-    return sorted(prices.loc[prices["season"] == season, "month"].astype(str))
-
-
-def season_to_date_note(prices: pd.DataFrame, season: str) -> str | None:
-    """A note for a season with fewer than 12 priced months, else None."""
-    months = season_months(prices, season)
-    if not months or len(months) >= 12:
-        return None
-    first, last = months[0], months[-1]
-    if first == last:
-        span = t("span.only", month=month_label(first))
-    elif first[:4] == last[:4]:
-        span = t("span.same_year", first=month_name(int(first[5:])), last=month_label(last))
-    else:
-        span = t("span.years", first=month_label(first), last=month_label(last))
-    return t("season.to_date_note", season=season, span=span)
-
-
 def _strength(r: float) -> str:
     """The key of a correlation's plain-words variant."""
     if r <= -0.4:
@@ -403,50 +383,39 @@ def _strength(r: float) -> str:
     return "positive"
 
 
-def correlation_words(r: float) -> str:
-    """Plain words for a crop-size / price correlation."""
-    return t(f"crop_price.words.{_strength(r)}")
-
-
 MIN_SEASONS = 3
+MIN_PRICED_MONTHS = 8  # of a season's 12: with fewer, its average can miss one side of the harvest
+MIN_CHANGES = 8  # year-to-year changes; a correlation over fewer says nothing
 
 
-def crop_price_subtitle(crop: pd.DataFrame, x_col: str, exclude_season: str | None = None,
-                        kind: str = "exchange") -> str:
-    """The crop-size / season-price link over complete seasons, in words with the r."""
-    df = crop.dropna(subset=[x_col, "season_avg_usd"])
-    if exclude_season is not None:
-        df = df[df["season"] != exclude_season]
-    if len(df) < MIN_SEASONS:
-        return words("crop_price.fallback", kind)
-    r = float(df[x_col].corr(df["season_avg_usd"]))
-    return words(f"crop_price.subtitle.{_strength(r)}", kind, n=len(df), r=_r_text(r))
+def yearly_changes(crop: pd.DataFrame, x_col: str, prices: pd.DataFrame | None) -> pd.DataFrame:
+    """The change of the harvest and of the season's average dollar price on the year before: ``year``,
+    ``harvest``, ``price`` (shares). Changes, not levels: over the decades harvests and prices both
+    rose, which hides what a big harvest does.
+
+    A season counts with ``MIN_PRICED_MONTHS`` priced months in ``prices`` (every month of it a row),
+    and once it is over. A year missing either figure gives no change, nor does the year after it."""
+    columns = ["year", "harvest", "price"]
+    if prices is None:
+        return pd.DataFrame(columns=columns)
+    months = prices.groupby("season")["usd_kg"].agg(["count", "size"])
+    latest = prices.sort_values("month")["season"].iloc[-1]
+    if months.loc[latest, "size"] < 12:  # still in progress
+        months = months.drop(index=latest)
+    enough = crop["season"].isin(months.index[months["count"] >= MIN_PRICED_MONTHS])
+    d = pd.DataFrame({"harvest": crop[x_col].to_numpy(dtype=float),
+                      "price": crop["season_avg_usd"].where(enough).to_numpy(dtype=float)}, index=crop["year"].astype(int))
+    d = d.reindex(range(d.index.min(), d.index.max() + 1))
+    return (d / d.shift(1) - 1).dropna().rename_axis("year").reset_index()
 
 
-def partial_season(crop: pd.DataFrame, x_col: str, prices: pd.DataFrame | None) -> str | None:
-    """The latest season with both a crop size and an average price, if it is still in
-    progress (fewer than 12 priced months in ``prices``); else None."""
-    complete = crop.dropna(subset=[x_col, "season_avg_usd"]).sort_values("year")
-    if complete.empty or prices is None:
-        return None
-    latest = str(complete["season"].iloc[-1])
-    return latest if season_to_date_note(prices, latest) is not None else None
-
-
-def crop_panel(crop: pd.DataFrame, x_col: str, prices: pd.DataFrame | None,
-               kind: str = "exchange") -> tuple[pd.DataFrame, str, str | None]:
-    """Chart data, subtitle and note for the crop-vs-price panel.
-
-    When the latest plotted season is still in progress (fewer than 12 priced months in
-    ``prices``), its chart label gets "to date", it is left out of the correlation, and
-    the note says so. Returns a copy; ``crop`` is not changed."""
-    df = crop.copy()
-    partial = partial_season(crop, x_col, prices)
-    note = None
-    if partial is not None:
-        note = season_to_date_note(prices, partial)
-        df.loc[df["season"] == partial, "season"] = t("season.to_date_label", season=partial)
-    return df, crop_price_subtitle(crop, x_col, exclude_season=partial, kind=kind), note
+def crop_price_subtitle(changes: pd.DataFrame, kind: str = "exchange") -> str:
+    """What ``yearly_changes`` says about a bigger harvest and the price, in words with the r."""
+    n = len(changes)
+    if n < MIN_CHANGES:
+        return words("crop_price.too_few", kind, n=n, months=MIN_PRICED_MONTHS)
+    r = float(changes["harvest"].corr(changes["price"]))
+    return words(f"crop_price.subtitle.{_strength(r)}", kind, n=n, r=_r_text(r))
 
 
 NAIVE = "naive"
@@ -761,19 +730,14 @@ def events_for(crop_slug: str) -> list[Event]:
             for r in df.sort_values("start").itertuples()]
 
 
-def correlation_without_note(crop: pd.DataFrame, x_col: str, years: Sequence[int],
-                             exclude_season: str | None = None) -> str | None:
-    """The crop-size / season-price correlation with ``years`` left out (and the season
-    in progress, if given), in words; None if too few seasons remain."""
-    df = crop.dropna(subset=[x_col, "season_avg_usd"])
-    if exclude_season is not None:
-        df = df[df["season"] != exclude_season]
-    df = df[~df["year"].isin(list(years))]
-    if len(df) < MIN_SEASONS:
+def correlation_without_note(changes: pd.DataFrame, years: Sequence[int]) -> str | None:
+    """The correlation of ``yearly_changes`` without the changes into and out of ``years``, in words;
+    None if too few remain."""
+    left = changes[~changes["year"].isin([y + after for y in years for after in (0, 1)])]
+    if len(left) < MIN_CHANGES:
         return None
-    r = float(df[x_col].corr(df["season_avg_usd"]))
-    return t("frost.without_note", years=_join_names([str(y) for y in years]), r=_r_text(r),
-             n=len(df))
+    r = float(left["harvest"].corr(left["price"]))
+    return t("frost.without_note", years=_join_names([str(y) for y in years]), r=_r_text(r), n=len(left))
 
 
 def frost_words(r: float) -> str:
@@ -836,6 +800,12 @@ def fmt_ratio(dp: int):
 def fmt_pct(x) -> str:
     """A fraction as a whole percent: ``0.8418`` -> ``84%``."""
     return i18n.fmt_pct(x)
+
+
+def fmt_pcts(*shares: float) -> list[str]:
+    """Percents set against each other: whole, or with one decimal where two would read the same."""
+    whole = [fmt_pct(x) for x in shares]
+    return whole if len(set(whole)) == len(whole) else [i18n.fmt_pct(x, 1) for x in shares]
 
 
 def fmt_signed(x) -> str:
@@ -1374,7 +1344,7 @@ def holdout_glossary_sentence(periods: Sequence[tuple[str, tuple[str, str]]]) ->
     spans = []
     for name, (a, b) in periods:
         n = (pd.Period(b, "M") - pd.Period(a, "M")).n + 1
-        spans.append((i18n.lower(name), t("methods_page.holdout_span", first=month_label(a),
+        spans.append((i18n.lower_first(name), t("methods_page.holdout_span", first=month_label(a),
                                       last=month_label(b), months=_months(n))))
     (crop, span), rest = spans[0], spans[1:]
     if not rest:

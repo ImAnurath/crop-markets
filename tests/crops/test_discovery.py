@@ -13,7 +13,7 @@ from hazelnut.site.crops import crop_module
 from hazelnut.site.page_helpers import events_for
 
 LIVE = ["hazelnut", "wheat", "olive-oil", "sunflower"]
-SHARED_FAMILIES = ("event.", "crop_data.product.", "crop_data.series.", "data_made.product.", "core.outlook.product.",
+SHARED_FAMILIES = ("event.", "crop_data.product.", "crop_data.goods.", "crop_data.series.", "core.outlook.product.",
                    "core.effect.product.", "catalogue.role.")
 SETTINGS = """slug: {slug}
 name: Fig

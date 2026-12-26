@@ -16,10 +16,13 @@ core:
 
 data_made:
   product:
-    chickpea: "Nohut"
+    chickpea:
+      chickpea: "Nohut"
 
 crop_data:
   product:
+    chickpea: "nohut"
+  goods:
     chickpea: "nohut"
 
 event:
@@ -32,6 +35,7 @@ chickpea:
   page:
     name: "Nohut"
     thing: "nohut"
+    goods: "nohut"
   source:
     tobb: "Türkiye ticaret borsalarının günlük fiyatları. Natürel ve standart nohut birleştirildi; daha pahalı bir kalite satan Denizli ve Bandırma dışarıda bırakıldı"
   analyses:

@@ -24,8 +24,9 @@ core:
 # Methods page: how the data is made.
 data_made:
   product:
-    bread: "Ekmeklik buğday"
-    durum: "Makarnalık buğday"
+    wheat:
+      bread: "Ekmeklik buğday"
+      durum: "Makarnalık buğday"
 
 # Their workbook, data explorer and sources.
 crop_data:
@@ -68,7 +69,7 @@ wheat:
       title: "İthal buğday, ihraç un"
       summary: "Türkiye nasıl hem buğday ithal edip hem un ihracatında dünya birincisi oluyor?"
       h1: "İthal edilen buğdayın ne kadarı un olarak geri çıkıyor?"
-      found: "{year} yılında Türkiye {imported} t buğday ithal etti; ihraç ettiği unu üretmek için yaklaşık {equivalent} t buğday gerekir. Bu, ithal edilen ağırlığın {share} kadarıdır."
+      found: "{year} yılında Türkiye {imported} t buğday ithal etti; ihraç ettiği unu üretmek için yaklaşık {equivalent} t buğday gerekir. Bu, ithal edilen ağırlığın {share:'ine} denk gelir."
       flow_title: "Giren buğday, çıkan un"
       flow_sub: "Yıllık ağırlık. Un, üretimi için gereken buğday olarak sayılır (1 kg un için 1,33 kg buğday)."
       wheat_name: "İthal edilen buğday"
@@ -82,7 +83,7 @@ wheat:
       title: "Yağış ve hasat"
       summary: "İyi ya da kötü hasadın ne kadarı ekim-mayıs yağışıyla ilgili?"
       h1: "Hasadın ne kadarı yağışla ilgili?"
-      found: "Buğday verimindeki iniş çıkışların yaklaşık {part} kadarı ekim-mayıs yağışıyla birlikte hareket ediyor ({n} hasatta korelasyon {r})."
+      found: "Buğday verimindeki iniş çıkışların yaklaşık {part:'i} ekim-mayıs yağışıyla birlikte hareket ediyor ({n} hasatta korelasyon {r})."
       found_not: "Daha yağışlı sezonlarda buğday verimi daha yüksek olmadı ({n} hasatta korelasyon {r})."
       panel_title: "Yağış ve verim"
       panel_sub: "Her nokta bir hasattır. Verim, uzun dönem eğiliminden farkı olarak gösterilir; en iyi ve en kötü yıllar etiketlidir."

@@ -16,11 +16,14 @@ core:
 
 data_made:
   product:
-    chickpea: "Chickpeas"
+    chickpea:
+      chickpea: "Chickpeas"
 
 crop_data:
   product:
     chickpea: "chickpea"
+  goods:
+    chickpea: "chickpeas"
 
 event:
   chickpea_export_register: "Exports must be registered"
@@ -32,6 +35,7 @@ chickpea:
   page:
     name: "Chickpeas"
     thing: "chickpea"
+    goods: "chickpeas"
   source:
     tobb: "Daily prices at the Turkish commodity exchanges. Natural and standard grades are joined; Denizli and Bandırma, which sell a dearer grade, are left out"
   analyses:

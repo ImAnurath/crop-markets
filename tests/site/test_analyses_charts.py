@@ -35,8 +35,7 @@ def test_share_lines_one_line_per_partner_with_end_labels_and_highlight():
     _no_title(fig)
     assert [t.name for t in fig.data] == ["Italy", "Germany"]
     assert _roles(fig) == ["accent", "fg"]
-    assert all("text" in t.mode for t in fig.data)
-    assert list(fig.data[1].text) == ["", "Germany"]  # label at the last point only
+    assert [(a.text, a.x, a.y) for a in fig.layout.annotations] == [("Italy", 2025, 0.3), ("Germany", 2025, 0.2)]
 
 
 def test_compare_lines_keeps_gaps_and_styles_the_second_line():

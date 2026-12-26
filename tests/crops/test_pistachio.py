@@ -136,6 +136,24 @@ def test_kernels_text_uses_the_latest_month_with_all_three():
     assert all(part in text for part in ("August 2026", "$16.50", "$16.60", "$41.00"))
 
 
+def test_a_month_needs_three_trading_days_of_the_product():
+    def sale(day, product="inshell", exchange="GAZIANTEP"):
+        return {"date": day, "product": product, "exchange": exchange}
+
+    sales = pd.DataFrame([sale("2009-10-01"), sale("2009-10-01", exchange="SANLIURFA"), sale("2009-10-02"),
+                          *(sale(f"2009-10-0{d}", "kernel") for d in (1, 2, 3)), *(sale(f"2009-11-0{d}") for d in (1, 2, 3))])
+    kept = pistachio_data.enough_days(sales)
+    assert sorted(set(zip(kept["product"], kept["date"].str[:7]))) == [("inshell", "2009-11"), ("kernel", "2009-10")]
+
+
+@pytest.mark.committed_data
+def test_the_store_has_no_month_with_too_few_days():
+    raw, kept = pistachio_data.ct.load_store("pistachio")["tobb"], pistachio_data.load_store("pistachio")["tobb"]
+    months = lambda t: set(t.loc[t["product"] == "inshell", "date"].astype(str).str[:7])  # noqa: E731
+    dropped = months(raw) - months(kept)
+    assert len(dropped) == 24 and "2009-10" in dropped and max(dropped) == "2011-10"
+
+
 @pytest.mark.committed_data
 def test_counted_turns_of_the_real_harvests():
     """FAO since 2005 and the ministry's 2025 figure: only 2005 and 2015 rose again the year after."""
