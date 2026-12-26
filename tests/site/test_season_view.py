@@ -9,6 +9,7 @@ import pandas as pd
 import pytest
 
 from hazelnut.site import charts, i18n
+from hazelnut.site import core_pages as cp
 from hazelnut.site import outlook as ol
 from hazelnut.site import outlook_pages as op
 from hazelnut.site import outlook_tables as ot
