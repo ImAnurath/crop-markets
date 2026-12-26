@@ -1,0 +1,505 @@
+year,flow,product,partner,net_kg,usd
+2005,export,maize,Cyprus,5679939.0,598780.0
+2005,export,maize,France,924428.0,1438540.0
+2005,export,maize,Free Zones,1304817.0,1668580.0
+2005,export,maize,Germany,239920.0,361112.0
+2005,export,maize,Greece,109406.0,167649.0
+2005,export,maize,Israel,37175640.0,3893241.0
+2005,export,maize,Italy,1735213.0,2837465.0
+2005,export,maize,Other,152368.0,332363.0
+2005,export,maize,Pakistan,640000.0,1133802.0
+2005,export,maize,Spain,906645.0,1500854.0
+2005,export,maize,Syria,78713130.0,8394949.0
+2005,export,maize,World,127581506.0,22327335.0
+2005,import,maize,Argentina,35013272.0,9968791.0
+2005,import,maize,Bulgaria,6437890.0,601572.0
+2005,import,maize,France,208916.0,1653965.0
+2005,import,maize,Hungary,32043138.0,6190937.0
+2005,import,maize,Italy,311701.0,1038485.0
+2005,import,maize,Other,809058.0,1628508.0
+2005,import,maize,Rep. of Moldova,7835540.0,1030450.0
+2005,import,maize,Romania,78214080.0,9545510.0
+2005,import,maize,Spain,399338.0,1520722.0
+2005,import,maize,USA,15030469.0,8805864.0
+2005,import,maize,Ukraine,41755180.0,5350491.0
+2005,import,maize,World,218058582.0,47335295.0
+2006,export,maize,Austria,426010.0,872301.0
+2006,export,maize,Cyprus,5256808.0,640312.0
+2006,export,maize,France,2061831.0,3926099.0
+2006,export,maize,Israel,21346240.0,2455646.0
+2006,export,maize,Italy,3871132.0,6809427.0
+2006,export,maize,Netherlands,953155.0,1608480.0
+2006,export,maize,Other,600973.0,1013970.0
+2006,export,maize,Pakistan,82260.0,183974.0
+2006,export,maize,Saudi Arabia,669340.0,207495.0
+2006,export,maize,Spain,25757779.0,3995938.0
+2006,export,maize,Syria,131924700.0,14237018.0
+2006,export,maize,World,192950228.0,35950660.0
+2006,import,maize,Argentina,9262168.0,3079138.0
+2006,import,maize,France,184138.0,1188559.0
+2006,import,maize,Italy,389611.0,434569.0
+2006,import,maize,Other,177347.0,495097.0
+2006,import,maize,Rep. of Moldova,4820700.0,777199.0
+2006,import,maize,Romania,5802500.0,1223160.0
+2006,import,maize,Serbia and Montenegro (...2005),113830.0,307954.0
+2006,import,maize,South Africa,228695.0,392733.0
+2006,import,maize,Spain,212606.0,801975.0
+2006,import,maize,USA,1661735.0,2806049.0
+2006,import,maize,Ukraine,7725950.0,1195312.0
+2006,import,maize,World,30579280.0,12701745.0
+2007,export,maize,France,542286.0,1102583.0
+2007,export,maize,Greece,134359.0,214870.0
+2007,export,maize,Hungary,207574.0,376868.0
+2007,export,maize,Iran,309989.0,1048582.0
+2007,export,maize,Israel,584940.0,277839.0
+2007,export,maize,Italy,2112652.0,4636000.0
+2007,export,maize,Netherlands,382640.0,1048151.0
+2007,export,maize,Other,488367.0,1132768.0
+2007,export,maize,Pakistan,350135.0,879438.0
+2007,export,maize,Saudi Arabia,2880205.0,1107747.0
+2007,export,maize,Spain,327261.0,653395.0
+2007,export,maize,World,8320408.0,12478241.0
+2007,import,maize,Argentina,136149682.0,34268572.0
+2007,import,maize,Bulgaria,93261957.0,21749305.0
+2007,import,maize,Croatia,5997114.0,1739010.0
+2007,import,maize,France,384203.0,2075667.0
+2007,import,maize,Hungary,131064258.0,31411024.0
+2007,import,maize,Other,1038787.0,2634231.0
+2007,import,maize,Rep. of Moldova,8068360.0,1709140.0
+2007,import,maize,Romania,97338535.0,22093868.0
+2007,import,maize,Serbia,19739398.0,4808951.0
+2007,import,maize,USA,366815414.0,84891544.0
+2007,import,maize,Ukraine,268598077.0,61956177.0
+2007,import,maize,World,1128455785.0,269337489.0
+2008,export,maize,Austria,98292.0,320004.0
+2008,export,maize,Cyprus,2305388.0,885777.0
+2008,export,maize,Egypt,3449110.0,1757941.0
+2008,export,maize,France,2159558.0,5261967.0
+2008,export,maize,Iran,659626.0,1464069.0
+2008,export,maize,Israel,439440.0,253441.0
+2008,export,maize,Italy,4562145.0,11162437.0
+2008,export,maize,Other,416542.0,1004504.0
+2008,export,maize,Rep. of Korea,67900.0,543200.0
+2008,export,maize,Serbia,101786.0,339450.0
+2008,export,maize,Spain,795735.0,1955479.0
+2008,export,maize,World,15055522.0,24948269.0
+2008,import,maize,Argentina,305445119.0,103384703.0
+2008,import,maize,Canada,103610800.0,35306944.0
+2008,import,maize,Chile,459804.0,1508726.0
+2008,import,maize,Croatia,353201.0,1383161.0
+2008,import,maize,France,902627.0,4872124.0
+2008,import,maize,Hungary,10091288.0,3901250.0
+2008,import,maize,Italy,936550.0,4392467.0
+2008,import,maize,Other,4820670.0,2520349.0
+2008,import,maize,Romania,10247587.0,3567263.0
+2008,import,maize,USA,481469006.0,147803054.0
+2008,import,maize,Ukraine,233070500.0,73297783.0
+2008,import,maize,World,1151407152.0,381937824.0
+2009,export,maize,Cyprus,8268220.0,1400377.0
+2009,export,maize,Egypt,29717080.0,6080611.0
+2009,export,maize,France,778901.0,2134542.0
+2009,export,maize,Free Zones,12304200.0,2338098.0
+2009,export,maize,Germany,1660307.0,5130039.0
+2009,export,maize,Italy,4611250.0,10510002.0
+2009,export,maize,Lebanon,12815005.0,2220733.0
+2009,export,maize,Other,3927377.0,3575099.0
+2009,export,maize,Serbia,773573.0,1891445.0
+2009,export,maize,Spain,1389310.0,3211003.0
+2009,export,maize,Syria,249188900.0,42831089.0
+2009,export,maize,World,325434123.0,81323038.0
+2009,import,maize,Argentina,14276617.0,8106919.0
+2009,import,maize,Bosnia Herzegovina,8518600.0,2300606.0
+2009,import,maize,Bulgaria,4867760.0,1314295.0
+2009,import,maize,France,729604.0,4720855.0
+2009,import,maize,Hungary,39893043.0,10858852.0
+2009,import,maize,Other,8425519.0,5461448.0
+2009,import,maize,Romania,51600763.0,14590552.0
+2009,import,maize,Russian Federation,107744280.0,23045909.0
+2009,import,maize,Serbia,11069967.0,4165026.0
+2009,import,maize,USA,23669767.0,12808060.0
+2009,import,maize,Ukraine,214334772.0,47763644.0
+2009,import,maize,World,485130692.0,135136166.0
+2010,export,maize,Egypt,1516209.0,698284.0
+2010,export,maize,France,662594.0,2042797.0
+2010,export,maize,Germany,1131112.0,3402839.0
+2010,export,maize,Iran,332385.0,921547.0
+2010,export,maize,Iraq,174405.0,541076.0
+2010,export,maize,Italy,2792412.0,8617629.0
+2010,export,maize,Netherlands,1671321.0,4493667.0
+2010,export,maize,Other,545776.0,1276611.0
+2010,export,maize,Serbia,717953.0,1563111.0
+2010,export,maize,Spain,615855.0,1518129.0
+2010,export,maize,Ukraine,489063.0,930693.0
+2010,export,maize,World,10649085.0,26006383.0
+2010,import,maize,Argentina,12326877.0,6465211.0
+2010,import,maize,Bosnia Herzegovina,21781299.0,6039439.0
+2010,import,maize,France,503480.0,3326237.0
+2010,import,maize,Hungary,107579371.0,25579732.0
+2010,import,maize,Other,16336227.0,6120755.0
+2010,import,maize,Romania,77320770.0,22305462.0
+2010,import,maize,Russian Federation,75811116.0,16825047.0
+2010,import,maize,Serbia,21325590.0,5340802.0
+2010,import,maize,USA,5355138.0,5401162.0
+2010,import,maize,Ukraine,106055719.0,25083417.0
+2010,import,maize,Uruguay,7966900.0,1669606.0
+2010,import,maize,World,452362487.0,124156870.0
+2011,export,maize,Egypt,2501760.0,1417645.0
+2011,export,maize,France,141462.0,580079.0
+2011,export,maize,Germany,1424178.0,3469284.0
+2011,export,maize,Iran,501431.0,1535915.0
+2011,export,maize,Iraq,1131003.0,919410.0
+2011,export,maize,Italy,4724323.0,12334603.0
+2011,export,maize,Morocco,175512.0,428728.0
+2011,export,maize,Other,1369450.0,1984710.0
+2011,export,maize,Pakistan,300865.0,907642.0
+2011,export,maize,Spain,807870.0,1861478.0
+2011,export,maize,Ukraine,866907.0,2483262.0
+2011,export,maize,World,13944761.0,27922756.0
+2011,import,maize,Bulgaria,46148680.0,14824374.0
+2011,import,maize,Canada,12295578.0,4226417.0
+2011,import,maize,France,7509391.0,8403176.0
+2011,import,maize,Hungary,26982929.0,8860602.0
+2011,import,maize,Other,10225367.0,7823659.0
+2011,import,maize,Rep. of Moldova,29806451.0,9346393.0
+2011,import,maize,Romania,127399829.0,40464626.0
+2011,import,maize,Russian Federation,32025600.0,8455858.0
+2011,import,maize,Serbia,14276549.0,5325680.0
+2011,import,maize,USA,694627.0,4133109.0
+2011,import,maize,Ukraine,73927664.0,24255513.0
+2011,import,maize,World,381292665.0,136119407.0
+2012,export,maize,France,1252436.0,4015629.0
+2012,export,maize,Georgia,161253.0,487235.0
+2012,export,maize,Greece,257973.0,1414328.0
+2012,export,maize,Iran,713851.0,2978340.0
+2012,export,maize,Iraq,1269407.0,2232972.0
+2012,export,maize,Israel,946000.0,467168.0
+2012,export,maize,Italy,4460723.0,11923879.0
+2012,export,maize,Netherlands,271770.0,692933.0
+2012,export,maize,Other,1416228.0,2709312.0
+2012,export,maize,Spain,1257870.0,2968834.0
+2012,export,maize,USA,8351680.0,3929540.0
+2012,export,maize,World,20359191.0,33820170.0
+2012,import,maize,Argentina,3505096.0,2073375.0
+2012,import,maize,Bulgaria,38772960.0,10897064.0
+2012,import,maize,Ethiopia,7493800.0,2252440.0
+2012,import,maize,France,1221370.0,6700260.0
+2012,import,maize,Hungary,86647128.0,24152983.0
+2012,import,maize,Italy,1221006.0,6327260.0
+2012,import,maize,Other,16935375.0,7418826.0
+2012,import,maize,Romania,84039314.0,25175812.0
+2012,import,maize,Russian Federation,487914527.0,135605150.0
+2012,import,maize,USA,329169.0,2060925.0
+2012,import,maize,Ukraine,79400645.0,23254674.0
+2012,import,maize,World,807480390.0,245918769.0
+2013,export,maize,Egypt,33928090.0,7753428.0
+2013,export,maize,France,3101703.0,9360958.0
+2013,export,maize,Germany,1451991.0,3156071.0
+2013,export,maize,Iran,4556760.0,4842590.0
+2013,export,maize,Iraq,27328287.0,14579081.0
+2013,export,maize,Italy,21281560.0,19075187.0
+2013,export,maize,Lebanon,16634000.0,3570847.0
+2013,export,maize,Other,24656088.0,13208337.0
+2013,export,maize,Spain,114716850.0,25782615.0
+2013,export,maize,Syria,7056816.0,3559650.0
+2013,export,maize,USA,15198820.0,7162850.0
+2013,export,maize,World,269910965.0,112051614.0
+2013,import,maize,Argentina,6402588.0,5656776.0
+2013,import,maize,Brazil,2266392.0,2126183.0
+2013,import,maize,Bulgaria,96081425.0,29137653.0
+2013,import,maize,France,27941936.0,16499381.0
+2013,import,maize,Italy,607687.0,3190393.0
+2013,import,maize,Other,499036.0,2170355.0
+2013,import,maize,Rep. of Moldova,8491960.0,2187490.0
+2013,import,maize,Romania,91182998.0,25960929.0
+2013,import,maize,Russian Federation,908035800.0,253819310.0
+2013,import,maize,USA,178261.0,1537659.0
+2013,import,maize,Ukraine,506867830.0,160319053.0
+2013,import,maize,World,1648555913.0,502605182.0
+2014,export,maize,Egypt,11484600.0,2859260.0
+2014,export,maize,France,2940940.0,9341055.0
+2014,export,maize,Germany,1712136.0,3634674.0
+2014,export,maize,Iran,4088823.0,3332971.0
+2014,export,maize,Iraq,30835839.0,16358108.0
+2014,export,maize,Italy,5244664.0,13699370.0
+2014,export,maize,Lebanon,4415313.0,1382345.0
+2014,export,maize,Other,9661102.0,10881711.0
+2014,export,maize,Spain,734730.0,1815271.0
+2014,export,maize,Syria,11737905.0,4413778.0
+2014,export,maize,USA,26814840.0,11795480.0
+2014,export,maize,World,109670892.0,79514023.0
+2014,import,maize,Argentina,5756383.0,3854010.0
+2014,import,maize,Bosnia Herzegovina,33367580.0,10798243.0
+2014,import,maize,Brazil,5840185.0,3419281.0
+2014,import,maize,Bulgaria,87813204.0,23460665.0
+2014,import,maize,France,659901.0,6258953.0
+2014,import,maize,Other,7463038.0,8813020.0
+2014,import,maize,Rep. of Moldova,40165420.0,9753823.0
+2014,import,maize,Romania,208684173.0,52211841.0
+2014,import,maize,Russian Federation,925968827.0,209495350.0
+2014,import,maize,Serbia,118874704.0,28503152.0
+2014,import,maize,Ukraine,24473760.0,6915220.0
+2014,import,maize,World,1459067175.0,363483558.0
+2015,export,maize,Canada,9661610.0,2679216.0
+2015,export,maize,France,1382097.0,3531762.0
+2015,export,maize,Germany,3741642.0,7809639.0
+2015,export,maize,Iran,1602530.0,3567642.0
+2015,export,maize,Iraq,233191193.0,53258791.0
+2015,export,maize,Italy,2552188.0,6199834.0
+2015,export,maize,Netherlands,11914164.0,3015221.0
+2015,export,maize,Other,18657150.0,13934481.0
+2015,export,maize,Spain,1243717.0,1957532.0
+2015,export,maize,Syria,58564796.0,13198859.0
+2015,export,maize,USA,128895052.0,43158917.0
+2015,export,maize,World,471406139.0,152311894.0
+2015,import,maize,Bosnia Herzegovina,61886463.0,17286956.0
+2015,import,maize,Bulgaria,53053524.0,11892119.0
+2015,import,maize,France,28160986.0,13242912.0
+2015,import,maize,Hungary,152437000.0,32012437.0
+2015,import,maize,Italy,742832.0,3249852.0
+2015,import,maize,Other,27443990.0,12080934.0
+2015,import,maize,Rep. of Moldova,51509180.0,11463663.0
+2015,import,maize,Romania,248990955.0,56666562.0
+2015,import,maize,Russian Federation,1083912576.0,214818930.0
+2015,import,maize,Serbia,123418223.0,27326818.0
+2015,import,maize,Ukraine,48812026.0,9900847.0
+2015,import,maize,World,1880367755.0,409942030.0
+2016,export,maize,Canada,14323640.0,4490886.0
+2016,export,maize,France,4327373.0,11401038.0
+2016,export,maize,Germany,3027932.0,5195986.0
+2016,export,maize,Iran,1261201.0,3133648.0
+2016,export,maize,Iraq,89698508.0,21374542.0
+2016,export,maize,Italy,2605510.0,5742881.0
+2016,export,maize,Netherlands,38788649.0,9535667.0
+2016,export,maize,Other,25023511.0,19338483.0
+2016,export,maize,Syria,84837772.0,17998463.0
+2016,export,maize,USA,410883822.0,125818981.0
+2016,export,maize,United Kingdom,18393888.0,5024624.0
+2016,export,maize,World,693171806.0,229055199.0
+2016,import,maize,Argentina,7161700.0,3505695.0
+2016,import,maize,Bosnia Herzegovina,35524300.0,9623325.0
+2016,import,maize,Bulgaria,19894400.0,4675013.0
+2016,import,maize,France,1547177.0,7700066.0
+2016,import,maize,Other,11018399.0,10349106.0
+2016,import,maize,Rep. of Moldova,17504910.0,3443172.0
+2016,import,maize,Romania,183680435.0,37629946.0
+2016,import,maize,Russian Federation,778661000.0,143612853.0
+2016,import,maize,Serbia,65282032.0,14379648.0
+2016,import,maize,USA,10889833.0,2962692.0
+2016,import,maize,Ukraine,18864220.0,4466743.0
+2016,import,maize,World,1150028406.0,242348259.0
+2017,export,maize,Canada,25913900.0,6489317.0
+2017,export,maize,Germany,2306951.0,3669766.0
+2017,export,maize,Iran,1751830.0,3618349.0
+2017,export,maize,Iraq,221591475.0,48702670.0
+2017,export,maize,Netherlands,38853915.0,10590513.0
+2017,export,maize,Other,18145890.0,18374486.0
+2017,export,maize,Slovenia,13650000.0,3338398.0
+2017,export,maize,Sudan,374736.0,1653116.0
+2017,export,maize,Syria,134859290.0,28524959.0
+2017,export,maize,USA,273937766.0,79691409.0
+2017,export,maize,United Kingdom,22768541.0,5181502.0
+2017,export,maize,World,754154294.0,209834485.0
+2017,import,maize,Argentina,18930404.0,5269670.0
+2017,import,maize,Bosnia Herzegovina,35740220.0,9671953.0
+2017,import,maize,France,1819806.0,8386665.0
+2017,import,maize,Hungary,94761006.0,19200194.0
+2017,import,maize,Other,42312736.0,13957316.0
+2017,import,maize,Rep. of Moldova,91965750.0,19073839.0
+2017,import,maize,Romania,325739842.0,65578043.0
+2017,import,maize,Russian Federation,1179626150.0,228829021.0
+2017,import,maize,Serbia,438365245.0,91657159.0
+2017,import,maize,USA,27177238.0,9166557.0
+2017,import,maize,Ukraine,521505034.0,100155156.0
+2017,import,maize,World,2777943431.0,570945573.0
+2018,export,maize,France,859376.0,1794451.0
+2018,export,maize,Germany,1919036.0,2769210.0
+2018,export,maize,Iran,1911850.0,3994130.0
+2018,export,maize,Iraq,332286470.0,73614178.0
+2018,export,maize,Italy,8043791.0,5973159.0
+2018,export,maize,Netherlands,21217930.0,5498079.0
+2018,export,maize,Other,13454237.0,12120695.0
+2018,export,maize,Pakistan,1496963.0,1932952.0
+2018,export,maize,Syria,134824644.0,30084642.0
+2018,export,maize,USA,22867970.0,7554339.0
+2018,export,maize,United Kingdom,5244500.0,1418003.0
+2018,export,maize,World,544126767.0,146753838.0
+2018,import,maize,Argentina,40671125.0,8560589.0
+2018,import,maize,Bulgaria,37496122.0,7966535.0
+2018,import,maize,France,2024146.0,10679208.0
+2018,import,maize,Italy,987237.0,3023985.0
+2018,import,maize,Kazakhstan,24896200.0,5013862.0
+2018,import,maize,Other,12927393.0,8120553.0
+2018,import,maize,Rep. of Moldova,58214780.0,11712232.0
+2018,import,maize,Romania,417381883.0,84959584.0
+2018,import,maize,Russian Federation,1339992465.0,266192696.0
+2018,import,maize,Serbia,13413558.0,2840834.0
+2018,import,maize,Ukraine,915838340.0,185923460.0
+2018,import,maize,World,2863843249.0,594993538.0
+2019,export,maize,Azerbaijan,1162841.0,2024591.0
+2019,export,maize,France,1991456.0,3611198.0
+2019,export,maize,Germany,1610648.0,1822017.0
+2019,export,maize,Iran,2473770.0,6139941.0
+2019,export,maize,Iraq,493254607.0,101967001.0
+2019,export,maize,Italy,1635227.0,3188109.0
+2019,export,maize,Netherlands,12735596.0,3596846.0
+2019,export,maize,Other,22799089.0,14532803.0
+2019,export,maize,Pakistan,1436210.0,2115015.0
+2019,export,maize,Syria,137251791.0,29528881.0
+2019,export,maize,United Kingdom,15215378.0,4798079.0
+2019,export,maize,World,691566613.0,173324481.0
+2019,import,maize,Argentina,86256151.0,16668283.0
+2019,import,maize,Bulgaria,188834686.0,35198711.0
+2019,import,maize,France,2347052.0,12185617.0
+2019,import,maize,Italy,906020.0,3361131.0
+2019,import,maize,Other,4244351.0,6023087.0
+2019,import,maize,Rep. of Moldova,267740100.0,51225058.0
+2019,import,maize,Romania,1108062334.0,212588681.0
+2019,import,maize,Russian Federation,503091860.0,95561298.0
+2019,import,maize,Serbia,123333843.0,24554794.0
+2019,import,maize,Spain,14333958.0,5690047.0
+2019,import,maize,Ukraine,2048327605.0,384462104.0
+2019,import,maize,World,4347477960.0,847518811.0
+2020,export,maize,Azerbaijan,1457030.0,2776457.0
+2020,export,maize,Cyprus,26493883.0,5179080.0
+2020,export,maize,France,2225641.0,4084529.0
+2020,export,maize,Germany,2974364.0,3649235.0
+2020,export,maize,Hungary,2213263.0,4307731.0
+2020,export,maize,Iran,761700.0,2617322.0
+2020,export,maize,Iraq,225231371.0,50937807.0
+2020,export,maize,Libya,20978000.0,4169377.0
+2020,export,maize,Netherlands,26602985.0,4680929.0
+2020,export,maize,Other,26099465.0,22397995.0
+2020,export,maize,Syria,69828402.0,16236772.0
+2020,export,maize,World,404866104.0,121037234.0
+2020,import,maize,Argentina,113961623.0,26210840.0
+2020,import,maize,Bulgaria,113760730.0,21355797.0
+2020,import,maize,France,4940952.0,16950084.0
+2020,import,maize,Italy,2210230.0,6975245.0
+2020,import,maize,Other,17023990.0,12269459.0
+2020,import,maize,Rep. of Moldova,,39510870.0
+2020,import,maize,Romania,439577410.0,86919269.0
+2020,import,maize,Russian Federation,677611180.0,133008295.0
+2020,import,maize,Serbia,57315722.0,11725113.0
+2020,import,maize,Spain,21208906.0,9109390.0
+2020,import,maize,Ukraine,642075823.0,121405092.0
+2020,import,maize,World,,485439454.0
+2021,export,maize,Cyprus,16509676.0,4625527.0
+2021,export,maize,Egypt,10816607.0,6264329.0
+2021,export,maize,Iran,,4571828.0
+2021,export,maize,Iraq,200933122.0,61895838.0
+2021,export,maize,Italy,2083811.0,4083207.0
+2021,export,maize,Morocco,3187993.0,3663106.0
+2021,export,maize,Other,28559685.0,31491755.0
+2021,export,maize,Romania,2124780.0,3858449.0
+2021,export,maize,Serbia,3058833.0,4299361.0
+2021,export,maize,Syria,34370313.0,13794090.0
+2021,export,maize,Uzbekistan,1920302.0,5027590.0
+2021,export,maize,World,,143575080.0
+2021,import,maize,Argentina,47883358.0,16357656.0
+2021,import,maize,Chile,2117623.0,6652860.0
+2021,import,maize,France,2641184.0,15099235.0
+2021,import,maize,Italy,3017040.0,8376522.0
+2021,import,maize,Other,21058729.0,11395665.0
+2021,import,maize,Rep. of Moldova,78305460.0,23654418.0
+2021,import,maize,Romania,282635086.0,79877166.0
+2021,import,maize,Russian Federation,1003953900.0,277613669.0
+2021,import,maize,Serbia,62199334.0,16031434.0
+2021,import,maize,Spain,13779881.0,6483529.0
+2021,import,maize,Ukraine,786307742.0,218800637.0
+2021,import,maize,World,2303899337.0,680342791.0
+2022,export,maize,Cyprus,22765714.0,7440647.0
+2022,export,maize,Egypt,12309864.0,8903546.0
+2022,export,maize,France,1825420.0,4852662.0
+2022,export,maize,Germany,2775697.0,4701217.0
+2022,export,maize,Iran,2048797.0,3825127.0
+2022,export,maize,Iraq,400743365.0,147116686.0
+2022,export,maize,Italy,31856624.0,14146763.0
+2022,export,maize,Other,27181530.0,32580580.0
+2022,export,maize,Serbia,2779641.0,6352582.0
+2022,export,maize,Syria,42451562.0,22040618.0
+2022,export,maize,Uzbekistan,2021497.0,5435680.0
+2022,export,maize,World,548759711.0,257396108.0
+2022,import,maize,Argentina,148172063.0,52177114.0
+2022,import,maize,Brazil,36434600.0,11862500.0
+2022,import,maize,France,2109797.0,11974079.0
+2022,import,maize,Italy,2269115.0,6514529.0
+2022,import,maize,Other,11139406.0,7967151.0
+2022,import,maize,Rep. of Moldova,274188720.0,87102275.0
+2022,import,maize,Romania,259835615.0,91888433.0
+2022,import,maize,Russian Federation,1147659534.0,405672203.0
+2022,import,maize,Serbia,27840388.0,11260629.0
+2022,import,maize,Spain,14667182.0,7373649.0
+2022,import,maize,Ukraine,1477631733.0,472509767.0
+2022,import,maize,World,3401948153.0,1166302329.0
+2023,export,maize,Egypt,181550240.0,49782945.0
+2023,export,maize,Iran,883367430.0,240248006.0
+2023,export,maize,Iraq,745633780.0,200823370.0
+2023,export,maize,Israel,51572127.0,13012564.0
+2023,export,maize,Italy,106225851.0,37374110.0
+2023,export,maize,Lebanon,78032304.0,18935541.0
+2023,export,maize,Libya,61400068.0,15074569.0
+2023,export,maize,Oman,342201000.0,85582461.0
+2023,export,maize,Other,127189603.0,101166637.0
+2023,export,maize,Syria,47576756.0,22429348.0
+2023,export,maize,USA,48556081.0,11510878.0
+2023,export,maize,World,2673305240.0,795940429.0
+2023,import,maize,Argentina,7004221.0,5496139.0
+2023,import,maize,France,2267398.0,17575587.0
+2023,import,maize,Italy,1752023.0,6612702.0
+2023,import,maize,Other,3857529.0,6008532.0
+2023,import,maize,Rep. of Moldova,23141252.0,6064822.0
+2023,import,maize,Romania,2996396.0,12036470.0
+2023,import,maize,Russian Federation,1726678500.0,470786960.0
+2023,import,maize,Spain,16279889.0,11059441.0
+2023,import,maize,Syria,14994300.0,3294349.0
+2023,import,maize,USA,441017.0,3001665.0
+2023,import,maize,Ukraine,231472900.0,59351623.0
+2023,import,maize,World,2030885425.0,601288290.0
+2024,export,maize,Algeria,8248674.0,6904499.0
+2024,export,maize,Egypt,33072638.0,15923337.0
+2024,export,maize,Iran,50122557.0,20755109.0
+2024,export,maize,Iraq,386795434.0,95413602.0
+2024,export,maize,Italy,5300613.0,7402012.0
+2024,export,maize,Morocco,6534055.0,7584993.0
+2024,export,maize,Nepal,18848000.0,10264052.0
+2024,export,maize,Other,89257539.0,62381361.0
+2024,export,maize,Serbia,4889299.0,13889696.0
+2024,export,maize,Syria,98544626.0,28749768.0
+2024,export,maize,Uzbekistan,2504618.0,8379421.0
+2024,export,maize,World,704118053.0,277647850.0
+2024,import,maize,Argentina,28870700.0,7324510.0
+2024,import,maize,Bulgaria,116714237.0,25910846.0
+2024,import,maize,France,8119651.0,23602869.0
+2024,import,maize,Other,5686257.0,12770100.0
+2024,import,maize,Rep. of Moldova,34178450.0,7201852.0
+2024,import,maize,Romania,104325319.0,35716592.0
+2024,import,maize,Russian Federation,1464215163.0,313436669.0
+2024,import,maize,Serbia,26010871.0,7515286.0
+2024,import,maize,Spain,12951015.0,7310151.0
+2024,import,maize,USA,1118230.0,7769668.0
+2024,import,maize,Ukraine,2708461924.0,583173205.0
+2024,import,maize,World,4510651817.0,1031731748.0
+2025,export,maize,Egypt,15055631.0,7346373.0
+2025,export,maize,Iran,46024379.0,14492968.0
+2025,export,maize,Iraq,179924137.0,52602382.0
+2025,export,maize,Italy,3176403.0,7862130.0
+2025,export,maize,Morocco,4986607.0,6204017.0
+2025,export,maize,Other,56626492.0,50825744.0
+2025,export,maize,Romania,2237456.0,5839712.0
+2025,export,maize,Serbia,3540203.0,8895624.0
+2025,export,maize,Syria,95784640.0,31205451.0
+2025,export,maize,Ukraine,31881713.0,7416987.0
+2025,export,maize,Uzbekistan,2612825.0,8616168.0
+2025,export,maize,World,441850486.0,201307556.0
+2025,import,maize,Brazil,117626882.0,28101382.0
+2025,import,maize,Bulgaria,96064234.0,24589976.0
+2025,import,maize,France,5903008.0,15787218.0
+2025,import,maize,Other,10859911.0,8592977.0
+2025,import,maize,Rep. of Moldova,92739017.0,24535571.0
+2025,import,maize,Romania,330186609.0,85607085.0
+2025,import,maize,Russian Federation,473903349.0,120325192.0
+2025,import,maize,Serbia,106064701.0,27047435.0
+2025,import,maize,Spain,5754473.0,2921005.0
+2025,import,maize,USA,94764478.0,28885824.0
+2025,import,maize,Ukraine,3741341805.0,921680815.0
+2025,import,maize,World,5075208467.0,1288074480.0
