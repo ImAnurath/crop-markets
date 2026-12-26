@@ -52,14 +52,14 @@ def test_seasons_start_in_june_and_must_be_complete():
 def duty_tables():
     rows = pd.DataFrame([trade(m, "import", kg) for span, kg in ((months("2022-05", "2023-04"), 100_000_000.0), (["2023-05"], 7_000_000.0),
                                                              (months("2023-06", "2024-05"), 1_000_000.0)) for m in span])
-    premium = pd.DataFrame({"month": months("2021-09", "2024-05")})
-    return rows, premium.assign(ratio=[0.9 if m < "2023-05" else 1.2 for m in premium["month"]])
+    premium = pd.DataFrame({"month": months("2021-09", "2026-05")})
+    return rows, premium.assign(ratio=[0.9 if m < "2023-05" else 1.2 if m < "2024-05" else 1.1 if m < "2025-05" else 1.3 for m in premium["month"]])
 
 
 def test_duty_sentence_keeps_the_first_month_apart():
     text = own.duty_found(*duty_tables())
     assert "bought 1,200,000 t" in text and "Another 7,000 t arrived that May, then 12,000 t" in text
-    assert "cost 120% of the price in Rouen, France; at 0% duty it was 90%" in text
+    assert "cost 90% of the price in Rouen, France" in text and "it was 120%, 110% and 130%" in text
 
 
 @pytest.mark.parametrize("gap, says", [(-0.74, "74% below"), (0.2, "20% above")])
@@ -71,6 +71,7 @@ def test_the_swing_sentence_says_how_common_the_gap_is(gap, says):
 def test_no_duty_sentence_with_an_unknown_month_or_a_short_table():
     rows, premium = duty_tables()
     assert own.duty_found(rows[rows["month"] < "2024-01"], premium) is None
+    assert own.duty_found(rows, premium[premium["month"] < "2026-04"]) is None
     rows.loc[rows["month"] == "2022-08", "net_kg"] = None
     assert own.duty_found(rows, premium) is None
 
@@ -81,12 +82,12 @@ def seasons(imports):
 
 
 @pytest.mark.parametrize("imports, says", [
-    ((900, 800, 700, 600, 500, 400, 300, 200), ("the most since 2010", "tended to bring more imports")),
-    ((100, 200, 300, 400, 500, 600, 700, 800), ("not the most since 2010", "did not bring more imports")),
-    ((500, 100, 900, 300, 300, 800, 200, 500), ("not the most since 2010", "no clear link"))])
+    ((900, 800, 700, 600, 500, 400, 300, 200), ("also the most in that time", "tended to follow short ones")),
+    ((100, 200, 300, 400, 500, 600, 700, 800), ("not the most in that time", "were not followed by more imports")),
+    ((500, 100, 900, 300, 300, 800, 200, 500), ("not the most in that time", "no clear link"))])
 def test_harvest_sentence_has_a_variant_for_every_result(imports, says):
     text = own.harvest_found(seasons(imports))
-    assert "smallest harvest, 2010 (5,000,000 t)" in text and all(part in text for part in says)
+    assert "smallest harvest since 2010, that of 2010 (5,000,000 t)" in text and all(part in text for part in says)
     assert own.harvest_found(seasons(imports[:7])) is None
 
 
@@ -95,7 +96,7 @@ def test_the_scatter_names_the_smallest_harvest_and_the_two_largest_imports():
 
 
 def test_turkish_shares_carry_their_endings(turkish):
-    assert "fiyatın %120'si düzeyinde" in own.duty_found(*duty_tables())
+    assert "fiyatın %90'ı düzeyindeydi" in own.duty_found(*duty_tables())
 
 
 # --- the committed data ---
@@ -120,7 +121,10 @@ def test_the_headline_is_true():
     bought = barley_data.monthly_tonnes(pd.read_csv(STORED / "trade_monthly.csv"), "import")
     assert str(bought.idxmax()) == "2021-08"  # said on the duty page
     text = own.harvest_found(d.reset_index())
-    assert "2021 (5,750,000 t)" in text and "the most since 2005" in text and "tended to bring more" in text
+    assert "since 2005, that of 2021 (5,750,000 t)" in text and "also the most" in text and "tended to follow short ones" in text
+    # Said under the duty page: a large harvest in 2023, a small one in 2025 and more imports after it.
+    assert d.loc[2023, "harvest_t"] == d.loc[2007:, "harvest_t"].max() and d.loc[2025, "harvest_t"] < d["harvest_t"].quantile(0.2)
+    assert d.loc[2025, "imported_t"] > 5 * d.loc[2024, "imported_t"]
 
 
 @pytest.mark.committed_data

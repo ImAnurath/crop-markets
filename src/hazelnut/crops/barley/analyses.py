@@ -9,22 +9,21 @@ from hazelnut.site import analyses as an
 from hazelnut.site import page_helpers as ph
 
 DUTY = pd.Period("2023-05", "M")       # the 130% duty began on 1 May 2023
-ZERO = (pd.Period("2021-09", "M"), pd.Period("2023-04", "M"))  # the duty was 0% until the day before
 TIE = 0.3  # a rank correlation nearer to zero is called no clear link
 
 
 def duty_found(trade: pd.DataFrame, premium: pd.DataFrame) -> str | None:
     """The imports of the year before the 130% duty, of its first month and of the year after that,
-    then the Turkish price against Rouen's: the median month since the duty and of the 0% duty before."""
+    then the Turkish price against Rouen's: the median month of the year before and of each of the first three years."""
     bought = monthly_tonnes(trade, "import")
     ratio = pd.Series(premium["ratio"].to_numpy(dtype=float), index=pd.PeriodIndex(premium["month"], freq="M")).dropna()
     before, after = bought.loc[DUTY - 12:DUTY - 1], bought.loc[DUTY + 1:DUTY + 12]
-    zero, since = ratio.loc[ZERO[0]:ZERO[1]], ratio.loc[DUTY:]
-    if len(before) < 12 or len(after) < 12 or bought.loc[DUTY - 12:DUTY + 12].isna().any() or zero.empty or since.empty:
+    years = [ratio.loc[DUTY + 12 * i:DUTY + 12 * i + 11] for i in range(-1, 3)]
+    if len(before) < 12 or len(after) < 12 or bought.loc[DUTY - 12:DUTY + 12].isna().any() or any(len(y) < 12 for y in years):
         return None
     say = lambda key, **values: an.say("barley.analyses.import_duty", key, **values)  # noqa: E731
     return (say("found", before=ph.fmt_tonnes(before.sum()), may=ph.fmt_tonnes(bought[DUTY]), after=ph.fmt_tonnes(after.sum()))
-            + " " + say("found_price", since=ph.fmt_pct(since.median()), zero=ph.fmt_pct(zero.median())))
+            + " " + say("found_price", **{when: ph.fmt_pct(y.median()) for when, y in zip(("before", "first", "second", "third"), years)}))
 
 
 def swing_text(effects: pd.DataFrame) -> str:
