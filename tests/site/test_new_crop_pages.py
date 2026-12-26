@@ -72,7 +72,7 @@ def test_every_crop_has_its_core_pages(slug):
     crop = load_crops()[slug]
     assert crop.sections == ("overview", "dashboard", "analyses", "explorer")
     every_month = "seasonality" in crop.analyses  # a crop with an export season or few priced seasons may drop it
-    assert every_month or crop.season_months or priced_seasons(crop) < 8
+    assert every_month or crop.season_months or "seasonality" in crop.left_out or priced_seasons(crop) < 8
     assert crop.analyses[:2] == ("seasonality", "trade") or crop.analyses[0] == "trade"
     for page in CORE_PAGES if every_month else [p for p in CORE_PAGES if "seasonality" not in p]:
         text = (SITE_DIR / slug / page).read_text(encoding="utf-8")

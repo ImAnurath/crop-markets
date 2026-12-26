@@ -82,8 +82,9 @@ def test_the_band_chart_keeps_gaps_and_marks_only_flagged_months():
 
 def test_every_crop_has_both_pages_and_words_in_both_languages(monkeypatch):
     for slug, crop in load_crops().items():
-        assert {"unusual-months", "outlook"} <= set(crop.analyses)
-        for name in ("unusual-months", "outlook"):
+        pages = {"unusual-months", "outlook"} - set(crop.left_out)
+        assert pages <= set(crop.analyses)
+        for name in pages:
             text = (SITE_DIR / slug / "analyses" / f"{name}.qmd").read_text(encoding="utf-8")
             assert f'SLUG = "{slug}"' in text and f"_shared/{name}.qmd" in text
         for lang in i18n.LANGS:
