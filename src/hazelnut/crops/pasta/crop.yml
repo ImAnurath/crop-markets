@@ -1,0 +1,26 @@
+slug: pasta
+name: Pasta + semolina
+order: 21
+country: Turkey
+group: cereals
+season_start: 6  # durum wheat's harvest; pasta itself has none
+exchanges: []
+sections: [overview, dashboard, analyses, explorer]
+analyses: [trade, durum, growth, wheat-rules, unusual-months, outlook]
+left_out:
+  seasonality: "pasta is made all year and has no harvest calendar to follow"
+range_currencies: []
+local_currency: {label: TL, column: try_kg}
+photo:
+  author: TODO
+  licence: CC0
+  licence_url: https://creativecommons.org/publicdomain/zero/1.0/
+  page: https://commons.wikimedia.org/wiki/File:TODO
+  change: photo_cropped
+outlook: {export: pasta, clue: clue_past}
+fetch:
+  trade: {codes: ["190211", "190219", "110311"]}  # dry pasta with and without egg; semolina
+  # Farm prices of durum and of other wheat. Until they are in data/store, data.py reads wheat_farm.csv.
+  farm: {durum: "Durum Buğdayı", other_wheat: "Buğday, Durum Buğdayı Hariç"}
+  ranks:
+    pasta_exporter: {flow: X, codes: ["190211", "190219"]}
