@@ -167,6 +167,30 @@ Chickpeas
 18
 0.14%
 22
+Fig, fresh and dried
+1,012
+0
+21
+1.47%
+129
+Green table olives
+857
+0
+56
+3.43%
+103
+Maize
+3,876
+157
+6
+0.07%
+69
+Seedless raisins, İzmir, until 2017
+1,877
+0
+7
+0.33%
+7
 Unit value
 The value of a shipment divided by its weight. It is the closest thing to a price for flour and sunflower oil, which the Turkish exchanges hardly trade. It mixes qualities and contracts, so it is not a market price.
 Import price (c.i.f.)
@@ -175,6 +199,8 @@ Median price
 Put the exchanges' prices in order and take the middle one. Unlike an average, it barely moves when a single exchange reports something odd.
 Wholesale price
 The price at the İzmir wholesale market, where shops and street markets buy. Each market day counts as the middle of its lowest and highest price, and the month is the average of its days. It includes transport and traders' margins. A month with fewer than five market days is left empty.
+Export value and import value
+A month's trade in dollars divided by its weight in kilos. It is shown for crops that have no usable exchange price. It includes packing and the mix of grades, so it is not a market price. Months with very little trade are left empty.
 Farm price
 What farmers were paid, from the Turkish statistics office (TÜİK). It goes far back but is added here only about once a year, so its last month is always named.
 Weekly refresh

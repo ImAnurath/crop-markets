@@ -17,7 +17,7 @@ Crops / Olive oil / Analyses / Seasonality
 Does the price follow the harvest calendar?
 Data as of November 2026 · refreshed weekly
 What we found
-Over 15 complete seasons, June was the cheapest month on average (−2.9% from the season's mean) and October the dearest (+5.9%).
+Only weakly. Over 15 complete seasons, June was the cheapest month on average (−2.9% from the season's mean) and October the dearest (+5.9%). But October was above June in only 9 of 15 seasons.
 Average price by month of the season
 In US dollars, as a change from each season's mean. The thin lines cover the middle half of the seasons: where they are long, the month is hard to predict.
 All analyses

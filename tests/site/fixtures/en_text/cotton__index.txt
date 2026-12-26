@@ -1,0 +1,49 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Cotton and yarn overview
+Turkish cotton market: world prices, trade, production and what drives them, updated every week.
+[aria-label] Cotton + yarn
+Cotton + yarnOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Cotton + yarn
+Excel
+Crops / Cotton + yarn / World price
+Turkey grows cotton, imports it too, and sells yarn. The price shown is the world's, not Turkey's.
+The Cotton A Index, a world price, beside Turkey's trade in raw cotton and yarn and its harvest. The harvest is seed cotton, seeds still in: only a little over a third of its weight is lint.
+Open the dashboard What we found
+Built by Ozan Berk Gultegin Data analysis of Turkish crop markets. · GitHub · LinkedIn
+Sources 6 public datasets World Bank commodity prices, TÜİK farm prices, UN Comtrade, FAOSTAT, Turkey’s agriculture ministry and TurkStat, European Central Bank
+[alt] A red cotton picker empties a load of white cotton at the edge of a field while two men watch
+Cotton harvest in Turkey. Photo: Eser47, CC BY-SA 3.0, via Wikimedia Commons (cropped)
+The market this monthData as of November 2026 · refreshed weekly
+Price, USD
+$1.99 /kg
+−0.5% on October
+Price, TL
+100.24 TL/kg
++1.3% on October
+From the peak
+−60.7%
+since March 2011 ($5.06)
+Production of seed cotton, 2026 (estimate)
+1,200,000 t
+−38.0% on 2025
+This is a world price, not a price paid in Turkey. The TL figure is converted at the month's average rate.
+Explore
+Four ways into the data
+[aria-label] Explore the data
+Dashboard
+The price, trade and production, all on one page.
+Analyses
+Cotton in and yarn out, the import value against the world price, unusual months.
+Data explorer
+Monthly world prices. Filter them, then take them with you in Excel.
+Methods
+How each number is made, in plain words, with no jargon left unexplained.
+Crop Markets · data refreshed weekly from public sources · Sources and credits

@@ -1,0 +1,28 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Dried figs: outlook
+Dried figs. What may come next for exports and the harvest?
+[aria-label] Dried figs
+Dried figsOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Dried figs
+Excel
+Crops / Dried figs / Analyses / Outlook
+What may come next?
+Data as of August 2026 · refreshed weekly
+What we found
+No export outlook is shown: on past data it was not clearly better than repeating last year.
+Does it beat repeating last year?
+Not clearly. Over the first six months ahead its typical miss was 22%, against 24% for repeating the same month last year.
+Every past forecast used only the months known at the time.
+Figs: an early estimate of the harvest
+No harvest estimate is shown, because it was not clearly better than a simple rule. It was tried with past harvests only. Over 49 past harvests its typical miss was 8%, against 7% for the better of two simple rules: last year's harvest, or the average of five years.
+What this cannot show: New rules, wars and sudden weather are not in the method, which only continues past patterns. It is not a forecast of prices.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

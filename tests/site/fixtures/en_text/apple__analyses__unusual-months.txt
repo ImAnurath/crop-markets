@@ -1,0 +1,39 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Apple and juice: unusual months
+Apple and juice. Which months were far from normal for the season?
+[aria-label] Apple + juice
+Apple + juiceOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Apple + juice
+Excel
+Crops / Apple + juice / Analyses / Unusual months
+Which months were far from normal?
+Data as of November 2026 · refreshed weekly
+What we found
+In August 2026, apple juice exports were in their normal range. Since January 2012, 2 of 176 months were unusual.
+Apple juice exports and their normal range
+The band is where a month should fall, judging by the season and the months before it.
+Monthly price changes and their normal range
+Change in the US dollar price from one month to the next.
+The latest unusual months
+The newest first, up to six each.
+Exports, against the expected amount
+August 2021: +148%
+August 2016: +124%
+Price, against the month before
+September 2026: −30%
+November 2024: +46%
+November 2022: +40%
+September 2022: −30%
+May 2022: +35%
+September 2018: −42%
+What this cannot show: A month is marked when it falls outside the range that held 95% of the earlier months, so a few are marked by chance alone. The mark says that a month was unusual, not why.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

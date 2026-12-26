@@ -1,0 +1,21 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Cotton and yarn data explorer
+Monthly cotton world prices, filtered in the browser and downloadable as Excel.
+[aria-label] Cotton + yarn
+Cotton + yarnOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Cotton + yarn
+Excel
+Crops / Cotton + yarn / Data explorer
+Every record, ready to filter and take
+Data as of November 2026 · refreshed weekly
+Monthly world prices. The TL figures are converted at the month's average rate. Whatever you filter is what you download. The full workbook, with trade and production, is on the Downloads page.
+Filters
+Crop Markets · data refreshed weekly from public sources · Sources and credits
