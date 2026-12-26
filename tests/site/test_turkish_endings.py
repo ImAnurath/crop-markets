@@ -34,4 +34,19 @@ def test_a_text_asks_for_the_ending_in_its_field(monkeypatch):
 @pytest.mark.parametrize("lang", i18n.LANGS)
 def test_texts_use_only_known_endings(lang):
     endings = {m[2] for text in i18n.strings(lang).values() for m in i18n._FIELD.finditer(text) if m[2]}
-    assert endings <= set(i18n._CASES) and (lang == "tr" or not endings)
+    assert endings <= {*i18n._CASES, *i18n._PLACES} and (lang == "tr" or not endings)
+
+
+@pytest.mark.parametrize("words, at, since, to", [
+    ("2012", "'de", "'den", "'ye"), ("Ocak 2026", "'da", "'dan", "'ya"), ("2025", "'te", "'ten", "'e"),
+    ("2023", "'te", "'ten", "'e"), ("Ağustos 2020", "'de", "'den", "'ye"), ("2024", "'te", "'ten", "'e"),
+    ("2010", "'da", "'dan", "'a"), ("2019", "'da", "'dan", "'a"), ("2000", "'de", "'den", "'e"),
+    ("Irak", "'ta", "'tan", "'a"), ("Irak ve Romanya", "'da", "'dan", "'ya"), ("ABD", "'de", "'den", "'ye"),
+    ("Birleşik Krallık", "'ta", "'tan", "'a"), ("Birleşik Arap Emirlikleri", "'nde", "'nden", "'ne"),
+    ("Fildişi Sahili", "'nde", "'nden", "'ne"), ("Faroe Adaları", "'nda", "'ndan", "'na"),
+    ("Dominik Cumhuriyeti", "'nde", "'nden", "'ne"), ("Hindistan", "'da", "'dan", "'a"),
+    ("Hollanda ve Mısır", "'da", "'dan", "'a"), ("Suriye", "'de", "'den", "'ye"),
+    ("İsrail", "'de", "'den", "'e"), ("Portekiz", "'de", "'den", "'e"), ("Senegal", "'de", "'den", "'e"),
+    ("Hong Kong (Çin)", "'de", "'den", "'e")])
+def test_places_and_dates_take_the_ending_of_their_last_word(words, at, since, to):
+    assert [i18n.ending(words, case) for case in ("de", "den", "ye")] == [at, since, to]

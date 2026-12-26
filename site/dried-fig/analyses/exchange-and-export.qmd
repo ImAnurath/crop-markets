@@ -1,0 +1,52 @@
+---
+title: "Dried figs: Exchange and export"
+title-tr: "Kuru incir: Borsa ve ihracat"
+description: "How far apart are the exchange price and the export value?"
+description-tr: "Borsa fiyatı ile ihracat değeri birbirinden ne kadar uzak?"
+---
+
+```{python}
+from hazelnut.crops.dried_fig import analyses as own
+from hazelnut.site import analyses as an
+from hazelnut.site import charts
+from hazelnut.site import core_pages as cp
+
+page = an.open_page("dried-fig", "exchange-and-export")
+w = page.words
+both = page.table("exchange_and_export", "month", "aydin_try", "aydin_usd", "aydin_eur", "export_try", "export_usd",
+                  "export_eur", "of_export")
+quiet = page.table("aydin_quiet", "since", "days", "days_before")
+page.head(None if both is None or quiet is None else own.exchange_and_export_found(both, quiet.iloc[0]))
+
+
+def as_price(name):
+    """One of the two prices in the columns the chart reads."""
+    return both.rename(columns={f"{name}_{c}": f"{c}_kg" for c in ("try", "usd", "eur")})
+```
+
+::: {.dash}
+
+::: {#panel-prices .panel .span-12}
+```{python}
+cp.panel(w("price_title"), "", None if both is None else charts.price_lines(
+    as_price("export"), ("usd", "eur", "try"), name=w("export_name"), farm=as_price("aydin"), farm_name=w("aydin")),
+    w("price_foot"))
+```
+:::
+
+::: {#panel-share .panel .span-12}
+```{python}
+share = None if both is None else own.yearly_share(both)
+cp.panel(w("share_title"), w("share_sub"), None if share is None or share.empty else charts.share_lines(
+    share.reindex(range(share.index.min(), share.index.max() + 1)).to_frame(w("aydin")), highlight=w("aydin"),
+    spread_labels=True))
+```
+:::
+
+:::
+
+```{python}
+page.limits()
+```
+
+{{< include ../../_shared/back.qmd >}}

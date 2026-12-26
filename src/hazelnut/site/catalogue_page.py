@@ -57,10 +57,13 @@ def buyer_text(buyer: Mapping | None) -> str:
     return t("catalogue.buyer", name=i18n.country_name(buyer["partner"]), share=i18n.fmt_pct(buyer["share"]))
 
 
-def production_text(production: Mapping | None) -> str:
+def production_text(production: Mapping | None, slug: str = "") -> str:
+    """The newest harvest; a crop that names it (``<slug>.page.harvest``) says what was harvested."""
     if production is None or production["t"] is None:
         return t("na")
-    return t(f"catalogue.production{'_estimate' if production['estimate'] else ''}",
+    own = f"{slug}.page.harvest"
+    of = {"harvest": t(own)} if i18n.has(own) else {}
+    return t(f"catalogue.production{'_of' if of else ''}{'_estimate' if production['estimate'] else ''}", **of,
              tonnes=i18n.fmt_tonnes(production["t"]), year=production["year"])
 
 
@@ -135,7 +138,7 @@ def _row(entry: Mapping, crop: CropConfig, pick: bool) -> str:
         "change": ph.fmt_change(entry["change_1y"][DEFAULT_CURRENCY]),
         "rank": role_text(entry["role"]),
         "buyer": buyer_text(entry["top_buyer"]),
-        "production": production_text(entry["production"]),
+        "production": production_text(entry["production"], entry["slug"]),
         "as_of": i18n.month_label(entry["as_of"]),
     }
     html = {"name": _name_cell(entry, name), "price": _price_cell(entry), "spark": _spark_svg(entry, name)}

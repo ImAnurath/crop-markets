@@ -1,0 +1,27 @@
+---
+title: "Cotton and yarn data explorer"
+title-tr: "Pamuk ve iplik: veri gezgini"
+description: "Monthly cotton world prices, filtered in the browser and downloadable as Excel."
+description-tr: "Aylık pamuk dünya fiyatları; tarayıcıda filtreleyip Excel olarak indirebilirsiniz."
+---
+
+```{python}
+SLUG = "cotton"
+```
+
+{{< include ../_shared/explorer-setup.qmd >}}
+
+```{python}
+ph.raw_html(cp.explorer_lede_html(crop))
+```
+
+```{ojs}
+//| output: false
+// FileAttachment takes only literal paths, so this page names its files here.
+attachments = new Map([
+  ["../data/cotton/prices_monthly.csv", FileAttachment("../data/cotton/prices_monthly.csv")],
+  ["../data/cotton/farm_monthly.csv", FileAttachment("../data/cotton/farm_monthly.csv")],
+])
+```
+
+{{< include ../_shared/explorer.qmd >}}

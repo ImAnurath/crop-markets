@@ -1,0 +1,36 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Maize: Import duty and quotas
+Do imports rise when the 130% duty is cut?
+[aria-label] Maize
+MaizeOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Maize
+Excel
+Crops / Maize / Analyses / Import duty and quotas
+Do imports rise when the duty is cut?
+Data as of November 2026 · refreshed weekly
+What we found
+Not clear. May–July imports were 1.43 million t in 2024, without a quota, and 2.21 and 2.47 million t in 2025 and 2026, with one. But early 2026 was also high without a quota.
+Imports by month
+Mt: million tonnes. A quota lets a set amount in at a low duty.
+Marked dates:
+1 May 2023: Duty up to 130% (source)
+10 October 2024 to 31 December 2024: 1 Mt at 5% duty (source)
+19 March 2025 to 31 July 2025: 2.5 Mt at 0–5% (source)
+8 November 2025: Grain board: 0.7→1 Mt (source)
+20 April 2026 to 31 July 2026: 3 Mt at 5% duty (source)
+Imports after the duty rose, May 2023
+In the 12 months from May 2023 the total was 1% above the expected line. But 97% of ordinary periods had a gap at least this large, so the data cannot tell it apart from normal swings.
+The dotted line is what the months before the event pointed to. This is an estimate, not proof: other things changed at the same time.
+Exports by month
+August–December 2023: 2.43 million t, against 0.22 million t in the same months of 2022.
+What this cannot show: A few years are not proof: harvests and prices changed too. The full duty does not stop all imports: the state grain board (TMO) has a quota of its own. Maize imported to make export goods can enter duty-free. Just before May 2023 the duty was 0%. We found no source we could open for a rule behind the export jump of 2023.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

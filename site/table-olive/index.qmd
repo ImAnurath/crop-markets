@@ -1,0 +1,12 @@
+---
+title: "Table olives overview"
+title-tr: "Sofralık zeytin: genel bakış"
+description: "Turkish table olive market: export value, trade, production and what drives them, updated every week."
+description-tr: "Türkiye sofralık zeytin piyasası: ihracat değeri, dış ticaret, üretim ve bunların arkasındaki etkenler; her hafta güncellenir."
+---
+
+```{python}
+SLUG = "table-olive"
+```
+
+{{< include ../_shared/overview.qmd >}}

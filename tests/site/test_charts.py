@@ -474,9 +474,9 @@ def test_english_percents_stay_plotly_formats(prices):
     figs = _all_figures(prices)
     assert figs["bar_top"].data[0].texttemplate == "%{x:.0%}"
     assert "%{x:.1%} of exports" in figs["bar_top"].data[0].hovertemplate
-    assert figs["season_profile"].layout.yaxis.tickformat == "+.0%"
+    assert "0%" in figs["season_profile"].layout.yaxis.ticktext and "+0%" not in figs["season_profile"].layout.yaxis.ticktext
     assert "average %{y:+.1%}" in figs["season_profile"].data[0].hovertemplate
-    assert figs["gap_line"].layout.yaxis.tickformat == "+.0%"
+    assert "0%" in figs["gap_line"].layout.yaxis.ticktext
     assert figs["share_lines"].layout.yaxis.tickformat == ".0%"
     assert figs["share_lines"].data[0].hovertemplate == "İtalya %{y:.0%}<extra></extra>"
 

@@ -1,0 +1,49 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Table olives overview
+Turkish table olive market: export value, trade, production and what drives them, updated every week.
+[aria-label] Table olives
+Table olivesOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Table olives
+Excel
+Crops / Table olives / Export value
+Turkey's olives for the table. What they earn abroad, and who buys them.
+Export value and farm price since 2005; the export code counts green and black olives together.
+Open the dashboard What we found
+Built by Ozan Berk Gultegin Data analysis of Turkish crop markets. · GitHub · LinkedIn
+Sources 5 public datasets UN Comtrade, TÜİK farm prices, TOBB exchanges, Turkey’s agriculture ministry and TurkStat, European Central Bank
+[alt] Tubs of green, purple and black olives side by side on a market stall in Ankara, Turkey
+Olives at a market in Ankara, 2018. Photo: E4024, CC BY-SA 4.0, via Wikimedia Commons (resized)
+The market this monthData as of August 2026 · refreshed weekly
+Export value, USD
+$2.76 /kg
++10.4% on July
+Export value, TL
+132.18 TL/kg
++12.3% on July
+From the peak
+−4.5%
+since December 2025 ($2.89)
+Production, 2025
+650,000 t
+not comparable with 2024
+The export value is what Turkey's exports earned in dollars, divided by their weight in kilos. It includes packing and the mix of grades, so it is not a market price. The TL figure is converted from dollars at the month's average rate.
+Explore
+Four ways into the data
+[aria-label] Explore the data
+Dashboard
+The export value, trade and production, all on one page.
+Analyses
+Trade, the harvest drop of 2023, unusual months.
+Data explorer
+Monthly export values. Filter them, then take them with you in Excel.
+Methods
+How each number is made, in plain words, with no jargon left unexplained.
+Crop Markets · data refreshed weekly from public sources · Sources and credits

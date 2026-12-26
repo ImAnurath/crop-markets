@@ -1,0 +1,12 @@
+---
+title: "Maize overview"
+title-tr: "Mısır: genel bakış"
+description: "Turkish maize market: exchange prices, trade, production and what drives them, updated every week."
+description-tr: "Türkiye mısır piyasası: borsa fiyatları, dış ticaret, üretim ve bunların arkasındaki etkenler; her hafta güncellenir."
+---
+
+```{python}
+SLUG = "maize"
+```
+
+{{< include ../_shared/overview.qmd >}}

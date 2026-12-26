@@ -1,2 +1,4 @@
 /.quarto/
 **/*.quarto_ipynb
+# Pages that rendering one crop leaves beside its .qmd files (scripts/render_site.py --crop deletes them)
+/*/**/*.html

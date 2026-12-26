@@ -1,0 +1,586 @@
+year,flow,product,partner,net_kg,usd
+2005,export,table_olive,Afghanistan,2000.0,6980.0
+2005,export,table_olive,Australia,723212.0,1262322.0
+2005,export,table_olive,Bulgaria,5304187.0,3133035.0
+2005,export,table_olive,Free Zones,374807.0,793376.0
+2005,export,table_olive,Germany,9006627.0,21174638.0
+2005,export,table_olive,Greece,18480.0,21682.0
+2005,export,table_olive,Indonesia,3700.0,8793.0
+2005,export,table_olive,Iraq,1172126.0,1748909.0
+2005,export,table_olive,Italy,610030.0,944360.0
+2005,export,table_olive,Kazakhstan,2016.0,4396.0
+2005,export,table_olive,Netherlands,856775.0,2006072.0
+2005,export,table_olive,Other,5034473.0,8509056.0
+2005,export,table_olive,Romania,23684143.0,18312567.0
+2005,export,table_olive,Russian Federation,42100.0,56660.0
+2005,export,table_olive,Spain,11400.0,15246.0
+2005,export,table_olive,Switzerland,3000.0,10503.0
+2005,export,table_olive,USA,2120499.0,4115456.0
+2005,export,table_olive,United Kingdom,632998.0,1722330.0
+2005,export,table_olive,Venezuela,24150.0,30590.0
+2005,export,table_olive,World,49626723.0,63876971.0
+2005,import,table_olive,Germany,10784.0,30546.0
+2005,import,table_olive,Greece,18480.0,24473.0
+2005,import,table_olive,Romania,20959.0,18939.0
+2005,import,table_olive,USA,39210.0,60025.0
+2005,import,table_olive,World,89433.0,133983.0
+2006,export,table_olive,Australia,702727.0,1201444.0
+2006,export,table_olive,Bulgaria,5701697.0,3052066.0
+2006,export,table_olive,Canada,1035.0,5952.0
+2006,export,table_olive,France,448884.0,1028914.0
+2006,export,table_olive,Germany,9335602.0,23018705.0
+2006,export,table_olive,Iraq,2427661.0,3441231.0
+2006,export,table_olive,Italy,509418.0,970824.0
+2006,export,table_olive,Kazakhstan,11450.0,11330.0
+2006,export,table_olive,Netherlands,616374.0,1628874.0
+2006,export,table_olive,Other,5103605.0,9299374.0
+2006,export,table_olive,Romania,20014370.0,14610575.0
+2006,export,table_olive,Serbia and Montenegro (...2005),1000.0,1779.0
+2006,export,table_olive,South Africa,7954.0,21143.0
+2006,export,table_olive,Turkmenistan,900.0,2775.0
+2006,export,table_olive,USA,2775630.0,4758995.0
+2006,export,table_olive,United Kingdom,825329.0,2219004.0
+2006,export,table_olive,Uzbekistan,5573.0,13591.0
+2006,export,table_olive,Venezuela,32545.0,36316.0
+2006,export,table_olive,World,48521754.0,65322892.0
+2006,import,table_olive,Australia,4798.0,15111.0
+2006,import,table_olive,Free Zones,8250.0,8795.0
+2006,import,table_olive,Germany,5994.0,15071.0
+2006,import,table_olive,Romania,19500.0,19560.0
+2006,import,table_olive,Sweden,8570.0,54645.0
+2006,import,table_olive,World,47112.0,113182.0
+2007,export,table_olive,Afghanistan,590.0,3116.0
+2007,export,table_olive,Australia,772563.0,1330650.0
+2007,export,table_olive,Austria,507037.0,1326024.0
+2007,export,table_olive,Azerbaijan,4320.0,15770.0
+2007,export,table_olive,Bosnia Herzegovina,72.0,163.0
+2007,export,table_olive,Bulgaria,6777712.0,4588326.0
+2007,export,table_olive,Canada,756.0,4128.0
+2007,export,table_olive,Germany,12235882.0,29280351.0
+2007,export,table_olive,Iraq,1625526.0,1980761.0
+2007,export,table_olive,Kazakhstan,1340.0,3755.0
+2007,export,table_olive,Netherlands,791030.0,2174828.0
+2007,export,table_olive,Other,6623725.0,11823150.0
+2007,export,table_olive,Qatar,3065.0,6130.0
+2007,export,table_olive,Romania,22665647.0,18645722.0
+2007,export,table_olive,Sudan (...2011),717.0,1914.0
+2007,export,table_olive,Sweden,633031.0,1230076.0
+2007,export,table_olive,USA,4836314.0,7506195.0
+2007,export,table_olive,United Kingdom,819655.0,2304779.0
+2007,export,table_olive,World,58298982.0,82225838.0
+2007,import,table_olive,Cyprus,56070.0,54172.0
+2007,import,table_olive,Germany,39253.0,125191.0
+2007,import,table_olive,Iraq,7710.0,7239.0
+2007,import,table_olive,USA,77119.0,128095.0
+2007,import,table_olive,World,180152.0,314697.0
+2008,export,table_olive,Australia,851519.0,1834355.0
+2008,export,table_olive,Austria,395943.0,1203045.0
+2008,export,table_olive,Azerbaijan,125.0,475.0
+2008,export,table_olive,Bulgaria,15096656.0,12720094.0
+2008,export,table_olive,Ethiopia,181.0,372.0
+2008,export,table_olive,France,373079.0,1171745.0
+2008,export,table_olive,Germany,8928803.0,26234387.0
+2008,export,table_olive,Iraq,2488231.0,3574169.0
+2008,export,table_olive,Lithuania,1008.0,3455.0
+2008,export,table_olive,Netherlands,738804.0,2286019.0
+2008,export,table_olive,Other,5882954.0,12615547.0
+2008,export,table_olive,Romania,10478324.0,13759392.0
+2008,export,table_olive,Spain,38400.0,53943.0
+2008,export,table_olive,Turkmenistan,495.0,1230.0
+2008,export,table_olive,USA,3741722.0,7113858.0
+2008,export,table_olive,United Kingdom,887613.0,2657790.0
+2008,export,table_olive,Uzbekistan,948.0,3886.0
+2008,export,table_olive,World,49904805.0,85233762.0
+2008,import,table_olive,Germany,70946.0,171936.0
+2008,import,table_olive,Kuwait,2433.0,7014.0
+2008,import,table_olive,Sweden,3918.0,17648.0
+2008,import,table_olive,USA,54734.0,75803.0
+2008,import,table_olive,World,132031.0,272401.0
+2009,export,table_olive,Australia,1162803.0,2205839.0
+2009,export,table_olive,Austria,539435.0,1508188.0
+2009,export,table_olive,Bulgaria,13408487.0,9926751.0
+2009,export,table_olive,Cyprus,1054.0,1627.0
+2009,export,table_olive,France,4260.0,20705.0
+2009,export,table_olive,Georgia,240.0,589.0
+2009,export,table_olive,Germany,10381525.0,28365604.0
+2009,export,table_olive,Iran,2893900.0,2810554.0
+2009,export,table_olive,Iraq,5637767.0,7942227.0
+2009,export,table_olive,Kazakhstan,150.0,407.0
+2009,export,table_olive,Netherlands,1123197.0,2990012.0
+2009,export,table_olive,Other,5771189.0,12048593.0
+2009,export,table_olive,Romania,11861872.0,12729669.0
+2009,export,table_olive,Spain,12800.0,16621.0
+2009,export,table_olive,Turkmenistan,5000.0,13622.0
+2009,export,table_olive,USA,3895611.0,6752457.0
+2009,export,table_olive,United Kingdom,912104.0,2640809.0
+2009,export,table_olive,Uzbekistan,1025.0,5605.0
+2009,export,table_olive,World,57612419.0,89979879.0
+2009,import,table_olive,Belarus,437.0,2438.0
+2009,import,table_olive,Iraq,10124.0,17771.0
+2009,import,table_olive,Netherlands,14147.0,39622.0
+2009,import,table_olive,Sweden,6336.0,22316.0
+2009,import,table_olive,USA,55339.0,76208.0
+2009,import,table_olive,World,86383.0,158355.0
+2010,export,table_olive,Albania,622.0,2140.0
+2010,export,table_olive,Australia,817994.0,1594806.0
+2010,export,table_olive,Austria,19466.0,88286.0
+2010,export,table_olive,Azerbaijan,1014.0,3238.0
+2010,export,table_olive,Bulgaria,11405525.0,8795029.0
+2010,export,table_olive,Georgia,3582.0,8998.0
+2010,export,table_olive,Germany,11423183.0,30389222.0
+2010,export,table_olive,Iran,2300152.0,2302673.0
+2010,export,table_olive,Iraq,9586038.0,14457629.0
+2010,export,table_olive,Netherlands,1035902.0,2701717.0
+2010,export,table_olive,Other,7615051.0,15588258.0
+2010,export,table_olive,Romania,17496811.0,19545698.0
+2010,export,table_olive,Saudi Arabia,771433.0,1429992.0
+2010,export,table_olive,Spain,25600.0,49029.0
+2010,export,table_olive,USA,4547674.0,7982249.0
+2010,export,table_olive,United Kingdom,953861.0,2841916.0
+2010,export,table_olive,World,68003908.0,107780880.0
+2010,import,table_olive,Germany,3543.0,11118.0
+2010,import,table_olive,Greece,32800.0,54839.0
+2010,import,table_olive,Iraq,31501.0,57966.0
+2010,import,table_olive,Sweden,9654.0,14882.0
+2010,import,table_olive,World,77498.0,138805.0
+2011,export,table_olive,Albania,40.0,152.0
+2011,export,table_olive,Australia,815795.0,1623276.0
+2011,export,table_olive,Austria,13300.0,62661.0
+2011,export,table_olive,Azerbaijan,21893.0,39849.0
+2011,export,table_olive,Bulgaria,8481682.0,6532895.0
+2011,export,table_olive,France,707874.0,2269595.0
+2011,export,table_olive,Georgia,49.0,126.0
+2011,export,table_olive,Germany,11341923.0,33608047.0
+2011,export,table_olive,Hungary,250.0,1326.0
+2011,export,table_olive,Iran,1774474.0,2204366.0
+2011,export,table_olive,Iraq,13021821.0,18933386.0
+2011,export,table_olive,Netherlands,834649.0,2676585.0
+2011,export,table_olive,Other,8355708.0,17339969.0
+2011,export,table_olive,Romania,17090511.0,19614421.0
+2011,export,table_olive,Spain,51200.0,77882.0
+2011,export,table_olive,USA,5221715.0,9846718.0
+2011,export,table_olive,United Kingdom,1099553.0,3417768.0
+2011,export,table_olive,World,68832437.0,118249022.0
+2011,import,table_olive,Bulgaria,258.0,1562.0
+2011,import,table_olive,Germany,8160.0,50059.0
+2011,import,table_olive,Italy,15168.0,34037.0
+2011,import,table_olive,Sweden,15900.0,52285.0
+2011,import,table_olive,Turkmenistan,882.0,3821.0
+2011,import,table_olive,USA,94700.0,188572.0
+2011,import,table_olive,World,135068.0,330336.0
+2012,export,table_olive,Albania,535.0,3125.0
+2012,export,table_olive,Australia,768509.0,1454931.0
+2012,export,table_olive,Austria,607983.0,1464278.0
+2012,export,table_olive,Azerbaijan,16668.0,31770.0
+2012,export,table_olive,Bulgaria,10129332.0,7142331.0
+2012,export,table_olive,Georgia,59.0,288.0
+2012,export,table_olive,Germany,8961200.0,24651844.0
+2012,export,table_olive,Iran,117.0,348.0
+2012,export,table_olive,Iraq,12422845.0,19316618.0
+2012,export,table_olive,Kazakhstan,2379.0,3962.0
+2012,export,table_olive,Mozambique,288.0,2195.0
+2012,export,table_olive,Netherlands,636467.0,1845588.0
+2012,export,table_olive,Other,7888648.0,15036576.0
+2012,export,table_olive,Romania,16260786.0,17414733.0
+2012,export,table_olive,Russian Federation,1141842.0,1491727.0
+2012,export,table_olive,USA,5036473.0,9738946.0
+2012,export,table_olive,United Kingdom,1359398.0,3534352.0
+2012,export,table_olive,Uzbekistan,2244.0,6005.0
+2012,export,table_olive,World,65235773.0,103139617.0
+2012,import,table_olive,Germany,19456.0,84153.0
+2012,import,table_olive,Iraq,75127.0,179417.0
+2012,import,table_olive,Italy,25.0,459.0
+2012,import,table_olive,Saudi Arabia,16400.0,45703.0
+2012,import,table_olive,USA,18900.0,38443.0
+2012,import,table_olive,World,129908.0,348175.0
+2013,export,table_olive,Afghanistan,33484.0,79105.0
+2013,export,table_olive,Austria,599230.0,1581785.0
+2013,export,table_olive,Bulgaria,11440976.0,8459362.0
+2013,export,table_olive,China,120.0,240.0
+2013,export,table_olive,France,556763.0,1632660.0
+2013,export,table_olive,Georgia,660.0,2282.0
+2013,export,table_olive,Germany,11243710.0,32187030.0
+2013,export,table_olive,Ghana,127.0,255.0
+2013,export,table_olive,Iraq,13893907.0,24747295.0
+2013,export,table_olive,Netherlands,1019357.0,3007050.0
+2013,export,table_olive,Other,9313637.0,15646124.0
+2013,export,table_olive,Romania,13879500.0,15263369.0
+2013,export,table_olive,Russian Federation,1650772.0,2162299.0
+2013,export,table_olive,USA,4548305.0,8090062.0
+2013,export,table_olive,United Kingdom,1178287.0,3063201.0
+2013,export,table_olive,World,69358835.0,115922119.0
+2013,import,table_olive,Australia,122058.0,231891.0
+2013,import,table_olive,Cyprus,11276.0,42979.0
+2013,import,table_olive,Germany,22531.0,71233.0
+2013,import,table_olive,Greece,20.0,175.0
+2013,import,table_olive,Iraq,647523.0,1312621.0
+2013,import,table_olive,Netherlands,23150.0,93410.0
+2013,import,table_olive,Spain,4080.0,6938.0
+2013,import,table_olive,USA,394391.0,767188.0
+2013,import,table_olive,United Kingdom,22464.0,47486.0
+2013,import,table_olive,World,1247493.0,2573921.0
+2014,export,table_olive,Bulgaria,10488900.0,7698579.0
+2014,export,table_olive,France,564066.0,1736945.0
+2014,export,table_olive,Georgia,1610.0,3930.0
+2014,export,table_olive,Germany,10755104.0,30108330.0
+2014,export,table_olive,Iran,730.0,3513.0
+2014,export,table_olive,Iraq,14844307.0,24898359.0
+2014,export,table_olive,Myanmar,420.0,1005.0
+2014,export,table_olive,Netherlands,870663.0,2341423.0
+2014,export,table_olive,New Zealand,565.0,2667.0
+2014,export,table_olive,Other,9077790.0,16732218.0
+2014,export,table_olive,Romania,16069500.0,19456874.0
+2014,export,table_olive,Russian Federation,1153816.0,1370150.0
+2014,export,table_olive,Saudi Arabia,752086.0,1463292.0
+2014,export,table_olive,USA,4222790.0,8383053.0
+2014,export,table_olive,United Kingdom,862969.0,2102402.0
+2014,export,table_olive,World,69665316.0,116302740.0
+2014,import,table_olive,Cyprus,36050.0,50694.0
+2014,import,table_olive,Egypt,6506.0,9858.0
+2014,import,table_olive,Germany,57087.0,97320.0
+2014,import,table_olive,Greece,11100.0,21786.0
+2014,import,table_olive,Iraq,398963.0,795873.0
+2014,import,table_olive,Israel,5005.0,8031.0
+2014,import,table_olive,Netherlands,17271.0,45686.0
+2014,import,table_olive,Other,2218.0,5210.0
+2014,import,table_olive,Qatar,32274.0,44762.0
+2014,import,table_olive,Spain,633.0,2606.0
+2014,import,table_olive,USA,19624.0,50612.0
+2014,import,table_olive,Ukraine,21034.0,34296.0
+2014,import,table_olive,World,607765.0,1166734.0
+2015,export,table_olive,Bulgaria,9086680.0,6643208.0
+2015,export,table_olive,France,698139.0,1854187.0
+2015,export,table_olive,Georgia,1890.0,4361.0
+2015,export,table_olive,Germany,10412596.0,28160914.0
+2015,export,table_olive,Iran,1079620.0,1665683.0
+2015,export,table_olive,Iraq,15704100.0,26132437.0
+2015,export,table_olive,Netherlands,759695.0,1978203.0
+2015,export,table_olive,Other,7261235.0,14953458.0
+2015,export,table_olive,Romania,10899800.0,12649395.0
+2015,export,table_olive,Saudi Arabia,914342.0,1778143.0
+2015,export,table_olive,Somalia,600.0,1608.0
+2015,export,table_olive,Sweden,1574.0,4559.0
+2015,export,table_olive,USA,4086411.0,8656160.0
+2015,export,table_olive,United Arab Emirates,550.0,1135.0
+2015,export,table_olive,United Kingdom,1176224.0,3105071.0
+2015,export,table_olive,World,62083456.0,107588522.0
+2015,import,table_olive,"Areas, nes",19834.0,69810.0
+2015,import,table_olive,Austria,764.0,3397.0
+2015,import,table_olive,Cyprus,1040.0,1859.0
+2015,import,table_olive,Germany,22610.0,73689.0
+2015,import,table_olive,Greece,13185.0,24917.0
+2015,import,table_olive,Iraq,504397.0,1018091.0
+2015,import,table_olive,Italy,493.0,4325.0
+2015,import,table_olive,Jordan,18100.0,21990.0
+2015,import,table_olive,Morocco,12600.0,24782.0
+2015,import,table_olive,Spain,69557.0,63869.0
+2015,import,table_olive,World,662580.0,1306729.0
+2016,export,table_olive,Austria,468512.0,1311726.0
+2016,export,table_olive,Azerbaijan,400.0,1166.0
+2016,export,table_olive,Bulgaria,5615978.0,4135063.0
+2016,export,table_olive,Côte d'Ivoire,987.0,1993.0
+2016,export,table_olive,France,478494.0,1390035.0
+2016,export,table_olive,Georgia,70.0,125.0
+2016,export,table_olive,Germany,11043236.0,31870667.0
+2016,export,table_olive,Iraq,15007433.0,25406343.0
+2016,export,table_olive,Japan,119.0,420.0
+2016,export,table_olive,Kyrgyzstan,7575.0,24125.0
+2016,export,table_olive,Mongolia,129.0,330.0
+2016,export,table_olive,Netherlands,491029.0,1455620.0
+2016,export,table_olive,Other,5003342.0,11553588.0
+2016,export,table_olive,Romania,7954770.0,10719154.0
+2016,export,table_olive,Saudi Arabia,823885.0,1762932.0
+2016,export,table_olive,Syria,635.0,1832.0
+2016,export,table_olive,Tajikistan,50.0,145.0
+2016,export,table_olive,USA,4278190.0,8789441.0
+2016,export,table_olive,United Kingdom,933979.0,2773634.0
+2016,export,table_olive,World,52108813.0,101198339.0
+2016,import,table_olive,Cyprus,1040.0,1788.0
+2016,import,table_olive,Egypt,22050.0,23320.0
+2016,import,table_olive,Germany,27700.0,100076.0
+2016,import,table_olive,Greece,558170.0,449356.0
+2016,import,table_olive,Iran,18620.0,45849.0
+2016,import,table_olive,Iraq,359506.0,804124.0
+2016,import,table_olive,Italy,395.0,2709.0
+2016,import,table_olive,Morocco,18000.0,31518.0
+2016,import,table_olive,Spain,5715.0,10358.0
+2016,import,table_olive,Syria,32277.0,15176.0
+2016,import,table_olive,USA,140544.0,212194.0
+2016,import,table_olive,World,1184017.0,1696468.0
+2017,export,table_olive,Australia,977496.0,1794148.0
+2017,export,table_olive,Bosnia Herzegovina,50.0,225.0
+2017,export,table_olive,Bulgaria,5976270.0,4310867.0
+2017,export,table_olive,Cameroon,568.0,2655.0
+2017,export,table_olive,Canada,997079.0,1784867.0
+2017,export,table_olive,Georgia,1285.0,1598.0
+2017,export,table_olive,Germany,10779138.0,30305332.0
+2017,export,table_olive,Iran,25.0,107.0
+2017,export,table_olive,Iraq,14135847.0,20748186.0
+2017,export,table_olive,Kazakhstan,909.0,2465.0
+2017,export,table_olive,Kyrgyzstan,4697.0,11872.0
+2017,export,table_olive,Netherlands,644363.0,1873354.0
+2017,export,table_olive,Other,5541356.0,12007951.0
+2017,export,table_olive,Romania,7882850.0,10170847.0
+2017,export,table_olive,Saudi Arabia,797428.0,1615181.0
+2017,export,table_olive,USA,4047250.0,7668960.0
+2017,export,table_olive,United Arab Emirates,240.0,1925.0
+2017,export,table_olive,United Kingdom,1210266.0,3288219.0
+2017,export,table_olive,World,52998053.0,95592966.0
+2017,export,table_olive,Zambia,936.0,4207.0
+2017,import,table_olive,Germany,28895.0,128484.0
+2017,import,table_olive,Greece,1759.0,8640.0
+2017,import,table_olive,Iran,18620.0,41401.0
+2017,import,table_olive,Iraq,242000.0,483053.0
+2017,import,table_olive,Italy,60.0,601.0
+2017,import,table_olive,Kyrgyzstan,2492.0,6148.0
+2017,import,table_olive,Spain,8599.0,14743.0
+2017,import,table_olive,Sweden,34092.0,110789.0
+2017,import,table_olive,Syria,1072.0,2423.0
+2017,import,table_olive,World,337589.0,796282.0
+2018,export,table_olive,Australia,4156.0,15520.0
+2018,export,table_olive,Azerbaijan,2943.0,6087.0
+2018,export,table_olive,Bulgaria,6461810.0,5514051.0
+2018,export,table_olive,Canada,781255.0,1495185.0
+2018,export,table_olive,Germany,12145425.0,33707508.0
+2018,export,table_olive,Iraq,17153555.0,21659860.0
+2018,export,table_olive,Kyrgyzstan,2431.0,6407.0
+2018,export,table_olive,Libya,8583.0,14379.0
+2018,export,table_olive,Netherlands,950036.0,2237187.0
+2018,export,table_olive,Other,10485033.0,18456176.0
+2018,export,table_olive,Romania,13300200.0,15914237.0
+2018,export,table_olive,Saudi Arabia,937963.0,1807917.0
+2018,export,table_olive,Sudan,750.0,2400.0
+2018,export,table_olive,Turkmenistan,3951.0,7290.0
+2018,export,table_olive,USA,4842132.0,8596630.0
+2018,export,table_olive,United Arab Emirates,1055.0,2617.0
+2018,export,table_olive,United Kingdom,1823825.0,4852440.0
+2018,export,table_olive,Uzbekistan,750.0,1572.0
+2018,export,table_olive,Venezuela,731763.0,1475085.0
+2018,export,table_olive,World,69637616.0,115772548.0
+2018,import,table_olive,Cyprus,7700.0,25263.0
+2018,import,table_olive,Germany,16939.0,51498.0
+2018,import,table_olive,Greece,585.0,1677.0
+2018,import,table_olive,Iraq,223652.0,475253.0
+2018,import,table_olive,Morocco,602.0,910.0
+2018,import,table_olive,Saudi Arabia,3065.0,22592.0
+2018,import,table_olive,Spain,3068.0,5452.0
+2018,import,table_olive,Syria,630.0,756.0
+2018,import,table_olive,USA,16206.0,29746.0
+2018,import,table_olive,World,272447.0,613147.0
+2019,export,table_olive,Australia,1081.0,4830.0
+2019,export,table_olive,Bulgaria,7002710.0,6760680.0
+2019,export,table_olive,Cyprus,1620.0,2743.0
+2019,export,table_olive,Germany,12547388.0,32569248.0
+2019,export,table_olive,Guinea,800.0,4387.0
+2019,export,table_olive,Iraq,18894134.0,22551516.0
+2019,export,table_olive,Israel,1184612.0,2023789.0
+2019,export,table_olive,Italy,32760.0,66209.0
+2019,export,table_olive,Kazakhstan,1747.0,3628.0
+2019,export,table_olive,Netherlands,1085010.0,2421228.0
+2019,export,table_olive,Other,12909148.0,21605121.0
+2019,export,table_olive,Rep. of Moldova,711.0,2680.0
+2019,export,table_olive,Romania,17394112.0,19586786.0
+2019,export,table_olive,Russian Federation,1523236.0,1976217.0
+2019,export,table_olive,Saudi Arabia,1573337.0,2586649.0
+2019,export,table_olive,USA,6722750.0,11618384.0
+2019,export,table_olive,Ukraine,2200.0,5410.0
+2019,export,table_olive,United Arab Emirates,1900.0,5399.0
+2019,export,table_olive,United Kingdom,1810286.0,4369997.0
+2019,export,table_olive,World,82689542.0,128164901.0
+2019,import,table_olive,Cyprus,85000.0,136760.0
+2019,import,table_olive,Germany,66900.0,125663.0
+2019,import,table_olive,Iran,914.0,2214.0
+2019,import,table_olive,Iraq,840745.0,1194244.0
+2019,import,table_olive,Other,794.0,2601.0
+2019,import,table_olive,Saudi Arabia,19780.0,30458.0
+2019,import,table_olive,Spain,2197.0,4201.0
+2019,import,table_olive,Sweden,14782.0,31581.0
+2019,import,table_olive,Syria,84719.0,100610.0
+2019,import,table_olive,Turkmenistan,17112.0,43507.0
+2019,import,table_olive,USA,7995.0,14485.0
+2019,import,table_olive,World,1140938.0,1686324.0
+2020,export,table_olive,Austria,885159.0,2106124.0
+2020,export,table_olive,Bulgaria,6746166.0,7605952.0
+2020,export,table_olive,Cyprus,612.0,865.0
+2020,export,table_olive,France,956027.0,2421955.0
+2020,export,table_olive,Germany,15167169.0,38449340.0
+2020,export,table_olive,Iraq,19769948.0,23528647.0
+2020,export,table_olive,Kazakhstan,14288.0,40510.0
+2020,export,table_olive,Kuwait,545.0,1081.0
+2020,export,table_olive,Netherlands,1390175.0,3050446.0
+2020,export,table_olive,Nigeria,960.0,3226.0
+2020,export,table_olive,Other,10277912.0,19449309.0
+2020,export,table_olive,Romania,13814004.0,18428382.0
+2020,export,table_olive,Saudi Arabia,857168.0,1919018.0
+2020,export,table_olive,South Africa,185.0,552.0
+2020,export,table_olive,Tajikistan,807.0,2267.0
+2020,export,table_olive,Turkmenistan,819.0,825.0
+2020,export,table_olive,USA,4802717.0,8526554.0
+2020,export,table_olive,United Kingdom,1790900.0,4565868.0
+2020,export,table_olive,World,76475561.0,130100921.0
+2020,import,table_olive,Cyprus,31036.0,52230.0
+2020,import,table_olive,Germany,43026.0,114771.0
+2020,import,table_olive,Iraq,654041.0,884515.0
+2020,import,table_olive,Italy,57272.0,76528.0
+2020,import,table_olive,Jordan,10000.0,16923.0
+2020,import,table_olive,Kazakhstan,2364.0,9026.0
+2020,import,table_olive,Other,977.0,2742.0
+2020,import,table_olive,Spain,2038.0,3805.0
+2020,import,table_olive,Syria,2129239.0,1065613.0
+2020,import,table_olive,Tunisia,14000.0,8787.0
+2020,import,table_olive,USA,73659.0,90739.0
+2020,import,table_olive,World,3017652.0,2325679.0
+2021,export,table_olive,Belgium,10080.0,7157.0
+2021,export,table_olive,Bulgaria,6577178.0,7781826.0
+2021,export,table_olive,France,831431.0,2181647.0
+2021,export,table_olive,Germany,12857541.0,33763133.0
+2021,export,table_olive,Iran,5501.0,15536.0
+2021,export,table_olive,Iraq,21880983.0,26259575.0
+2021,export,table_olive,Israel,3177884.0,4410799.0
+2021,export,table_olive,Jordan,14400.0,9580.0
+2021,export,table_olive,Kazakhstan,8176.0,18091.0
+2021,export,table_olive,Libya,878986.0,1614663.0
+2021,export,table_olive,Netherlands,1438082.0,3236338.0
+2021,export,table_olive,Other,14707769.0,26019528.0
+2021,export,table_olive,Romania,16204165.0,19497962.0
+2021,export,table_olive,Serbia,8062.0,9057.0
+2021,export,table_olive,South Africa,3773.0,5993.0
+2021,export,table_olive,Tajikistan,3313.0,7148.0
+2021,export,table_olive,USA,6995931.0,11241881.0
+2021,export,table_olive,United Arab Emirates,195721.0,151040.0
+2021,export,table_olive,United Kingdom,1653516.0,4479523.0
+2021,export,table_olive,World,87452492.0,140710477.0
+2021,import,table_olive,Belgium,12024.0,48372.0
+2021,import,table_olive,Canada,4332.0,13127.0
+2021,import,table_olive,Egypt,16201.0,22079.0
+2021,import,table_olive,France,4952.0,21537.0
+2021,import,table_olive,Germany,13184.0,39364.0
+2021,import,table_olive,Greece,31134.0,29187.0
+2021,import,table_olive,Iraq,43309.0,79670.0
+2021,import,table_olive,Italy,984.0,2750.0
+2021,import,table_olive,Other,1263.0,3050.0
+2021,import,table_olive,"Other Asia, nes",2.0,3.0
+2021,import,table_olive,Spain,2633.0,5355.0
+2021,import,table_olive,Syria,2804081.0,1532531.0
+2021,import,table_olive,USA,223827.0,281910.0
+2021,import,table_olive,World,3157926.0,2078935.0
+2022,export,table_olive,Bulgaria,7855193.0,9272093.0
+2022,export,table_olive,Egypt,33000.0,23976.0
+2022,export,table_olive,Germany,13306739.0,33417661.0
+2022,export,table_olive,Iraq,23490131.0,29620249.0
+2022,export,table_olive,Israel,4028343.0,4950874.0
+2022,export,table_olive,Lebanon,50306.0,35703.0
+2022,export,table_olive,Libya,1444107.0,2704773.0
+2022,export,table_olive,Netherlands,1337060.0,3280061.0
+2022,export,table_olive,Other,17143428.0,30806544.0
+2022,export,table_olive,Romania,23051750.0,27831251.0
+2022,export,table_olive,Saudi Arabia,42523.0,30392.0
+2022,export,table_olive,Syria,4620.0,4860.0
+2022,export,table_olive,USA,4524585.0,8725570.0
+2022,export,table_olive,United Arab Emirates,2384084.0,3272162.0
+2022,export,table_olive,United Kingdom,1939211.0,4687086.0
+2022,export,table_olive,World,100635080.0,158663255.0
+2022,import,table_olive,Belgium,8375.0,64905.0
+2022,import,table_olive,Bulgaria,840.0,3461.0
+2022,import,table_olive,France,3690.0,8489.0
+2022,import,table_olive,Germany,31198.0,111647.0
+2022,import,table_olive,Iran,1431.0,2656.0
+2022,import,table_olive,Iraq,5760.0,7109.0
+2022,import,table_olive,Jordan,4920.0,12689.0
+2022,import,table_olive,Other,430.0,2790.0
+2022,import,table_olive,Romania,1100.0,7800.0
+2022,import,table_olive,Spain,3691.0,7740.0
+2022,import,table_olive,Syria,3706614.0,1957316.0
+2022,import,table_olive,World,3768049.0,2186602.0
+2023,export,table_olive,Austria,260.0,223.0
+2023,export,table_olive,Benin,398.0,1174.0
+2023,export,table_olive,Bulgaria,7702273.0,10959671.0
+2023,export,table_olive,Finland,119.0,347.0
+2023,export,table_olive,France,973892.0,2750566.0
+2023,export,table_olive,Germany,12026610.0,40542807.0
+2023,export,table_olive,Iraq,20371893.0,29960759.0
+2023,export,table_olive,Israel,2172480.0,3074285.0
+2023,export,table_olive,Lebanon,14250.0,16912.0
+2023,export,table_olive,Netherlands,1122746.0,3266360.0
+2023,export,table_olive,Other,17384042.0,37412785.0
+2023,export,table_olive,Romania,18296306.0,26636964.0
+2023,export,table_olive,Russian Federation,1348477.0,3241882.0
+2023,export,table_olive,South Africa,617.0,1941.0
+2023,export,table_olive,Sweden,850.0,2306.0
+2023,export,table_olive,Turkmenistan,3035.0,4895.0
+2023,export,table_olive,USA,5184766.0,11463793.0
+2023,export,table_olive,United Kingdom,1654683.0,5251196.0
+2023,export,table_olive,World,88257697.0,174588866.0
+2023,import,table_olive,Cyprus,69200.0,111877.0
+2023,import,table_olive,Germany,14665.0,29592.0
+2023,import,table_olive,Iraq,57834.0,99014.0
+2023,import,table_olive,Italy,106.0,1631.0
+2023,import,table_olive,Kuwait,17094.0,19741.0
+2023,import,table_olive,Morocco,1.0,3.0
+2023,import,table_olive,Oman,10890.0,20940.0
+2023,import,table_olive,Other,31.0,101.0
+2023,import,table_olive,Romania,13986.0,18195.0
+2023,import,table_olive,Spain,3831.0,7994.0
+2023,import,table_olive,Syria,3221895.0,2378887.0
+2023,import,table_olive,USA,7221.0,20128.0
+2023,import,table_olive,World,3416754.0,2708103.0
+2024,export,table_olive,Azerbaijan,1417.0,2696.0
+2024,export,table_olive,Belarus,30.0,29.0
+2024,export,table_olive,Bulgaria,5741507.0,11751491.0
+2024,export,table_olive,France,825876.0,3477236.0
+2024,export,table_olive,Germany,11545550.0,47012821.0
+2024,export,table_olive,Iran,1000.0,6889.0
+2024,export,table_olive,Iraq,18830322.0,38908914.0
+2024,export,table_olive,Netherlands,1318922.0,4657509.0
+2024,export,table_olive,Other,16621216.0,44431634.0
+2024,export,table_olive,Romania,12594392.0,24247311.0
+2024,export,table_olive,Russian Federation,1655766.0,4278777.0
+2024,export,table_olive,Saudi Arabia,60.0,46.0
+2024,export,table_olive,Turkmenistan,285.0,688.0
+2024,export,table_olive,USA,4866230.0,14049149.0
+2024,export,table_olive,United Arab Emirates,1420549.0,3591014.0
+2024,export,table_olive,United Kingdom,1872990.0,7893071.0
+2024,export,table_olive,World,77296112.0,204309275.0
+2024,import,table_olive,Cyprus,17700.0,43606.0
+2024,import,table_olive,Egypt,208823.0,209711.0
+2024,import,table_olive,Germany,12336.0,20621.0
+2024,import,table_olive,Iraq,15318.0,36669.0
+2024,import,table_olive,Italy,2149.0,22579.0
+2024,import,table_olive,Lebanon,3000.0,8245.0
+2024,import,table_olive,Norway,19996.0,16098.0
+2024,import,table_olive,Other,3561.0,6893.0
+2024,import,table_olive,Spain,3968.0,11647.0
+2024,import,table_olive,Syria,2736146.0,2030499.0
+2024,import,table_olive,USA,9194.0,37624.0
+2024,import,table_olive,World,3032191.0,2444192.0
+2025,export,table_olive,Belgium,1130.0,5795.0
+2025,export,table_olive,Bulgaria,6133965.0,12279847.0
+2025,export,table_olive,Cyprus,12.0,39.0
+2025,export,table_olive,France,910063.0,3611332.0
+2025,export,table_olive,Germany,13342974.0,57465549.0
+2025,export,table_olive,Iraq,21877239.0,42834428.0
+2025,export,table_olive,Jordan,2119334.0,3674402.0
+2025,export,table_olive,Netherlands,1403383.0,5201565.0
+2025,export,table_olive,Other,20544876.0,51724216.0
+2025,export,table_olive,Poland,7.0,23.0
+2025,export,table_olive,Romania,15234451.0,28390062.0
+2025,export,table_olive,Russian Federation,3791736.0,7965515.0
+2025,export,table_olive,Saudi Arabia,1.0,80.0
+2025,export,table_olive,South Africa,243.0,722.0
+2025,export,table_olive,Turkmenistan,1115.0,3798.0
+2025,export,table_olive,USA,6441125.0,15739595.0
+2025,export,table_olive,United Kingdom,2105211.0,9057895.0
+2025,export,table_olive,World,93906865.0,237954863.0
+2025,import,table_olive,Azerbaijan,14523.0,32316.0
+2025,import,table_olive,Canada,90720.0,191642.0
+2025,import,table_olive,Egypt,13440.0,6922.0
+2025,import,table_olive,Germany,7.0,23.0
+2025,import,table_olive,Italy,2535.0,31870.0
+2025,import,table_olive,Kuwait,1012.0,9568.0
+2025,import,table_olive,Libya,1238.0,4331.0
+2025,import,table_olive,Other,13.0,49.0
+2025,import,table_olive,Spain,4525.0,14255.0
+2025,import,table_olive,Syria,211712.0,283005.0
+2025,import,table_olive,USA,164015.0,299717.0
+2025,import,table_olive,United Kingdom,36720.0,144390.0
+2025,import,table_olive,World,540460.0,1018088.0

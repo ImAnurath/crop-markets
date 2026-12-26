@@ -1,0 +1,12 @@
+---
+title: "Cotton and yarn: outlook"
+title-tr: "Pamuk ve iplik: beklentiler"
+description: "Cotton and yarn. What may come next for exports and the harvest?"
+description-tr: "Pamuk ve iplik. İhracatta ve hasatta sırada ne olabilir?"
+---
+
+```{python}
+SLUG = "cotton"
+```
+
+{{< include ../../_shared/outlook.qmd >}}

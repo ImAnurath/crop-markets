@@ -1,0 +1,46 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Raisins overview
+Turkish raisin market: export value, trade and what drives them, updated every week.
+[aria-label] Raisins
+RaisinsOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Raisins
+Excel
+Crops / Raisins / Export value
+Turkey's raisin exports rise and fall with the grape harvest. In 2025/26 Turkey sold 39% less than in 2022/23, after a harvest less than half as big.
+The 2022 harvest was the largest since 2004, so that comparison starts from the top.
+Open the dashboard What we found
+Built by Ozan Berk Gultegin Data analysis of Turkish crop markets. · GitHub · LinkedIn
+Sources 5 public datasets UN Comtrade, TOBB exchanges, Turkey’s agriculture ministry and TurkStat, FAOSTAT, European Central Bank
+[alt] Close-up of brown and golden raisins
+Raisins, close up. Photo: Jacek Halicki, CC BY-SA 4.0, via Wikimedia Commons (cropped)
+The market this monthData as of August 2026 · refreshed weekly
+Export value, USD
+$2.83 /kg
+−3.4% on July
+Export value, TL
+135.52 TL/kg
+−1.7% on July
+From the peak
+−19.2%
+since July 2025 ($3.50)
+The export value is what Turkey's exports earned in dollars, divided by their weight in kilos. It includes packing and the mix of grades, so it is not a market price. The TL figure is converted from dollars at the month's average rate.
+Explore
+Four ways into the data
+[aria-label] Explore the data
+Dashboard
+The export value and trade, all on one page.
+Analyses
+Harvest and exports, the exchange price until 2017, trade and unusual months.
+Data explorer
+Monthly export values. Filter them, then take them with you in Excel.
+Methods
+How each number is made, in plain words, with no jargon left unexplained.
+Crop Markets · data refreshed weekly from public sources · Sources and credits

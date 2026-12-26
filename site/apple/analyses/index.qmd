@@ -1,0 +1,12 @@
+---
+title: "Apple and juice analyses"
+title-tr: "Elma ve elma suyu analizleri"
+description: "What the data says about the Turkish apple market, one question per page."
+description-tr: "Verinin Türkiye elma piyasası hakkında söyledikleri, her sayfada bir soru."
+---
+
+```{python}
+SLUG = "apple"
+```
+
+{{< include ../../_shared/analyses-index.qmd >}}

@@ -1,0 +1,48 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Maize overview
+Turkish maize market: exchange prices, trade, production and what drives them, updated every week.
+[aria-label] Maize
+MaizeOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Maize
+Excel
+Crops / Maize / Turkish exchanges
+Turkey grew 8.5 million tonnes of maize in 2025 and bought 5.1 million more.
+Exchange and farm prices since 2005, beside the trade, the harvest and the US price.
+Open the dashboard What we found
+Built by Ozan Berk Gultegin Data analysis of Turkish crop markets. · GitHub · LinkedIn
+Sources 7 public datasets TOBB exchanges, TÜİK farm prices, UN Comtrade, World Bank commodity prices, FAOSTAT, Turkey’s agriculture ministry and TurkStat, European Central Bank
+[alt] Rows of young maize plants in stony red soil in Balcalı, Adana, Turkey
+Young maize in Balcalı, Adana, 2016. Photo: Zeynel Cebeci, CC BY-SA 4.0, via Wikimedia Commons (cropped)
+The market this monthData as of November 2026 · refreshed weekly
+Price, USD
+$0.266 /kg
+−11.5% on October
+Price, TL
+13.42 TL/kg
+−9.9% on October
+From the peak
+−37.3%
+since July 2008 ($0.425)
+Production, 2026 (estimate)
+8,100,000 t
+−4.7% on 2025
+Explore
+Four ways into the data
+[aria-label] Explore the data
+Dashboard
+Price at home and abroad, trade and production, all on one page.
+Analyses
+Import duty and quotas, the gap to the US price, unusual months.
+Data explorer
+Monthly prices from each exchange. Filter them, then take them with you in Excel.
+Methods
+How each number is made, in plain words, with no jargon left unexplained.
+Crop Markets · data refreshed weekly from public sources · Sources and credits

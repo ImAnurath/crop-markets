@@ -1,0 +1,12 @@
+---
+title: "Raisins trade"
+title-tr: "Kuru üzüm: dış ticaret"
+description: "Who buys raisins from Turkey, who sells them to Turkey, and what a kilogram is worth."
+description-tr: "Türkiye'den kuru üzüm alanlar, Türkiye'ye satanlar ve kilogram başına değer."
+---
+
+```{python}
+SLUG = "raisin"
+```
+
+{{< include ../../_shared/trade.qmd >}}
