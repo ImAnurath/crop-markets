@@ -98,3 +98,13 @@ def test_committed_corrections_still_match_the_store(slug):
     # What is left after halving is the UN's own yearly total.
     left = world["monthly_sum"] - world["usd"] * (1 - world["factor"])
     assert (left - world["yearly_total"]).abs().max() < 0.001 * world["yearly_total"].min()
+
+
+def test_a_crop_sold_only_in_summer_is_checked_too():
+    def rows(year, sales):
+        return pd.DataFrame([(f"{year}-{m:02d}", "X", "080929", 0, usd * 2.0, float(usd)) for m, usd in sales.items()],
+                            columns=comtrade.COLUMNS)
+    total = pd.DataFrame([(str(y), "X", "080929", 0, 360.0, 180.0) for y in (2016, 2017)], columns=comtrade.COLUMNS)
+    months = pd.concat([rows(2016, {5: 30, 6: 200, 7: 50}), rows(2017, {5: 30, 6: 200, 7: 50})])
+    # 2017 may not be loaded to its end yet, 2016 is: there are months after it.
+    assert comtrade.find_doubled(months, total)["date"].tolist() == ["2016-06"]

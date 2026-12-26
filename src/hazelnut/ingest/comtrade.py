@@ -195,14 +195,14 @@ def find_doubled(monthly: pd.DataFrame, yearly: pd.DataFrame) -> pd.DataFrame:
 
     A month is doubled when the year's months add up to more than the UN's own yearly total and the
     surplus is half of that month. Two months that fit equally well prove nothing. A month without
-    trade has no row, so a year is complete when the crop has any row in each of its 12 months.
+    trade has no row, so a year is complete when it has all 12 months or the crop has later ones.
     The kg columns show whether the weights were doubled too."""
     world = monthly[monthly["partner"] == WORLD].assign(year=lambda df: df["date"].str[:4])
     fetched = monthly["date"].drop_duplicates().str[:4].value_counts()
     totals = yearly[yearly["partner"] == WORLD].set_index(["date", "flow", "hs_code"])[["usd", "net_kg"]]
     found = []
     for key, months in world.groupby(["year", "flow", "hs_code"]):
-        if fetched[key[0]] < 12 or key not in totals.index:
+        if (fetched[key[0]] < 12 and key[0] == fetched.index.max()) or key not in totals.index:
             continue
         year_usd, year_kg = totals.loc[key]
         surplus = months["usd"].sum() - year_usd
