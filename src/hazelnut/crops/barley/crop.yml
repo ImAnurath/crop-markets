@@ -6,8 +6,9 @@ group: cereals
 season_start: 6
 exchanges: [Çorum, Eskişehir, Ilgın, Sungurlu, Alaca, Akşehir]
 sections: [overview, dashboard, analyses, explorer]
-analyses: [seasonality, trade, import-duty, harvest-and-trade, outlook]
+analyses: [seasonality, trade, import-duty, harvest-and-trade]
 left_out:
+  outlook: "exports come in bursts: on past data the outlook typically missed by a factor of six, and the harvest estimate barely beat a simple rule (12% against 13%)"
   unusual-months: "exports come in bursts, so the normal range of a month reaches 14 million tonnes, more than a whole harvest, and tells a reader nothing"
 range_currencies: []
 local_currency: {label: TL, column: try_kg}
