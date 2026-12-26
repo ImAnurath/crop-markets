@@ -1,0 +1,12 @@
+---
+title: "Pistachio analyses"
+title-tr: "Antep fıstığı analizleri"
+description: "What the data says about the Turkish pistachio market, one question per page."
+description-tr: "Verinin Türkiye Antep fıstığı piyasası hakkında söyledikleri, her sayfada bir soru."
+---
+
+```{python}
+SLUG = "pistachio"
+```
+
+{{< include ../../_shared/analyses-index.qmd >}}

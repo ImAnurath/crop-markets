@@ -1,0 +1,12 @@
+---
+title: "Pistachio overview"
+title-tr: "Antep fıstığı: genel bakış"
+description: "Turkish pistachio market: exchange prices, trade, production and what drives them, updated every week."
+description-tr: "Türkiye Antep fıstığı piyasası: borsa fiyatları, dış ticaret, üretim ve bunların arkasındaki etkenler; her hafta güncellenir."
+---
+
+```{python}
+SLUG = "pistachio"
+```
+
+{{< include ../_shared/overview.qmd >}}

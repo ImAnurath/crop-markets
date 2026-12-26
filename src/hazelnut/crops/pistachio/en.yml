@@ -1,0 +1,93 @@
+crop:
+  pistachio:
+    name: "Pistachio"
+    country: "Turkey"
+    local_name: "TL"
+
+core:
+  outlook:
+    product:
+      pistachio_kernel: "Pistachio kernel"
+    harvest:
+      pistachio: "Pistachios"
+  effect:
+    product:
+      pistachio_inshell: "Pistachios in shell"
+
+# Methods page: the products as the exchange store names them.
+data_made:
+  product:
+    inshell: "Pistachios in shell"
+    inshell_open: "Pistachios in shell, split open"
+    kernel: "Pistachio kernel"
+    kernel_green: "Pistachio kernel, green"
+
+crop_data:
+  product:
+    pistachio_all: "pistachio (in shell and shelled)"
+    pistachio_inshell: "in-shell pistachio"
+    pistachio_kernel: "pistachio kernel"
+
+event:
+  pistachio_us_nut_duty: "20% US nut duty"
+  pistachio_import_check_dropped: "Import check dropped"
+  pistachio_us_duty_removed: "US nut duty removed"
+
+pistachio:
+  page:
+    name: "Pistachio"
+    thing: "pistachio"
+  outlook:
+    clue_cycle: "It uses the pistachio tree's habit of alternating good and poor years."
+  overview:
+    h1: "A big harvest one year,"
+    h1_em: "a small one the next."
+    lede: "Turkey's pistachio prices, trade and harvest since 2005."
+    analyses_text: "Good and bad years, imported nuts, unusual months."
+    photo_alt: "Red pistachios spread out to dry in front of an orchard in Gölbaşı, Turkey"
+    photo_caption: "Pistachios drying, Gölbaşı, Adıyaman."
+    exchanges: "Gaziantep exchange"
+  analyses:
+    good_and_bad_years:
+      title: "Good and bad years"
+      summary: "Does a poor harvest follow a good one, and do exports and the price react?"
+      h1: "Does a poor harvest follow a good one?"
+      found_cycle: "Yes: a larger harvest is usually followed by a smaller one (correlation {r} between one year's change and the next)."
+      found_no_cycle: "Not reliably: one year's change says little about the next (correlation {r})."
+      export_strong: "Exports usually grow more after a good harvest (correlation {r} over {n} seasons)."
+      export_loose: "Exports tend to grow more after a good harvest (correlation {r} over {n} seasons)."
+      export_none: "Exports show no clear link with the harvest (correlation {r} over {n} seasons)."
+      farm_strong: "The farm price usually moves the other way ({r}, {n} seasons)."
+      farm_loose: "The farm price loosely moves the other way ({r}, {n} seasons)."
+      farm_none: "The farm price shows no clear link ({r}, {n} seasons)."
+      harvest_title: "Harvest and exports"
+      harvest_sub: "Tonnes, as in-shell weight. Exports run from September to August."
+      harvest_name: "Harvest"
+      export_name: "Exports"
+      farm_title: "Harvest and farm price"
+      export_title: "Harvest and exports, yearly change"
+      dots_sub: "Each dot is a season against the one before. The newest is named."
+      x: "Change in the harvest"
+      farm_y: "Change in the farm price"
+      export_y: "Change in exports"
+      limits: "Exports count 1 kg of kernels as 2 kg in shell, which is an assumption. They start in 2012, when customs began to count the two apart. Prices are in US dollars."
+    imported_nuts:
+      title: "Imported nuts in the exports"
+      summary: "How much of the export could be imported nuts?"
+      h1: "How much of the export could be imported nuts?"
+      found: "At most {ceiling} in {year}: Turkey imported {imported} t and exported {exported} t, as in-shell weight. This is a ceiling, not a measurement."
+      found_all: "Possibly all of it: in {year} Turkey imported {imported} t and exported {exported} t, as in-shell weight. This is a ceiling, not a measurement."
+      flow_title: "Imports and exports by year"
+      flow_sub: "Tonnes, as in-shell weight. 1 kg of kernels is counted as 2 kg in shell."
+      in_name: "Imported"
+      out_name: "Exported"
+      price_title: "Kernels: Turkish price and export value"
+      price_sub: "In {month} a kilo cost {exchange} in Gaziantep. The average exported kilo was worth {export}."
+      exchange_name: "Gaziantep exchange price"
+      export_name: "Export value"
+      price_foot: "The exchange price is for one grade (boz iç); the export value is the average of all kernels sold."
+      imports_title: "Imports by month"
+      imports_up: "In the {n} months after Turkey dropped an import check in September 2025, imports changed by {change} against the same months a year before."
+      imports_flat: "Turkey dropped an import check in September 2025, but imports did not jump: {change} over {n} months, against the same months a year before."
+      imports_fallback: "Tonnes, as in-shell weight."
+      limits: "Customs data does not say where exported nuts were grown. That one kilo of kernels equals two in shell is an assumption."

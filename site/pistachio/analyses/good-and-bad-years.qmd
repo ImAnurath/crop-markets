@@ -1,0 +1,55 @@
+---
+title: "Pistachio: Good and bad years"
+title-tr: "Antep fıstığı: Var ve yok yılları"
+description: "Does a poor pistachio harvest follow a good one, and do exports and the farm price react?"
+description-tr: "Antep fıstığında var yılını yok yılı mı izliyor, ihracat ve çiftçi fiyatı buna nasıl tepki veriyor?"
+---
+
+```{python}
+from hazelnut.crops.pistachio import analyses as own
+from hazelnut.site import analyses as an
+from hazelnut.site import charts
+from hazelnut.site import core_pages as cp
+from hazelnut.site.i18n import t
+
+page = an.open_page("pistachio", "good-and-bad-years")
+w = page.words
+years = page.table("harvest_years", "year", "harvest_t", "export_t", "harvest_change", "export_change", "farm_change")
+page.head(None if years is None else own.years_found(years))
+
+
+def dots(column, y_title):
+    if years is None:
+        return None
+    d = years.dropna(subset=["harvest_change", column])
+    return charts.change_scatter(d, "harvest_change", column, [d["year"].max()], x_title=w("x"), y_title=y_title, x_pct=True)
+```
+
+::: {.dash}
+
+::: {#panel-harvest .panel .span-12}
+```{python}
+cp.panel(w("harvest_title"), w("harvest_sub"), None if years is None else charts.yearly_lines(
+    years, {"harvest_t": w("harvest_name"), "export_t": w("export_name")}))
+```
+:::
+
+::: {#panel-farm .panel .span-6}
+```{python}
+cp.panel(w("farm_title"), w("dots_sub"), dots("farm_change", w("farm_y")))
+```
+:::
+
+::: {#panel-exports .panel .span-6}
+```{python}
+cp.panel(w("export_title"), w("dots_sub"), dots("export_change", w("export_y")))
+```
+:::
+
+:::
+
+```{python}
+page.limits()
+```
+
+{{< include ../../_shared/back.qmd >}}

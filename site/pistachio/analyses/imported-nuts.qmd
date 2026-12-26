@@ -1,0 +1,56 @@
+---
+title: "Pistachio: Imported nuts in the exports"
+title-tr: "Antep fıstığı: İhracattaki ithal fıstık"
+description: "How much of Turkey's pistachio export could be imported nuts?"
+description-tr: "Türkiye'nin Antep fıstığı ihracatının ne kadarı ithal fıstık olabilir?"
+---
+
+```{python}
+from hazelnut.crops.pistachio import analyses as own
+from hazelnut.site import analyses as an
+from hazelnut.site import charts
+from hazelnut.site import core_pages as cp
+from hazelnut.site import page_helpers as ph
+from hazelnut.site.i18n import t
+
+page = an.open_page("pistachio", "imported-nuts")
+w = page.words
+balance = page.table("nut_balance", "year", "imported_t", "exported_t", "ceiling")
+kernels = page.table("kernel_values", "month", "exchange_usd", "export_usd")
+imports = page.table("nut_imports", "month", "import_t")
+check = next(e for e in page.events if e.key == "pistachio_import_check_dropped")
+page.head(None if balance is None else own.nuts_found(balance))
+```
+
+::: {.dash}
+
+::: {#panel-flows .panel .span-12}
+```{python}
+cp.panel(w("flow_title"), w("flow_sub"), None if balance is None else charts.yearly_lines(
+    balance, {"imported_t": w("in_name"), "exported_t": w("out_name")}), t("core.dashboard.trade_source"))
+```
+:::
+
+::: {#panel-kernels .panel .span-6}
+```{python}
+cp.panel(w("price_title"), "" if kernels is None else own.kernels_text(kernels), None if kernels is None else
+         charts.compare_lines(kernels["month"], kernels["exchange_usd"], kernels["export_usd"],
+                              w("exchange_name"), w("export_name")), w("price_foot"))
+```
+:::
+
+::: {#panel-imports .panel .span-6}
+```{python}
+cp.panel(w("imports_title"), (imports is not None and own.imports_text(imports, check.start)) or w("imports_fallback"),
+         None if imports is None else charts.monthly_bars(imports["month"], imports["import_t"], page.events))
+```
+:::
+
+:::
+
+```{python}
+page.limits()
+ph.raw_html(an.events_html(page.events))
+```
+
+{{< include ../../_shared/back.qmd >}}
