@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from hazelnut.ingest import store
+from hazelnut.ingest import comtrade, store
 from hazelnut.site import crop_tables as ct
 from hazelnut.site import outlook_tables as ot
 from hazelnut.site.config import load_crops
@@ -31,16 +31,31 @@ quality = ct.quality
 PRICED, TRADED = ct.PRICE_KINDS[SPEC.price], ct.TRADED
 WHEAT_FARM = Path(__file__).with_name("wheat_farm.csv")  # TÜİK, copied by hand
 PASTA_CODES = [code for code, product in SPEC.products.items() if product == "pasta"]
+EGG, PLAIN = "190211", "190219"  # pasta with egg is about 0.1% of the exported weight
 # The African countries that have been among the ten largest buyers of a year.
 AFRICA = ("Angola", "Benin", "Burkina Faso", "Cameroon", "Congo", "Dem. Rep. of the Congo", "Djibouti", "Ghana", "Kenya",
           "Libya", "Niger", "Senegal", "Somalia", "Togo")
 
 
+def one_list_of_buyers(yearly: pd.DataFrame) -> pd.DataFrame:
+    """Each code has its own ten largest partners. A country named only for egg pasta would look like a tiny buyer
+    of all pasta, so its egg pasta goes to the grouped countries: a line then has a gap, not a false zero."""
+    egg = (yearly["hs_code"] == EGG) & (yearly["partner"] != comtrade.WORLD)
+    keys = ["date", "flow", "partner"]
+    plain = pd.MultiIndex.from_frame(yearly.loc[yearly["hs_code"] == PLAIN, keys])
+    alone = egg & ~pd.MultiIndex.from_frame(yearly[keys]).isin(plain)
+    return yearly.assign(partner=yearly["partner"].mask(alone, comtrade.OTHER_WEIGHED))
+
+
 def load_store(slug: str, root: Path = store.STORE, today: dt.date | None = None) -> ct.Tables:
-    """The shared tables, and TÜİK's farm prices of wheat from this folder until the store has them."""
+    """The shared tables, TÜİK's farm prices of wheat from this folder until the store has them, and one list of
+    buyers for the two pasta codes."""
     tables = ct.load_store(slug, root, today)
     if "farm" not in tables:
         tables["farm"] = pd.read_csv(WHEAT_FARM)
+    if "trade_yearly" in tables:
+        tables["buyers_by_code"] = tables["trade_yearly"]
+        tables["trade_yearly"] = one_list_of_buyers(tables["trade_yearly"])
     return tables
 
 
@@ -71,8 +86,9 @@ def growth_yearly(tables: ct.Tables) -> pd.DataFrame:
 
 def africa_added(tables: ct.Tables) -> pd.DataFrame:
     """The African buyers named in the last year: the tonnes they bought then, and the most they can have bought
-    in the first year. Who was not among the first year's ten largest bought no more than the tenth."""
-    y = tables["trade_yearly"]
+    in the first year. Who was not among the first year's ten largest counts with the smallest weight of the ten.
+    The UN's full list for 2005 has every one of them below that."""
+    y = tables["buyers_by_code"]
     y = y[(y["flow"] == "X") & y["hs_code"].isin(PASTA_CODES) & (y["partner"] != 0)]
     names = dict(tables["partners"].itertuples(index=False))
     y = y.assign(partner=y["partner"].map(names), t=y["net_kg"] / 1000, year=y["date"].astype(int))
@@ -88,7 +104,7 @@ def africa_added(tables: ct.Tables) -> pd.DataFrame:
 BUILDERS = ct.core_builders(CROP, SPEC) | {
     "durum_yearly": (durum_yearly, (*TRADED, "farm", "fx_daily")),
     "growth_yearly": (growth_yearly, TRADED),
-    "africa_added": (africa_added, ("trade_yearly", *TRADED)),
+    "africa_added": (africa_added, ("buyers_by_code", *TRADED)),
 }
 _YEARLY = ct.as_of_overrides(SPEC)["exports_top"]
 AS_OF = ct.as_of_overrides(SPEC) | {"growth_yearly": _YEARLY, "africa_added": _YEARLY}

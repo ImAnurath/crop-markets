@@ -20,6 +20,14 @@ def big_years(d: pd.DataFrame) -> list[int]:
     return d.loc[d["durum_change"].abs() >= BIG, "year"].astype(int).tolist()
 
 
+def correlation_text(d: pd.DataFrame) -> str:
+    """The correlation of the yearly changes over all years, and without the years of big wheat swings."""
+    d = d.dropna(subset=["pasta_change", "durum_change"])
+    calm = d[d["durum_change"].abs() < BIG]
+    r = lambda x: an.r_text(float(x["pasta_change"].corr(x["durum_change"])))  # noqa: E731
+    return an.say("pasta.analyses.durum", "changes_foot", r=r(d), calm=r(calm), n=len(d))
+
+
 def _chance(same: int, n: int) -> float:
     """How often ``n`` coin tosses give at least ``same`` heads."""
     return sum(comb(n, k) for k in range(same, n + 1)) / 2**n
@@ -76,4 +84,4 @@ def growth_found(yearly: pd.DataFrame, added: pd.DataFrame, monthly: pd.DataFram
 def rules_found(effects: pd.DataFrame) -> str:
     """How many of the wheat import rules were followed by an unusual year of pasta exports."""
     clear = int((effects["share_as_big"] <= op.CLEAR).sum())
-    return an.say("pasta.analyses.wheat_rules", "found_some" if clear else "found_none", n=clear, total=len(effects))
+    return an.say("pasta.analyses.wheat_rules", "found_some" if clear else "found_none", n=clear)

@@ -22,7 +22,8 @@ page.head(None if d is None else own.durum_found(d), as_of=None if d is None els
 ::: {#panel-changes .panel .span-12}
 ```{python}
 cp.panel(w("changes_title"), w("changes_sub"), None if d is None else charts.change_scatter(
-    d, "durum_change", "pasta_change", own.big_years(d), x_title=w("durum_axis"), y_title=w("pasta_axis"), x_pct=True))
+    d, "durum_change", "pasta_change", own.big_years(d), x_title=w("durum_axis"), y_title=w("pasta_axis"), x_pct=True),
+    "" if d is None else own.correlation_text(d))
 ```
 :::
 
