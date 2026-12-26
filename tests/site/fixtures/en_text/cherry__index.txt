@@ -1,0 +1,49 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Cherry overview
+Turkish cherry market: wholesale prices in İzmir, trade, production and what drives them, updated every week.
+[aria-label] Cherry
+CherryOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Cherry
+Excel
+Crops / Cherry / İzmir wholesale price
+Turkey's cherry exports fit into four months. From May to August, about 10% of the harvest goes abroad.
+The İzmir wholesale price in season, exports by season, and the harvest.
+Open the dashboard What we found
+Built by Ozan Berk Gultegin Data analysis of Turkish crop markets. · GitHub · LinkedIn
+Sources 6 public datasets İzmir Metropolitan Municipality open data, TÜİK farm prices, UN Comtrade, FAOSTAT, Turkey’s agriculture ministry and TurkStat, European Central Bank
+[alt] Dark red cherries seen from above, with a twig of green leaves on top
+Cherries, photographed in 2024. Photo: Wiki leylek, CC BY 4.0, via Wikimedia Commons (cropped)
+The market this monthData as of August 2026 · refreshed weekly
+Price, USD
+$2.43 /kg
++48.6% on July
+Price, TL
+116.15 TL/kg
++51.1% on July
+From the peak
+−74.6%
+since July 2025 ($9.56)
+Production, 2026 (estimate)
+831,150 t
++289.7% on 2025
+This is the price at the city wholesale market in İzmir. It includes transport and traders' margins, so it is not what the farmer gets.
+Explore
+Four ways into the data
+[aria-label] Explore the data
+Dashboard
+The price and trade, all on one page.
+Analyses
+The 2025 frost, harvest and exports, and who buys.
+Data explorer
+Monthly wholesale prices in İzmir. Filter them, then take them with you in Excel.
+Methods
+How each number is made, in plain words, with no jargon left unexplained.
+Crop Markets · data refreshed weekly from public sources · Sources and credits

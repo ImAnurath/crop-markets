@@ -1,0 +1,24 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Onion seasonality
+Does the Turkish onion price follow the harvest calendar? Average price by month of the season.
+[aria-label] Onion
+OnionOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Onion
+Excel
+Crops / Onion / Analyses / Seasonality
+Does the price follow the harvest calendar?
+Data as of November 2026 · refreshed weekly
+What we found
+Only weakly. Over 21 complete seasons, September was the cheapest month on average (−18.0% from the season's mean) and April the dearest (+29.9%). But April was above September in only 15 of 21 seasons.
+Average price by month of the season
+In US dollars, as a change from each season's mean. The thin lines cover the middle half of the seasons: where they are long, the month is hard to predict.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

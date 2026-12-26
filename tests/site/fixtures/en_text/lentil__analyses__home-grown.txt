@@ -1,0 +1,30 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Lentils: Home-grown or imported?
+Could Turkey’s harvest fill its lentil exports?
+[aria-label] Lentils
+LentilsOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Lentils
+Excel
+Crops / Lentils / Analyses / Home-grown or imported?
+Are Turkey's lentil exports home-grown?
+Data as of August 2026 · refreshed weekly
+What we found
+Not all of them. In the 5 seasons to 2025/26 Turkey harvested 1,937,620 t and exported 2,622,949 t. Even if it had sold its whole harvest abroad, about 26% of the exports would have been imported lentils, or 12% if a whole earlier harvest was still in store. If home-grown and imported lentils are used alike, the share is 65%.
+Harvest against exports
+Each season runs from June to May and is named after its harvest year.
+Sources: UN Comtrade; harvest from FAOSTAT until 2023, then the agriculture ministry.
+Imports against exports
+Imports were larger in 16 of 21 seasons. In 2025, 49% came from Kazakhstan, the largest seller for the first time since at least 2005. Canada sold 28%.
+Source: UN Comtrade.
+The same sum for 2022/23 and 2023/24 gives 19% with the ministry's own table, red lentils only, and 21% with our data.
+What this cannot show: Trade data does not say where an exported lentil grew, and does not separate red from green. Seed and the weight lost in splitting are ignored; both would raise the share.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

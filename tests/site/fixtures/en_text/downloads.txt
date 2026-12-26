@@ -855,4 +855,248 @@ European Central Bank
 Daily exchange rates
 Free reuse with credit
 Where the terms say to see the provider's terms, check them before republishing.
+Barley · Turkey
+Barley market data workbook
+The site's main tables, formatted, with a README and the source credits; the sheets are listed below.
+Download the workbook (.xlsx, 147 KB)Filter the monthly records Data as of November 2026 · refreshed weekly
+[data-scroll-hint] Scroll for more →
+Sheets in the workbook
+Sheet
+What it holds
+README
+What each sheet holds, the as-of date and any stale sources
+Prices
+Monthly price: the median of the Turkish exchanges
+World prices
+Monthly world prices
+Turkey vs world
+The Turkish price as a multiple of the world price
+Trade
+Monthly imports and exports, all countries together
+Trade by country
+Yearly imports and exports with the largest countries
+Top buyers
+Largest export destinations, latest full year
+Top sellers
+Largest import origins, latest full year
+Unit values
+Trade value divided by weight. Not a market price
+Farm price
+Monthly farm price from TÜİK, added about once a year
+Production
+Production in Turkey by year, and the season average price
+Çorum
+Monthly price at the Çorum exchange
+Eskişehir
+Monthly price at the Eskişehir exchange
+Ilgın
+Monthly price at the Ilgın exchange
+Sungurlu
+Monthly price at the Sungurlu exchange
+Alaca
+Monthly price at the Alaca exchange
+Akşehir
+Monthly price at the Akşehir exchange
+Sources
+Data providers, what we use and credit
+Coming later
+Power BI template
+A Power BI template built on the same tables. Not available yet.
+Sources and credits
+The barley data comes from these public providers. If you reuse it, credit them as listed.
+[data-scroll-hint] Scroll for more →
+Data sources and their terms
+Provider
+What we use
+Credit and terms
+TOBB exchanges
+Daily prices at the Turkish commodity exchanges. Feed barley and white barley are joined: the same exchange usually sells them within 2% of each other
+Public price bulletins; source credited
+TÜİK farm prices
+Monthly prices paid to farmers, added about once a year
+Public statistics; source credited
+European Commission cereal prices
+Weekly feed barley price at the port of Rouen, France, in euros
+Reuse allowed with credit
+UN Comtrade
+Monthly imports and exports, and yearly figures by country. Values per kg only for months with at least 100 t
+Free preview data; source credited
+FAOSTAT
+Yearly production by country
+CC BY 4.0
+Turkey's agriculture ministry and TurkStat
+Production in the newest years
+Public statistics; source credited
+European Central Bank
+Daily exchange rates
+Free reuse with credit
+Where the terms say to see the provider's terms, check them before republishing.
+Onion · Turkey
+Onion market data workbook
+The site's main tables, formatted, with a README and the source credits; the sheets are listed below.
+Download the workbook (.xlsx, 76 KB)Filter the monthly records Data as of November 2026 · refreshed weekly
+[data-scroll-hint] Scroll for more →
+Sheets in the workbook
+Sheet
+What it holds
+README
+What each sheet holds, the as-of date and any stale sources
+Prices
+Monthly average price at the İzmir wholesale market, traders' margins included
+Trade
+Monthly imports and exports, all countries together
+Trade by country
+Yearly imports and exports with the largest countries
+Top buyers
+Largest export destinations, latest full year
+Top sellers
+Largest import origins, latest full year
+Unit values
+Trade value divided by weight. Not a market price
+Farm price
+Monthly farm price from TÜİK, added about once a year
+Production
+Production in Turkey by year, and the season average price
+Sources
+Data providers, what we use and credit
+Coming later
+Power BI template
+A Power BI template built on the same tables. Not available yet.
+Sources and credits
+The onion data comes from these public providers. If you reuse it, credit them as listed.
+[data-scroll-hint] Scroll for more →
+Data sources and their terms
+Provider
+What we use
+Credit and terms
+İzmir Metropolitan Municipality open data
+Daily prices of dry onions at the İzmir wholesale market. Red onions are listed apart and not included. The market sometimes repeats the same price range for months, as in the first half of 2005 and from September 2025 to January 2026
+Source: İzmir Büyükşehir Belediyesi Açık Veri Portalı, CC BY 4.0. The monthly averages are ours
+TÜİK farm prices
+Monthly prices paid to farmers, added about once a year
+Public statistics; source credited
+UN Comtrade
+Monthly imports and exports, and yearly figures by country. Months under 5 t get no value per kg. The agriculture ministry counts all customs regimes and reports more: 185,000 t of exports from September 2025 to August 2026, against 112,000 t here
+Free preview data; source credited
+FAOSTAT
+Yearly production by country
+CC BY 4.0
+Turkey's agriculture ministry and TurkStat
+Production in the newest years
+Public statistics; source credited
+European Central Bank
+Daily exchange rates
+Free reuse with credit
+Where the terms say to see the provider's terms, check them before republishing.
+Lentils · Turkey
+Lentils market data workbook
+The site's main tables, formatted, with a README and the source credits; the sheets are listed below.
+Download the workbook (.xlsx, 93 KB)Filter the monthly records Data as of August 2026 · refreshed weekly
+[data-scroll-hint] Scroll for more →
+Sheets in the workbook
+Sheet
+What it holds
+README
+What each sheet holds, the as-of date and any stale sources
+Export value
+Export dollars divided by kilos. Not a market price. TL and EUR are converted from USD
+Trade
+Monthly imports and exports, all countries together
+Trade by country
+Yearly imports and exports with the largest countries
+Top buyers
+Largest export destinations, latest full year
+Top sellers
+Largest import origins, latest full year
+Unit values
+Trade value divided by weight. Not a market price
+Farm price
+Monthly farm price from TÜİK, added about once a year
+Production
+Production in Turkey by year, and the season average of the export or import value
+Sources
+Data providers, what we use and credit
+Coming later
+Power BI template
+A Power BI template built on the same tables. Not available yet.
+Sources and credits
+The lentil data comes from these public providers. If you reuse it, credit them as listed.
+[data-scroll-hint] Scroll for more →
+Data sources and their terms
+Provider
+What we use
+Credit and terms
+UN Comtrade
+Monthly imports and exports, and yearly figures by country
+Free preview data; source credited
+TÜİK farm prices
+Monthly prices paid to farmers, added about once a year
+Public statistics; source credited
+FAOSTAT
+Lentil harvest until 2023 and Turkey's world rank. FAOSTAT's 2024 figure leaves out green lentils, so the ministry's is used
+CC BY 4.0
+Turkey's agriculture ministry and TurkStat
+Lentil harvest, red and green, from 2024
+Public statistics; source credited
+European Central Bank
+Daily exchange rates
+Free reuse with credit
+Where the terms say to see the provider's terms, check them before republishing.
+Cherry · Turkey
+Cherry market data workbook
+The site's main tables, formatted, with a README and the source credits; the sheets are listed below.
+Download the workbook (.xlsx, 51 KB)Filter the monthly records Data as of August 2026 · refreshed weekly
+[data-scroll-hint] Scroll for more →
+Sheets in the workbook
+Sheet
+What it holds
+README
+What each sheet holds, the as-of date and any stale sources
+Prices
+Monthly average price at the İzmir wholesale market, traders' margins included
+Trade
+Monthly imports and exports, all countries together
+Trade by country
+Yearly imports and exports with the largest countries
+Top buyers
+Largest export destinations, latest full year
+Top sellers
+Largest import origins, latest full year
+Unit values
+Trade value divided by weight. Not a market price
+Farm price
+Monthly farm price from TÜİK, added about once a year
+Production
+Production in Turkey by year, and the season average price
+Sources
+Data providers, what we use and credit
+Coming later
+Power BI template
+A Power BI template built on the same tables. Not available yet.
+Sources and credits
+The cherry data comes from these public providers. If you reuse it, credit them as listed.
+[data-scroll-hint] Scroll for more →
+Data sources and their terms
+Provider
+What we use
+Credit and terms
+İzmir Metropolitan Municipality open data
+Daily prices at the İzmir wholesale market, May to August, for the market's general cherry listing. The dearer Salihli cherries are left out; in some years, 2025 among them, the market did not list them apart
+Source: İzmir Büyükşehir Belediyesi Açık Veri Portalı, CC BY 4.0. The monthly averages are ours
+TÜİK farm prices
+Monthly prices paid to farmers, added about once a year
+Public statistics; source credited
+UN Comtrade
+Monthly imports and exports, and yearly figures by country. Until 2011 sour cherries are included. Values per kg: April to August, months of at least 5 tonnes
+Free preview data; source credited
+FAOSTAT
+Yearly production by country
+CC BY 4.0
+Turkey's agriculture ministry and TurkStat
+Production in the newest years
+Public statistics; source credited
+European Central Bank
+Daily exchange rates
+Free reuse with credit
+Where the terms say to see the provider's terms, check them before republishing.
 Crop Markets · data refreshed weekly from public sources · Sources and credits

@@ -1,0 +1,38 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Lentils: Export limits
+Did Turkey’s limits on lentil exports show in the trade?
+[aria-label] Lentils
+LentilsOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Lentils
+Excel
+Crops / Lentils / Analyses / Export limits
+Did the export limits show?
+Data as of August 2026 · refreshed weekly
+What we found
+Not in the totals. In the 12 months after the ban of February 2022, exports were 43% above the expected line, which is within normal swings. From April to August 2026, after the ministry said lentil exports were not allowed, Turkey sold 260,044 t, against 164,286 t in the same months of 2025. That is more than in 20 of the 21 years before.
+Exports by month since 2021
+Source: UN Comtrade.
+Marked dates:
+26 February 2022 to 8 March 2023: Red lentil ban (source)
+1 August 2022: Import, then export (source)
+25 March 2023: Exports registered (source)
+13 February 2024: Green lentil limit (source)
+18 March 2026: Exports not allowed (source)
+After the 2022 ban
+In the 12 months from March 2022 the total was 43% above the expected line. But 17% of ordinary periods had a gap at least this large, so the data cannot tell it apart from normal swings.
+The dotted line is what the months before the event pointed to. This is an estimate, not proof: other things changed at the same time.
+After the 2026 notice
+Exports from April to August 2026, and in the same months of earlier years.
+Source: UN Comtrade.
+The 2022 ban was on red lentils and did not cover imported lentils that are processed and sold on. Since August 2022 that route requires the import to come first. The rule behind the ban was repealed on 8 March 2023. (source)
+What this cannot show: The data does not show how much was sold under an exception and does not separate red from green. The 2026 notice gives no start date for the rule, so it may be older.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

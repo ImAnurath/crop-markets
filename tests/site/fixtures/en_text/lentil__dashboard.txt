@@ -1,0 +1,31 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Lentils dashboard
+Turkish lentil: the export value per kilogram since 2005, trade partners and production.
+[aria-label] Lentils
+LentilsOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Lentils
+Excel
+Crops / Lentils / Dashboard
+The export value, and what we can honestly say about it
+Data as of August 2026 · refreshed weekly
+Export value per kilogram
+The export value was $0.726 per kg in August 2026. The highest month was July 2008, at $2.41.
+Solid: the export value, which is dollars divided by kilos. Dashed: TÜİK farm price of red lentils, until December 2025. A month with less than 5 t of exports, or without a reported weight, is left empty. TL and euro figures are converted from dollars at the month's average rate. The TL view uses a log scale.
+Where the exports go
+Iraq and Sudan took 39% of the lentil exports in 2025.
+Share of export weight. Source: UN Comtrade.
+Where the imports come from
+Kazakhstan and Canada supplied 77% of the lentil imports in 2025.
+Share of import weight. Source: UN Comtrade.
+Bigger harvest, lower export value?
+A bigger harvest than the year before has only loosely gone with a lower export value (correlation −0.36 over 19 yearly changes). 2008 is left out: with that one extreme year it would be −0.52.
+Each dot is one year: how Turkey's production and the season's average export value in US dollars changed from the year before. Seasons with fewer than 8 monthly figures are left out. The newest years can be estimates.
+Crop Markets · data refreshed weekly from public sources · Sources and credits

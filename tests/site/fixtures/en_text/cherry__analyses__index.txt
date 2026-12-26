@@ -1,0 +1,27 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Cherry analyses
+What the data says about the Turkish cherry market, one question per page.
+[aria-label] Cherry
+CherryOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Cherry
+Excel
+Crops / Cherry / Analyses
+What the data says, and how sure we are
+Data as of August 2026 · refreshed weekly
+Each analysis opens with what we found in plain words, then shows the charts and tables behind it. Every number on these pages is computed from the same data the dashboard uses.
+[aria-label] Analyses
+Trade
+Who buys, who sells, and at what value per kilo?
+The 2025 frost
+What did the frost of April 2025 leave to export?
+Harvest and exports
+Does a bigger harvest mean more exports?
+Crop Markets · data refreshed weekly from public sources · Sources and credits

@@ -1,0 +1,32 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Barley: Harvest and trade
+Does Turkey buy more barley abroad after a short harvest?
+[aria-label] Barley
+BarleyOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Barley
+Excel
+Crops / Barley / Analyses / Harvest and trade
+Does a short harvest bring more imports?
+Data as of November 2026 · refreshed weekly
+What we found
+After the smallest harvest since 2005, that of 2021 (5,750,000 t), Turkey bought 2,867,390 t in 12 months, also the most in that time. Over 19 harvests, more imports tended to follow short ones, but the link is loose (rank correlation −0.46).
+Harvest and imports
+Imports in the 12 months from June of the harvest year.
+Sources: FAOSTAT, TÜİK, UN Comtrade.
+Each harvest against the imports after it
+Exports come in bursts
+Largest: 1,152,887 t in the 12 months from June 2024.
+Source: UN Comtrade.
+Marked dates:
+22 November 2024: State export tender (source)
+What this cannot show: 2021 was a drought year. Import duties changed too: they were 0% from September 2021 to April 2023, and imports stayed high after the good harvest of 2022. Seasons with a month of unknown weight are left out.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

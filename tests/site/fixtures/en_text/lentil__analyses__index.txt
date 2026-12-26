@@ -1,0 +1,27 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Lentils analyses
+What the data says about the Turkish lentil market, one question per page.
+[aria-label] Lentils
+LentilsOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Lentils
+Excel
+Crops / Lentils / Analyses
+What the data says, and how sure we are
+Data as of August 2026 · refreshed weekly
+Each analysis opens with what we found in plain words, then shows the charts and tables behind it. Every number on these pages is computed from the same data the dashboard uses.
+[aria-label] Analyses
+Trade
+Who buys, who sells, and what is a kilogram worth?
+Home-grown or imported?
+Could Turkey's harvest fill its lentil exports?
+Export limits
+Did Turkey's limits on lentil exports show in the trade?
+Crop Markets · data refreshed weekly from public sources · Sources and credits

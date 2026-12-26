@@ -1,0 +1,27 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Cherry: harvest and exports
+Does a bigger cherry harvest in Turkey mean more exports, and how much of it goes abroad?
+[aria-label] Cherry
+CherryOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Cherry
+Excel
+Crops / Cherry / Analyses / Harvest and exports
+Does a bigger harvest mean more exports?
+Data as of August 2026 · refreshed weekly
+What we found
+Usually: the two rose or fell together in 84% of the years, leaving out the 2025 frost and the year after it. But the 2026 harvest is estimated to be the largest yet, and exports were 19% below their record of 2020.
+Yearly changes of harvest and exports
+Same direction in 16 of 19 years; chance alone would give about 10. Correlation 0.68. 2025 and 2026 are left out: their changes are far larger.
+Exported share of the harvest
+Between 8% and 17% in all years but 2025, when it was 3%.
+What this cannot show: Exports are those of April to August. Until 2011 they include sour cherries, which the harvest does not. The harvest of the newest year can be an estimate.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

@@ -191,6 +191,12 @@ Seedless raisins, İzmir, until 2017
 7
 0.33%
 7
+Barley
+28,880
+205
+29
+0.07%
+0
 Unit value
 The value of a shipment divided by its weight. It is the closest thing to a price for flour and sunflower oil, which the Turkish exchanges hardly trade. It mixes qualities and contracts, so it is not a market price.
 Import price (c.i.f.)
