@@ -1,0 +1,79 @@
+crop:
+  maize:
+    name: "Mısır"
+    country: "Türkiye"
+    local_name: "TL"
+
+core:
+  outlook:
+    product:
+      maize: "Mısır"
+    harvest:
+      maize: "Mısır"
+  effect:
+    product:
+      maize: "Mısır"
+
+data_made:
+  product:
+    maize:
+      maize: "Mısır"
+      yellow: "Sarı mısır"
+      dry: "Kuru mısır"
+
+crop_data:
+  product:
+    maize: "mısır"
+  series:
+    maize_us: "ABD mısırı (ihracat fiyatı)"
+
+event:
+  maize_duty_130: "Gümrük vergisi %130"
+  maize_quota_2024: "1 Mt, %5 vergi"
+  maize_quota_2025: "2,5 Mt, %5 veya %0"
+  maize_quota_tmo: "TMO kotası 1 Mt"
+  maize_quota_2026: "3 Mt, %5 vergi"
+
+maize:
+  # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
+  page:
+    name: "Mısır"
+    thing: "mısır"
+  source:
+    tobb: "Türkiye ticaret borsalarının günlük fiyatları. Sarı ve kuru mısır birleştirildi, fiyatları aynıdır. 3 günden az işlem olan aylar çıkarıldı"
+  analyses:
+    duty:
+      title: "Gümrük vergisi ve kotalar"
+      summary: "%130 gümrük vergisi inince ithalat artıyor mu?"
+      h1: "Vergi inince ithalat artıyor mu?"
+      year_item: "{year} yılında {tonnes} milyon t"
+      year_and: " ve "
+      found_more: "Kota açılınca evet. Mayıs–temmuz döneminde %130 vergiyle {full}, düşük vergili kotalarla {quota} ithal edildi."
+      found_mixed: "Her zaman değil. Mayıs–temmuz döneminde %130 vergiyle {full}, düşük vergili kotalarla {quota} ithal edildi."
+      rise_hidden: "Verginin Mayıs 2023'te %130'a çıkması, sonraki 12 ayın ithalatını belirgin biçimde azaltmadı."
+      rise_seen: "Vergi Mayıs 2023'te %130'a çıktıktan sonraki 12 ayda ithalat beklenenin {gap} altındaydı."
+      import_title: "Aylara göre ithalat"
+      import_foot: "Mt: milyon ton. Kota, belli bir miktarın düşük vergiyle girmesine izin verir; hasatta kapalıdır."
+      effect_title: "Mayıs 2023'te vergi yükseldikten sonra ithalat"
+      export_title: "Aylara göre ihracat"
+      export_note: "Ağustos–aralık 2023: {now} milyon t. 2022'nin aynı aylarında {before} milyon t."
+      limits: "Birkaç yıl kanıt sayılmaz; hasat ve fiyatlar da değişti. Tam vergi ithalatı bütünüyle durdurmuyor: Toprak Mahsulleri Ofisinin (TMO) kendi kotası var. Mayıs 2023'ten önce vergi %0'dı. 2023'teki ihracat sıçramasının ardındaki kural için açabildiğimiz bir kaynak bulamadık."
+    price_gap:
+      title: "Türkiye ve ABD"
+      summary: "Mısır Türkiye'de ABD'dekinden ne kadar pahalı?"
+      h1: "Mısır Türkiye'de ne kadar daha pahalı?"
+      found_more: "{month} itibarıyla mısır Türkiye'de, ABD limanlarındakinden {gap} daha pahalıydı. Yılların ortanca ayına bakınca Türkiye fiyatı {low_year} yılında {low}, {high_year} yılında {high}."
+      found_less: "{month} itibarıyla mısır Türkiye'de, ABD limanlarındakinden {gap} daha ucuzdu. Yılların ortanca ayına bakınca Türkiye fiyatı {low_year} yılında {low}, {high_year} yılında {high}."
+      price_title: "İki fiyat"
+      price_foot: "Düz çizgi: Türkiye borsaları. Noktalı çizgi: gemiye yüklenmiş ABD mısırı."
+      ratio_title: "Türkiye fiyatı, ABD fiyatının kaç katı"
+      ratio_foot: "1× çizgisinde ikisi ABD doları cinsinden aynı fiyattadır."
+      limits: "ABD fiyatı, Türkiye'ye navlunu ve Türkiye'nin gümrük vergisini içermez; bu yüzden fark olması normaldir ve kimsenin kârı değildir. Türkiye 2025'te mısırının %83'ünü Ukrayna ve Rusya'dan aldı."
+  overview:
+    h1: "Türkiye 2025'te 8,5 milyon ton mısır yetiştirdi,"
+    h1_em: "5,1 milyon ton da ithal etti."
+    lede: "2005'ten bu yana borsa ve çiftçi fiyatları; dış ticaret, hasat ve ABD fiyatıyla yan yana."
+    analyses_text: "Gümrük vergisi ve kotalar, ABD fiyatıyla fark, olağan dışı aylar."
+    photo_alt: "Adana Balcalı'da taşlı kırmızı toprakta sıra sıra genç mısır bitkileri"
+    photo_caption: "Balcalı'da genç mısır, Adana, 2016."
+    exchanges: "Türkiye borsaları"

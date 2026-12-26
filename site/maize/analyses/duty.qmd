@@ -1,0 +1,52 @@
+---
+title: "Maize: Import duty and quotas"
+title-tr: "Mısır: Gümrük vergisi ve kotalar"
+description: "Do imports rise when the 130% duty is cut?"
+description-tr: "%130 gümrük vergisi inince ithalat artıyor mu?"
+---
+
+```{python}
+from hazelnut.crops.maize import analyses as own
+from hazelnut.site import analyses as an
+from hazelnut.site import charts
+from hazelnut.site import core_pages as cp
+from hazelnut.site import outlook_pages as op
+from hazelnut.site import page_helpers as ph
+
+page = an.open_page("maize", "duty")
+w = page.words
+duty = page.table("duty_months", "month", "imported_t", "exported_t", "rule")
+effects = page.table("event_effects", "event_key", "flow", "product", "gap", "share_as_big")
+page.head(None if duty is None else own.duty_found(duty, effects))
+```
+
+::: {.dash}
+
+::: {#panel-imports .panel .span-12}
+```{python}
+cp.panel(w("import_title"), "", None if duty is None else charts.monthly_bars(
+    duty["month"], duty["imported_t"], page.events), w("import_foot"))
+ph.raw_html(an.events_html(page.events))
+```
+:::
+
+::: {#panel-rise .panel .span-6}
+```{python}
+op.effect_panel("maize", "import", "maize", w("effect_title"))
+```
+:::
+
+::: {#panel-exports .panel .span-6}
+```{python}
+cp.panel(w("export_title"), "", None if duty is None else charts.monthly_bars(duty["month"], duty["exported_t"]),
+         "" if duty is None else own.export_jump(duty) or "")
+```
+:::
+
+:::
+
+```{python}
+page.limits()
+```
+
+{{< include ../../_shared/back.qmd >}}

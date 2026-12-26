@@ -1,0 +1,79 @@
+crop:
+  maize:
+    name: "Maize"
+    country: "Turkey"
+    local_name: "TL"
+
+core:
+  outlook:
+    product:
+      maize: "Maize"
+    harvest:
+      maize: "Maize"
+  effect:
+    product:
+      maize: "Maize"
+
+data_made:
+  product:
+    maize:
+      maize: "Maize"
+      yellow: "Yellow maize"
+      dry: "Dry maize"
+
+crop_data:
+  product:
+    maize: "maize"
+  series:
+    maize_us: "US maize (export price)"
+
+event:
+  maize_duty_130: "Import duty to 130%"
+  maize_quota_2024: "1 Mt at 5% duty"
+  maize_quota_2025: "2.5 Mt at 5% or 0%"
+  maize_quota_tmo: "Grain board: 1 Mt"
+  maize_quota_2026: "3 Mt at 5% duty"
+
+maize:
+  # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
+  page:
+    name: "Maize"
+    thing: "maize"
+  source:
+    tobb: "Daily prices at the Turkish commodity exchanges. Yellow and dry maize are joined: they cost the same. Months with fewer than 3 trading days are left out"
+  analyses:
+    duty:
+      title: "Import duty and quotas"
+      summary: "Do imports rise when the 130% duty is cut?"
+      h1: "Do imports rise when the duty is cut?"
+      year_item: "{tonnes} million t in {year}"
+      year_and: " and "
+      found_more: "When quotas opened, yes. In May–July Turkey imported {full} at the full 130% duty; with low-duty quotas, {quota}."
+      found_mixed: "Not every time. In May–July Turkey imported {full} at the full 130% duty; with low-duty quotas, {quota}."
+      rise_hidden: "The rise to 130% in May 2023 did not clearly cut imports over the next 12 months."
+      rise_seen: "After the rise to 130% in May 2023, imports over the next 12 months were {gap} below what was expected."
+      import_title: "Imports by month"
+      import_foot: "Mt: million tonnes. A quota lets a set amount in at a low duty; it is closed for the harvest."
+      effect_title: "Imports after the duty rose, May 2023"
+      export_title: "Exports by month"
+      export_note: "August–December 2023: {now} million t, against {before} million t in the same months of 2022."
+      limits: "A few years are not proof: harvests and prices changed too. The full duty does not stop all imports: the state grain board (TMO) has a quota of its own. Before May 2023 the duty was 0%. We found no source we could open for a rule behind the export jump of 2023."
+    price_gap:
+      title: "Turkey vs the US"
+      summary: "How much more does maize cost in Turkey than in the US?"
+      h1: "How much more does maize cost in Turkey?"
+      found_more: "In {month} maize cost {gap} more in Turkey than at US ports. By year (median month), the Turkish price ranged from {low} in {low_year} to {high} in {high_year}."
+      found_less: "In {month} maize cost {gap} less in Turkey than at US ports. By year (median month), the Turkish price ranged from {low} in {low_year} to {high} in {high_year}."
+      price_title: "The two prices"
+      price_foot: "Solid: Turkish exchanges. Dotted: US maize, loaded on a ship."
+      ratio_title: "The Turkish price as a multiple of the US price"
+      ratio_foot: "At 1× both cost the same in US dollars."
+      limits: "The US price leaves out the freight to Turkey and the Turkish import duty, so a gap is normal and is not anyone's profit. In 2025 Turkey bought 83% of its maize from Ukraine and Russia."
+  overview:
+    h1: "Turkey grew 8.5 million tonnes of maize in 2025"
+    h1_em: "and bought 5.1 million more."
+    lede: "Exchange and farm prices since 2005, beside the trade, the harvest and the US price."
+    analyses_text: "Import duty and quotas, the gap to the US price, unusual months."
+    photo_alt: "Rows of young maize plants in stony red soil in Balcalı, Adana, Turkey"
+    photo_caption: "Young maize in Balcalı, Adana, 2016."
+    exchanges: "Turkish exchanges"

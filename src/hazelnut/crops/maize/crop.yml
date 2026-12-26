@@ -1,0 +1,29 @@
+slug: maize
+name: Maize
+order: 13
+country: Turkey
+group: cereals
+season_start: 9
+gap_months: [4, 5, 6, 7, 8]  # little of the old harvest is left to sell
+gaps_before: "2024-09"  # before, other months of some years also have too few trading days
+exchanges: [Eskişehir, Konya, Adana, Nazilli, Ilgın, Bandırma, Denizli, Sakarya, Şanlıurfa]
+sections: [overview, dashboard, analyses, explorer]
+analyses: [seasonality, trade, duty, price-gap, unusual-months, outlook]
+range_currencies: []
+local_currency: {label: TL, column: try_kg}
+photo:
+  author: Zeynel Cebeci
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0/
+  page: https://commons.wikimedia.org/wiki/File:Maize_field,_Balcalı_01.jpg
+  change: photo_cropped
+outlook: {export: maize, clue: clue_past}
+fetch:
+  faostat: ["Maize (corn)"]
+  tobb:
+    yellow: {group: 1, codes: [601]}   # data.py joins yellow and dry
+    dry: {group: 1, codes: [830]}
+  trade: {codes: ["1005"]}
+  world:
+    maize_us: {source: worldbank, id: "Maize"}
+  farm: {maize: "Mısır"}
