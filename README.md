@@ -115,7 +115,7 @@ shared file lists the crops. For the slug `black-fig` (the Python folder name ha
      `outlook_tables.builders`: its pages compare seasons instead of forecasting months. List every month
      that may have no price in `gap_months`, so a closed season is not taken for old data,
      and leave `seasonality` out of `analyses` if no year has a price in all the other months.
-     Any other crop goes without `seasonality` or `unusual-months` only with a reason:
+     Any other crop goes without `seasonality`, `unusual-months` or `outlook` only with a reason:
      `left_out: {seasonality: "the dip is only fresh figs coming in"}`.
    - `en.yml` and `tr.yml`: the crop's texts. Every key has the slug in it, or belongs to one of the
      families `event.*`, `crop_data.product.*`, `crop_data.goods.*`, `crop_data.series.*`,
