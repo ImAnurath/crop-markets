@@ -122,7 +122,7 @@ def t_scoreboard():
 @pytest.mark.parametrize("slug", NEW)
 def test_sources_name_a_provider_and_its_terms(slug):
     rows = crop_module(slug).workbook_sources()
-    assert len(rows) >= 5
+    assert len(rows) >= (5 if cp.has_harvest(load_crops()[slug]) else 3)  # without a harvest, no harvest sources
     for name, what, url, terms in rows:
         assert name and what and terms and url.startswith("https://")
 

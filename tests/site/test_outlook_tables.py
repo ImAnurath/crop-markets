@@ -8,6 +8,7 @@ import pytest
 
 from hazelnut.site import outlook_tables as ot
 from hazelnut.site.config import load_crops
+from hazelnut.site.core_pages import has_harvest
 from hazelnut.site.crops import crop_module
 from hazelnut.site.page_helpers import events_for
 from hazelnut.site.site_data import _as_of, write_site_data
@@ -21,7 +22,9 @@ def test_every_crop_has_the_outlook_tables_and_none_is_a_core_output(slug):
     events = {"event_effects", "event_paths"} if getattr(mod, "EFFECTS", ()) else set()
     monthly = {"export_normal", "export_outlook", "export_test"}
     common = COMMON - monthly | {"season_exports"} if load_crops()[slug].season_months else COMMON
-    assert set(mod.OUTLOOK_BUILDERS) == common | events
+    # Without a harvest on its pages (pasta) a crop may go without the estimate; it stays empty for others.
+    optional = set() if has_harvest(load_crops()[slug]) else {"harvest_estimate"}
+    assert (common | events) - optional <= set(mod.OUTLOOK_BUILDERS) <= common | events
     assert not set(mod.OUTLOOK_BUILDERS) & (set(mod.BUILDERS) | set(mod.CORE_OUTPUTS))
 
 
