@@ -98,7 +98,7 @@ def suppliers_found(shares: pd.DataFrame) -> str | None:
         return None
     leaders = wide.idxmax(axis=1)
     year, top = int(wide.index[-1]), wide.columns[0]
-    say = lambda key, **values: an.say("lentil.analyses.suppliers", key, **values)  # noqa: E731
+    say = lambda key, **values: an.say("lentil.analyses.home_grown", f"sellers_{key}", **values)  # noqa: E731
     earlier = leaders[leaders != top]
     now = {"year": year, "top": i18n.country_name(top), "share": ph.fmt_pct(wide[top].iloc[-1])}
     if earlier.empty:

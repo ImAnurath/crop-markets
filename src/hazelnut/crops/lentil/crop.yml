@@ -6,7 +6,7 @@ group: pulses
 season_start: 6  # red lentils are harvested from May, green ones from July
 exchanges: []
 sections: [overview, dashboard, analyses, explorer]
-analyses: [home-grown, export-limits, suppliers, trade]
+analyses: [trade, home-grown, export-limits]
 left_out:
   seasonality: "no pattern: the highest month (September) is 1.9% above the season's mean and beat the lowest (June) in 12 of 21 seasons"
   unusual-months: "6 of 176 export months and 5 of 259 values were flagged, no more than chance gives"

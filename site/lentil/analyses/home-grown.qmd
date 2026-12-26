@@ -17,6 +17,7 @@ page = an.open_page("lentil", "home-grown")
 w = page.words
 flows = page.table("season_flows", "year", "harvest_t", "imported_t", "exported_t")
 balance = page.table("red_balance", "year", "harvest_t", "exported_t")
+shares = page.table("supplier_shares", "year", "partner", "share")
 page.head(None if flows is None else own.home_grown_found(flows))
 ```
 
@@ -25,13 +26,14 @@ page.head(None if flows is None else own.home_grown_found(flows))
 ::: {#panel-harvest .panel .span-12}
 ```{python}
 cp.panel(w("grown_title"), w("grown_sub"), None if flows is None else charts.yearly_lines(
-    flows, {"harvest_t": w("harvest_name"), "exported_t": w("out_name")}), t("core.dashboard.trade_source"))
+    flows, {"harvest_t": w("harvest_name"), "exported_t": w("out_name")}), w("grown_source"))
 ```
 :::
 
 ::: {#panel-trade .panel .span-12}
 ```{python}
-cp.panel(w("trade_title"), "" if flows is None else own.imports_larger(flows), None if flows is None else charts.yearly_lines(
+bought = [None if flows is None else own.imports_larger(flows), None if shares is None else own.suppliers_found(shares)]
+cp.panel(w("trade_title"), " ".join(filter(None, bought)), None if flows is None else charts.yearly_lines(
     flows, {"imported_t": w("in_name"), "exported_t": w("out_name")}), t("core.dashboard.trade_source"))
 ```
 :::
