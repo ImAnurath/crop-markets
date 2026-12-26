@@ -1,0 +1,71 @@
+crop:
+  cotton:
+    name: "Cotton + yarn"
+    country: "Turkey"
+    local_name: "TL"
+
+# Shared pages of the crops fed from the store (site/_shared).
+core:
+  outlook:
+    product:
+      cotton_yarn: "Cotton yarn"
+    harvest:
+      cotton: "Seed cotton"
+  effect:
+    product:
+      cotton_yarn: "Cotton yarn"
+
+crop_data:
+  product:
+    cotton_lint: "raw cotton"
+    cotton_yarn: "cotton yarn"
+  series:
+    cotton_a: "World price of cotton (Cotton A Index)"
+    farm_seed_cotton: "TÜİK farm price of seed cotton, seeds still in (not the same product)"
+
+# Dated events with a source (events.csv).
+event:
+  cotton_yarn_import_duty: "Extra yarn duty"
+
+cotton:
+  # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
+  page:
+    name: "Cotton and yarn"
+    thing: "cotton"
+  analyses:
+    cotton_to_yarn:
+      title: "Cotton in, yarn out"
+      summary: "How much raw cotton does Turkey buy, and how much yarn does it sell?"
+      h1: "How much cotton comes in, and how much yarn goes out?"
+      found: "In {year} Turkey bought {cotton} t of raw cotton at {cotton_usd} a kilo and sold {yarn} t of yarn at {yarn_usd}."
+      found_sold: "By weight it sold more yarn than it bought ({bought} t), as in {n} of the {years} years since {first}."
+      found_bought: "By weight it bought more yarn than it sold ({bought} t), as in {n} of the {years} years since {first}."
+      flow_title: "Raw cotton bought, yarn sold"
+      cotton_in: "Raw cotton imported"
+      yarn_out: "Yarn exported"
+      yarn_title: "Yarn bought and sold"
+      yarn_in: "Yarn imported"
+      duty_title: "Yarn bought each month"
+      duty_found: "In the 12 months after the extra duty of July 2008, yarn imports fell {fall}, from {before} t to {after} t. They had been falling since late 2007, and the world financial crisis came in the same months. A year later they had risen to {later} t, with the duty still in place."
+      limits: "Yarn is UN trade codes 5205 and 5206 together, blends included. Fabric and clothes are not counted, so yarn is only part of what becomes of the cotton. Turkish cotton is spun too: the data cannot tell which cotton is in the yarn. The dollar figures are trade value divided by weight, not market prices. The duty covered code 5205 only: provisional from July 2008, definitive for three years from October 2008, and extended in January 2012, back to July 2011."
+    import_price:
+      title: "Import value and world price"
+      summary: "How fast does the world price reach Turkey's imports?"
+      h1: "How fast does the world price reach Turkey?"
+      found: "In about {lag} months (correlation of yearly changes {r}, against {same} for the same month)."
+      found_range: "In {low} to {high} months, best at about {lag} (correlation of yearly changes {r}, against {same} for the same month)."
+      found_same: "Within the month (correlation of yearly changes {same})."
+      found_below: "Half the time the import value was more than {gap} below the world price 3 months earlier."
+      found_above: "Half the time the import value was more than {gap} above the world price 3 months earlier."
+      price_title: "What imported cotton cost"
+      import_name: "Import value"
+      world_name: "World price"
+      gap_title: "Import value against the world price 3 months earlier"
+      limits: "The import value is dollars divided by kilos. It mixes qualities and contracts, so it is not a market price. The data shows the delay, not its cause."
+  overview:
+    h1: "Turkey grows cotton, imports it too, and sells yarn."
+    h1_em: "The price shown is the world's, not Turkey's."
+    lede: "The Cotton A Index, a world price, beside Turkey's trade in raw cotton and yarn and its harvest. The harvest is seed cotton, seeds still in: only a little over a third of its weight is lint."
+    analyses_text: "Cotton in and yarn out, the import value against the world price, unusual months."
+    photo_alt: "A red cotton picker empties a load of white cotton at the edge of a field while two men watch"
+    photo_caption: "Cotton harvest in Turkey."

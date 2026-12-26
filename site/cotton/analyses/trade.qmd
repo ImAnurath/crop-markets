@@ -1,0 +1,12 @@
+---
+title: "Cotton and yarn trade"
+title-tr: "Pamuk ve iplik: dış ticaret"
+description: "Who buys cotton from Turkey, who sells it to Turkey, and at what price per kg."
+description-tr: "Türkiye'den pamuk alanlar, Türkiye'ye satanlar ve kilogram başına değer."
+---
+
+```{python}
+SLUG = "cotton"
+```
+
+{{< include ../../_shared/trade.qmd >}}

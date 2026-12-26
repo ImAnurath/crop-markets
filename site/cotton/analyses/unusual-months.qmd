@@ -1,0 +1,12 @@
+---
+title: "Cotton and yarn: unusual months"
+title-tr: "Pamuk ve iplik: olağan dışı aylar"
+description: "Cotton and yarn. Which months were far from normal for the season?"
+description-tr: "Pamuk ve iplik. Hangi aylar mevsim normallerinin çok dışında kaldı?"
+---
+
+```{python}
+SLUG = "cotton"
+```
+
+{{< include ../../_shared/unusual-months.qmd >}}
