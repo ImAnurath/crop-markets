@@ -6,7 +6,7 @@ group: vegetables
 season_start: 7
 exchanges: []
 sections: [overview, dashboard, analyses, explorer]
-analyses: [seasonality, trade, export-ban, potato-and-onion]
+analyses: [seasonality, trade, export-ban, zero-duty-2019, potato-and-onion]
 left_out:
   outlook: "over the first six months ahead its typical miss was 270%, too wide to be of use"
   unusual-months: "monthly exports swing between almost nothing and 70,000 t, so the usual range is too wide to mark a month fairly"

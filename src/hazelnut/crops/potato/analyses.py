@@ -15,6 +15,8 @@ AFTER = pd.period_range("2022-12", "2023-11", freq="M")  # the twelve months aft
 BAN_YEAR = 2023  # the calendar year that lay wholly under the ban and the limits after it
 YEARS_BEFORE = 5
 SEASON_MONTH = 7
+WAVE = 2019  # up to 200,000 t could enter free of duty from 11 March to 31 May 2019
+QUOTA = ["2019-03", "2019-04", "2019-05", "2019-06"]  # its three months, and the month after
 
 
 def _tonnes(value: float) -> str:
@@ -60,6 +62,41 @@ def ban_found(flows: pd.DataFrame, yearly: pd.DataFrame, prices: pd.DataFrame) -
     if month := back_to_usual(flows):
         parts.append(say("found_back", month=i18n.month_label(month)))
     return " ".join(parts)
+
+
+def imports_found(yearly: pd.DataFrame, flows: pd.DataFrame) -> str | None:
+    """The year with the largest imports. If it is 2019: how far ahead, and how much came in the quota's last two months."""
+    say = lambda key, **values: an.say("potato.analyses.zero_duty_2019", key, **values)  # noqa: E731
+    t = yearly[(yearly["flow"] == "import") & (yearly["partner"] == "World")]
+    bought = (t.set_index("year")["net_kg"] / 1000).dropna().sort_values(ascending=False)
+    if len(bought) < 2:
+        return None
+    if bought.index[0] != WAVE:
+        return say("found_other", year=bought.index[0], tonnes=_tonnes(bought.iloc[0]))
+    quota = flows.set_index("month")["import_t"].reindex(QUOTA[1:3]).sum(skipna=False)
+    if pd.isna(quota):
+        return None
+    return say("found", tonnes=_tonnes(bought.iloc[0]), times=i18n.fmt_number(bought.iloc[0] / bought.iloc[1], 1),
+               next=bought.index[1], share=ph.fmt_pct(quota / bought.iloc[0]))
+
+
+def origins_text(yearly: pd.DataFrame) -> str:
+    """The two countries that sold most of the 2019 imports, and their share by weight."""
+    t = yearly[(yearly["flow"] == "import") & (yearly["year"] == WAVE)].set_index("partner")["net_kg"]
+    if "World" not in t.index:
+        return ""
+    top = t.drop(["World", "Other"], errors="ignore").nlargest(2)
+    return an.say("potato.analyses.zero_duty_2019", "origins", share=ph.fmt_pct(top.sum() / t["World"]),
+                  names=i18n.join_names([i18n.country_name(n) for n in top.index]))
+
+
+def quota_price_text(prices: pd.DataFrame) -> str:
+    """The İzmir price in the quota's three months and in the month after."""
+    p = prices.set_index("month")["try_kg"].reindex(QUOTA)
+    if p.isna().any():
+        return ""
+    start, peak, end, after = (ph.fmt_number(v) for v in p)
+    return an.say("potato.analyses.zero_duty_2019", "price_text", start=start, peak=peak, end=end, after=after)
 
 
 def season_changes(pair: pd.DataFrame) -> pd.DataFrame:

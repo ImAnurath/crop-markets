@@ -97,6 +97,27 @@ def test_a_season_with_a_missing_month_is_not_compared():
     assert own.season_changes(p)["year"].tolist() == [2013]
 
 
+def imports(tonnes):
+    return pd.DataFrame({"year": list(tonnes), "flow": "import", "partner": "World", "net_kg": pd.Series(list(tonnes.values()), dtype=float) * 1000})
+
+
+def test_imports_name_2019_only_while_it_is_the_largest_year():
+    f = pd.DataFrame({"month": ["2019-04", "2019-05"], "import_t": [30_000.0, 45_000.0]})
+    text = own.imports_found(imports({2013: None, 2015: 40_000.0, 2019: 100_000.0}), f)
+    assert "in 2019: 100,000 t, 2.5 times the next largest year on record, 2015. 75% came in April and May" in text
+    assert own.imports_found(imports({2019: 100_000.0, 2027: 150_000.0}), f) == (
+        "The largest year on record was 2027, with 150,000 t.")
+
+
+def test_origins_and_the_quota_price():
+    t = pd.DataFrame({"year": 2019, "flow": "import", "partner": ["World", "Egypt", "Germany", "India", "Other"],
+                      "net_kg": [100.0, 45.0, 35.0, 5.0, 15.0]})
+    assert own.origins_text(t) == "In 2019, 80% came from Egypt and Germany."
+    p = pd.DataFrame({"month": own.QUOTA, "try_kg": [2.7, 3.4, 2.8, 1.8]})
+    assert "2.70 TL in March to 3.40 TL in April and 2.80 TL in May. In June it was 1.80 TL." in own.quota_price_text(p)
+    assert own.quota_price_text(p.iloc[1:]) == ""
+
+
 def test_turkish_sentences(monkeypatch):
     monkeypatch.setattr(i18n, "LANG", "tr")
     text = own.ban_found(flows(), yearly(SOLD), prices({"2023-01": 8.0}))
@@ -166,6 +187,14 @@ def test_harvest_matches_the_published_change():
     h = crops.table("production", "potato").set_index("year")["production_t"]
     assert h[2025] / 6_900_000 - 1 == pytest.approx(-0.0725, abs=1e-4)
     assert h[2026] / h[2025] - 1 == pytest.approx(-0.03125, abs=1e-5)
+
+
+@pytest.mark.committed_data
+def test_the_price_often_falls_in_june(price):
+    """The 2019 page says that the fall of June 2019 is not special."""
+    p = price["try_kg"]
+    falls = [y for y in range(2005, 2027) if p.get(f"{y}-06") < p.get(f"{y}-05")]
+    assert 2019 in falls and len(falls) >= 11
 
 
 @pytest.mark.committed_data
