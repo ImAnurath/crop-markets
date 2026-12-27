@@ -178,6 +178,8 @@ def test_typed_totals_match_the_data(tables):
         ours = f.loc[months(f"{year}-07", f"{year + 1}-06"), "export_t"].sum()
         assert 0 <= ours - ministry < 9_000
     assert ours == pytest.approx(292_000, abs=500)
+    # the ban page: 56,000 t from July 2022 to June 2023, where the ministry's 2026 report says 311,000 t
+    assert f.loc[months("2022-07", "2023-06"), "export_t"].sum() == pytest.approx(56_000, abs=500)
     assert f.loc[months("2019-01", "2019-12"), "import_t"].sum() == pytest.approx(123_000, abs=500)
 
 
