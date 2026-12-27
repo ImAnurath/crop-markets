@@ -4,6 +4,10 @@ crop:
     country: "Turkey"
     local_name: "TL"
 
+catalogue:
+  role:
+    walnut_importer: "{rank} importer of walnuts in shell, {year}"
+
 core:
   outlook:
     product:
@@ -80,7 +84,7 @@ walnut:
       x: "Change in the harvest"
       y: "Change in imports"
       scatter_source: "Imports = in shell + 2 × kernels, September to August."
-      effect_title: "Imports in shell after the harvest of 2025"
+      effect_title: "Imports in shell after the April frost"
       limits: "In the same season the extra duty on US walnuts ended, and higher duties were announced twice with a month at the old rate, which can bring purchases forward. The harvest is the official count; USDA's is far lower but also falls in 2025."
     import_duty:
       title: "The import duty"

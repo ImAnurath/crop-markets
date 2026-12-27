@@ -4,6 +4,10 @@ crop:
     country: "Türkiye"
     local_name: "TL"
 
+catalogue:
+  role:
+    walnut_importer: "Kabuklu ceviz ithalatında {rank} sırada, {year}"
+
 core:
   outlook:
     product:
@@ -80,7 +84,7 @@ walnut:
       x: "Hasattaki değişim"
       y: "İthalattaki değişim"
       scatter_source: "İthalat = kabuklu + 2 × iç, eylülden ağustosa."
-      effect_title: "2025 hasadından sonra kabuklu ceviz ithalatı"
+      effect_title: "Nisan donundan sonra kabuklu ceviz ithalatı"
       limits: "Aynı sezonda ABD cevizine uygulanan ek vergi kalktı, vergi de iki kez artırıldı. İki artışta da eski oran bir ay daha geçerli kaldı; bu, alımları öne çekebilir. Hasat resmî rakamdır; USDA'nın rakamı çok daha düşük, ama 2025'te o da geriliyor."
     import_duty:
       title: "İthalat vergisi"

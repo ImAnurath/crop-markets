@@ -113,7 +113,7 @@ BUILDERS = ct.core_builders(CROP, SPEC) | {
 }
 AS_OF = ct.as_of_overrides(SPEC)
 
-EFFECTS = (ot.Effect("walnut_frost_2025", "import", INSHELL, "2025-09"),
+EFFECTS = (ot.Effect("walnut_frost_2025", "import", INSHELL, "2025-05"),
            ot.Effect("walnut_duty_2023", "import", INSHELL, "2023-11"))
 
 

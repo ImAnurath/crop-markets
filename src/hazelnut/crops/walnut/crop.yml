@@ -25,3 +25,5 @@ fetch:
   trade: {codes: ["080231", "080232"]}  # in shell and kernels: never added without the factor
   farm: {walnut: "Ceviz"}
   faostat: ["Walnuts, in shell"]
+  ranks:
+    walnut_importer: {flow: M, codes: ["080231"]}
