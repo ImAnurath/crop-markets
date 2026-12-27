@@ -59,7 +59,7 @@ rice:
       col_before: "Önce"
       col_during: "İndirimde"
       col_after: "Sonra"
-      limits: "Üç indirim az sayılır; üretim ve dünya fiyatları da değişti. İndirim bitmeden yapılan erken alımlar da sonraki ayı düşük gösterir. Her pirinç bu oranları ödemiyor. Vergisiz girenler: AB'den yılda 28 bin ton işlenmiş pirinç, Bosna-Hersek pirinci, 2019'dan beri TMO'nun yılda 100 bin tona kadar ithalatı ve yalnız Türkiye üzerinden geçen pirinç (ABD Tarım Bakanlığının tahminine göre pirinç ithalatının yaklaşık yarısı). ABD pirinci 2018'den Eylül 2025'e kadar %25–50 ek vergi ödedi. Normal oranlar 1 Eylül 2023'te geri geldi ve Ticaret Bakanlığının 27 Ağustos 2026 tarihli listesinde de aynıydı. 2018'den önceki değişikliklere bakmadık. 9 Ekim 2026'dan beri pirinç ithalatı kayda alınıyor; vergi değişmedi."
+      limits: "Üç indirim az sayılır; üretim ve dünya fiyatları da değişti. İndirim bitmeden yapılan erken alımlar da sonraki ayı düşük gösterir. Her pirinç bu oranları ödemiyor: Bosna-Hersek pirinci ve 2019'dan beri TMO'nun yılda 100 bin tona kadar ithalatı vergisiz. 2007 tarihli bir tebliğde AB için yılda 28 bin tonluk kota vardı; bugün geçerli olduğunu doğrulayamadık. ABD Tarım Bakanlığı, ithalatın yaklaşık yarısının Türkiye'den yalnızca geçtiğini tahmin ediyor. ABD'li pirinç ihracatçılarına göre ABD pirinci 2018'den Eylül 2025'e kadar %25–50 ek vergi ödedi. Normal oranlar 1 Eylül 2023'te geri geldi ve Ticaret Bakanlığının 27 Ağustos 2026 tarihli listesinde de aynıydı. 2018'den önceki değişikliklere bakmadık. 9 Ekim 2026'dan beri pirinç ithalatı kayda alınıyor; vergi değişmedi."
     in_and_out:
       title: "Giren ve çıkan pirinç"
       summary: "Türkiye ne tür pirinç ithal ediyor, ne kadarını yeniden satıyor?"
