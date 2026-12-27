@@ -1,0 +1,12 @@
+---
+title: "Potato seasonality"
+title-tr: "Patates: mevsimsellik"
+description: "Does the Turkish potato price follow the harvest calendar? Average price by month of the season."
+description-tr: "Türkiye patates fiyatı hasat takvimini izliyor mu? Sezonun aylarına göre ortalama fiyat."
+---
+
+```{python}
+SLUG = "potato"
+```
+
+{{< include ../../_shared/seasonality.qmd >}}

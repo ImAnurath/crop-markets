@@ -1,0 +1,498 @@
+year,flow,product,partner,net_kg,usd
+2005,export,potato,Azerbaijan,1905772.0,225695.0
+2005,export,potato,Bulgaria,1553980.0,152600.0
+2005,export,potato,Croatia,583280.0,252932.0
+2005,export,potato,Cyprus,283740.0,59923.0
+2005,export,potato,Free Zones,602395.0,324331.0
+2005,export,potato,Georgia,3488304.0,349345.0
+2005,export,potato,Greece,439740.0,83850.0
+2005,export,potato,Iraq,56510480.0,3593591.0
+2005,export,potato,Other,232700.0,47203.0
+2005,export,potato,Russian Federation,12400000.0,1287105.0
+2005,export,potato,United Kingdom,40000.0,22149.0
+2005,export,potato,World,78040391.0,6398724.0
+2005,import,potato,Canada,650000.0,298455.0
+2005,import,potato,Cyprus,4418900.0,1116705.0
+2005,import,potato,Finland,120000.0,92954.0
+2005,import,potato,France,135425.0,73755.0
+2005,import,potato,Germany,2948061.0,2615634.0
+2005,import,potato,Hungary,120.0,345.0
+2005,import,potato,Iraq,56840.0,3927.0
+2005,import,potato,Netherlands,3775503.0,2662714.0
+2005,import,potato,United Kingdom,1596000.0,828206.0
+2005,import,potato,World,13700849.0,7692695.0
+2006,export,potato,Azerbaijan,11711470.0,1922350.0
+2006,export,potato,Egypt,996000.0,330000.0
+2006,export,potato,Free Zones,724060.0,448050.0
+2006,export,potato,Germany,1939290.0,743701.0
+2006,export,potato,Greece,4743644.0,1328978.0
+2006,export,potato,Iraq,14404080.0,1015465.0
+2006,export,potato,Other,1753528.0,514678.0
+2006,export,potato,Romania,2218770.0,516371.0
+2006,export,potato,Saudi Arabia,675350.0,202037.0
+2006,export,potato,Syria,561220.0,120033.0
+2006,export,potato,Tunisia,1399200.0,531696.0
+2006,export,potato,World,41126612.0,7673359.0
+2006,import,potato,Canada,1031130.0,485602.0
+2006,import,potato,China,,140904.0
+2006,import,potato,Cyprus,6427370.0,1773648.0
+2006,import,potato,Egypt,2000000.0,700000.0
+2006,import,potato,Finland,375000.0,228548.0
+2006,import,potato,France,504025.0,286490.0
+2006,import,potato,Germany,5503512.0,4661002.0
+2006,import,potato,India,,168618.0
+2006,import,potato,Netherlands,4961800.827,3116907.0
+2006,import,potato,Other,48808.0,10538.0
+2006,import,potato,United Kingdom,2396650.0,1396929.0
+2006,import,potato,World,,12969186.0
+2007,export,potato,Azerbaijan,17506280.0,2899565.0
+2007,export,potato,Free Zones,10087620.0,3548753.0
+2007,export,potato,Greece,5649945.0,1875036.0
+2007,export,potato,Iran,5745250.0,1128512.0
+2007,export,potato,Iraq,130743980.0,12268214.0
+2007,export,potato,Other,23150949.0,3589053.0
+2007,export,potato,Romania,7265104.0,1812453.0
+2007,export,potato,Russian Federation,3050006.0,1090602.0
+2007,export,potato,Saudi Arabia,9310650.0,2051567.0
+2007,export,potato,Syria,10994230.0,1594023.0
+2007,export,potato,Tunisia,16243250.0,5880632.0
+2007,export,potato,World,239747264.0,37738410.0
+2007,import,potato,Canada,2121694.0,1240640.0
+2007,import,potato,China,,400874.0
+2007,import,potato,Cyprus,6951325.0,2383279.0
+2007,import,potato,Finland,625000.0,526890.0
+2007,import,potato,France,1215280.0,985353.0
+2007,import,potato,Germany,2233175.0,2477539.0
+2007,import,potato,India,,267801.0
+2007,import,potato,Netherlands,5959575.0,5878461.0
+2007,import,potato,Other,1085549.0,321034.0
+2007,import,potato,Tunisia,1680000.0,737800.0
+2007,import,potato,United Kingdom,2252750.0,1823767.0
+2007,import,potato,World,,17043438.0
+2008,export,potato,Azerbaijan,7156552.0,1064208.0
+2008,export,potato,Free Zones,1011620.0,762470.0
+2008,export,potato,Georgia,1796885.0,313385.0
+2008,export,potato,Germany,314540.0,154897.0
+2008,export,potato,Greece,660515.0,335009.0
+2008,export,potato,Iraq,76892550.0,5497370.0
+2008,export,potato,Other,1037766.0,171729.0
+2008,export,potato,Romania,262000.0,75599.0
+2008,export,potato,Syria,289900.0,60028.0
+2008,export,potato,United Arab Emirates,245000.0,125000.0
+2008,export,potato,United Kingdom,227200.0,181378.0
+2008,export,potato,World,89894528.0,8741073.0
+2008,import,potato,Canada,756800.0,481311.0
+2008,import,potato,China,,28781.0
+2008,import,potato,Cyprus,3320290.0,1608187.0
+2008,import,potato,Finland,100000.0,93671.0
+2008,import,potato,France,1659080.0,1364962.0
+2008,import,potato,Germany,3400150.0,3923661.0
+2008,import,potato,India,,588404.0
+2008,import,potato,Ireland,162250.0,124877.0
+2008,import,potato,Netherlands,3783094.0,4066015.0
+2008,import,potato,Other,16998.94,17259.0
+2008,import,potato,United Kingdom,1262400.0,1006771.0
+2008,import,potato,World,,13303899.0
+2009,export,potato,Azerbaijan,6886615.0,939655.0
+2009,export,potato,Bulgaria,9658250.0,605548.0
+2009,export,potato,Cyprus,251520.0,28564.0
+2009,export,potato,Free Zones,751640.0,519457.0
+2009,export,potato,Georgia,1021000.0,109488.0
+2009,export,potato,Greece,195750.0,63846.0
+2009,export,potato,Iraq,49674016.0,3423842.0
+2009,export,potato,Other,45950.0,13272.0
+2009,export,potato,Romania,65010.0,19503.0
+2009,export,potato,Syria,49500.0,10890.0
+2009,export,potato,Turkmenistan,168660.0,38022.0
+2009,export,potato,World,68767911.0,5772087.0
+2009,import,potato,Canada,108000.0,64584.0
+2009,import,potato,China,2013.0,328421.0
+2009,import,potato,Cyprus,2233150.0,994546.0
+2009,import,potato,France,1435125.0,938793.0
+2009,import,potato,Georgia,186500.0,8862.0
+2009,import,potato,Germany,1263019.0,1083959.0
+2009,import,potato,Hungary,195.0,14356.0
+2009,import,potato,India,,176983.0
+2009,import,potato,Netherlands,4561990.0,3816578.0
+2009,import,potato,Other,110939.0,13652.0
+2009,import,potato,United Kingdom,973900.0,617989.0
+2009,import,potato,World,,8058723.0
+2010,export,potato,Azerbaijan,7563746.0,1526512.0
+2010,export,potato,Cyprus,1008223.0,181579.0
+2010,export,potato,Free Zones,254620.0,116932.0
+2010,export,potato,Georgia,252925.0,57821.0
+2010,export,potato,Germany,3730100.0,1414922.0
+2010,export,potato,Iraq,60868076.0,4415900.0
+2010,export,potato,Kuwait,702000.0,70200.0
+2010,export,potato,Oman,3024000.0,302400.0
+2010,export,potato,Other,777736.0,105216.0
+2010,export,potato,Russian Federation,5206972.0,1392930.0
+2010,export,potato,United Arab Emirates,1132300.0,115845.0
+2010,export,potato,World,84520698.0,9700257.0
+2010,import,potato,Canada,40.0,10618.0
+2010,import,potato,China,1036.0,138663.0
+2010,import,potato,Cyprus,1335680.0,624442.0
+2010,import,potato,Finland,50000.0,38993.0
+2010,import,potato,France,2993225.0,1919088.0
+2010,import,potato,Germany,5875595.0,4835436.0
+2010,import,potato,Hungary,71.0,3577.0
+2010,import,potato,India,32.0,5280.0
+2010,import,potato,Netherlands,11396911.0,8183771.0
+2010,import,potato,Other,1000.0,239.0
+2010,import,potato,United Kingdom,1706600.0,1195382.0
+2010,import,potato,World,23360190.0,16955489.0
+2011,export,potato,Afghanistan,5700.0,2669.0
+2011,export,potato,Azerbaijan,14750071.0,2805031.0
+2011,export,potato,Bulgaria,284000.0,40972.0
+2011,export,potato,Croatia,22000.0,15473.0
+2011,export,potato,Georgia,36305477.0,6215770.0
+2011,export,potato,Iraq,36788660.0,4397424.0
+2011,export,potato,Kazakhstan,29760.0,16513.0
+2011,export,potato,Other,4450.0,1916.0
+2011,export,potato,Romania,110000.0,16170.0
+2011,export,potato,Russian Federation,12163030.0,3850985.0
+2011,export,potato,Ukraine,20000.0,12000.0
+2011,export,potato,World,100483148.0,17374923.0
+2011,import,potato,China,1439.0,147650.0
+2011,import,potato,Cyprus,6281498.0,2865605.0
+2011,import,potato,Denmark,100000.0,87391.0
+2011,import,potato,Finland,200000.0,182890.0
+2011,import,potato,France,2806100.0,2225015.0
+2011,import,potato,Germany,5710630.0,5253076.0
+2011,import,potato,India,518.0,105820.0
+2011,import,potato,Ireland,489875.0,345953.0
+2011,import,potato,Netherlands,9578331.0,8791139.0
+2011,import,potato,Other,1811.0,59246.0
+2011,import,potato,United Kingdom,1899450.0,1596015.0
+2011,import,potato,World,27069652.0,21659800.0
+2012,export,potato,Azerbaijan,3909000.0,551072.0
+2012,export,potato,Bulgaria,5129100.0,588659.0
+2012,export,potato,Georgia,13566820.0,1676202.0
+2012,export,potato,Greece,1417090.0,360909.0
+2012,export,potato,Iraq,32583856.0,3374458.0
+2012,export,potato,Kuwait,682933.0,125998.0
+2012,export,potato,North Macedonia,714570.0,94925.0
+2012,export,potato,Other,940780.0,213330.0
+2012,export,potato,Qatar,429654.0,96600.0
+2012,export,potato,Syria,30221573.0,3147994.0
+2012,export,potato,United Arab Emirates,1762414.0,354950.0
+2012,export,potato,World,91357790.0,10585097.0
+2012,import,potato,Belgium,193300.0,133463.0
+2012,import,potato,China,7595.0,583392.0
+2012,import,potato,Cyprus,4086529.0,1645045.0
+2012,import,potato,Denmark,702301.0,479678.0
+2012,import,potato,Finland,150000.0,121189.0
+2012,import,potato,France,3084030.0,2128213.0
+2012,import,potato,Germany,5076848.0,3868906.0
+2012,import,potato,Ireland,562150.0,389509.0
+2012,import,potato,Netherlands,7694433.0,5942476.0
+2012,import,potato,Other,16557.0,53397.0
+2012,import,potato,United Kingdom,1479621.0,1121475.0
+2012,import,potato,World,23053364.0,16466743.0
+2013,export,potato,Azerbaijan,9460970.0,2477470.0
+2013,export,potato,Bosnia Herzegovina,4473730.0,713448.0
+2013,export,potato,Bulgaria,17822900.0,2002049.0
+2013,export,potato,Croatia,2155530.0,647465.0
+2013,export,potato,Georgia,4069700.0,641286.0
+2013,export,potato,Greece,3310540.0,705534.0
+2013,export,potato,Iraq,120933000.0,13613455.0
+2013,export,potato,North Macedonia,6004780.0,793811.0
+2013,export,potato,Other,12052478.0,2184860.0
+2013,export,potato,Syria,133467000.0,18774469.0
+2013,export,potato,Tunisia,2575800.0,653738.0
+2013,export,potato,World,316326428.0,43207585.0
+2013,import,potato,Belgium,50000.0,26641.0
+2013,import,potato,China,1684.0,227353.0
+2013,import,potato,Cyprus,1356564.0,741017.0
+2013,import,potato,Denmark,422160.0,305384.0
+2013,import,potato,France,1766800.0,1307391.0
+2013,import,potato,Germany,1294550.0,1058078.0
+2013,import,potato,India,,185347.0
+2013,import,potato,Luxembourg,50000.0,30637.0
+2013,import,potato,Netherlands,3833465.0,3434319.0
+2013,import,potato,Other,56021.0,28009.0
+2013,import,potato,United Kingdom,950043.0,788934.0
+2013,import,potato,World,,8133110.0
+2014,export,potato,Angola,15000.0,4050.0
+2014,export,potato,Azerbaijan,7772280.0,3511360.0
+2014,export,potato,Bosnia Herzegovina,10000.0,4770.0
+2014,export,potato,Cyprus,39126.0,11425.0
+2014,export,potato,Georgia,125000.0,27750.0
+2014,export,potato,Iraq,5057790.0,775286.0
+2014,export,potato,Libya,1296.0,2117.0
+2014,export,potato,Qatar,27174.0,20474.0
+2014,export,potato,Russian Federation,171020.0,146626.0
+2014,export,potato,Syria,1155060.0,308124.0
+2014,export,potato,World,14373746.0,4811982.0
+2014,import,potato,Belgium,375000.0,246056.0
+2014,import,potato,China,1761.0,311576.0
+2014,import,potato,"China, Hong Kong SAR",3470.0,150127.0
+2014,import,potato,Cyprus,9562710.0,5112082.0
+2014,import,potato,Denmark,835500.0,667095.0
+2014,import,potato,France,3634585.0,2577908.0
+2014,import,potato,Germany,2922240.0,2784756.0
+2014,import,potato,Luxembourg,400000.0,234746.0
+2014,import,potato,Netherlands,11417120.0,9515375.0
+2014,import,potato,Other,131927.0,302566.0
+2014,import,potato,United Kingdom,1554124.0,1172416.0
+2014,import,potato,World,30838437.0,23074703.0
+2015,export,potato,Azerbaijan,1637170.0,224181.0
+2015,export,potato,Belgium,356750.0,173924.0
+2015,export,potato,Bulgaria,171500.0,18608.0
+2015,export,potato,Cyprus,20500.0,900.0
+2015,export,potato,Georgia,1919190.0,170483.0
+2015,export,potato,Iraq,8665380.0,891038.0
+2015,export,potato,Jordan,19300.0,4439.0
+2015,export,potato,Syria,2445218.0,1006865.0
+2015,export,potato,World,15235008.0,2490438.0
+2015,import,potato,Austria,219975.0,105260.0
+2015,import,potato,Belgium,842950.0,509812.0
+2015,import,potato,Cyprus,7810110.0,4399741.0
+2015,import,potato,Denmark,751683.0,399784.0
+2015,import,potato,France,9222680.0,4994385.0
+2015,import,potato,Germany,5138040.0,3984553.0
+2015,import,potato,Ireland,473250.0,274487.0
+2015,import,potato,Luxembourg,150000.0,93417.0
+2015,import,potato,Netherlands,18249380.0,11717625.0
+2015,import,potato,Other,193357.0,156522.0
+2015,import,potato,United Kingdom,4127180.0,2500027.0
+2015,import,potato,World,47178605.0,29135613.0
+2016,export,potato,Azerbaijan,2580190.0,492098.0
+2016,export,potato,Bulgaria,3841730.0,427514.0
+2016,export,potato,Georgia,26606800.0,2205503.0
+2016,export,potato,Iraq,40634700.0,4682128.0
+2016,export,potato,Kuwait,1300050.0,170474.0
+2016,export,potato,Netherlands,281295.0,198572.0
+2016,export,potato,Oman,1286080.0,163417.0
+2016,export,potato,Other,3744403.0,876807.0
+2016,export,potato,Qatar,1042840.0,121509.0
+2016,export,potato,Syria,100859120.0,13114274.0
+2016,export,potato,United Arab Emirates,10120460.0,1356368.0
+2016,export,potato,World,192297668.0,23808664.0
+2016,import,potato,Belgium,424990.0,250229.0
+2016,import,potato,Canada,779.0,72000.0
+2016,import,potato,China,439730.0,346193.0
+2016,import,potato,Cyprus,2749140.0,978402.0
+2016,import,potato,Denmark,109900.0,81075.0
+2016,import,potato,France,5522306.0,3361393.0
+2016,import,potato,Germany,3905670.0,3245820.0
+2016,import,potato,Luxembourg,200000.0,116109.0
+2016,import,potato,Netherlands,14286520.0,10729028.0
+2016,import,potato,Other,119212.0,82328.0
+2016,import,potato,United Kingdom,1880728.0,1244606.0
+2016,import,potato,World,29638975.0,20507183.0
+2017,export,potato,Azerbaijan,17563650.0,2492651.0
+2017,export,potato,Georgia,14336200.0,1435435.0
+2017,export,potato,Iraq,91444300.0,10665283.0
+2017,export,potato,Other,2360908.0,343010.0
+2017,export,potato,Portugal,4625000.0,1725006.0
+2017,export,potato,Qatar,897347.0,234986.0
+2017,export,potato,Russian Federation,2817440.0,1025788.0
+2017,export,potato,Syria,67103500.0,9157128.0
+2017,export,potato,Turkmenistan,321676.0,148371.0
+2017,export,potato,United Arab Emirates,3134710.0,455697.0
+2017,export,potato,Uzbekistan,1000000.0,189170.0
+2017,export,potato,World,205604731.0,27872525.0
+2017,import,potato,Belgium,193750.0,156929.0
+2017,import,potato,China,147969.0,128029.0
+2017,import,potato,Cyprus,972368.0,423088.0
+2017,import,potato,Czechia,159600.0,100861.0
+2017,import,potato,Denmark,127500.0,68963.0
+2017,import,potato,France,3445900.0,2124652.0
+2017,import,potato,Germany,2484954.0,1718396.0
+2017,import,potato,Netherlands,8356540.0,5706201.0
+2017,import,potato,Other,378388.0,143618.0
+2017,import,potato,Poland,240000.0,160639.0
+2017,import,potato,United Kingdom,1075000.0,641875.0
+2017,import,potato,World,17581969.0,11373251.0
+2018,export,potato,Azerbaijan,29534000.0,4705506.0
+2018,export,potato,Cyprus,1093747.0,302376.0
+2018,export,potato,Georgia,13294000.0,1146869.0
+2018,export,potato,Iraq,135449500.0,13250955.0
+2018,export,potato,Kuwait,519810.0,93223.0
+2018,export,potato,Oman,771000.0,144551.0
+2018,export,potato,Other,1577979.0,342925.0
+2018,export,potato,Qatar,965729.0,198370.0
+2018,export,potato,Saudi Arabia,1045670.0,205413.0
+2018,export,potato,Syria,72371900.0,5651728.0
+2018,export,potato,United Arab Emirates,3760791.0,561735.0
+2018,export,potato,World,260384126.0,26603651.0
+2018,import,potato,Belgium,175000.0,176519.0
+2018,import,potato,Canada,200000.0,121952.0
+2018,import,potato,Cyprus,578820.0,211609.0
+2018,import,potato,Denmark,85000.0,57267.0
+2018,import,potato,France,3869830.0,2763746.0
+2018,import,potato,Germany,2330430.0,1742222.0
+2018,import,potato,Netherlands,10227978.0,8053029.0
+2018,import,potato,Other,278835.0,65627.0
+2018,import,potato,Poland,143250.0,100709.0
+2018,import,potato,Syria,2148810.0,509176.0
+2018,import,potato,United Kingdom,2096500.0,1444585.0
+2018,import,potato,World,22134453.0,15246441.0
+2019,export,potato,Azerbaijan,1690500.0,270038.0
+2019,export,potato,Egypt,1000000.0,515000.0
+2019,export,potato,Georgia,3424340.0,288468.0
+2019,export,potato,Iraq,94398700.0,24952482.0
+2019,export,potato,Netherlands,250000.0,186839.0
+2019,export,potato,Other,4096575.0,888793.0
+2019,export,potato,Qatar,1147720.0,250147.0
+2019,export,potato,Saudi Arabia,993500.0,361280.0
+2019,export,potato,Syria,55591330.0,7485275.0
+2019,export,potato,Tunisia,14860000.0,5162450.0
+2019,export,potato,United Arab Emirates,7510832.0,1745652.0
+2019,export,potato,World,184963497.0,42106424.0
+2019,import,potato,Egypt,71985950.0,31922973.0
+2019,import,potato,France,2096938.0,1638380.0
+2019,import,potato,Germany,13498309.0,5711992.0
+2019,import,potato,India,5000905.0,1962625.0
+2019,import,potato,Iran,3350608.0,779868.0
+2019,import,potato,Iraq,1218720.0,633430.0
+2019,import,potato,Netherlands,11369340.0,8418267.0
+2019,import,potato,Other,4045903.0,1554517.0
+2019,import,potato,Pakistan,7921454.0,1663462.0
+2019,import,potato,Syria,951795.0,361359.0
+2019,import,potato,United Kingdom,1965700.0,1325013.0
+2019,import,potato,World,123405622.0,55971886.0
+2020,export,potato,Azerbaijan,4061060.0,905733.0
+2020,export,potato,Bulgaria,893500.0,82743.0
+2020,export,potato,Georgia,9953010.0,818513.0
+2020,export,potato,Germany,597573.0,233477.0
+2020,export,potato,Iraq,50174030.0,10223596.0
+2020,export,potato,Oman,729150.0,100165.0
+2020,export,potato,Other,2336614.0,380183.0
+2020,export,potato,Qatar,652610.0,122922.0
+2020,export,potato,Sri Lanka,1328780.0,356494.0
+2020,export,potato,Syria,47312500.0,9761714.0
+2020,export,potato,United Arab Emirates,10356100.0,1467140.0
+2020,export,potato,World,128394927.0,24452680.0
+2020,import,potato,Belgium,525000.0,470689.0
+2020,import,potato,Canada,475250.0,281370.0
+2020,import,potato,Cyprus,280736.0,133727.0
+2020,import,potato,Denmark,168750.0,147839.0
+2020,import,potato,Egypt,3140630.0,401000.0
+2020,import,potato,France,2796175.0,2127140.0
+2020,import,potato,Germany,3947234.0,2099732.0
+2020,import,potato,Iraq,375585.0,82628.0
+2020,import,potato,Netherlands,13974172.0,10171442.0
+2020,import,potato,Other,76438.0,30193.0
+2020,import,potato,United Kingdom,1949590.0,1247967.0
+2020,import,potato,World,27709560.0,17193727.0
+2021,export,potato,Azerbaijan,18195260.0,2557799.0
+2021,export,potato,Georgia,14710940.0,1512531.0
+2021,export,potato,Iraq,62063785.0,14119966.0
+2021,export,potato,Mauritius,812000.0,222758.0
+2021,export,potato,Oman,2771958.0,478128.0
+2021,export,potato,Other,5328794.0,914566.0
+2021,export,potato,Qatar,1949170.0,313998.0
+2021,export,potato,Russian Federation,5656010.0,1381238.0
+2021,export,potato,Syria,134694400.0,22786138.0
+2021,export,potato,Turkmenistan,1410095.0,292294.0
+2021,export,potato,United Arab Emirates,22920943.0,3483190.0
+2021,export,potato,World,270513355.0,48062606.0
+2021,import,potato,Belgium,225032.0,185761.0
+2021,import,potato,Cyprus,311300.0,83876.0
+2021,import,potato,Denmark,177000.0,97703.0
+2021,import,potato,France,1674108.0,1231625.0
+2021,import,potato,Georgia,373870.0,43624.0
+2021,import,potato,Germany,1687608.0,1200878.0
+2021,import,potato,India,850.0,55264.0
+2021,import,potato,Netherlands,10438155.0,7479945.0
+2021,import,potato,Other,50150.0,6651.0
+2021,import,potato,USA,1129.0,11601.0
+2021,import,potato,United Kingdom,2322284.0,1720040.0
+2021,import,potato,World,17261486.0,12116968.0
+2022,export,potato,Azerbaijan,32608121.0,3087903.0
+2022,export,potato,Georgia,2101350.0,309126.0
+2022,export,potato,Iraq,69132302.0,15238775.0
+2022,export,potato,Israel,50000.0,21000.0
+2022,export,potato,Netherlands,62814.0,42059.0
+2022,export,potato,North Macedonia,1293200.0,147602.0
+2022,export,potato,Other,594577.0,131261.0
+2022,export,potato,Serbia,621944.0,300024.0
+2022,export,potato,Syria,53934300.0,2062714.0
+2022,export,potato,Turkmenistan,183500.0,86026.0
+2022,export,potato,United Arab Emirates,1423200.0,265441.0
+2022,export,potato,World,162005308.0,21691931.0
+2022,import,potato,Denmark,375000.0,227131.0
+2022,import,potato,France,1473446.0,1001383.0
+2022,import,potato,Georgia,25000.0,3750.0
+2022,import,potato,Germany,1605482.0,1058933.0
+2022,import,potato,India,417.0,27796.0
+2022,import,potato,Iran,43680.0,4368.0
+2022,import,potato,Israel,50000.0,25000.0
+2022,import,potato,Netherlands,12040990.0,8404838.0
+2022,import,potato,Other,8.0,2.0
+2022,import,potato,Pakistan,20000.0,2000.0
+2022,import,potato,United Kingdom,1800450.0,1150993.0
+2022,import,potato,World,17434473.0,11906194.0
+2023,export,potato,Azerbaijan,5710252.0,1100947.0
+2023,export,potato,Bulgaria,467200.0,63663.0
+2023,export,potato,Georgia,276300.0,23652.0
+2023,export,potato,Iraq,15107900.0,5276484.0
+2023,export,potato,Kazakhstan,60000.0,30000.0
+2023,export,potato,Netherlands,224319.0,176318.0
+2023,export,potato,North Macedonia,110500.0,59320.0
+2023,export,potato,Other,123128.0,50186.0
+2023,export,potato,Serbia,504000.0,226763.0
+2023,export,potato,Syria,5634000.0,1416976.0
+2023,export,potato,Turkmenistan,190000.0,137816.0
+2023,export,potato,World,28407599.0,8562125.0
+2023,import,potato,Belgium,250000.0,192947.0
+2023,import,potato,Denmark,676750.0,451915.0
+2023,import,potato,Egypt,1300.0,83187.0
+2023,import,potato,France,1974110.0,1637929.0
+2023,import,potato,Germany,1394370.0,1164062.0
+2023,import,potato,India,408.0,27000.0
+2023,import,potato,Iraq,950000.0,466970.0
+2023,import,potato,Italy,2.0,2.0
+2023,import,potato,Netherlands,23438992.0,18220282.0
+2023,import,potato,United Kingdom,2275000.0,1793483.0
+2023,import,potato,World,30960932.0,24037777.0
+2024,export,potato,Azerbaijan,11925294.0,2158257.0
+2024,export,potato,Iraq,38903000.0,15013124.0
+2024,export,potato,Kuwait,3043950.0,534607.0
+2024,export,potato,Oman,3272000.0,918927.0
+2024,export,potato,Other,11651417.0,2667415.0
+2024,export,potato,Qatar,1022193.0,372620.0
+2024,export,potato,Rep. of Moldova,3450530.0,619946.0
+2024,export,potato,Syria,86923364.0,10600609.0
+2024,export,potato,Tunisia,3021500.0,1012909.0
+2024,export,potato,Ukraine,1740950.0,346697.0
+2024,export,potato,United Arab Emirates,11244125.0,1758600.0
+2024,export,potato,World,176198323.0,36003711.0
+2024,import,potato,Denmark,877980.0,696738.0
+2024,import,potato,France,2185565.0,2073024.0
+2024,import,potato,Germany,859100.0,839020.0
+2024,import,potato,India,1275.0,60000.0
+2024,import,potato,Iran,554920.0,39183.0
+2024,import,potato,Jordan,,32960.0
+2024,import,potato,Netherlands,20729436.0,17323999.0
+2024,import,potato,Other,789.0,26324.0
+2024,import,potato,Poland,225017.0,207338.0
+2024,import,potato,Russian Federation,953750.0,954218.0
+2024,import,potato,United Kingdom,2680151.0,2780493.0
+2024,import,potato,World,29067983.0,25033297.0
+2025,export,potato,Azerbaijan,62849151.0,9346463.0
+2025,export,potato,Georgia,8437420.0,1448846.0
+2025,export,potato,Germany,886703.0,803645.0
+2025,export,potato,Iraq,38677660.0,15370375.0
+2025,export,potato,Netherlands,3714265.0,3865745.0
+2025,export,potato,Other,22240920.0,3468218.0
+2025,export,potato,Rep. of Moldova,4556350.0,887251.0
+2025,export,potato,Russian Federation,3527391.0,1177608.0
+2025,export,potato,Syria,38729750.0,6470422.0
+2025,export,potato,United Arab Emirates,14418933.0,2792331.0
+2025,export,potato,United Kingdom,905136.0,929069.0
+2025,export,potato,World,198943679.0,46559973.0
+2025,import,potato,Belgium,456875.0,523778.0
+2025,import,potato,Denmark,42500.0,38997.0
+2025,import,potato,Egypt,125000.0,20600.0
+2025,import,potato,France,1748071.0,1915264.0
+2025,import,potato,Georgia,24500.0,3675.0
+2025,import,potato,Germany,2358100.0,2235148.0
+2025,import,potato,India,407.0,32440.0
+2025,import,potato,Netherlands,20351188.0,21265293.0
+2025,import,potato,Other,54.0,236.0
+2025,import,potato,Syria,48000.0,49522.0
+2025,import,potato,United Kingdom,2765553.0,2924875.0
+2025,import,potato,World,27920248.0,29009828.0

@@ -1,0 +1,12 @@
+---
+title: "Potato analyses"
+title-tr: "Patates analizleri"
+description: "What the data says about the Turkish potato market, one question per page."
+description-tr: "Verinin Türkiye patates piyasası hakkında söyledikleri, her sayfada bir soru."
+---
+
+```{python}
+SLUG = "potato"
+```
+
+{{< include ../../_shared/analyses-index.qmd >}}

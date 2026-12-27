@@ -1,0 +1,12 @@
+---
+title: "Potato overview"
+title-tr: "Patates: genel bakış"
+description: "Turkish potato market: wholesale prices in İzmir, trade, production and what drives them, updated every week."
+description-tr: "Türkiye patates piyasası: İzmir'deki toptan fiyatlar, dış ticaret, üretim ve bunların arkasındaki etkenler; her hafta güncellenir."
+---
+
+```{python}
+SLUG = "potato"
+```
+
+{{< include ../_shared/overview.qmd >}}

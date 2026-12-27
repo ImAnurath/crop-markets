@@ -1,0 +1,27 @@
+---
+title: "Potato data explorer"
+title-tr: "Patates: veri gezgini"
+description: "Monthly potato wholesale prices in İzmir, filtered in the browser and downloadable as Excel."
+description-tr: "İzmir'deki aylık toptan patates fiyatları; tarayıcıda filtreleyip Excel olarak indirebilirsiniz."
+---
+
+```{python}
+SLUG = "potato"
+```
+
+{{< include ../_shared/explorer-setup.qmd >}}
+
+```{python}
+ph.raw_html(cp.explorer_lede_html(crop))
+```
+
+```{ojs}
+//| output: false
+// FileAttachment takes only literal paths, so this page names its files here.
+attachments = new Map([
+  ["../data/potato/prices_monthly.csv", FileAttachment("../data/potato/prices_monthly.csv")],
+  ["../data/potato/farm_monthly.csv", FileAttachment("../data/potato/farm_monthly.csv")],
+])
+```
+
+{{< include ../_shared/explorer.qmd >}}

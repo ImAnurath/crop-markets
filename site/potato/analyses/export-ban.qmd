@@ -1,0 +1,52 @@
+---
+title: "Potato: the 2022 export ban"
+title-tr: "Patates: 2022 ihracat yasağı"
+description: "Did the export ban of November 2022 make potatoes cheaper in Turkey? Exports and the İzmir price, month by month."
+description-tr: "Kasım 2022'deki ihracat yasağı Türkiye'de patatesi ucuzlattı mı? Ay ay ihracat ve İzmir fiyatı."
+---
+
+```{python}
+from hazelnut.crops.potato import analyses as own
+from hazelnut.site import analyses as an
+from hazelnut.site import charts
+from hazelnut.site import core_pages as cp
+from hazelnut.site import page_helpers as ph
+from hazelnut.site.i18n import t
+from hazelnut.site.price_words import farm_name
+
+page = an.open_page("potato", "export-ban")
+w = page.words
+flows = page.table("flows_monthly", "month", "export_t", "import_t")
+yearly = page.table("trade_yearly", "year", "flow", "partner", "net_kg")
+prices = page.table("prices_monthly", "month", "try_kg", "usd_kg", "usd_try")
+farm = page.table("farm_monthly", "month", "try_kg", "usd_kg")
+ban = [e for e in page.events if e.key in ("potato_export_ban", "potato_limits_end")]
+page.head(None if flows is None or yearly is None or prices is None else own.ban_found(flows, yearly, prices))
+```
+
+::: {.dash}
+
+::: {#panel-exports .panel .span-12}
+```{python}
+recent = None if flows is None else flows[flows["month"] >= "2013-01"]
+cp.panel(w("export_title"), "", None if recent is None else charts.monthly_bars(recent["month"], recent["export_t"], ban),
+         t("core.dashboard.trade_source"))
+```
+:::
+
+::: {#panel-price .panel .span-12}
+```{python}
+cp.panel(w("price_title"), "", None if prices is None else charts.price_lines(
+    prices, ("try", "usd"), events=ban, name=t("core.price.wholesale.local_name"), farm=farm, farm_name=farm_name("potato")),
+    w("price_foot"))
+```
+:::
+
+:::
+
+```{python}
+ph.raw_html(an.events_html([e for e in page.events if not e.key.startswith("potato_duty")]))
+page.limits()
+```
+
+{{< include ../../_shared/back.qmd >}}

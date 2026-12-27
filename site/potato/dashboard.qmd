@@ -1,0 +1,12 @@
+---
+title: "Potato dashboard"
+title-tr: "Patates: gösterge paneli"
+description: "Turkish potato: the wholesale price in İzmir since 2005, trade partners and production."
+description-tr: "Türkiye'de patates: 2005'ten bu yana İzmir'deki toptan fiyat, ticaret ortakları ve üretim."
+---
+
+```{python}
+SLUG = "potato"
+```
+
+{{< include ../_shared/dashboard.qmd >}}
