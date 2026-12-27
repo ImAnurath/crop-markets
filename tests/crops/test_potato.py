@@ -111,9 +111,16 @@ def tables():
     return potato.load_store("potato")
 
 
+@pytest.fixture(scope="module")
+def price():
+    """The price as the pages show it, by month."""
+    return pd.read_csv(store.REPO_ROOT / "site" / "data" / "potato" / "prices_monthly.csv").set_index("month")
+
+
 @pytest.mark.committed_data
-def test_the_price_is_one_name_with_one_gap(tables):
-    p = potato.headline(tables).set_index("month")["try_kg"]
+def test_the_price_is_one_name_with_one_gap(tables, price):
+    assert set(tables["izmir"]["name"]) == {potato.MAIN}
+    p = price.loc[:"2026-11", "try_kg"]
     assert list(p[p.isna()].index) == months("2025-03", "2025-06") and p.index[0] == "2005-01"
 
 
@@ -162,8 +169,6 @@ def test_harvest_matches_the_published_change():
 
 
 @pytest.mark.committed_data
-def test_the_headline_autumn_is_cheap_and_spring_is_dear(tables):
-    p = potato.headline(tables).set_index("month")["usd_kg"]
-    month = p.index.str[5:].astype(int)
-    by_month = p.groupby(month).mean()
+def test_the_headline_autumn_is_cheap_and_spring_is_dear(price):
+    by_month = price["usd_kg"].groupby(price.index.str[5:].astype(int)).mean()
     assert by_month.idxmin() in (9, 10, 11) and by_month.idxmax() in (3, 4, 5)
