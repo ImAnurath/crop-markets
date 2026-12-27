@@ -1,0 +1,505 @@
+year,flow,product,partner,net_kg,usd
+2005,export,rice,Afghanistan,54400.0,65961.0
+2005,export,rice,Cyprus,194756.0,254923.0
+2005,export,rice,Free Zones,45002.0,44635.0
+2005,export,rice,Germany,25751.0,39898.0
+2005,export,rice,Iraq,91855.0,117300.0
+2005,export,rice,Kazakhstan,26520.0,33271.0
+2005,export,rice,Other,96151.0,125289.0
+2005,export,rice,Pakistan,72235.0,67068.0
+2005,export,rice,Russian Federation,40350.0,30296.0
+2005,export,rice,USA,104032.0,156544.0
+2005,export,rice,United Kingdom,78862.0,110839.0
+2005,export,rice,World,829914.0,1046024.0
+2005,import,rice,Bulgaria,1882190.0,457593.0
+2005,import,rice,China,3880310.0,1127954.0
+2005,import,rice,Egypt,147368368.0,43403710.0
+2005,import,rice,Italy,32308513.0,19805372.0
+2005,import,rice,North Macedonia,2793000.0,1550826.0
+2005,import,rice,Other,497550.0,339054.0
+2005,import,rice,Russian Federation,3402590.0,654349.0
+2005,import,rice,Thailand,830150.0,401068.0
+2005,import,rice,USA,103002390.0,27543012.0
+2005,import,rice,Uruguay,505900.0,202451.0
+2005,import,rice,Viet Nam,6342150.0,1700837.0
+2005,import,rice,World,302813111.0,97186226.0
+2006,export,rice,Afghanistan,26500.0,26798.0
+2006,export,rice,Belgium,3346810.0,819887.0
+2006,export,rice,Cyprus,130718.0,154831.0
+2006,export,rice,Free Zones,104183.0,116341.0
+2006,export,rice,Georgia,48203.0,62573.0
+2006,export,rice,Germany,25582.0,41063.0
+2006,export,rice,Iraq,135671.0,184868.0
+2006,export,rice,Kazakhstan,27280.0,36778.0
+2006,export,rice,Other,109210.0,118867.0
+2006,export,rice,USA,96937.0,148282.0
+2006,export,rice,United Kingdom,1665407.0,616424.0
+2006,export,rice,World,5716501.0,2326712.0
+2006,import,rice,Argentina,4644000.0,2172951.0
+2006,import,rice,Bulgaria,3227284.0,856726.0
+2006,import,rice,Egypt,137554595.0,45198676.0
+2006,import,rice,Greece,2216760.0,691136.0
+2006,import,rice,Italy,13327284.0,8433124.0
+2006,import,rice,Other,1300990.0,540859.0
+2006,import,rice,Russian Federation,5476050.0,1474739.0
+2006,import,rice,Thailand,534500.0,291223.0
+2006,import,rice,USA,96085000.0,26337062.0
+2006,import,rice,Uruguay,4199992.0,1956951.0
+2006,import,rice,Viet Nam,4044437.0,1151104.0
+2006,import,rice,World,272610892.0,89104551.0
+2007,export,rice,Afghanistan,21355.0,24529.0
+2007,export,rice,Azerbaijan,23579.0,34393.0
+2007,export,rice,Cyprus,136585.0,223228.0
+2007,export,rice,Free Zones,238445.0,285897.0
+2007,export,rice,Germany,52920.0,80571.0
+2007,export,rice,Iraq,138870.0,177234.0
+2007,export,rice,Kazakhstan,44550.0,76874.0
+2007,export,rice,Netherlands,181595.0,91873.0
+2007,export,rice,Other,102197.0,146003.0
+2007,export,rice,USA,134089.0,220700.0
+2007,export,rice,United Kingdom,105761.0,176761.0
+2007,export,rice,World,1179946.0,1538063.0
+2007,import,rice,Bulgaria,969150.0,334695.0
+2007,import,rice,Egypt,153858770.0,87258897.0
+2007,import,rice,India,883650.0,573846.0
+2007,import,rice,Italy,28545356.0,18760200.0
+2007,import,rice,North Macedonia,306500.0,237960.0
+2007,import,rice,Other,285386.0,189543.0
+2007,import,rice,Pakistan,275985.0,165165.0
+2007,import,rice,Russian Federation,5017270.0,1745318.0
+2007,import,rice,Thailand,1382000.0,970312.0
+2007,import,rice,Uruguay,3358080.0,2009248.0
+2007,import,rice,Viet Nam,885304.0,505194.0
+2007,import,rice,World,195767451.0,112750378.0
+2008,export,rice,Belgium,3529812.0,2215290.0
+2008,export,rice,Cyprus,146382.0,245243.0
+2008,export,rice,Free Zones,71575.0,117563.0
+2008,export,rice,Germany,68700.0,147667.0
+2008,export,rice,Iraq,91415.0,158802.0
+2008,export,rice,Other,665377.0,793053.0
+2008,export,rice,Rep. of Moldova,45235.0,151132.0
+2008,export,rice,Serbia,87299.0,147675.0
+2008,export,rice,Syria,3123110.0,3350420.0
+2008,export,rice,USA,106337.0,230423.0
+2008,export,rice,United Kingdom,99005.0,204512.0
+2008,export,rice,World,8034247.0,7761780.0
+2008,import,rice,Egypt,65699789.0,37570921.0
+2008,import,rice,India,321000.0,237904.0
+2008,import,rice,Italy,49399161.0,46382972.0
+2008,import,rice,Other,1253640.0,818993.0
+2008,import,rice,Pakistan,5309489.0,3131779.0
+2008,import,rice,Russian Federation,4882600.0,1973349.0
+2008,import,rice,Spain,460000.0,414397.0
+2008,import,rice,Thailand,22873696.0,20463593.0
+2008,import,rice,USA,83942826.0,57010836.0
+2008,import,rice,Uruguay,4906000.0,4138974.0
+2008,import,rice,Viet Nam,950000.0,646555.0
+2008,import,rice,World,239998201.0,172790273.0
+2009,export,rice,Belgium,290348.0,187158.0
+2009,export,rice,Cyprus,256508.0,365262.0
+2009,export,rice,Egypt,223860.0,259647.0
+2009,export,rice,Free Zones,1136700.0,1164053.0
+2009,export,rice,Iraq,1387169.0,1550303.0
+2009,export,rice,Israel,2957500.0,2889801.0
+2009,export,rice,Jordan,4710944.0,4853063.0
+2009,export,rice,Lebanon,1636000.0,1675050.0
+2009,export,rice,Other,728375.0,1101204.0
+2009,export,rice,Syria,5925500.0,6161010.0
+2009,export,rice,USA,108869.0,205309.0
+2009,export,rice,World,19361773.0,20411860.0
+2009,import,rice,Argentina,10317500.0,9028865.0
+2009,import,rice,Bulgaria,7013770.0,2571189.0
+2009,import,rice,Egypt,58491919.0,43678123.0
+2009,import,rice,Greece,10744180.0,3971466.0
+2009,import,rice,Italy,9320424.0,9442992.0
+2009,import,rice,Other,12819265.0,7785237.0
+2009,import,rice,Pakistan,22633100.0,10323048.0
+2009,import,rice,Russian Federation,17725370.0,7712944.0
+2009,import,rice,USA,33569365.0,16311289.0
+2009,import,rice,Uruguay,30259780.0,17828309.0
+2009,import,rice,Viet Nam,13814500.0,6617557.0
+2009,import,rice,World,226709173.0,135271019.0
+2010,export,rice,Albania,773720.0,914716.0
+2010,export,rice,Cyprus,234993.0,388470.0
+2010,export,rice,Iraq,3600371.0,3180794.0
+2010,export,rice,Israel,451200.0,293037.0
+2010,export,rice,Jordan,4571520.0,3669125.0
+2010,export,rice,Lebanon,691000.0,627285.0
+2010,export,rice,Libya,10025000.0,8807576.0
+2010,export,rice,Other,1412677.0,2010940.0
+2010,export,rice,Pakistan,1248713.0,2040436.0
+2010,export,rice,Sudan (...2011),2145000.0,1915109.0
+2010,export,rice,Syria,26416520.0,23670604.0
+2010,export,rice,World,51570714.0,47518092.0
+2010,import,rice,Argentina,5996291.0,5270766.0
+2010,import,rice,Bulgaria,29811230.0,10364657.0
+2010,import,rice,Egypt,49542581.0,35823606.0
+2010,import,rice,Greece,20540840.0,6388058.0
+2010,import,rice,Italy,25742577.0,23910267.0
+2010,import,rice,Other,13915587.0,8929400.0
+2010,import,rice,Pakistan,15596251.0,6798658.0
+2010,import,rice,Romania,17151710.0,5549171.0
+2010,import,rice,Russian Federation,118321139.0,49245473.0
+2010,import,rice,USA,226910843.0,104883880.0
+2010,import,rice,Uruguay,11576500.0,7376940.0
+2010,import,rice,World,535105549.0,264540876.0
+2011,export,rice,Albania,1127280.0,1117602.0
+2011,export,rice,Egypt,16660400.0,9681010.0
+2011,export,rice,Iraq,1543223.0,1427221.0
+2011,export,rice,Israel,822500.0,654845.0
+2011,export,rice,Jordan,1382276.0,1039260.0
+2011,export,rice,Lebanon,1875228.0,1945683.0
+2011,export,rice,Libya,31114675.0,28784458.0
+2011,export,rice,Other,4790698.0,3861503.0
+2011,export,rice,Syria,27051910.0,27273835.0
+2011,export,rice,Ukraine,2911500.0,1454762.0
+2011,export,rice,United Kingdom,2332300.0,1027665.0
+2011,export,rice,World,91611990.0,78267844.0
+2011,import,rice,Bulgaria,9741170.0,3543300.0
+2011,import,rice,Greece,5640000.0,2506018.0
+2011,import,rice,Italy,4912833.0,5479022.0
+2011,import,rice,Other,10340295.0,4923129.0
+2011,import,rice,Romania,11152220.0,3357366.0
+2011,import,rice,Russian Federation,95499720.0,37919739.0
+2011,import,rice,Spain,8434000.0,4350845.0
+2011,import,rice,Thailand,2475416.0,2500692.0
+2011,import,rice,USA,178145361.0,73838975.0
+2011,import,rice,Uruguay,2393550.0,1705646.0
+2011,import,rice,Viet Nam,20833344.0,12314229.0
+2011,import,rice,World,349567909.0,152438961.0
+2012,export,rice,Belgium,3129458.0,1367515.0
+2012,export,rice,Cyprus,951258.0,936954.0
+2012,export,rice,Egypt,1975000.0,827470.0
+2012,export,rice,Free Zones,3516447.0,2541031.0
+2012,export,rice,Iraq,20453215.0,15229511.0
+2012,export,rice,Jordan,1093250.0,920054.0
+2012,export,rice,Lebanon,1694000.0,1296597.0
+2012,export,rice,Libya,35122380.0,29666914.0
+2012,export,rice,Other,8024859.0,5517495.0
+2012,export,rice,Syria,17399018.0,13848893.0
+2012,export,rice,United Kingdom,5253695.0,2007688.0
+2012,export,rice,World,98612580.0,74160122.0
+2012,import,rice,Brazil,11470620.0,4251034.0
+2012,import,rice,Bulgaria,14100950.0,5297519.0
+2012,import,rice,Greece,5556480.0,2199266.0
+2012,import,rice,India,6777721.0,2823925.0
+2012,import,rice,Italy,8944451.0,7763446.0
+2012,import,rice,Other,5980880.0,3616829.0
+2012,import,rice,Romania,5044680.0,1507680.0
+2012,import,rice,Russian Federation,67249980.0,22647073.0
+2012,import,rice,Thailand,1885550.0,2083811.0
+2012,import,rice,USA,130453265.0,57759388.0
+2012,import,rice,Ukraine,6064200.0,1395989.0
+2012,import,rice,World,263528777.0,111345960.0
+2013,export,rice,Benin,8475000.0,3899100.0
+2013,export,rice,Côte d'Ivoire,6000000.0,2707516.0
+2013,export,rice,Haiti,7200000.0,3157670.0
+2013,export,rice,Iran,29548000.0,21961146.0
+2013,export,rice,Iraq,10999562.0,9778666.0
+2013,export,rice,Israel,5308830.0,2479585.0
+2013,export,rice,Lebanon,9783050.0,6549090.0
+2013,export,rice,Other,20493908.0,11921090.0
+2013,export,rice,Syria,43482263.0,24692192.0
+2013,export,rice,Togo,9317450.0,4305907.0
+2013,export,rice,United Arab Emirates,10425608.0,4479251.0
+2013,export,rice,World,161033671.0,95931213.0
+2013,import,rice,Australia,7267790.0,5478498.0
+2013,import,rice,Bulgaria,21119810.0,9255225.0
+2013,import,rice,Egypt,18964132.0,12711105.0
+2013,import,rice,Greece,9400144.0,4443243.0
+2013,import,rice,India,59999260.0,28960233.0
+2013,import,rice,Italy,47079105.0,38354038.0
+2013,import,rice,Other,25556762.0,13413528.0
+2013,import,rice,Russian Federation,47751580.0,18653331.0
+2013,import,rice,Thailand,161285620.0,65307251.0
+2013,import,rice,USA,84227719.0,41344577.0
+2013,import,rice,Viet Nam,11415307.0,4912774.0
+2013,import,rice,World,494067229.0,242833803.0
+2014,export,rice,"Areas, nes",3985330.0,2713282.0
+2014,export,rice,Azerbaijan,3537344.0,2360253.0
+2014,export,rice,Ghana,7502309.0,3293660.0
+2014,export,rice,Haiti,13465050.0,5714926.0
+2014,export,rice,Iraq,46731426.0,31149680.0
+2014,export,rice,Israel,11485660.0,8841714.0
+2014,export,rice,Jordan,5816539.0,4619155.0
+2014,export,rice,Lebanon,29314800.0,17324606.0
+2014,export,rice,Other,27965366.0,18288404.0
+2014,export,rice,Syria,138686990.0,82208537.0
+2014,export,rice,Ukraine,5598000.0,2359005.0
+2014,export,rice,World,294088814.0,178873222.0
+2014,import,rice,Brazil,31388885.0,13072621.0
+2014,import,rice,Bulgaria,18016280.0,8407476.0
+2014,import,rice,Greece,11245952.0,7601293.0
+2014,import,rice,India,292280833.0,143760979.0
+2014,import,rice,Italy,41605597.0,41115247.0
+2014,import,rice,Other,41484623.0,20139318.0
+2014,import,rice,Portugal,38077000.0,18498128.0
+2014,import,rice,Russian Federation,92614240.0,37535833.0
+2014,import,rice,Spain,15780000.0,7874235.0
+2014,import,rice,Thailand,30600846.0,12753820.0
+2014,import,rice,USA,255479365.0,159023075.0
+2014,import,rice,World,868573621.0,469782025.0
+2015,export,rice,"Areas, nes",4368299.0,2463296.0
+2015,export,rice,Belgium,2558187.0,1109164.0
+2015,export,rice,Cyprus,784976.0,881926.0
+2015,export,rice,Iraq,40857503.0,24477965.0
+2015,export,rice,Israel,3629590.0,3191617.0
+2015,export,rice,Jordan,9688080.0,9083533.0
+2015,export,rice,Lebanon,21405400.0,12293757.0
+2015,export,rice,Libya,13492805.0,9523133.0
+2015,export,rice,Other,6094047.0,4933286.0
+2015,export,rice,State of Palestine,2030000.0,1877203.0
+2015,export,rice,Syria,147433746.0,76917477.0
+2015,export,rice,World,252342633.0,146752357.0
+2015,import,rice,Bulgaria,19486314.0,8541410.0
+2015,import,rice,Greece,15756004.0,8678967.0
+2015,import,rice,India,221715371.0,92654462.0
+2015,import,rice,Italy,32398193.0,30727830.0
+2015,import,rice,Other,7677617.0,3537674.0
+2015,import,rice,Pakistan,10464131.0,3974580.0
+2015,import,rice,Portugal,14635669.0,6580181.0
+2015,import,rice,Russian Federation,67854635.0,30982434.0
+2015,import,rice,Spain,3509500.0,2276275.0
+2015,import,rice,Thailand,4546622.0,3570233.0
+2015,import,rice,USA,126486927.0,57107781.0
+2015,import,rice,World,524530983.0,248631827.0
+2016,export,rice,"Areas, nes",7694810.0,3344123.0
+2016,export,rice,Belgium,5440834.0,2028613.0
+2016,export,rice,Iraq,116329058.0,62670997.0
+2016,export,rice,Israel,3566200.0,2243605.0
+2016,export,rice,Lebanon,17415900.0,8148864.0
+2016,export,rice,Libya,33148110.0,14992091.0
+2016,export,rice,Other,11051932.0,6967223.0
+2016,export,rice,State of Palestine,1690490.0,1562166.0
+2016,export,rice,Sudan,3991050.0,2532581.0
+2016,export,rice,Syria,124677549.0,58123855.0
+2016,export,rice,United Kingdom,3684115.0,1292681.0
+2016,export,rice,World,328690048.0,163906799.0
+2016,import,rice,Argentina,31500000.0,13989729.0
+2016,import,rice,Bulgaria,26431080.0,8329379.0
+2016,import,rice,Greece,22342900.0,10048933.0
+2016,import,rice,India,211763020.0,89986047.0
+2016,import,rice,Italy,23694786.0,15885891.0
+2016,import,rice,Other,9631663.0,4710053.0
+2016,import,rice,Pakistan,15011704.0,5557539.0
+2016,import,rice,Portugal,15738738.0,5311595.0
+2016,import,rice,Russian Federation,85069680.0,27004821.0
+2016,import,rice,Thailand,17670342.0,8377851.0
+2016,import,rice,USA,74028570.0,29442552.0
+2016,import,rice,World,532882483.0,218644390.0
+2017,export,rice,"Areas, nes",2776726.0,1488986.0
+2017,export,rice,Iraq,105621111.0,59241485.0
+2017,export,rice,Israel,4515000.0,2609896.0
+2017,export,rice,Italy,2980370.0,2028955.0
+2017,export,rice,Lebanon,28454725.0,13063916.0
+2017,export,rice,Libya,28078528.0,18222165.0
+2017,export,rice,Other,16531515.0,10309399.0
+2017,export,rice,Saudi Arabia,1884853.0,1390671.0
+2017,export,rice,Sudan,10136600.0,6370123.0
+2017,export,rice,Syria,75542770.0,39222919.0
+2017,export,rice,United Kingdom,3839627.0,1220649.0
+2017,export,rice,World,280361825.0,155169164.0
+2017,import,rice,Bulgaria,39685270.0,12861007.0
+2017,import,rice,China,73074946.0,29436207.0
+2017,import,rice,Greece,62142010.0,26035521.0
+2017,import,rice,India,136390618.0,66360470.0
+2017,import,rice,Italy,39936908.0,27357725.0
+2017,import,rice,Other,13960923.0,6186280.0
+2017,import,rice,Portugal,6576440.0,2150081.0
+2017,import,rice,Russian Federation,51050745.0,18985678.0
+2017,import,rice,Thailand,32199252.0,13136099.0
+2017,import,rice,USA,66116736.0,28033910.0
+2017,import,rice,Uruguay,12300662.0,7107830.0
+2017,import,rice,World,533434510.0,237650808.0
+2018,export,rice,Belgium,5593853.0,2273018.0
+2018,export,rice,Egypt,8139650.0,4240667.0
+2018,export,rice,Iraq,47211176.0,31088558.0
+2018,export,rice,Israel,5719260.0,4154615.0
+2018,export,rice,Italy,4203172.0,2882088.0
+2018,export,rice,Jordan,3446000.0,2668525.0
+2018,export,rice,Libya,54435426.0,31208937.0
+2018,export,rice,Other,18863756.68,12068161.0
+2018,export,rice,Sudan,5320340.0,3014780.0
+2018,export,rice,Syria,53998665.0,28418549.0
+2018,export,rice,Venezuela,5691940.0,3697888.0
+2018,export,rice,World,212623238.68,125715786.0
+2018,import,rice,Argentina,12507680.0,8497572.0
+2018,import,rice,Bulgaria,31449260.0,11564047.0
+2018,import,rice,China,129525000.0,53623549.0
+2018,import,rice,Greece,48507424.0,26599829.0
+2018,import,rice,India,67894149.0,36730353.0
+2018,import,rice,Italy,27475725.0,22817327.0
+2018,import,rice,Other,31853990.0,14788974.0
+2018,import,rice,Romania,9609340.0,4409382.0
+2018,import,rice,Russian Federation,36092860.0,16402333.0
+2018,import,rice,USA,5405243.0,3953530.0
+2018,import,rice,Uruguay,7803200.0,6218515.0
+2018,import,rice,World,408123871.0,205605411.0
+2019,export,rice,Belgium,4221072.0,2275123.0
+2019,export,rice,Iraq,45830160.0,28702044.0
+2019,export,rice,Israel,6697380.0,4581986.0
+2019,export,rice,Italy,1864935.0,1219609.0
+2019,export,rice,Jordan,1403440.0,1071326.0
+2019,export,rice,Lebanon,7522500.0,3617164.0
+2019,export,rice,Libya,54160985.0,29258791.0
+2019,export,rice,Other,12751336.0,8225928.0
+2019,export,rice,Sudan,10050000.0,4753362.0
+2019,export,rice,Syria,50797127.0,22347829.0
+2019,export,rice,United Kingdom,6844402.0,2540897.0
+2019,export,rice,World,202143337.0,108594059.0
+2019,import,rice,Bulgaria,37194110.0,14368514.0
+2019,import,rice,China,243639213.0,96318031.0
+2019,import,rice,Greece,53173670.0,29257606.0
+2019,import,rice,India,34282373.0,19784944.0
+2019,import,rice,Italy,25504745.0,22852916.0
+2019,import,rice,Libya,3687360.0,3239186.0
+2019,import,rice,Other,29149393.0,14560830.0
+2019,import,rice,Russian Federation,62437180.0,24814078.0
+2019,import,rice,Thailand,9004789.0,4512818.0
+2019,import,rice,USA,5308926.0,4029638.0
+2019,import,rice,Uruguay,17283700.0,11455312.0
+2019,import,rice,World,520665459.0,245193873.0
+2020,export,rice,Belgium,4677662.0,2583971.0
+2020,export,rice,Iraq,62004999.0,37227159.0
+2020,export,rice,Israel,10657910.0,7143297.0
+2020,export,rice,Lebanon,12573810.0,5934761.0
+2020,export,rice,Libya,17506658.0,9347715.0
+2020,export,rice,Morocco,5785000.0,2478220.0
+2020,export,rice,Other,27706036.0,17025109.0
+2020,export,rice,Sudan,8020950.0,3944691.0
+2020,export,rice,Syria,64430738.0,27239622.0
+2020,export,rice,Ukraine,15026172.0,6028826.0
+2020,export,rice,United Kingdom,5672713.0,2456469.0
+2020,export,rice,World,234062648.0,121409840.0
+2020,import,rice,Argentina,17865250.0,13378970.0
+2020,import,rice,Brazil,28640900.0,9925540.0
+2020,import,rice,Bulgaria,43865600.0,18476262.0
+2020,import,rice,China,190459220.0,75649408.0
+2020,import,rice,Greece,61728010.0,31179254.0
+2020,import,rice,India,53660564.0,28144012.0
+2020,import,rice,Italy,34011908.0,28820204.0
+2020,import,rice,Other,38761416.0,18221178.0
+2020,import,rice,Russian Federation,55073304.0,24263265.0
+2020,import,rice,USA,28537017.0,19785488.0
+2020,import,rice,Uruguay,31876100.0,21054012.0
+2020,import,rice,World,584479289.0,288897593.0
+2021,export,rice,Belgium,10649963.0,5001000.0
+2021,export,rice,Egypt,4930674.0,2563143.0
+2021,export,rice,Iraq,35411098.0,21773514.0
+2021,export,rice,Israel,10566100.0,8386968.0
+2021,export,rice,Jordan,3156322.0,2445748.0
+2021,export,rice,Lebanon,21921357.0,10884806.0
+2021,export,rice,Libya,36394970.0,19713741.0
+2021,export,rice,Other,30269431.0,17851848.0
+2021,export,rice,Sudan,6890750.0,3323362.0
+2021,export,rice,Syria,74348125.0,34273932.0
+2021,export,rice,United Kingdom,6920219.0,3184299.0
+2021,export,rice,World,241459009.0,129402361.0
+2021,import,rice,Argentina,4229978.0,3191609.0
+2021,import,rice,Bulgaria,24956498.0,13433452.0
+2021,import,rice,China,143302668.0,65200386.0
+2021,import,rice,Greece,14191086.0,8682077.0
+2021,import,rice,India,43187042.0,22842998.0
+2021,import,rice,Italy,20225842.0,19463426.0
+2021,import,rice,Other,19966851.0,9967729.0
+2021,import,rice,Russian Federation,52400353.0,23444975.0
+2021,import,rice,USA,4115585.0,3284288.0
+2021,import,rice,Ukraine,6161590.0,4430054.0
+2021,import,rice,Uruguay,22169523.0,16187420.0
+2021,import,rice,World,354907016.0,190128414.0
+2022,export,rice,Albania,4688673.0,3113029.0
+2022,export,rice,Belgium,11046988.0,5735995.0
+2022,export,rice,Iraq,14429236.0,10698413.0
+2022,export,rice,Israel,13094215.0,13218159.0
+2022,export,rice,Lebanon,7204480.0,4853654.0
+2022,export,rice,Libya,4622941.0,3129578.0
+2022,export,rice,Other,27793553.0,22512222.0
+2022,export,rice,Saudi Arabia,4479021.0,3953653.0
+2022,export,rice,Syria,70019876.0,42698066.0
+2022,export,rice,Ukraine,64589034.0,41115868.0
+2022,export,rice,United Kingdom,5413813.0,3039412.0
+2022,export,rice,World,227381830.0,154068049.0
+2022,import,rice,Argentina,10069004.0,8658960.0
+2022,import,rice,Bulgaria,9709150.0,4898678.0
+2022,import,rice,China,247804686.0,150703485.0
+2022,import,rice,Greece,3537815.0,2874047.0
+2022,import,rice,India,102708905.0,56395057.0
+2022,import,rice,Italy,6198082.0,6027795.0
+2022,import,rice,Other,14142607.0,10303972.0
+2022,import,rice,Pakistan,8837148.0,3839169.0
+2022,import,rice,Russian Federation,11014170.0,5930949.0
+2022,import,rice,Thailand,31833400.0,18154974.0
+2022,import,rice,Uruguay,38074216.0,25352390.0
+2022,import,rice,World,483929183.0,293139476.0
+2023,export,rice,Albania,6770258.0,4640020.0
+2023,export,rice,Algeria,19896400.0,11999134.0
+2023,export,rice,Belgium,8323488.0,5303904.0
+2023,export,rice,Iraq,13652385.0,10875257.0
+2023,export,rice,Israel,10739510.0,9939590.0
+2023,export,rice,Lebanon,13223066.0,8832177.0
+2023,export,rice,Other,70425312.0,48677667.0
+2023,export,rice,Saudi Arabia,8873092.0,9203495.0
+2023,export,rice,Spain,12008695.0,6655639.0
+2023,export,rice,Syria,67265775.0,45761008.0
+2023,export,rice,Ukraine,26837735.0,16536911.0
+2023,export,rice,World,258015716.0,178424802.0
+2023,import,rice,Argentina,27025185.0,33487797.0
+2023,import,rice,Bulgaria,45401310.0,32628986.0
+2023,import,rice,China,201101764.0,131732834.0
+2023,import,rice,Greece,27072596.0,27748199.0
+2023,import,rice,India,88047537.0,65780633.0
+2023,import,rice,Italy,7464345.0,13100155.0
+2023,import,rice,Myanmar,48986007.0,28215036.0
+2023,import,rice,Other,24153820.0,14165589.0
+2023,import,rice,Thailand,150352692.0,70108337.0
+2023,import,rice,Uruguay,13077835.0,15285876.0
+2023,import,rice,Viet Nam,81646400.0,52824142.0
+2023,import,rice,World,714329491.0,485077584.0
+2024,export,rice,Algeria,7312150.0,5200174.0
+2024,export,rice,Belgium,15853185.0,8214003.0
+2024,export,rice,Costa Rica,7249998.0,5425740.0
+2024,export,rice,Iraq,17703064.0,15345516.0
+2024,export,rice,Libya,39576447.0,28542261.0
+2024,export,rice,Other,58388735.384,46112657.0
+2024,export,rice,Russian Federation,10635673.0,6804606.0
+2024,export,rice,State of Palestine,6393097.0,5134084.0
+2024,export,rice,Syria,83493616.0,59481941.0
+2024,export,rice,Ukraine,37000751.0,25124135.0
+2024,export,rice,United Kingdom,9190107.0,4536803.0
+2024,export,rice,World,292796823.384,209921920.0
+2024,import,rice,Argentina,29938564.0,27218221.0
+2024,import,rice,Bulgaria,33108157.0,27054091.0
+2024,import,rice,China,126760350.0,91035886.0
+2024,import,rice,Greece,16852045.0,11939688.0
+2024,import,rice,India,57511804.0,46120010.0
+2024,import,rice,Italy,13006423.0,16990530.0
+2024,import,rice,Other,18725005.0,16203217.0
+2024,import,rice,Thailand,6132865.0,4643373.0
+2024,import,rice,USA,28653103.0,16158092.0
+2024,import,rice,Uruguay,11010025.0,12940557.0
+2024,import,rice,Viet Nam,15054800.0,10619111.0
+2024,import,rice,World,356753141.0,280922776.0
+2025,export,rice,Albania,4366524.0,3410054.0
+2025,export,rice,Belgium,15692805.0,8567672.0
+2025,export,rice,Iraq,13170017.0,9965472.0
+2025,export,rice,Jordan,9942091.0,11333607.0
+2025,export,rice,Libya,35452075.0,24712028.0
+2025,export,rice,Other,29626427.0,24434892.0
+2025,export,rice,State of Palestine,10882900.0,7381201.0
+2025,export,rice,Syria,89932351.0,58993679.0
+2025,export,rice,USA,1454475.0,2551329.0
+2025,export,rice,Ukraine,12655176.0,7419350.0
+2025,export,rice,United Kingdom,5383391.0,3307815.0
+2025,export,rice,World,228558232.0,162077099.0
+2025,import,rice,Argentina,37807932.0,30545263.0
+2025,import,rice,Bulgaria,12698118.0,7240725.0
+2025,import,rice,China,92783380.0,59476178.0
+2025,import,rice,Greece,49614397.0,29674492.0
+2025,import,rice,India,103711507.0,62379913.0
+2025,import,rice,Italy,15776272.0,18920180.0
+2025,import,rice,Other,19804716.0,14817107.0
+2025,import,rice,Pakistan,11318040.0,4884587.0
+2025,import,rice,Rep. of Korea,45220531.0,28046225.0
+2025,import,rice,Russian Federation,17335302.0,8399172.0
+2025,import,rice,Uruguay,49378896.0,28749014.0
+2025,import,rice,World,455449091.0,293132856.0

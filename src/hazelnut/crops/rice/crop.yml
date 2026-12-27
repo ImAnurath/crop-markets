@@ -1,0 +1,29 @@
+slug: rice
+name: Rice
+order: 20
+country: Turkey
+group: cereals
+season_start: 9
+exchanges: []
+sections: [overview, dashboard, analyses, explorer]
+analyses: [trade, import-duty, in-and-out, paddy-price]
+left_out:
+  seasonality: "no clear pattern: shuffling the months within each season gives as wide a spread in 13% of cases"
+  unusual-months: "none of 176 export months and 3 of 259 import values were flagged, no more than chance gives"
+  outlook: "over the first six months ahead the export forecast's typical miss was 61%, too wide to be of use"
+range_currencies: []
+local_currency: {label: TL, column: try_kg}
+photo:
+  author: Paradogsia lal
+  licence: CC BY 2.5
+  licence_url: https://creativecommons.org/licenses/by/2.5/
+  page: https://commons.wikimedia.org/wiki/File:Rice_Osmancık97.jpg
+  change: photo_resized
+outlook: {export: rice, clue: clue_past}
+fetch:
+  # Heading 1006 as a whole: paddy, husked, milled and broken rice together. kinds.csv and kinds_un.csv split it.
+  trade: {codes: ["1006"]}
+  world:
+    rice_thai5: {source: worldbank, id: "Rice, Thai 5%"}
+  farm: {paddy: "Çeltik"}
+  faostat: [Rice]

@@ -1,0 +1,12 @@
+---
+title: "Rice trade"
+title-tr: "Pirinç: dış ticaret"
+description: "Who buys rice from Turkey, who sells them to Turkey, and what a kilogram is worth."
+description-tr: "Türkiye'den pirinç alanlar, Türkiye'ye satanlar ve kilogram başına değer."
+---
+
+```{python}
+SLUG = "rice"
+```
+
+{{< include ../../_shared/trade.qmd >}}

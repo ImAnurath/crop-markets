@@ -1,0 +1,44 @@
+---
+title: "Rice: Farm price and world price"
+title-tr: "Pirinç: Üretici fiyatı ve dünya fiyatı"
+description: "Does the Turkish farm price of paddy move with the world price of rice?"
+description-tr: "Türkiye'de çeltiğin üretici fiyatı, dünya pirinç fiyatıyla birlikte mi hareket ediyor?"
+---
+
+```{python}
+from hazelnut.crops.rice import analyses as own
+from hazelnut.site import analyses as an
+from hazelnut.site import charts
+from hazelnut.site import core_pages as cp
+
+page = an.open_page("rice", "paddy-price")
+w = page.words
+changes = page.table("price_changes", "year", "paddy_change", "thai_change", "paddy_multiple", "thai_multiple", "paddy_usd_kg")
+page.head(None if changes is None else own.paddy_price_found(changes),
+          as_of=None if changes is None else f"{changes['year'].max()}-12")
+```
+
+::: {.dash}
+
+::: {#panel-lines .panel .span-12}
+```{python}
+cp.panel(w("lines_title"), w("lines_sub"), None if changes is None else charts.compare_lines(
+    changes["year"].astype(str) + "-07", changes["paddy_multiple"], changes["thai_multiple"], w("paddy_name"), w("thai_name"),
+    suffix="×"), "" if changes is None else own.paddy_range(changes))
+```
+:::
+
+::: {#panel-changes .panel .span-12}
+```{python}
+cp.panel(w("scatter_title"), w("scatter_sub"), None if changes is None else charts.change_scatter(
+    changes, "thai_change", "paddy_change", [own.link(changes)["year"]], x_title=w("x"), y_title=w("y"), x_pct=True))
+```
+:::
+
+:::
+
+```{python}
+page.limits()
+```
+
+{{< include ../../_shared/back.qmd >}}

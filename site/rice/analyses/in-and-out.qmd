@@ -1,0 +1,44 @@
+---
+title: "Rice: Rice in, rice out"
+title-tr: "Pirinç: Giren ve çıkan pirinç"
+description: "What kind of rice does Turkey import, and how much does it sell on?"
+description-tr: "Türkiye ne tür pirinç ithal ediyor, ne kadarını yeniden satıyor?"
+---
+
+```{python}
+from hazelnut.crops.rice import analyses as own
+from hazelnut.site import analyses as an
+from hazelnut.site import charts
+from hazelnut.site import core_pages as cp
+
+page = an.open_page("rice", "in-and-out")
+w = page.words
+kinds = page.table("kinds", "year", "rice_in_t", "rice_out_t", "paddy_in_t")
+shares = page.table("kind_shares", "year", "milled", "husked", "paddy", "broken", "rice_usd_kg", "all_usd_kg")
+page.head(None if kinds is None else own.in_and_out_found(kinds), as_of="2025-08")
+```
+
+::: {.dash}
+
+::: {#panel-flows .panel .span-12}
+```{python}
+cp.panel(w("flow_title"), w("flow_sub"), None if kinds is None else charts.yearly_lines(
+    kinds, {"rice_in_t": w("in_name"), "rice_out_t": w("out_name")}), "" if shares is None else own.shares_found(shares))
+```
+:::
+
+::: {#panel-kinds .panel .span-12}
+```{python}
+cp.panel(w("kind_title"), w("kind_sub"), None if shares is None else charts.yearly_lines(
+    shares, {"all_usd_kg": w("all_name"), "rice_usd_kg": w("rice_name")}, usd=True),
+    "" if shares is None else f"{own.mix_found(shares)} {w('early')}")
+```
+:::
+
+:::
+
+```{python}
+page.limits()
+```
+
+{{< include ../../_shared/back.qmd >}}

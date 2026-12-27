@@ -1,0 +1,107 @@
+crop:
+  rice:
+    name: "Pirinç"
+    country: "Türkiye"
+    local_name: "TL"
+
+core:
+  outlook:
+    product:
+      rice: "Pirinç"
+    harvest:
+      rice: "Çeltik"
+  effect:
+    product:
+      rice: "Pirinç"
+
+crop_data:
+  product:
+    rice: "pirinç"
+  goods:
+    rice: "pirinç"
+  series:
+    rice_thai5: "Tayland pirinci, %5 kırık (ihracat fiyatı)"
+    farm_paddy: "TÜİK çeltik üretici fiyatı (kavuzlu tane)"
+
+event:
+  rice_duty_cut_2018: "Vergi %5–15'e indi"
+  rice_grain_board_quota: "TMO'ya 100 bin ton"
+  rice_paddy_quota: "Çeltiğe %0 kota"
+  rice_duty_cut_2020: "Vergi %5–15'e indi"
+  rice_duty_zero: "Vergi sıfırlandı"
+
+rice:
+  # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
+  page:
+    harvest: "çeltik"
+    name: "Pirinç"
+    thing: "pirinç"
+    goods: "pirinç"
+  dashboard:
+    price_note: "İthalat değeri ithal edilen bütün pirinç içindir: bugün çoğu işlenmiş, 2010–2012'de ise çoğu çeltikti ve bu, değeri aşağı çekiyor. Üretici fiyatı ise çeltiğin, yani kavuzlu tanenin fiyatıdır: düzeylerini değil, nasıl değiştiklerini karşılaştırın."
+  source:
+    comtrade_totals: "Aylık ithalat ve ihracat ile ülkelere göre yıllık rakamlar. 1006 kodu: çeltik, kahverengi, işlenmiş ve kırık pirinç birlikte"
+    tuik: "2025'ten itibaren çeltik üretimi. ABD Tarım Bakanlığı daha düşük bir rakam veriyor: 2025 için 998 bin tona karşı 836 bin ton"
+  analyses:
+    import_duty:
+      title: "Gümrük vergisi"
+      summary: "Türkiye pirinçte vergiyi indirince ithalat ne yaptı, indirim bitince ne oldu?"
+      h1: "Vergi inince ithalat artıyor mu?"
+      found_all: "Evet, 2018'den beri yapılan {n} indirimin hepsinde: ithalat, bir yıl önceki ve bir yıl sonraki aynı aylardan yüksekti."
+      found_some: "Her zaman değil: 2018'den beri yapılan {n} indirimin {more} tanesinde ithalat, bir yıl önceki ve bir yıl sonraki aynı aylardan yüksekti."
+      found_gain: "Artış, önceki yıla göre {low} ile {high} arasındaydı."
+      found_higher: "{cut} rekor değildi: {years} yıllarının aynı aylarında, bu indirim yokken daha çok ithalat yapıldı."
+      found_end: "Her indirimin bitiminden sonraki ay ithalat {low} ile {high} arasında düştü. Bu kadar sert bir düşüş {changes} ayın yalnızca {deep} tanesinde görüldü."
+      import_title: "Aylara göre ithalat"
+      rates: "Gölgeli alanlar: vergi indirimleri. Çeltik / kavuzu çıkarılmış (kahverengi) / işlenmiş pirinçte vergi: normalde %34 / %36 / %45. İlk iki indirimde: %5 / %10 / %15. Üçüncüsünde: %0."
+      table_title: "İndirimde ithalat (ton), bir yıl önceki ve sonraki aynı aylarla"
+      col_cut: "Aylar"
+      col_before: "Önce"
+      col_during: "İndirimde"
+      col_after: "Sonra"
+      limits: "Üç indirim az sayılır; üretim ve dünya fiyatları da değişti. İndirim bitmeden yapılan erken alımlar da sonraki ayı düşük gösterir. Her pirinç bu oranları ödemiyor. Vergisiz girenler: AB'den yılda 28 bin ton işlenmiş pirinç, Bosna-Hersek pirinci, 2019'dan beri TMO'nun yılda 100 bin tona kadar ithalatı ve yalnız Türkiye üzerinden geçen pirinç (ABD Tarım Bakanlığının tahminine göre pirinç ithalatının yaklaşık yarısı). ABD pirinci 2018'den Eylül 2025'e kadar %25–50 ek vergi ödedi. Normal oranlar 1 Eylül 2023'te geri geldi ve Ticaret Bakanlığının 27 Ağustos 2026 tarihli listesinde de aynıydı. 2018'den önceki değişikliklere bakmadık. 9 Ekim 2026'dan beri pirinç ithalatı kayda alınıyor; vergi değişmedi."
+    in_and_out:
+      title: "Giren ve çıkan pirinç"
+      summary: "Türkiye ne tür pirinç ithal ediyor, ne kadarını yeniden satıyor?"
+      h1: "Ne giriyor, ne kadarı yeniden çıkıyor?"
+      found: "Türkiye {season} sezonunda {rice} ton pirinç ve {paddy} ton çeltik ithal etti, {out} ton pirinç ihraç etti. {n} sezonda ihracatın pirinç ithalatına oranı {low} ile {high} arasında değişti."
+      flow_title: "İthal ve ihraç edilen pirinç"
+      flow_sub: "Çeltik hariç. Sezon eylülden ağustosa sürer ve ilk yılıyla anılır."
+      in_name: "İthal edilen pirinç"
+      out_name: "İhraç edilen pirinç"
+      kind_title: "Çeltikle ve çeltiksiz ithalat değeri"
+      kind_sub: "Dolar bölü kilo, takvim yılına göre."
+      all_name: "Tüm ithalat (bizim rakamımız)"
+      rice_name: "Çeltik hariç"
+      mix: "Çeltiğin ithalat ağırlığındaki payı en az {low} ({low_year}), en çok {high} ({high_year}) oldu."
+      mix_mostly: "Bu pay {years} yıllarında yarıyı aştı."
+      mix_below: "Çeltik, ithalat değerimizi yalnız pirincinkinin altına çekiyor: en çok {year} yılında ({gap}), {last_year} yılında {last}. Tek tek aylarda fark daha büyük olabilir."
+      mix_above: "Çeltik, ithalat değerimizi yalnız pirincinkinin üstüne çıkarıyor: en çok {year} yılında ({gap}), {last_year} yılında {last}. Tek tek aylarda fark daha büyük olabilir."
+      early: "Değer 2006'dan 2007'ye 0,33 dolardan 0,58 dolara sıçradı. İşlenmiş pirincin ağırlıktaki payı %42'den %94'e çıktı, ama işlenmiş pirincin kendi değeri de arttı. En büyük satıcı Mısır da 2007 için benzer bir değer bildirdi (0,56 dolar); yani bu bir hataya benzemiyor, ama nedenini bulamadık."
+      shares: "{year} yılında ağırlığa göre: işlenmiş pirinç {milled}, kahverengi pirinç {husked}, çeltik {paddy}, kırık pirinç {broken}."
+      limits: "Burada “pirinç”, kahverengi, işlenmiş ve kırık pirincin toplamıdır. Dış ticaret verisi, ihraç edilen pirincin nerede yetiştiğini söylemez. ABD Tarım Bakanlığına göre çoğu, Türkiye üzerinden geçen yabancı pirinçtir. Aynı bakanlık çeltik üretimini de TÜİK'ten düşük hesaplıyor: 2025 için 998 bin tona karşı 836 bin ton. Kaynaklar: sezonlar Tarım ve Orman Bakanlığının 2025 pirinç raporundan (TEPGE), türler UN Comtrade'den."
+    paddy_price:
+      title: "Üretici fiyatı ve dünya fiyatı"
+      summary: "Türkiye'de çeltiğin üretici fiyatı, dünya pirinç fiyatıyla birlikte mi hareket ediyor?"
+      h1: "Çeltik fiyatı dünya fiyatını izliyor mu?"
+      found_one_year: "Pek değil: bağ tek bir yıla, {year} yılına dayanıyor. O yıl çıkarılınca yıllık değişimler arasında bağ kalmıyor (korelasyon {r_without}, o yılla {r})."
+      found_link: "Kısmen. Yıllık değişimler arasında bağ var (korelasyon {r}; en çok ağırlığı olan {year} yılı çıkarılınca {r_without})."
+      found_none: "Belirgin bir bağ yok: yıllık değişimler arasındaki korelasyon {r}."
+      same_way: "İkisi {years} yılın {same} tanesinde aynı yöne gitti ({share})."
+      scatter_title: "İki fiyatın yıllık değişimi"
+      scatter_sub: "Dolar olarak. Her nokta bir yıl."
+      x: "Tayland fiyatı, değişim"
+      y: "Çeltik üretici fiyatı, değişim"
+      lines_title: "İki fiyat, kendi başlangıçlarına göre"
+      lines_sub: "1×, her fiyatın dolar olarak kendi 2005 ortalamasıdır. Çizgiler hangisinin daha pahalı olduğunu göstermez."
+      paddy_name: "Çeltik, Türkiye'de üretici"
+      thai_name: "İşlenmiş pirinç, Tayland"
+      range: "Türkiye'de çeltiğin üretici fiyatı, kilo başına yıllık ortalama: en düşük {low} ({low_year}), en yüksek {high} ({high_year}), son {last} ({last_year})."
+      limits: "Çeltiğin kavuzu ve kepeği üzerindedir: ağırlığının yaklaşık %60'ı işlenmiş pirince dönüşür. Bu yüzden fiyatların kendisini değil, değişimlerini karşılaştırıyoruz. Tayland pirinci uzun tanelidir; Türkiye'de sofralara daha çok orta taneli pirinç gelir."
+  overview:
+    h1: "Türkiye yılda yaklaşık bir milyon ton çeltik yetiştiriyor"
+    h1_em: "ama yine de pirinç ithal ediyor."
+    lede: "Gösterilen fiyat bir ithalat değeridir: ithal edilen bütün pirincin dolar tutarı bölü ağırlığı. İthalatın çoğu bugün işlenmiş pirinç, 2010–2012'de ise çeltikti. Üretim ise çeltiktir, yani kavuzlu tane; ağırlığının yaklaşık %60'ı işlenmiş pirince dönüşür."
+    analyses_text: "Gümrük vergisi, giren ve çıkan pirinç, üretici fiyatı ile dünya fiyatı."
+    photo_alt: "Başakları eğilmiş olgun çeltik; arkada, tepesinde Türk bayrağı olan çıplak bir kayalık"
+    photo_caption: "Osmancık, Çorum: hasat öncesi çeltik, Eylül 2008."
