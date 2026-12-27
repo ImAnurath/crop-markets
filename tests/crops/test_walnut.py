@@ -98,7 +98,7 @@ def test_what_the_fixed_words_say_holds_in_the_data():
 
 
 @pytest.mark.committed_data
-def test_the_overview_line_that_imports_keep_rising():
+def test_the_overview_line_that_imports_rise():
     s = pd.read_csv(DATA / "season_supply.csv").set_index("year")["imported_t"]
     assert s.loc[2021:2025].is_monotonic_increasing and s.idxmax() == 2025
 
