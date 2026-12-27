@@ -1,0 +1,54 @@
+---
+title: "Walnut: The import duty"
+title-tr: "Ceviz: İthalat vergisi"
+description: "What does Turkey charge on imported walnuts?"
+description-tr: "Türkiye ithal cevizden ne kadar vergi alıyor?"
+---
+
+```{python}
+from hazelnut.crops.walnut import analyses as own
+from hazelnut.site import analyses as an
+from hazelnut.site import charts
+from hazelnut.site import core_pages as cp
+from hazelnut.site import outlook_pages as op
+from hazelnut.site import page_helpers as ph
+
+page = an.open_page("walnut", "import-duty")
+w = page.words
+duty = page.table("duty_monthly", "month", "usd_kg", "with_duty_usd_kg")
+steps = page.table("duty_steps", "start", "full_month", "rate", "levy", "currency", "source_url")
+known = duty is not None and steps is not None
+page.head(own.duty_found(duty, steps) if known else None)
+```
+
+::: {.dash}
+
+::: {#panel-value .panel .span-12}
+```{python}
+cp.panel(w("value_title"), w("value_sub"), charts.compare_lines(
+    duty["month"], duty["with_duty_usd_kg"], duty["usd_kg"], w("duty_name"), w("value_name")) if known else None,
+    w("value_source"))
+```
+:::
+
+::: {#panel-steps .panel .span-6}
+```{python}
+ph.raw_html(ph.panel_head_html(w("steps_title"), w("steps_sub")))
+ph.raw_html(own.steps_html(duty, steps) if known else ph.unavailable_html())
+ph.raw_html(f'<p class="foot">{w("steps_source")}</p>')
+```
+:::
+
+::: {#panel-after .panel .span-6}
+```{python}
+op.effect_panel("walnut", "import", "walnut_inshell", w("effect_title"), event="walnut_duty_2023")
+```
+:::
+
+:::
+
+```{python}
+page.limits()
+```
+
+{{< include ../../_shared/back.qmd >}}

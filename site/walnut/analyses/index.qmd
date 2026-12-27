@@ -1,0 +1,12 @@
+---
+title: "Walnut analyses"
+title-tr: "Ceviz analizleri"
+description: "What the data says about the Turkish walnut market, one question per page."
+description-tr: "Verinin Türkiye ceviz piyasası hakkında söyledikleri, her sayfada bir soru."
+---
+
+```{python}
+SLUG = "walnut"
+```
+
+{{< include ../../_shared/analyses-index.qmd >}}

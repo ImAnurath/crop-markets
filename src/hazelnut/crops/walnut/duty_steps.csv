@@ -1,0 +1,8 @@
+start,full_month,rate,levy,currency,source_url
+2018-01-01,2018-01,0.15,0,USD,https://www.resmigazete.gov.tr/eskiler/2017/12/20171231M4-1-1.pdf
+2020-08-20,2020-09,0.04,300,EUR,https://www.resmigazete.gov.tr/eskiler/2020/08/20200805-5.pdf
+2021-01-01,2021-01,0.15,0,USD,https://agriexchange.apeda.gov.in/ImportRegulations/TurkeyReturnsto2018CustomsTariffRegimeforWalnutsAnkaraTurkey01202021.pdf
+2021-07-07,2021-08,0.04,307,USD,https://www.resmigazete.gov.tr/eskiler/2021/06/20210622-19.pdf
+2023-10-31,2023-11,0.15,416,USD,https://www.resmigazete.gov.tr/eskiler/2023/10/20231016-5.pdf
+2026-01-01,2026-02,0.20,451,USD,https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M3-1.pdf
+2026-07-11,2026-09,0.20,738,USD,https://www.resmigazete.gov.tr/eskiler/2026/07/20260711-7.pdf

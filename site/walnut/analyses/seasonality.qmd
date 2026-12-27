@@ -1,0 +1,12 @@
+---
+title: "Walnut seasonality"
+title-tr: "Ceviz: mevsimsellik"
+description: "Does the import value of Turkish walnut follow the harvest calendar? Average by month of the season."
+description-tr: "Türkiye'de ceviz: ithalat değeri hasat takvimini izliyor mu? Sezonun aylarına göre ortalama."
+---
+
+```{python}
+SLUG = "walnut"
+```
+
+{{< include ../../_shared/seasonality.qmd >}}

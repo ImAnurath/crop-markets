@@ -1,0 +1,12 @@
+---
+title: "Walnut trade"
+title-tr: "Ceviz: dış ticaret"
+description: "Who buys walnuts from Turkey, who sells them to Turkey, and what a kilogram is worth."
+description-tr: "Türkiye'den ceviz alanlar, Türkiye'ye satanlar ve kilogram başına değer."
+---
+
+```{python}
+SLUG = "walnut"
+```
+
+{{< include ../../_shared/trade.qmd >}}
