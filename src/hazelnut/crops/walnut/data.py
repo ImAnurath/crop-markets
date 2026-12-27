@@ -63,6 +63,12 @@ def production_by_year(tables: ct.Tables) -> pd.DataFrame:
     return ct.production_by_year(real_values(tables), CROP, SPEC)
 
 
+def unit_values(tables: ct.Tables) -> pd.DataFrame:
+    """The shared table without the fixed customs values and without months of less than 5 tonnes."""
+    t = ct.trade_monthly(real_values(tables), SPEC.products)
+    return ct.unit_values(t[t["net_kg"] >= SPEC.min_tonnes * 1000])
+
+
 def season_supply(tables: ct.Tables) -> pd.DataFrame:
     """Tonnes of every whole season, September to August; ``year`` is the harvest's. ``imported_t`` and ``exported_t``
     are counted in shell (in shell + factor x kernels). ``usda_t`` is the USDA's count of the harvest."""
@@ -100,7 +106,7 @@ def duty_monthly(tables: ct.Tables) -> pd.DataFrame:
 BUILDERS = ct.core_builders(CROP, SPEC) | {
     "prices_monthly": (headline, PRICED),
     "production_by_year": (production_by_year, ("faostat_crops", *PRICED)),
-    "unit_values": (lambda t: ct.unit_values(ct.trade_monthly(real_values(t), SPEC.products)), TRADED),
+    "unit_values": (unit_values, TRADED),
     "season_supply": (season_supply, ("faostat_crops", "usda_harvest", *PRICED)),
     "duty_monthly": (duty_monthly, ("duty_steps", *PRICED)),
     "duty_steps": (lambda t: t["duty_steps"], ("duty_steps",)),

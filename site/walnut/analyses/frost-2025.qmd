@@ -11,6 +11,7 @@ from hazelnut.site import analyses as an
 from hazelnut.site import charts
 from hazelnut.site import core_pages as cp
 from hazelnut.site import outlook_pages as op
+from hazelnut.site import page_helpers as ph
 
 page = an.open_page("walnut", "frost-2025")
 w = page.words
@@ -37,6 +38,7 @@ op.effect_panel("walnut", "import", "walnut_inshell", w("effect_title"), event="
 :::
 
 ```{python}
+ph.raw_html(an.events_html([e for e in page.events if e.start >= "2025-04"]))
 page.limits()
 ```
 

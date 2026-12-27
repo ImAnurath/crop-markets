@@ -70,7 +70,7 @@ walnut:
       title: "The 2025 frost"
       summary: "Did imports rise after the frost cut the harvest?"
       h1: "Did imports rise after the 2025 frost?"
-      found_up: "Yes, but the frost may not be the only reason. The harvest fell {fall} to {harvest} t. In {season} imports were {change} higher than the season before, which made up for {cover} of the missing walnuts."
+      found_up: "They did, but not clearly because of it. The harvest fell {fall} to {harvest} t. In {season} imports were {change} higher than the season before, which made up for {cover} of the missing walnuts."
       found_down: "No. The harvest fell {fall} to {harvest} t, and in {season} imports were {change} lower than the season before."
       earlier: "Earlier poor harvests show no pattern: {list}."
       earlier_item: "{season}: harvest {harvest}, imports {imports}"
@@ -81,7 +81,7 @@ walnut:
       y: "Change in imports"
       scatter_source: "Imports = in shell + 2 × kernels, September to August."
       effect_title: "Imports in shell after the harvest of 2025"
-      limits: "In the same season the extra duty on US walnuts ended (22 September 2025) and a higher duty was announced (31 December 2025, old rate until 31 January), which can bring purchases forward. The harvest is the official count; USDA's is far lower but also falls in 2025."
+      limits: "In the same season the extra duty on US walnuts ended, and higher duties were announced twice with a month at the old rate, which can bring purchases forward. The harvest is the official count; USDA's is far lower but also falls in 2025."
     import_duty:
       title: "The import duty"
       summary: "What does Turkey charge on imported walnuts?"
@@ -102,8 +102,8 @@ walnut:
       effect_title: "Imports in shell after the rise of October 2023"
       limits: "US walnuts paid 10 points more from June 2018 to September 2025, and 20 from August 2018 to May 2019; this is not in the figures. Bosnia, Kosovo and the United Arab Emirates pay less. In early 2021 the 15% was charged on at least $3.50 per kg."
   overview:
-    h1: "A large walnut harvest,"
-    h1_em: "and still a large buyer."
+    h1: "The official walnut harvest is large,"
+    h1_em: "and imports keep rising."
     lede: "Turkey's walnut imports, their value and duty, and its harvest since 2005."
     analyses_text: "Home-grown against imported, the 2025 frost, the import duty."
     photo_alt: "Walnuts in their shells in a pale wooden bowl on a dark table"

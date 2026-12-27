@@ -70,7 +70,7 @@ walnut:
       title: "2025 donu"
       summary: "Don hasadı düşürdükten sonra ithalat arttı mı?"
       h1: "2025 donundan sonra ithalat arttı mı?"
-      found_up: "Evet, ama tek neden don olmayabilir. Hasat {fall} azalarak {harvest} tona indi. {season} sezonunda ithalat bir önceki sezondan {change} fazlaydı; bu artış, eksilen cevizin {cover:'ini} karşıladı."
+      found_up: "Arttı, ama nedeninin don olduğu net değil. Hasat {fall} azalarak {harvest} tona indi. {season} sezonunda ithalat bir önceki sezondan {change} fazlaydı; bu artış, eksilen cevizin {cover:'ini} karşıladı."
       found_down: "Hayır. Hasat {fall} azalarak {harvest} tona indi; {season} sezonunda ithalat da bir önceki sezondan {change} azdı."
       earlier: "Daha önceki kötü hasatlarda belirli bir düzen yok: {list}."
       earlier_item: "{season}: hasat {harvest}, ithalat {imports}"
@@ -81,7 +81,7 @@ walnut:
       y: "İthalattaki değişim"
       scatter_source: "İthalat = kabuklu + 2 × iç, eylülden ağustosa."
       effect_title: "2025 hasadından sonra kabuklu ceviz ithalatı"
-      limits: "Aynı sezonda ABD cevizine uygulanan ek vergi kalktı (22 Eylül 2025) ve gümrük vergisi artışı duyuruldu (31 Aralık 2025; 31 Ocak'a kadar eski oran geçerliydi). Böyle bir duyuru alımları öne çekebilir. Hasat resmî rakamdır; USDA'nın rakamı çok daha düşük, ama 2025'te o da geriliyor."
+      limits: "Aynı sezonda ABD cevizine uygulanan ek vergi kalktı, vergi de iki kez artırıldı. İki artışta da eski oran bir ay daha geçerli kaldı; bu, alımları öne çekebilir. Hasat resmî rakamdır; USDA'nın rakamı çok daha düşük, ama 2025'te o da geriliyor."
     import_duty:
       title: "İthalat vergisi"
       summary: "Türkiye ithal cevizden ne kadar vergi alıyor?"
@@ -102,8 +102,8 @@ walnut:
       effect_title: "Ekim 2023 artışından sonra kabuklu ceviz ithalatı"
       limits: "ABD cevizi Haziran 2018'den Eylül 2025'e kadar 10 puan, Ağustos 2018 ile Mayıs 2019 arasında 20 puan daha fazla ödedi; bu fark rakamlarda yok. Bosna-Hersek, Kosova ve Birleşik Arap Emirlikleri daha az öder. 2021'in başında %15'lik vergi, kilo başına en az 3,50 $ üzerinden alınıyordu."
   overview:
-    h1: "Ceviz hasadı büyük,"
-    h1_em: "ithalatı da."
+    h1: "Resmî ceviz hasadı büyük,"
+    h1_em: "ithalat da artıyor."
     lede: "2005'ten bu yana Türkiye'nin ceviz ithalatı, değeri, vergisi ve hasadı."
     analyses_text: "Yerli ve ithal ceviz, 2025 donu, ithalat vergisi."
     photo_alt: "Koyu renkli masada, açık renkli ahşap kâsede kabuklu cevizler"
