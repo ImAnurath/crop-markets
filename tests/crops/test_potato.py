@@ -190,6 +190,15 @@ def test_harvest_matches_the_published_change():
 
 
 @pytest.mark.committed_data
+def test_the_years_without_a_full_weight_were_worth_far_less_than_2019():
+    t = pd.read_csv(store.REPO_ROOT / "site" / "data" / "potato" / "trade_yearly.csv")
+    t = t[(t["flow"] == "import") & (t["partner"] == "World")].set_index("year")
+    unknown = t[t["net_kg"].isna()]
+    assert list(unknown.index) == [2006, 2007, 2008, 2009, 2013]
+    assert round(unknown["usd"].max() / 1e6) == 17 and round(t.loc[2019, "usd"] / 1e6) == 56
+
+
+@pytest.mark.committed_data
 def test_the_price_often_falls_in_june(price):
     """The 2019 page says that the fall of June 2019 is not special."""
     p = price["try_kg"]

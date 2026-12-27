@@ -70,7 +70,7 @@ potato:
       origins: "2019'da ithalatın {share:'i} iki ülkeden geldi: {names}."
       price_title: "İzmir fiyatı"
       price_text: "Kontenjan 11 Mart-31 Mayıs 2019 arasında geçerliydi. Fiyat martta {start} TL, nisanda {peak} TL, mayısta {end} TL idi; haziranda {after} TL oldu."
-      limits: "Tek bir dalgadan kural çıkmaz; fiyat başka yıllarda da haziranda düşüyor. Gümrük kodu tohumluğu da içerir; 2017, 2018 ve 2024'te ithalatın çoğu tohumluktu. 2019'da 106.000 ton diğer patateslerdi. 2006-2009 ile 2013'ün toplamı bilinmiyor, çünkü birer ayın ağırlığı eksik."
+      limits: "Tek bir dalgadan kural çıkmaz; fiyat başka yıllarda da haziranda düşüyor. Gümrük kodu tohumluğu da içerir; 2017 ve 2018'de ithalatın çoğu tohumluktu. 2019'da ise 106.000 tonu tohumluk değildi. 2006-2009 ile 2013'ün ağırlığı eksik bildirilmiş. Bu yılların her birinde ithalatın değeri en çok 17 milyon dolardı, 2019'da 56 milyon."
     potato_and_onion:
       title: "Patates ve soğan"
       summary: "Fiyatları birlikte mi hareket ediyor?"

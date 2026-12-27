@@ -70,7 +70,7 @@ potato:
       origins: "In 2019, {share} came from {names}."
       price_title: "The İzmir price"
       price_text: "The quota ran from 11 March to 31 May 2019. The price went from {start} TL in March to {peak} TL in April and {end} TL in May. In June it was {after} TL."
-      limits: "One wave shows no rule, and the price also falls in June in other years. The code includes seed potatoes, most of the imports in 2017, 2018 and 2024. In 2019, 106,000 t were other potatoes. The total of 2006 to 2009 and of 2013 is unknown, because a month has no weight."
+      limits: "One wave shows no rule, and the price also falls in June in other years. The code includes seed potatoes, most of the imports in 2017 and 2018. In 2019, 106,000 t were other potatoes. The weight of 2006 to 2009 and of 2013 is not fully reported. Those years were worth at most 17 million dollars each, 2019 56 million."
     potato_and_onion:
       title: "Potato and onion compared"
       summary: "Do their prices move together?"
