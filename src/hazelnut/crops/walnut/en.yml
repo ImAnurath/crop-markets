@@ -43,6 +43,7 @@ event:
 walnut:
   # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
   page:
+    since: "2011"
     name: "Walnut"
     thing: "walnut"
     goods: "walnuts"
