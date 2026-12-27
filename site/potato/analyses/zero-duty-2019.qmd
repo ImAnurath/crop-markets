@@ -1,0 +1,48 @@
+---
+title: "Potato: the imports of 2019"
+title-tr: "Patates: 2019 ithalatı"
+description: "When does Turkey buy many potatoes abroad? Imports by month, the duty-free quota of 2019 and the İzmir price."
+description-tr: "Türkiye ne zaman yurt dışından çok patates alıyor? Aylık ithalat, 2019'daki vergisiz kontenjan ve İzmir fiyatı."
+---
+
+```{python}
+from hazelnut.crops.potato import analyses as own
+from hazelnut.site import analyses as an
+from hazelnut.site import charts
+from hazelnut.site import core_pages as cp
+from hazelnut.site import page_helpers as ph
+from hazelnut.site.i18n import t
+
+page = an.open_page("potato", "zero-duty-2019")
+w = page.words
+flows = page.table("flows_monthly", "month", "export_t", "import_t")
+yearly = page.table("trade_yearly", "year", "flow", "product", "partner", "net_kg")
+prices = page.table("prices_monthly", "month", "try_kg", "usd_kg", "usd_try")
+quota = [e for e in page.events if e.key.startswith("potato_duty")]
+page.head(None if flows is None or yearly is None else own.imports_found(yearly, flows))
+```
+
+::: {.dash}
+
+::: {#panel-imports .panel .span-12}
+```{python}
+cp.panel(w("import_title"), "" if yearly is None else own.origins_text(yearly),
+         None if flows is None else charts.monthly_bars(flows["month"], flows["import_t"], quota[:1]), t("core.dashboard.trade_source"))
+```
+:::
+
+::: {#panel-price .panel .span-12}
+```{python}
+cp.panel(w("price_title"), "" if prices is None else own.quota_price_text(prices), None if prices is None else charts.price_lines(
+    prices, ("try", "usd"), events=quota[:1], name=t("core.price.wholesale.local_name")))
+```
+:::
+
+:::
+
+```{python}
+ph.raw_html(an.events_html(quota))
+page.limits()
+```
+
+{{< include ../../_shared/back.qmd >}}

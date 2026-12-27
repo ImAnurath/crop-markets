@@ -1,0 +1,97 @@
+crop:
+  potato:
+    name: "Potato"
+    country: "Turkey"
+    local_name: "TL"
+
+core:
+  outlook:
+    product:
+      potato: "Potato"
+    harvest:
+      potato: "Potatoes"
+  effect:
+    product:
+      potato: "Potato"
+
+data_made:
+  product:
+    potato:
+      potato: "Potatoes"
+
+crop_data:
+  product:
+    potato: "potato"
+  goods:
+    potato: "potatoes"
+
+event:
+  potato_duty_free: "Zero-duty quota"
+  potato_duty_free_end: "Quota ends"
+  potato_permit: "Export permit needed"
+  potato_permit_end: "Permit rule dropped"
+  potato_export_ban: "Export ban"
+  potato_rule_repealed: "Ban's rule repealed"
+  potato_register: "Export registration"
+  potato_limits_end: "Limits reported over"
+
+potato:
+  # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
+  page:
+    name: "Potato"
+    thing: "potato"
+    goods: "potatoes"
+  dashboard:
+    price_note: "This is one line of the market's list, Patates Çalma. It had no quote from March to June 2025; the gap is left open."
+  source:
+    izmir: "Daily prices at the İzmir wholesale market. We use one line of its list, Patates Çalma, the only one there in every year, and join nothing to it. The market's other potatoes are cheaper and not included"
+    comtrade_totals: "Monthly imports and exports, and yearly figures by country. Customs code 0701: fresh potatoes, seed potatoes included; frozen and processed ones have other codes. Months under 100 t get no value per kg. In 2017, 2018 and 2024 imports were mostly seed; in 2019, 106,000 of 123,000 t were other potatoes. The agriculture ministry's 2025 report shows similar exports, but its 2026 report far higher ones: 509,000 t from July 2024 to June 2025, against 292,000 t here"
+  analyses:
+    export_ban:
+      title: "The 2022 export ban"
+      summary: "Did closing the border make potatoes cheaper?"
+      h1: "Did the 2022 export ban make potatoes cheaper?"
+      found_price: "The data cannot tell. In the twelve months after the ban, the İzmir price was below its November 2022 level in {lira} months in lira, and in {dollars} in dollars."
+      found_exports: "In 2023 exports were {exported} t, {gap} below the average of the five years before."
+      found_lower: "But they had been lower still in {years}, before this ban."
+      found_back: "{month} was the first month to reach its five-year average again."
+      found_no_fall: "The exports of 2023, {exported} t, were not below the average of the five years before."
+      export_title: "Exports by month"
+      price_title: "The İzmir price"
+      price_foot: "İzmir and farm prices are for different potatoes from different places, so the gap is not anyone's profit."
+      limits: "Nobody knows the price without the ban. We found no decision text. The start date and the exceptions come from an İzmir Commodity Exchange list of 2 March 2023; Global Trade Alert says 24 November. Northern Cyprus, Palestine, Azerbaijan, parts of Syria, aid and certified organic potatoes were exempt. The rule behind the ban was repealed on 8 March 2023, but exports stayed low, and the exporters' assembly reported the end of the limits only on 8 May 2024. The counts differ widely: from July 2022 to June 2023 the data here show 56,000 t and the ministry's 2025 report 52,000 t, but its 2026 report 311,000 t."
+    zero_duty_2019:
+      title: "The imports of 2019"
+      summary: "When did Turkey buy potatoes abroad?"
+      h1: "When does Turkey buy many potatoes abroad?"
+      found: "Almost only in 2019: {tonnes} t, {times} times the next largest year on record, {next}. {share} came in April and May, while a quota of 200,000 t was free of duty."
+      found_other: "The largest year on record was {year}, with {tonnes} t."
+      import_title: "Imports by month"
+      origins: "In 2019, {share} came from {names}."
+      price_title: "The İzmir price"
+      price_text: "The quota ran from 11 March to 31 May 2019; at first it was to end on 20 April. The price went from {start} TL in March to {peak} TL in April and {end} TL in May. In June it was {after} TL."
+      limits: "One wave shows no rule, and the price also falls in June in other years. The code includes seed potatoes, most of the imports in 2017 and 2018. In 2019, 106,000 t were other potatoes. The weight of 2006 to 2009 and of 2013 is not fully reported. Imports in those years were worth at most 17 million dollars each, against 56 million in 2019."
+    potato_and_onion:
+      title: "Potato and onion compared"
+      summary: "Do their prices move together?"
+      h1: "Do potato and onion prices move together?"
+      found_mostly: "Mostly. In dollars, both rose or both fell in {same} of {n} seasons."
+      found_partly: "Only partly. In dollars, both rose or both fell in {same} of {n} seasons; chance alone would give about {chance}."
+      found_no: "Not visibly. In dollars, both rose or both fell in {same} of {n} seasons, about what chance would give."
+      found_swing: "Onion swings more: its price typically changed by {onion} from one season to the next, potato by {potato}."
+      price_title: "İzmir prices per kg"
+      potato_line: "Potato"
+      onion_line: "Onion"
+      dearer: "Potatoes cost more than onions in {share} of the months."
+      change_title: "Change from season to season"
+      onion_change: "Onion price"
+      potato_change: "Potato price"
+      change_foot: "Each dot is a season, July to June, named by its first year. Dollars per kg."
+      limits: "Only seasons with both prices in all twelve months count, so 2024/25 is left out. Both prices come from the same market and share its costs and the exchange rate. The export permit of 2020 and the ban of 2022 covered both crops."
+  overview:
+    h1: "Potatoes are cheapest in autumn and dearest in spring."
+    h1_em: "Exports were restricted in 2020 and from 2022 to 2024."
+    lede: "The İzmir wholesale price beside the farm price, the trade and the harvest."
+    analyses_text: "The export ban of 2022, the imports of 2019, potato against onion, the seasons and the trade."
+    photo_alt: "Yellow-brown potatoes with a little soil on the skin, piled up"
+    photo_caption: "Potatoes on a market stall."

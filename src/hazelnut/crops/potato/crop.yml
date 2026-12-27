@@ -1,0 +1,27 @@
+slug: potato
+name: Potato
+order: 26
+country: Turkey
+group: vegetables
+season_start: 7
+exchanges: []
+sections: [overview, dashboard, analyses, explorer]
+analyses: [seasonality, trade, export-ban, zero-duty-2019, potato-and-onion]
+left_out:
+  outlook: "over the first six months ahead its typical miss was 270%, too wide to be of use"
+  unusual-months: "monthly exports swing between almost nothing and 70,000 t, so the usual range is too wide to mark a month fairly"
+range_currencies: []
+local_currency: {label: TL, column: try_kg}
+photo:
+  author: Vikiçizer
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0/
+  page: https://commons.wikimedia.org/wiki/File:Patatesler.JPG
+  change: photo_cropped
+outlook: {export: potato, clue: clue_past}
+fetch:
+  trade: {codes: ["0701"]}
+  izmir:
+    potato: [PATATES CALMA, PATATES, PATATES TAZE, PATATES TAZE (YIKANMIS), PATATES DIGER]
+  farm: {potato: "Patates (Tatlı Patates Hariç)"}
+  faostat: [Potatoes]

@@ -1,0 +1,97 @@
+crop:
+  potato:
+    name: "Patates"
+    country: "Türkiye"
+    local_name: "TL"
+
+core:
+  outlook:
+    product:
+      potato: "Patates"
+    harvest:
+      potato: "Patates"
+  effect:
+    product:
+      potato: "Patates"
+
+data_made:
+  product:
+    potato:
+      potato: "Patates"
+
+crop_data:
+  product:
+    potato: "patates"
+  goods:
+    potato: "patates"
+
+event:
+  potato_duty_free: "Vergisiz kontenjan"
+  potato_duty_free_end: "Kontenjan bitti"
+  potato_permit: "İhracata ön izin"
+  potato_permit_end: "Ön izin kalktı"
+  potato_export_ban: "İhracat yasağı"
+  potato_rule_repealed: "Tebliğ kalktı"
+  potato_register: "İhracata kayıt şartı"
+  potato_limits_end: "Kısıtlamaların sonu"
+
+potato:
+  # Fills the titles and descriptions scripts/new_crop.py writes into the pages.
+  page:
+    name: "Patates"
+    thing: "patates"
+    goods: "patates"
+  dashboard:
+    price_note: "Bu, hal listesindeki tek bir satırın, Patates Çalma'nın fiyatıdır. Mart-Haziran 2025 arasında fiyatı açıklanmadı; bu boşluk doldurulmadı."
+  source:
+    izmir: "İzmir toptancı halinin günlük fiyatları. Listedeki tek bir satırı, her yıl yer alan Patates Çalma'yı kullanıyoruz; başka bir satırla birleştirmiyoruz. Haldeki diğer patatesler daha ucuzdur ve dahil değildir"
+    comtrade_totals: "Aylık ithalat ve ihracat, ülkelere göre yıllık rakamlar. Gümrük kodu 0701: tohumluk dahil taze patates; dondurulmuş ve işlenmiş patatesin kodları ayrıdır. 100 tonun altındaki aylar için kilogram değeri verilmez. 2017, 2018 ve 2024'te ithalatın çoğu tohumluktu; 2019'da ise 123.000 tonun 106.000 tonu diğer patateslerdi. Tarım ve Orman Bakanlığının 2025 raporundaki ihracat rakamları buradakilere yakın, 2026 raporundakiler ise çok daha yüksek: Temmuz 2024 ile Haziran 2025 arasında 509.000 ton, burada 292.000 ton"
+  analyses:
+    export_ban:
+      title: "2022 ihracat yasağı"
+      summary: "İhracat yasaklanınca patates ucuzladı mı?"
+      h1: "2022'deki ihracat yasağı patatesi ucuzlattı mı?"
+      found_price: "Veriler bunu göstermeye yetmiyor. Yasağı izleyen on iki ayın {lira:'inde} lira olarak, {dollars:'inde} dolar olarak İzmir fiyatı Kasım 2022'deki düzeyinin altındaydı."
+      found_exports: "2023'te ihracat {exported} ton oldu: önceki beş yılın ortalamasından {gap} az."
+      found_lower: "Ama bu yasaktan önce de daha düşük olduğu yıllar vardı: {years}."
+      found_back: "İhracat, önceki beş yılın aynı ay ortalamasına ilk kez {month:'de} yeniden ulaştı."
+      found_no_fall: "2023'teki {exported} tonluk ihracat, önceki beş yılın ortalamasının altında değildi."
+      export_title: "Aylara göre ihracat"
+      price_title: "İzmir fiyatı"
+      price_foot: "İzmir fiyatı ile çiftçi fiyatı farklı yerlerin farklı patateslerine ait; aradaki fark kimsenin kârı değildir."
+      limits: "Yasak olmasaydı fiyatın ne olacağı bilinmiyor. Yasak kararının metnini bulamadık. Başlangıç tarihi ve istisnalar İzmir Ticaret Borsasının 2 Mart 2023 tarihli listesinden alındı; Global Trade Alert 24 Kasım diyor. KKTC, Filistin, Azerbaycan, Suriye'nin bazı bölgeleri, insani yardım ve organik sertifikalı patates yasağın dışındaydı. Yasağın dayandığı tebliğ 8 Mart 2023'te kaldırıldı, ama ihracat düşük kaldı; Türkiye İhracatçılar Meclisi kısıtlamaların sona erdiğini ancak 8 Mayıs 2024'te bildirdi. Rakamlar birbirinden çok farklı: Temmuz 2022-Haziran 2023 için buradaki veriler 56.000 ton, Bakanlığın 2025 raporu 52.000 ton, 2026 raporu ise 311.000 ton gösteriyor."
+    zero_duty_2019:
+      title: "2019 ithalatı"
+      summary: "Türkiye ne zaman yurt dışından patates aldı?"
+      h1: "Türkiye ne zaman yurt dışından çok patates alıyor?"
+      found: "Neredeyse yalnızca 2019'da: {tonnes} ton, yani bilinen en yüksek ikinci yılın ({next}) {times} katı. Bunun {share:'i}, 200.000 tonluk kontenjan gümrük vergisinden muafken, nisan ve mayısta geldi."
+      found_other: "Bilinen en yüksek yıl {year}: {tonnes} ton."
+      import_title: "Aylara göre ithalat"
+      origins: "2019'da ithalatın {share:'i} iki ülkeden geldi: {names}."
+      price_title: "İzmir fiyatı"
+      price_text: "Kontenjan 11 Mart-31 Mayıs 2019 arasında geçerliydi; ilk karara göre 20 Nisan'da bitecekti. Fiyat martta {start} TL, nisanda {peak} TL, mayısta {end} TL idi; haziranda {after} TL oldu."
+      limits: "Tek bir dalgadan kural çıkmaz; fiyat başka yıllarda da haziranda düşüyor. Gümrük kodu tohumluğu da içerir; 2017 ve 2018'de ithalatın çoğu tohumluktu. 2019'da ise 106.000 tonu tohumluk değildi. 2006-2009 ile 2013'ün ağırlığı eksik bildirilmiş. Bu yılların her birinde ithalatın değeri en çok 17 milyon dolardı, 2019'da 56 milyon."
+    potato_and_onion:
+      title: "Patates ve soğan"
+      summary: "Fiyatları birlikte mi hareket ediyor?"
+      h1: "Patates ve soğan fiyatları birlikte mi hareket ediyor?"
+      found_mostly: "Çoğunlukla evet. Dolar olarak {n} sezonun {same:'inde} ikisi birden arttı ya da ikisi birden düştü."
+      found_partly: "Yalnızca kısmen. Dolar olarak {n} sezonun {same:'inde} ikisi birden arttı ya da ikisi birden düştü; yalnızca tesadüfle de yaklaşık {chance} sezon beklenirdi."
+      found_no: "Belirgin bir birliktelik yok. Dolar olarak {n} sezonun {same:'inde} ikisi birden arttı ya da ikisi birden düştü; bu, tesadüfen beklenecek düzeyde."
+      found_swing: "Soğan daha oynak: sezondan sezona tipik değişim soğanda {onion}, patateste {potato}."
+      price_title: "İzmir'de kilogram fiyatları"
+      potato_line: "Patates"
+      onion_line: "Kuru soğan"
+      dearer: "Patates, ayların {share:'inde} soğandan pahalıydı."
+      change_title: "Sezondan sezona değişim"
+      onion_change: "Soğan fiyatı"
+      potato_change: "Patates fiyatı"
+      change_foot: "Her nokta temmuzdan hazirana bir sezondur ve başladığı yılla adlandırılır. Fiyatlar dolar/kg."
+      limits: "Yalnızca on iki ayın hepsinde iki fiyatı da olan sezonlar sayıldı; 2024/25 bu yüzden yok. İki fiyat da aynı halden geliyor, aynı maliyetlerden ve kurdan etkileniyor. 2020'deki ön izin ve 2022'deki yasak iki ürünü de kapsıyordu."
+  overview:
+    h1: "Patates sonbaharda en ucuz, ilkbaharda en pahalı."
+    h1_em: "İhracat 2020'de ve 2022-2024 arasında kısıtlandı."
+    lede: "İzmir toptan fiyatı ve çiftçi fiyatı, dış ticaret, hasat."
+    analyses_text: "2022 ihracat yasağı, 2019 ithalatı, patates ile soğan karşılaştırması, mevsimler ve dış ticaret."
+    photo_alt: "Üst üste yığılmış, kabuğunda biraz toprak kalmış sarı kahverengi patatesler"
+    photo_caption: "Tezgâhta patates."

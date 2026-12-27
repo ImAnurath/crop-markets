@@ -1,0 +1,12 @@
+---
+title: "Potato trade"
+title-tr: "Patates: dış ticaret"
+description: "Who buys potatoes from Turkey, who sells them to Turkey, and at what value per kg."
+description-tr: "Türkiye'den patates alanlar, Türkiye'ye satanlar ve kilogram başına değer."
+---
+
+```{python}
+SLUG = "potato"
+```
+
+{{< include ../../_shared/trade.qmd >}}

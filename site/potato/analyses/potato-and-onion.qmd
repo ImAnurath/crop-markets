@@ -1,0 +1,44 @@
+---
+title: "Potato and onion compared"
+title-tr: "Patates ve soğan"
+description: "Do potato and onion prices move together? Wholesale prices in İzmir since 2005, in dollars, season by season."
+description-tr: "Patates ve soğan fiyatları birlikte mi hareket ediyor? 2005'ten bu yana İzmir toptan fiyatları, dolar olarak ve sezon sezon."
+---
+
+```{python}
+from hazelnut.crops.potato import analyses as own
+from hazelnut.site import analyses as an
+from hazelnut.site import charts
+from hazelnut.site import core_pages as cp
+from hazelnut.site.i18n import t
+
+page = an.open_page("potato", "potato-and-onion")
+w = page.words
+pair = page.table("with_onion", "month", "potato_usd", "onion_usd")
+page.head(None if pair is None else own.pair_found(pair))
+```
+
+::: {.dash}
+
+::: {#panel-prices .panel .span-12}
+```{python}
+cp.panel(w("price_title"), "" if pair is None else own.dearer_text(pair), None if pair is None else charts.compare_lines(
+    pair["month"], pair["potato_usd"], pair["onion_usd"], w("potato_line"), w("onion_line")))
+```
+:::
+
+::: {#panel-changes .panel .span-12}
+```{python}
+changes = None if pair is None else own.season_changes(pair)
+cp.panel(w("change_title"), "", None if changes is None else charts.change_scatter(
+    changes, "onion", "potato", x_title=w("onion_change"), y_title=w("potato_change"), x_pct=True), w("change_foot"))
+```
+:::
+
+:::
+
+```{python}
+page.limits()
+```
+
+{{< include ../../_shared/back.qmd >}}
