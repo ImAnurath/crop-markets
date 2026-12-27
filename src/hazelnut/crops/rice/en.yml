@@ -59,7 +59,7 @@ rice:
       col_before: "Before"
       col_during: "Cut"
       col_after: "After"
-      limits: "Three cuts are few, and harvests and world prices changed too. Buying early, before a cut ended, would also make the next month low. Not all rice pays these rates. No duty: 28,000 t a year of milled rice from the EU, rice from Bosnia, up to 100,000 t a year for the state grain board (TMO) since 2019, and rice that is only passing through: about half of all rice imports, the US agriculture department estimates. US rice paid 25–50% on top from 2018 to September 2025. The normal rates came back on 1 September 2023 and still stood in the trade ministry's list of 27 August 2026. We did not check the steps before 2018. Since 9 October 2026 rice imports must be registered; the duty did not change. Rice waiting in customs warehouses counts as imported before any duty is paid."
+      limits: "Three cuts are few, and harvests and world prices changed too. Buying early, before a cut ended, would also make the next month low. Not all rice pays these rates. No duty: 28,000 t a year of milled rice from the EU, rice from Bosnia, up to 100,000 t a year for the state grain board (TMO) since 2019, and rice that is only passing through: about half of all rice imports, the US agriculture department estimates. US rice paid 25–50% on top from 2018 to September 2025. The normal rates came back on 1 September 2023 and still stood in the trade ministry's list of 27 August 2026. We did not check the steps before 2018. Since 9 October 2026 rice imports must be registered; the duty did not change."
     in_and_out:
       title: "Rice in, rice out"
       summary: "What kind of rice does Turkey import, and how much does it sell on?"
@@ -79,7 +79,7 @@ rice:
       mix_above: "That lifts our import value above that of rice alone: by {gap} in {year}, the most in any year, and by {last} in {last_year}. Single months can differ more."
       early: "From 2006 to 2007 the value jumped from $0.33 to $0.58. Milled rice rose from 42% to 94% of the weight, but was itself worth more too. Egypt, the main seller, recorded much the same value in 2007 ($0.56), so it does not look like an error; we found no explanation."
       shares: "In {year}, by weight: milled rice {milled}, husked (brown) rice {husked}, paddy {paddy}, broken rice {broken}."
-      limits: "Sources: imports and exports by season from the agriculture ministry's rice report of 2025 (TEPGE), the kinds from UN Comtrade. Here “rice” is husked, milled and broken rice together. Trade data does not say where exported rice grew. The US agriculture department says most of it is foreign rice passing through Turkey. It also counts a smaller paddy harvest than TÜİK: 836,000 t against 998,000 t for 2025."
+      limits: "Here “rice” is husked, milled and broken rice together. Trade data does not say where exported rice grew. The US agriculture department says most of it is foreign rice passing through Turkey. It also counts a smaller paddy harvest than TÜİK: 836,000 t against 998,000 t for 2025. Sources: seasons from the agriculture ministry's rice report of 2025 (TEPGE), kinds from UN Comtrade."
     paddy_price:
       title: "Farm price and world price"
       summary: "Does the Turkish farm price of paddy move with the world price of rice?"

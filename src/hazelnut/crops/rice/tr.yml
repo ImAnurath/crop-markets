@@ -49,7 +49,7 @@ rice:
       h1: "Vergi inince ithalat artıyor mu?"
       found_all: "Evet, 2018'den beri yapılan {n} indirimin hepsinde: ithalat, bir yıl önceki ve bir yıl sonraki aynı aylardan yüksekti."
       found_some: "Her zaman değil: 2018'den beri yapılan {n} indirimin {more} tanesinde ithalat, bir yıl önceki ve bir yıl sonraki aynı aylardan yüksekti."
-      found_gain: "İthalat, önceki yılın {low} ile {high} üzerindeydi."
+      found_gain: "Artış, önceki yıla göre {low} ile {high} arasındaydı."
       found_higher: "{cut} rekor değildi: {years} yıllarının aynı aylarında, bu indirim yokken daha çok ithalat yapıldı."
       found_end: "Her indirimin bitiminden sonraki ay ithalat {low} ile {high} arasında düştü. Bu kadar sert bir düşüş {changes} ayın yalnızca {deep} tanesinde görüldü."
       import_title: "Aylara göre ithalat"
@@ -59,7 +59,7 @@ rice:
       col_before: "Önce"
       col_during: "İndirimde"
       col_after: "Sonra"
-      limits: "Üç indirim az sayılır; üretim ve dünya fiyatları da değişti. İndirim bitmeden yapılan erken alımlar da sonraki ayı düşük gösterir. Her pirinç bu oranları ödemiyor. Vergisiz girenler: AB'den yılda 28 bin ton işlenmiş pirinç, Bosna-Hersek pirinci, 2019'dan beri TMO'nun yılda 100 bin tona kadar ithalatı ve yalnız Türkiye üzerinden geçen pirinç (ABD Tarım Bakanlığının tahminine göre pirinç ithalatının yaklaşık yarısı). ABD pirinci 2018'den Eylül 2025'e kadar %25–50 ek vergi ödedi. Normal oranlar 1 Eylül 2023'te geri geldi ve Ticaret Bakanlığının 27 Ağustos 2026 tarihli listesinde de aynıydı. 2018'den önceki değişikliklere bakmadık. 9 Ekim 2026'dan beri pirinç ithalatı kayda alınıyor; vergi değişmedi. Gümrük antreposunda bekleyen pirinç, vergisi ödenmeden ithalat sayılıyor."
+      limits: "Üç indirim az sayılır; üretim ve dünya fiyatları da değişti. İndirim bitmeden yapılan erken alımlar da sonraki ayı düşük gösterir. Her pirinç bu oranları ödemiyor. Vergisiz girenler: AB'den yılda 28 bin ton işlenmiş pirinç, Bosna-Hersek pirinci, 2019'dan beri TMO'nun yılda 100 bin tona kadar ithalatı ve yalnız Türkiye üzerinden geçen pirinç (ABD Tarım Bakanlığının tahminine göre pirinç ithalatının yaklaşık yarısı). ABD pirinci 2018'den Eylül 2025'e kadar %25–50 ek vergi ödedi. Normal oranlar 1 Eylül 2023'te geri geldi ve Ticaret Bakanlığının 27 Ağustos 2026 tarihli listesinde de aynıydı. 2018'den önceki değişikliklere bakmadık. 9 Ekim 2026'dan beri pirinç ithalatı kayda alınıyor; vergi değişmedi."
     in_and_out:
       title: "Giren ve çıkan pirinç"
       summary: "Türkiye ne tür pirinç ithal ediyor, ne kadarını yeniden satıyor?"
@@ -79,7 +79,7 @@ rice:
       mix_above: "Çeltik, ithalat değerimizi yalnız pirincinkinin üstüne çıkarıyor: en çok {year} yılında ({gap}), {last_year} yılında {last}. Tek tek aylarda fark daha büyük olabilir."
       early: "Değer 2006'dan 2007'ye 0,33 dolardan 0,58 dolara sıçradı. İşlenmiş pirincin ağırlıktaki payı %42'den %94'e çıktı, ama işlenmiş pirincin kendi değeri de arttı. En büyük satıcı Mısır da 2007 için benzer bir değer bildirdi (0,56 dolar); yani bu bir hataya benzemiyor, ama nedenini bulamadık."
       shares: "{year} yılında ağırlığa göre: işlenmiş pirinç {milled}, kahverengi pirinç {husked}, çeltik {paddy}, kırık pirinç {broken}."
-      limits: "Kaynaklar: sezonlara göre ithalat ve ihracat Tarım ve Orman Bakanlığının 2025 pirinç raporundan (TEPGE), türler UN Comtrade'den. Burada “pirinç”, kahverengi, işlenmiş ve kırık pirincin toplamıdır. Dış ticaret verisi, ihraç edilen pirincin nerede yetiştiğini söylemez. ABD Tarım Bakanlığına göre çoğu, Türkiye üzerinden geçen yabancı pirinçtir. Aynı bakanlık çeltik üretimini de TÜİK'ten düşük hesaplıyor: 2025 için 998 bin tona karşı 836 bin ton."
+      limits: "Burada “pirinç”, kahverengi, işlenmiş ve kırık pirincin toplamıdır. Dış ticaret verisi, ihraç edilen pirincin nerede yetiştiğini söylemez. ABD Tarım Bakanlığına göre çoğu, Türkiye üzerinden geçen yabancı pirinçtir. Aynı bakanlık çeltik üretimini de TÜİK'ten düşük hesaplıyor: 2025 için 998 bin tona karşı 836 bin ton. Kaynaklar: sezonlar Tarım ve Orman Bakanlığının 2025 pirinç raporundan (TEPGE), türler UN Comtrade'den."
     paddy_price:
       title: "Üretici fiyatı ve dünya fiyatı"
       summary: "Türkiye'de çeltiğin üretici fiyatı, dünya pirinç fiyatıyla birlikte mi hareket ediyor?"
