@@ -11,6 +11,7 @@ from hazelnut.site import i18n
 from hazelnut.site import page_helpers as ph
 
 POOR = -0.05  # a harvest that fell by more than this counts as a poor one
+FLOOR = 3.5  # dollars per kg: the lowest value the rate was charged on, USDA reports TU2021-0003 and October 2022
 
 
 def _season(year: int) -> str:
@@ -41,9 +42,20 @@ def counts_sub(supply: pd.DataFrame) -> str:
     return an.say("walnut.analyses.home_or_imported", "counts_sub", low=f"{ratio.min():.0f}", high=f"{ratio.max():.0f}")
 
 
+def share_range(harvest: float, imported: float, exported: float) -> tuple[float, float]:
+    """The imported share of what stays in the country: if all exports were imported walnuts, and if none were."""
+    stays = harvest + imported - exported
+    return max(imported - exported, 0.0) / stays, min(imported / stays, 1.0)
+
+
 def exports_note(supply: pd.DataFrame) -> str:
     last = supply.sort_values("year").iloc[-1]
-    return an.say("walnut.analyses.home_or_imported", "exports", season=_season(int(last["year"])), exported=ph.fmt_tonnes(last["exported_t"]))
+    bounds = lambda count: [ph.fmt_pct(v) for v in share_range(last[count], last["imported_t"], last["exported_t"])]  # noqa: E731
+    known = {"season": _season(int(last["year"])), "exported": ph.fmt_tonnes(last["exported_t"])}
+    known |= dict(zip(("low", "high"), bounds("harvest_t")))
+    if pd.isna(last["usda_t"]):
+        return an.say("walnut.analyses.home_or_imported", "exports_official", **known)
+    return an.say("walnut.analyses.home_or_imported", "exports", **known, **dict(zip(("usda_low", "usda_high"), bounds("usda_t"))))
 
 
 def poor_years(supply: pd.DataFrame) -> list[int]:
@@ -76,9 +88,10 @@ def frost_found(supply: pd.DataFrame, year: int = 2025) -> str | None:
     return " ".join(out)
 
 
-def charge(rate: float, levy: float, value: float) -> float:
-    """The duty as a share of the value: rate + levy (dollars per tonne) / value (dollars per kg)."""
-    return rate + levy / 1000 / value
+def charge(rate: float, levy: float, value: float, floor: float = 0.0) -> float:
+    """The duty as a share of the value: rate + levy (dollars per tonne) / value (dollars per kg). With a ``floor`` the
+    rate is charged on at least that many dollars per kg."""
+    return (rate * max(value, floor) + levy / 1000) / value
 
 
 def value_now(duty: pd.DataFrame) -> float:
@@ -89,9 +102,11 @@ def value_now(duty: pd.DataFrame) -> float:
 def duty_found(duty: pd.DataFrame, steps: pd.DataFrame) -> str:
     value, s = value_now(duty), steps.set_index("full_month").sort_index()
     now, old = s.iloc[-1], s.loc["2021-08"]
-    return an.say("walnut.analyses.import_duty", "found", now=ph.fmt_pct(charge(now["rate"], now["levy"], value)),
-                  old=ph.fmt_pct(charge(old["rate"], old["levy"], value)), value=ph.fmt_price(value),
-                  month=i18n.month_label(duty["month"].max()))
+    say = lambda key, lowest, **more: an.say(  # noqa: E731
+        "walnut.analyses.import_duty", key, now=ph.fmt_pct(charge(now["rate"], now["levy"], value, lowest)),
+        old=ph.fmt_pct(charge(old["rate"], old["levy"], value, lowest)), **more)
+    text = say("found", 0.0, value=ph.fmt_price(value), month=i18n.month_label(duty["month"].max()))
+    return text if value >= FLOOR else f'{text} {say("found_floor", FLOOR, floor=i18n.fmt_number(FLOOR, 2))}'
 
 
 def steps_html(duty: pd.DataFrame, steps: pd.DataFrame) -> str:

@@ -6,7 +6,7 @@ crop:
 
 catalogue:
   role:
-    walnut_importer: "Kabuklu ceviz ithalatında {rank} sırada, {year}"
+    walnut_importer: "Kabuklu ceviz ithalatında değere göre {rank} sırada, {year}"
 
 core:
   outlook:
@@ -47,7 +47,7 @@ walnut:
     thing: "ceviz"
     goods: "ceviz"
   dashboard:
-    price_note: "İthalat değeri kabuklu ceviz içindir ve Mart 2011'de başlar. Daha önce hemen hemen her sevkiyat aynı değerle kayıtlı (2007-2010 arasında 1,84 $); bu, fiyattan çok gümrükte uygulanan bir alt sınıra benziyor."
+    price_note: "İthalat değeri kabuklu ceviz içindir ve Mart 2011'de başlar. Daha önce ithalatın çoğu tek bir değere yakındı (2007-2010 arasında 1,84 $); bu, fiyattan çok gümrükte uygulanan bir alt sınıra benziyor. Özbekistan ve Bulgaristan'dan gelen ceviz 2016'ya kadar bu değere yakın kaldı; ortalama o yıla kadar olduğundan yüksek olabilir."
   source:
     tuik: "2025'ten itibaren kabuklu ceviz hasadı"
     faostat: "2024'e kadar kabuklu ceviz hasadı ve Türkiye'nin dünya sırası"
@@ -66,10 +66,11 @@ walnut:
       counts_title: "Aynı hasat, iki ayrı rakam"
       counts_sub: "Resmî rakam, USDA'nın rakamının {low} ila {high} katı."
       usda_name: "Hasat, USDA"
-      counts_source: "Kaynaklar: FAOSTAT ve TÜİK; USDA, Kasım 2025. İkisi de kabuklu ağırlık."
-      balance: "Resmî hasadı kullanan TÜİK ürün denge tablosuna göre yerli ceviz, yayımlanan son sezon olan 2023/24'te kullanımın %80'ini karşıladı; on yıl önce bu oran %93'tü (bakanlık raporu, Aralık 2025)."
-      limits: "İki rakam arasındaki farkı açıklayan bir kaynak bulamadık. 2 katsayısı FAO'nun Türkiye için verdiği katsayıdır."
-      exports: "İhracat ({season} sezonunda kabuklu karşılığı {exported} t) düşülmedi, çünkü gümrük kayıtları cevizin nerede yetiştiğini göstermez."
+      counts_source: "Kaynaklar: FAOSTAT ve TÜİK; USDA, Ekim 2026 (2020: Kasım 2025). İkisi de kabuklu ağırlık."
+      balance: "Resmî hasadı kullanan TÜİK ürün denge tablosuna göre yerli ceviz, yayımlanan son sezon olan 2023/24'te kullanımın %80'ini karşıladı. 2011/12'den bu yana oran %73 ile %93 arasında (bakanlık raporu, Aralık 2025)."
+      limits: "İki rakam arasındaki farkı açıklayan bir kaynak bulamadık. 2 katsayısı FAO'nun Türkiye için verdiği katsayıdır; 2,5 olsa paylar 1-2 puan artar."
+      exports: "İhracat ({season} sezonunda kabuklu karşılığı {exported} t) arzın içinde, çünkü gümrük kayıtları cevizin nerede yetiştiğini göstermez. İhracat çıkarılırsa ithalatın payı resmî hasada göre {low} ile {high}, USDA'ya göre {usda_low} ile {usda_high} arasında olur: ihraç edilen cevizin tamamı ithalse alt sınır, tamamı yerliyse üst sınır geçerli."
+      exports_official: "İhracat ({season} sezonunda kabuklu karşılığı {exported} t) arzın içinde, çünkü gümrük kayıtları cevizin nerede yetiştiğini göstermez. İhracat çıkarılırsa ithalatın payı {low} ile {high} arasında olur: ihraç edilen cevizin tamamı ithalse alt sınır, tamamı yerliyse üst sınır geçerli."
     frost_2025:
       title: "2025 donu"
       summary: "Don hasadı düşürdükten sonra ithalat arttı mı?"
@@ -91,20 +92,21 @@ walnut:
       summary: "Türkiye ithal cevizden ne kadar vergi alıyor?"
       h1: "İthalat vergisi maliyeti ne kadar artırıyor?"
       found: "Bugünkü kural değere {now} ekliyor; Temmuz 2021'deki kural {old} eklerdi. Hesap, kilosu {value} olan kabuklu ceviz için ({month} ile biten 12 ayın ortalaması)."
+      found_floor: "Oran, USDA'nın 2021 ve 2022'de yazdığı gibi kilo başına en az {floor} $ üzerinden alınıyorsa bugünkü kural {now}, eskisi {old} ekler."
       value_title: "Vergisiz ve vergili ithalat değeri"
-      value_sub: "Vergi = oran × değer + ek tutar"
+      value_sub: "Vergi = oran × değer + ek tutar; en düşük gümrük değeri hesaba katılmadı"
       value_name: "İthalat değeri, kabuklu"
       duty_name: "Vergi dahil"
       value_source: "Son ek tutar grafikte henüz yok: 10 Ağustos 2026'ya kadar beyan edilen mallar eski tutarı ödedi."
       steps_title: "2018'den bu yana kurallar"
-      steps_sub: "Kabuklu ceviz. 2018'den önce oran %43,2 idi."
+      steps_sub: "Kabuklu ceviz. 2018'den önce oran %43,2 idi. Pay = oran + ek tutar ÷ değer."
       col_start: "Yürürlük"
       col_rate: "Oran"
       col_levy: "Ton başına ek tutar"
       col_share: "Bugünkü değere oranı"
-      steps_source: "Kaynak Resmî Gazete; Ağustos 2020 basından, Ocak 2021 USDA'dan. İç cevizde ek tutar daha yüksek, şu an 1.772 $."
+      steps_source: "Kaynak Resmî Gazete; Ocak 2021 USDA'dan. İç cevizde ek tutar daha yüksek, şu an 1.772 $."
       effect_title: "Ekim 2023 artışından sonra kabuklu ceviz ithalatı"
-      limits: "ABD cevizi Haziran 2018'den Eylül 2025'e kadar 10 puan, Ağustos 2018 ile Mayıs 2019 arasında 20 puan daha fazla ödedi; bu fark rakamlarda yok. Bosna-Hersek, Kosova ve Birleşik Arap Emirlikleri daha az öder. 2021'in başında %15'lik vergi, kilo başına en az 3,50 $ üzerinden alınıyordu."
+      limits: "ABD cevizi Haziran 2018'den Eylül 2025'e kadar 10 puan, Ağustos 2018 ile Mayıs 2019 arasında 20 puan daha fazla ödedi; bu fark rakamlarda yok. Bosna-Hersek, Kosova, Birleşik Arap Emirlikleri ve USDA'ya göre Şili daha az öder; işlenip ihraç edilmek üzere getirilen cevizden vergi alınmaz. 3,50 $'lık en düşük değer için resmî bir metin bulamadık; hâlâ geçerli mi, bilmiyoruz."
   overview:
     h1: "Resmî ceviz hasadı büyük,"
     h1_em: "ithalat da artıyor."

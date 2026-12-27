@@ -36,7 +36,7 @@ quality = ct.quality
 
 PRICED, TRADED = ct.PRICE_KINDS[SPEC.price], ct.TRADED
 FOLDER = Path(__file__).parent
-FIRST_VALUE = "2011-03"  # until then nearly every month and seller stands at the same value, set for customs
+FIRST_VALUE = "2011-03"  # until then most months and sellers stand near one value, it seems a customs minimum
 SHELL_FACTOR = 2.0  # kg in shell for 1 kg of kernels: FAO, Technical Conversion Factors, Turkey: 50%
 
 
@@ -93,7 +93,7 @@ def season_supply(tables: ct.Tables) -> pd.DataFrame:
 
 def duty_monthly(tables: ct.Tables) -> pd.DataFrame:
     """The import value in shell by month, and the same with the duty: value x (1 + rate) + levy. It starts with the
-    first whole month of the rule of July 2021; before, a lowest value for customs applied at times."""
+    first whole month of the rule of July 2021. The lowest value for customs that USDA reported is left out."""
     steps = tables["duty_steps"]
     steps = steps[(steps["currency"] == "USD") & (steps["full_month"] >= "2021-08")].sort_values("full_month")
     p = headline(tables)

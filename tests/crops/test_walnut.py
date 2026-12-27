@@ -101,3 +101,35 @@ def test_what_the_fixed_words_say_holds_in_the_data():
 def test_the_overview_line_that_imports_keep_rising():
     s = pd.read_csv(DATA / "season_supply.csv").set_index("year")["imported_t"]
     assert s.loc[2021:2025].is_monotonic_increasing and s.idxmax() == 2025
+
+
+def test_the_share_without_exports_lies_between_all_imported_and_none():
+    assert own.share_range(100, 100, 50) == pytest.approx((50 / 150, 100 / 150))
+    s = supply((2024, 300, 100, 100), (2025, 100, 100, 50)).assign(exported_t=50.0)
+    text = own.exports_note(s)
+    assert "33% to 67%" in text and "50% to 100%" in text
+    assert "USDA" not in own.exports_note(s.assign(usda_t=float("nan")))
+
+
+def test_the_duty_with_a_lowest_customs_value():
+    assert own.charge(0.2, 738, 2.0, 3.5) == pytest.approx((0.2 * 3.5 + 0.738) / 2.0)
+    assert own.charge(0.2, 738, 4.0, 3.5) == own.charge(0.2, 738, 4.0)
+    steps = pd.read_csv(walnut.FOLDER / "duty_steps.csv")
+    duty = lambda value: pd.DataFrame({"month": ["2026-08"], "usd_kg": [value]})  # noqa: E731
+    assert "at least $3.50" in own.duty_found(duty(2.0), steps) and "at least" not in own.duty_found(duty(4.0), steps)
+
+
+@pytest.mark.committed_data
+def test_a_factor_of_2_5_adds_one_to_two_points_to_the_shares():
+    last = pd.read_csv(DATA / "season_supply.csv").sort_values("year").iloc[-1]
+    for count in ("harvest_t", "usda_t"):
+        more = own.import_share(last[count], last["inshell_t"] + 2.5 * last["kernel_t"]) - own.import_share(last[count], last["imported_t"])
+        assert 0.01 <= more <= 0.02
+
+
+@pytest.mark.committed_data
+def test_cheap_origins_stayed_near_the_customs_value_until_2016():
+    y = pd.concat([pd.read_csv(p) for p in sorted((SITE_DIR.parent / "data/store/trade_yearly/walnut").glob("*.csv"))])
+    y = y[(y["flow"] == "M") & (y["hs_code"].astype(str).str.zfill(6) == "080231") & y["partner"].isin([860, 100])]
+    value, year = y["usd"] / y["net_kg"], y["date"].astype(str).str[:4].astype(int)
+    assert value[year.between(2012, 2016)].between(1.7, 1.95).all()

@@ -6,7 +6,7 @@ crop:
 
 catalogue:
   role:
-    walnut_importer: "{rank} importer of walnuts in shell, {year}"
+    walnut_importer: "{rank} importer of walnuts in shell by value, {year}"
 
 core:
   outlook:
@@ -47,7 +47,7 @@ walnut:
     thing: "walnut"
     goods: "walnuts"
   dashboard:
-    price_note: "The import value is for walnuts in shell and starts in March 2011: before, nearly every shipment stood at the same value ($1.84 from 2007 to 2010), which looks like a customs minimum, not a price."
+    price_note: "The import value is for walnuts in shell and starts in March 2011. Before, most imports stood near one value ($1.84 from 2007 to 2010), which looks like a customs minimum, not a price. Walnuts from Uzbekistan and Bulgaria stayed near it until 2016, so the average may be too high until then."
   source:
     tuik: "Walnut harvest in shell, from 2025"
     faostat: "Walnut harvest in shell until 2024 and Turkey's world rank"
@@ -66,10 +66,11 @@ walnut:
       counts_title: "Two counts of one harvest"
       counts_sub: "The official figure is {low} to {high} times USDA's."
       usda_name: "Harvest, USDA"
-      counts_source: "Sources: FAOSTAT and TÜİK; USDA, November 2025. Both in shell."
-      balance: "TÜİK's own balance sheet, which uses the official harvest, says home-grown walnuts covered 80% of use in 2023/24, the newest season published, and 93% ten years before (ministry report, December 2025)."
-      limits: "We found no source that explains the gap between the two counts. The factor of 2 is FAO's for Turkey."
-      exports: "Exports ({exported} t in {season}, counted in shell) are not taken off, because customs does not record where they grew."
+      counts_source: "Sources: FAOSTAT and TÜİK; USDA, October 2026 (2020: November 2025). Both in shell."
+      balance: "TÜİK's own balance sheet, which uses the official harvest, says home-grown walnuts covered 80% of use in 2023/24, the newest season published. Since 2011/12 it was between 73% and 93% (ministry report, December 2025)."
+      limits: "We found no source that explains the gap between the two counts. The factor of 2 is FAO's for Turkey; 2.5 would add 1 to 2 points to the shares."
+      exports: "Exports ({exported} t in {season}, counted in shell) are still in the supply, because customs does not record where they grew. Without them the imported share is {low} to {high} by the official harvest and {usda_low} to {usda_high} by USDA's: the lower figure if all exports were imported walnuts, the higher if none were."
+      exports_official: "Exports ({exported} t in {season}, counted in shell) are still in the supply, because customs does not record where they grew. Without them the imported share is {low} to {high}: the lower figure if all exports were imported walnuts, the higher if none were."
     frost_2025:
       title: "The 2025 frost"
       summary: "Did imports rise after the frost cut the harvest?"
@@ -91,20 +92,21 @@ walnut:
       summary: "What does Turkey charge on imported walnuts?"
       h1: "How much does the import duty add?"
       found: "Today's rule adds {now} to the value, against {old} under the rule of July 2021. That is for walnuts in shell worth {value} per kg, the average of the 12 months to {month}."
+      found_floor: "If the rate is charged on at least ${floor} per kg, as USDA reported in 2021 and 2022, it is {now} against {old}."
       value_title: "Import value with and without duty"
-      value_sub: "Duty = rate × value + levy"
+      value_sub: "Duty = rate × value + levy, without the lowest customs value"
       value_name: "Import value, in shell"
       duty_name: "With duty"
       value_source: "The newest levy is not in the chart yet: goods declared until 10 August 2026 still paid the old one."
       steps_title: "The rules since 2018"
-      steps_sub: "Walnuts in shell. Before 2018 the rate was 43.2%."
+      steps_sub: "Walnuts in shell. Before 2018 the rate was 43.2%. Share = rate + levy ÷ value."
       col_start: "In force"
       col_rate: "Rate"
       col_levy: "Levy per tonne"
       col_share: "Share of today's value"
-      steps_source: "Official Gazette, except the steps of August 2020 (press) and January 2021 (USDA). Kernels have a higher levy, $1,772 now."
+      steps_source: "Official Gazette, except January 2021 (USDA). Kernels have a higher levy, $1,772 now."
       effect_title: "Imports in shell after the rise of October 2023"
-      limits: "US walnuts paid 10 points more from June 2018 to September 2025, and 20 from August 2018 to May 2019; this is not in the figures. Bosnia, Kosovo and the United Arab Emirates pay less. In early 2021 the 15% was charged on at least $3.50 per kg."
+      limits: "US walnuts paid 10 points more from June 2018 to September 2025, and 20 from August 2018 to May 2019; this is not in the figures. Bosnia, Kosovo, the United Arab Emirates and, says USDA, Chile pay less; walnuts imported to be processed and exported pay nothing. We found no official text for the lowest value of $3.50 and do not know whether it still applies."
   overview:
     h1: "The official walnut harvest is large,"
     h1_em: "and imports keep rising."
