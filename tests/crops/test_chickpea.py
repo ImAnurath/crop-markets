@@ -40,7 +40,7 @@ def test_three_prices_are_set_against_the_farm_price():
         "tobb": pd.DataFrame([sale("2024-01-05", "CORUM", "chickpea", 27.0, "701"),
                               sale("2024-02-05", "CORUM", "chickpea", 30.0, "701")]),
         "farm": pd.DataFrame({"date": ["2024-01"], "product": ["chickpea"], "try_kg": [30.0]}),
-        "comtrade": pd.DataFrame([trade("2024-01", "X", 1000.0, 1100.0), trade("2024-02", "X", 0.0, 500.0)]),
+        "comtrade": pd.DataFrame([trade("2024-01", "X", 10_000.0, 11_000.0), trade("2024-02", "X", 0.0, 500.0)]),
         "partners": PARTNERS, "fx_daily": FX}
     d = chickpea_data.three_prices(tables).set_index("month")
     assert d.loc["2024-01", ["farm_usd", "exchange_usd", "export_usd", "export_eur"]].tolist() == pytest.approx([1.0, 0.9, 1.1, 1.0])

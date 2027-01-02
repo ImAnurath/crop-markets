@@ -5,7 +5,6 @@ month,flow,product,usd_per_kg
 2005-01,import,tomato_paste,1.1093005952380952
 2005-02,export,tomato_fresh,0.8151164929398229
 2005-02,export,tomato_paste,0.7626164319641634
-2005-02,import,tomato_paste,4.4785
 2005-03,export,tomato_fresh,0.7411141678064171
 2005-03,export,tomato_paste,0.809967373008301
 2005-03,import,tomato_paste,0.9456485909594445
@@ -28,7 +27,6 @@ month,flow,product,usd_per_kg
 2005-09,export,tomato_paste,0.8512490075103655
 2005-10,export,tomato_fresh,0.39096098414548563
 2005-10,export,tomato_paste,0.8597419785627267
-2005-10,import,tomato_paste,4.037
 2005-11,export,tomato_fresh,0.5867058870607634
 2005-11,export,tomato_paste,0.8216297293821915
 2005-12,export,tomato_fresh,0.5253444177441846
@@ -43,10 +41,8 @@ month,flow,product,usd_per_kg
 2006-03,export,tomato_paste,0.875202245824688
 2006-04,export,tomato_fresh,0.6805515878296121
 2006-04,export,tomato_paste,0.8570355298370949
-2006-04,import,tomato_paste,4.087
 2006-05,export,tomato_fresh,0.6637835990758402
 2006-05,export,tomato_paste,0.8676041650005598
-2006-05,import,tomato_paste,4.316333333333334
 2006-06,export,tomato_fresh,0.425407344145387
 2006-06,export,tomato_paste,0.8670315845132802
 2006-07,export,tomato_fresh,0.48094658036087296
@@ -58,13 +54,11 @@ month,flow,product,usd_per_kg
 2006-09,export,tomato_paste,0.9193280029560253
 2006-10,export,tomato_fresh,0.438596687165947
 2006-10,export,tomato_paste,0.9354792347293297
-2006-10,import,tomato_paste,4.285666666666667
 2006-11,export,tomato_fresh,0.5607529764659035
 2006-11,export,tomato_paste,0.9609325982331045
 2006-11,import,tomato_paste,1.5255104789612628
 2006-12,export,tomato_fresh,0.7026243128819077
 2006-12,export,tomato_paste,0.9589565453407768
-2006-12,import,tomato_paste,4.432333333333333
 2007-01,export,tomato_fresh,0.940204385068007
 2007-01,export,tomato_paste,0.9539585345633398
 2007-02,export,tomato_fresh,0.961087626515813
@@ -167,7 +161,6 @@ month,flow,product,usd_per_kg
 2009-12,import,tomato_paste,1.7046387638046419
 2010-01,export,tomato_fresh,0.9262430184120427
 2010-01,export,tomato_paste,1.2177903664879604
-2010-01,import,tomato_paste,9.08
 2010-02,export,tomato_fresh,0.9184163749471258
 2010-02,export,tomato_paste,1.230739217200198
 2010-02,import,tomato_paste,2.8578207988937425
@@ -189,7 +182,6 @@ month,flow,product,usd_per_kg
 2010-07,export,tomato_fresh,0.5440293902580385
 2010-07,export,tomato_paste,1.2427796898257786
 2010-07,import,tomato_fresh,0.29318181818181815
-2010-07,import,tomato_paste,4.919183673469388
 2010-08,export,tomato_fresh,0.3705839785572938
 2010-08,export,tomato_paste,1.3193254986021683
 2010-08,import,tomato_paste,1.2166137101426813
@@ -252,7 +244,6 @@ month,flow,product,usd_per_kg
 2011-12,import,tomato_paste,1.8531154605853835
 2012-01,export,tomato_fresh,0.8061721975194585
 2012-01,export,tomato_paste,1.3773702825881653
-2012-01,import,tomato_fresh,7.04
 2012-01,import,tomato_paste,4.528022506848301
 2012-02,export,tomato_fresh,0.7750969608481741
 2012-02,export,tomato_paste,1.4593307761041214
@@ -279,13 +270,11 @@ month,flow,product,usd_per_kg
 2012-08,import,tomato_paste,2.269174818159017
 2012-09,export,tomato_fresh,0.407876868848331
 2012-09,export,tomato_paste,1.3616377861505373
-2012-09,import,tomato_paste,8.054794520547945
 2012-10,export,tomato_fresh,0.534018166464003
 2012-10,export,tomato_paste,1.3893937891903756
 2012-10,import,tomato_paste,1.0556370472904573
 2012-11,export,tomato_fresh,0.6535971955084384
 2012-11,export,tomato_paste,1.4683437240056736
-2012-11,import,tomato_paste,3.640034863451482
 2012-12,export,tomato_fresh,0.7990011031328796
 2012-12,export,tomato_paste,1.4366463779441032
 2012-12,import,tomato_fresh,1.2571978302192963
@@ -295,7 +284,6 @@ month,flow,product,usd_per_kg
 2013-01,import,tomato_paste,0.9801954785322683
 2013-02,export,tomato_fresh,0.865694301632265
 2013-02,export,tomato_paste,1.3949546527943544
-2013-02,import,tomato_fresh,2.5884803921568627
 2013-02,import,tomato_paste,1.0612835921614765
 2013-03,export,tomato_fresh,0.9645707698693208
 2013-03,export,tomato_paste,1.3437704079614199
@@ -318,7 +306,6 @@ month,flow,product,usd_per_kg
 2013-08,import,tomato_paste,0.9476695192220669
 2013-09,export,tomato_fresh,0.4941212375039232
 2013-09,export,tomato_paste,1.3076450825708923
-2013-09,import,tomato_fresh,1.216
 2013-09,import,tomato_paste,1.009010080886313
 2013-10,export,tomato_fresh,0.7856446715186716
 2013-10,export,tomato_paste,1.3814774160403434
@@ -358,7 +345,6 @@ month,flow,product,usd_per_kg
 2014-08,import,tomato_paste,1.097474247794917
 2014-09,export,tomato_fresh,0.5135984774442394
 2014-09,export,tomato_paste,1.4782612763945013
-2014-09,import,tomato_fresh,2.1601941747572817
 2014-09,import,tomato_paste,1.1214545504833289
 2014-10,export,tomato_fresh,0.7889391118802282
 2014-10,export,tomato_paste,1.3921585802408392
@@ -634,7 +620,6 @@ month,flow,product,usd_per_kg
 2020-08,import,tomato_paste,0.32150984625182216
 2020-09,export,tomato_fresh,0.34460535654864977
 2020-09,export,tomato_paste,1.0184977559790827
-2020-09,import,tomato_fresh,1.3057142857142856
 2020-09,import,tomato_paste,0.34483033296160587
 2020-10,export,tomato_fresh,0.4923427915244301
 2020-10,export,tomato_paste,1.011667157010659
@@ -694,7 +679,6 @@ month,flow,product,usd_per_kg
 2021-11,import,tomato_paste,2.022713950762016
 2021-12,export,tomato_fresh,0.6034998590839211
 2021-12,export,tomato_paste,0.9859261976443838
-2021-12,import,tomato_fresh,1.219543973941368
 2021-12,import,tomato_paste,1.3143274119866035
 2022-01,export,tomato_fresh,0.8110624309105362
 2022-01,export,tomato_paste,1.0888972337367868
@@ -733,7 +717,6 @@ month,flow,product,usd_per_kg
 2022-09,import,tomato_paste,1.4284890821285414
 2022-10,export,tomato_fresh,0.5645277116422838
 2022-10,export,tomato_paste,1.8808931163522231
-2022-10,import,tomato_fresh,0.26884272997032643
 2022-10,import,tomato_paste,1.5707879469873354
 2022-11,export,tomato_fresh,0.7360517265576206
 2022-11,export,tomato_paste,1.863528066368733
@@ -812,7 +795,6 @@ month,flow,product,usd_per_kg
 2024-05,import,tomato_paste,0.9421092404199305
 2024-06,export,tomato_fresh,0.6218302673208365
 2024-06,export,tomato_paste,1.3332946793598024
-2024-06,import,tomato_fresh,1.0714285714285714
 2024-06,import,tomato_paste,3.3863752615670775
 2024-07,export,tomato_fresh,0.6576313156196851
 2024-07,export,tomato_paste,1.3285489938209438
@@ -835,7 +817,6 @@ month,flow,product,usd_per_kg
 2024-11,import,tomato_paste,0.9167302091850328
 2024-12,export,tomato_fresh,1.0684276887194832
 2024-12,export,tomato_paste,1.2424156082086593
-2024-12,import,tomato_fresh,1.5775
 2024-12,import,tomato_paste,1.6598396396024053
 2025-01,export,tomato_fresh,1.1313835884222196
 2025-01,export,tomato_paste,1.244173757786739
@@ -845,7 +826,6 @@ month,flow,product,usd_per_kg
 2025-02,import,tomato_paste,1.0819696760274755
 2025-03,export,tomato_fresh,1.1135673012892642
 2025-03,export,tomato_paste,1.258411359197642
-2025-03,import,tomato_fresh,0.13666666666666666
 2025-03,import,tomato_paste,1.2133347831299437
 2025-04,export,tomato_fresh,0.9604271470869745
 2025-04,export,tomato_paste,1.2458748867773124
@@ -907,7 +887,6 @@ month,flow,product,usd_per_kg
 2026-06,import,tomato_paste,1.1143197333531778
 2026-07,export,tomato_fresh,0.9508450691080811
 2026-07,export,tomato_paste,1.4115179885170175
-2026-07,import,tomato_fresh,1.0587878787878788
 2026-07,import,tomato_paste,1.1609319050116114
 2026-08,export,tomato_fresh,0.9681023915711583
 2026-08,export,tomato_paste,1.3977866968496802

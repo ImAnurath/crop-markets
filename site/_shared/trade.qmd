@@ -98,7 +98,7 @@ elif lines:
     months = sorted(set(a.index) | set(b.index))
     fig = charts.compare_lines(months, a.reindex(months), b.reindex(months),
                                i18n.upper_first(a_name), i18n.upper_first(b_name))
-cp.panel(t(f"{K}.unit_title"), t(f"{K}.unit_subtitle"), fig, t(f"{K}.unit_foot"))
+cp.panel(t(f"{K}.unit_title"), t(f"{K}.unit_subtitle"), fig, t(f"{K}.unit_foot", tonnes=i18n.fmt_number(spec.min_tonnes, 0)))
 ```
 :::
 

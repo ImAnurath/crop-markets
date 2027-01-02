@@ -59,7 +59,7 @@ onion:
       export_title: "Aylara göre ihracat"
       price_title: "İzmir fiyatı"
       price_foot: "Düz çizgi: İzmir toptan fiyatı. Kesikli: çiftçi fiyatı. Bunlar farklı yerlerin farklı soğanlarıdır; aradaki fark kimsenin kârı değildir."
-      limits: "Yasak olmasaydı fiyatın ne olacağı bilinmiyor. Yasağın bir istisnası vardı: mor ve gümüş soğan 23 Şubat 2023'e kadar kotayla ihraç edilebildi. İhracat Eylül 2023'te yeniden arttı; tüccarlar ihracatın açıldığını ekimde bildirdi, resmî bir duyuru bulamadık. Bazı kaynaklara göre yasak 21 Kasım'da başladı. Tarım ve Orman Bakanlığının 2026 raporunda ihracat daha yüksek (Eylül 2022 ile Ağustos 2023 arasında 91.000 ton, burada 75.000 ton), ama orada da sert bir düşüş var."
+      limits: "Yasak olmasaydı fiyatın ne olacağı bilinmiyor. Yasağın bir istisnası vardı: mor ve gümüş soğan 23 Şubat 2023'e kadar kotayla ihraç edilebildi. İhracat Eylül 2023'te yeniden arttı; tüccarlar ihracatın açıldığını ekimde bildirdi, resmî bir duyuru bulamadık. Başlangıç tarihi İzmir Ticaret Borsasının listesinden alındı; Global Trade Alert 24 Kasım diyor. Tarım ve Orman Bakanlığının 2026 raporunda ihracat daha yüksek (Eylül 2022 ile Ağustos 2023 arasında 91.000 ton, burada 75.000 ton), ama orada da sert bir düşüş var."
     import_waves:
       title: "İthalat dalgaları"
       summary: "Türkiye ne zaman yurt dışından soğan alıyor?"

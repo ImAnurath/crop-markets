@@ -23,6 +23,7 @@ SPEC = ct.TableSpec(
     world_series="rouen_barley",
     fao_item="Barley",
     farm="barley",
+    min_tonnes=100,  # a trade value per kg needs this much trade in the month
 )
 
 INPUT_FILES = ct.INPUT_FILES
@@ -35,7 +36,6 @@ quality = ct.quality
 # 0 to 2% more at six of the eight exchanges with a year or more of such months (median month),
 # 4% at Kütahya and 6% at Ankara. Feed barley alone rests on a single exchange in some months.
 JOINED = ("feed", "white")
-MIN_TONNES = 100  # a trade value per kg needs this much trade in the month
 
 
 def join_grades(tobb: pd.DataFrame) -> pd.DataFrame:
@@ -71,7 +71,7 @@ def season_tonnes(trade: pd.DataFrame, flow: str) -> pd.Series:
 def unit_values(tables: ct.Tables) -> pd.DataFrame:
     """Trade value per kg, without the months of tiny shipments: one of them came to 18 dollars a kilo."""
     trade = ct.trade_monthly(tables, SPEC.products)
-    return ct.unit_values(trade[~(trade["net_kg"] < MIN_TONNES * 1000)])
+    return ct.unit_values(trade, SPEC.min_tonnes)
 
 
 def harvest_trade(tables: ct.Tables) -> pd.DataFrame:

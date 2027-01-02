@@ -270,9 +270,10 @@ def world_yearly(trade: pd.DataFrame, flow: str, product: str) -> pd.DataFrame:
     return totals.reindex(sorted(months[months == 12].index), fill_value=0.0).rename_axis("year")
 
 
-def unit_values(trade: pd.DataFrame) -> pd.DataFrame:
-    """USD per kg of all trade with the world. Months without a weight are left out."""
-    w = trade[(trade["partner"] == "World") & (trade["net_kg"] > 0)]
+def unit_values(trade: pd.DataFrame, min_tonnes: float = TableSpec.min_tonnes) -> pd.DataFrame:
+    """USD per kg of all trade with the world. Months without a weight or under ``min_tonnes``
+    are left out: 2 kg of olive oil once came to 318 dollars a kilo."""
+    w = trade[(trade["partner"] == "World") & (trade["net_kg"] >= min_tonnes * 1000)]
     return (w.assign(usd_per_kg=w["usd"] / w["net_kg"])[["month", "flow", "product", "usd_per_kg"]]
             .reset_index(drop=True))
 
@@ -344,7 +345,7 @@ def core_builders(crop: CropConfig, spec: TableSpec) -> Builders:
         "trade_yearly": (lambda t: trade_yearly(t, spec.products), TRADED),
         "exports_top": (lambda t: partner_ranking(t, spec, "export", spec.top_export), TRADED),
         "imports_top": (lambda t: partner_ranking(t, spec, "import", spec.top_import), TRADED),
-        "unit_values": (lambda t: unit_values(trade(t)), TRADED),
+        "unit_values": (lambda t: unit_values(trade(t), spec.min_tonnes), TRADED),
     }
     if has_production(crop, spec):
         builders["production_by_year"] = (lambda t: production_by_year(t, crop, spec), ("faostat_crops", *priced))

@@ -9,7 +9,7 @@ from hazelnut.crops.sunflower import data as sunflower_data
 from hazelnut.crops.wheat import data as wheat_data
 from hazelnut.site import crop_tables as ct
 from hazelnut.site import seasons
-from hazelnut.site.config import load_crops
+from hazelnut.site.config import SITE_DIR, load_crops
 from hazelnut.site.site_data import stat_strip, write_site_data
 
 NOW = datetime(2026, 11, 17, tzinfo=timezone.utc)
@@ -109,8 +109,27 @@ def test_top_partners_share_without_world(tables):
     assert build("imports_top", tables)["partner"].tolist() == ["Russian Federation"]
 
 
+def test_a_few_kilos_make_no_unit_value():
+    world = pd.DataFrame([("2012-09", "import", "olive_oil", "World", kg, usd) for kg, usd in ((2, 636.0), (4_999, 30_000.0), (5_000, 25_000.0))],
+                         columns=["month", "flow", "product", "partner", "net_kg", "usd"])
+    assert ct.unit_values(world)["usd_per_kg"].tolist() == [5.0]
+    assert ct.unit_values(world.assign(net_kg=world["net_kg"] * 10), min_tonnes=50)["usd_per_kg"].tolist() == [0.5]
+
+
+@pytest.mark.parametrize("slug", sorted(load_crops()))
+def test_no_committed_unit_value_comes_from_under_five_tonnes(slug):
+    folder = SITE_DIR / "data" / slug
+    if not (folder / "unit_values.csv").exists():
+        pytest.skip("no unit values")
+    trade = pd.read_csv(folder / "trade_monthly.csv")
+    world = trade[trade["partner"] == "World"][["month", "flow", "product", "net_kg"]]
+    shown = pd.read_csv(folder / "unit_values.csv").merge(world, on=["month", "flow", "product"])
+    assert shown.loc[shown["net_kg"] < 5_000, ["month", "flow", "product", "net_kg"]].values.tolist() == []
+
+
 def test_unit_value_skips_months_without_weight(tables):
-    uv = build("unit_values", tables)
+    tonnes = tables["comtrade"].eval("net_kg = net_kg * 1000\nusd = usd * 1000")
+    uv = build("unit_values", tables | {"comtrade": tonnes})
     assert uv.to_dict("records") == [
         {"month": "2006-01", "flow": "export", "product": "flour", "usd_per_kg": pytest.approx(0.30)},
         {"month": "2006-01", "flow": "import", "product": "wheat", "usd_per_kg": pytest.approx(0.20)}]

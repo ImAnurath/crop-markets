@@ -26,7 +26,6 @@ month,flow,product,usd_per_kg
 2006-06,import,pistachio_all,6.772133333333334
 2006-07,export,pistachio_all,11.401911152970724
 2006-08,export,pistachio_all,12.170630586902885
-2006-08,import,pistachio_all,11.79225
 2006-09,export,pistachio_all,11.30523386172583
 2006-10,export,pistachio_all,10.021956945868192
 2006-11,export,pistachio_all,10.720339869828182
@@ -35,7 +34,6 @@ month,flow,product,usd_per_kg
 2007-01,export,pistachio_all,12.441826493093512
 2007-01,import,pistachio_all,10.3775
 2007-02,export,pistachio_all,13.820163198982655
-2007-02,import,pistachio_all,14.530526315789473
 2007-03,export,pistachio_all,11.82860733293909
 2007-03,import,pistachio_all,11.882690355329949
 2007-04,export,pistachio_all,10.84904111069094
@@ -57,9 +55,7 @@ month,flow,product,usd_per_kg
 2008-01,import,pistachio_all,13.214254971162951
 2008-02,export,pistachio_all,15.643430126190365
 2008-03,export,pistachio_all,15.7122593860486
-2008-03,import,pistachio_all,14.738
 2008-04,export,pistachio_all,15.731684775821156
-2008-04,import,pistachio_all,21.792
 2008-05,export,pistachio_all,14.678187940006122
 2008-05,import,pistachio_all,11.601970905678085
 2008-06,export,pistachio_all,16.24406156507948
@@ -75,14 +71,12 @@ month,flow,product,usd_per_kg
 2009-01,export,pistachio_all,7.404502662886002
 2009-01,import,pistachio_all,15.752666666666666
 2009-02,export,pistachio_all,8.03791037430017
-2009-02,import,pistachio_all,12.242857142857142
 2009-03,export,pistachio_all,8.635021771261934
 2009-03,import,pistachio_all,12.907733333333333
 2009-04,export,pistachio_all,9.472892946766077
 2009-05,export,pistachio_all,10.02892388662572
 2009-05,import,pistachio_all,12.43065
 2009-06,export,pistachio_all,10.895483366481377
-2009-06,import,pistachio_all,38.0625
 2009-07,export,pistachio_all,13.405571729017954
 2009-07,import,pistachio_all,8.814166666666667
 2009-08,export,pistachio_all,14.093266253869968
@@ -97,7 +91,6 @@ month,flow,product,usd_per_kg
 2010-03,export,pistachio_all,19.105404903417533
 2010-04,export,pistachio_all,29.200705052878966
 2010-05,export,pistachio_all,19.62584683357879
-2010-05,import,pistachio_all,23.4365
 2010-06,export,pistachio_all,18.166848780487804
 2010-07,export,pistachio_all,21.669709208400647
 2010-07,import,pistachio_all,14.3803
@@ -109,7 +102,6 @@ month,flow,product,usd_per_kg
 2011-01,export,pistachio_all,20.74495063637445
 2011-02,export,pistachio_all,21.230925526246875
 2011-03,export,pistachio_all,20.34907042253521
-2011-03,import,pistachio_all,44.62244897959184
 2011-04,export,pistachio_all,21.14406103826394
 2011-05,export,pistachio_all,20.96597645339587
 2011-05,import,pistachio_all,19.123779193205944
@@ -120,13 +112,10 @@ month,flow,product,usd_per_kg
 2011-10,export,pistachio_all,17.627077893737415
 2011-11,export,pistachio_all,20.027828120432623
 2011-12,export,pistachio_all,19.307544197444425
-2012-01,export,pistachio_inshell,10.32
 2012-01,export,pistachio_kernel,18.6360263653484
-2012-02,export,pistachio_inshell,11.175
 2012-02,export,pistachio_kernel,18.156538539760017
 2012-03,export,pistachio_inshell,7.772991698803843
 2012-03,export,pistachio_kernel,17.216111601235113
-2012-04,export,pistachio_inshell,10.882956878850102
 2012-04,export,pistachio_kernel,18.79287842669845
 2012-05,export,pistachio_inshell,9.511574074074074
 2012-05,export,pistachio_kernel,18.42740705882353
@@ -134,7 +123,6 @@ month,flow,product,usd_per_kg
 2012-06,export,pistachio_kernel,15.560282702835199
 2012-07,export,pistachio_inshell,7.680851063829787
 2012-07,export,pistachio_kernel,15.676466560146086
-2012-08,export,pistachio_inshell,6.22375
 2012-08,export,pistachio_kernel,16.606525974025974
 2012-09,export,pistachio_inshell,4.738598061148397
 2012-09,export,pistachio_kernel,15.056164943083271
@@ -142,7 +130,6 @@ month,flow,product,usd_per_kg
 2012-10,export,pistachio_kernel,13.217463569375145
 2012-11,export,pistachio_inshell,7.568958448142841
 2012-11,export,pistachio_kernel,12.333662433828067
-2012-11,import,pistachio_kernel,23.15714285714286
 2012-12,export,pistachio_inshell,8.602257802700509
 2012-12,export,pistachio_kernel,12.615505561271037
 2013-01,export,pistachio_inshell,6.722049231062229

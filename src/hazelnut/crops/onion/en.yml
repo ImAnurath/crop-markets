@@ -59,7 +59,7 @@ onion:
       export_title: "Exports by month"
       price_title: "The İzmir price"
       price_foot: "Solid: İzmir wholesale price. Dashed: farm price. They are different onions from different places, so the gap is not anyone's profit."
-      limits: "Nobody knows the price without the ban. The ban had an exception: purple and silver onions could leave under a quota until 23 February 2023. Exports rose again in September 2023; traders reported the reopening in October, and we found no official notice. Some sources date the ban to 21 November. The agriculture ministry's 2026 report shows more exports (91,000 t from September 2022 to August 2023, against 75,000 t here), but a sharp fall too."
+      limits: "Nobody knows the price without the ban. The ban had an exception: purple and silver onions could leave under a quota until 23 February 2023. Exports rose again in September 2023; traders reported the reopening in October, and we found no official notice. The start date comes from an İzmir Commodity Exchange list; Global Trade Alert says 24 November. The agriculture ministry's 2026 report shows more exports (91,000 t from September 2022 to August 2023, against 75,000 t here), but a sharp fall too."
     import_waves:
       title: "The import waves"
       summary: "When does Turkey buy onions abroad?"

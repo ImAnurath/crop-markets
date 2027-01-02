@@ -64,7 +64,6 @@ month,flow,product,usd_per_kg
 2007-08,export,dried_apricot,2.47018373076513
 2007-08,import,dried_apricot,2.4718644425675675
 2007-09,export,dried_apricot,2.430292487747499
-2007-09,import,dried_apricot,3.2168367346938775
 2007-10,export,dried_apricot,2.482576456061155
 2007-10,import,dried_apricot,2.321449851042701
 2007-11,export,dried_apricot,2.58027551884236
@@ -115,14 +114,12 @@ month,flow,product,usd_per_kg
 2009-10,export,dried_apricot,2.722867882889996
 2009-10,import,dried_apricot,3.4859690444145355
 2009-11,export,dried_apricot,2.755289916380558
-2009-11,import,dried_apricot,3.6610169491525424
 2009-12,export,dried_apricot,2.7951176607541672
 2010-01,export,dried_apricot,2.8394006144035275
 2010-01,import,dried_apricot,3.7239097346304018
 2010-02,export,dried_apricot,2.946261387024308
 2010-02,import,dried_apricot,3.2029500081155655
 2010-03,export,dried_apricot,3.146199324901965
-2010-03,import,dried_apricot,3.7205849268841393
 2010-04,export,dried_apricot,3.2820326112918616
 2010-04,import,dried_apricot,4.355671518813513
 2010-05,export,dried_apricot,3.352770879700013
@@ -184,7 +181,6 @@ month,flow,product,usd_per_kg
 2012-09,export,dried_apricot,2.76073889355895
 2012-09,import,dried_apricot,5.532412658802178
 2012-10,export,dried_apricot,2.797219948665193
-2012-10,import,dried_apricot,5.1585492227979275
 2012-11,export,dried_apricot,2.7162845794054546
 2012-11,import,dried_apricot,3.93485514940088
 2012-12,export,dried_apricot,2.5879955277326574

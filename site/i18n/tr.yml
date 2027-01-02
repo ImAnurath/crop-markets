@@ -850,7 +850,7 @@ core:
     shares_gap_year: "Her yılın yalnızca en büyük on ülkesi saklanır; bir ülke o yıl aralarında değilse çizgisinde boşluk olur."
     unit_title: "Bir kilogramın sınırdaki değeri"
     unit_subtitle: "Dış ticaret değerinin ağırlığa bölümü, kilogram başına ABD doları."
-    unit_foot: "Bu bir birim değerdir, piyasa fiyatı değildir: farklı kaliteleri ve sözleşmeleri karıştırır. Ağırlığı bildirilmeyen aylar boş bırakılır."
+    unit_foot: "Bu bir birim değerdir, piyasa fiyatı değildir: farklı kaliteleri ve sözleşmeleri karıştırır. {tonnes} tonun altındaki ve ağırlığı bildirilmeyen aylar boş bırakılır."
     unit_name: "{product}, {flow}"
     exchange_name: "Türkiye borsa fiyatı"
   unusual_months:

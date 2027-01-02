@@ -19,7 +19,6 @@ month,flow,product,usd_per_kg
 2005-06,export,apple_fresh,0.49033244729272113
 2005-06,export,apple_juice,0.7294273257175187
 2005-06,import,apple_fresh,0.7387954300587777
-2005-06,import,apple_juice,1.4982758620689656
 2005-07,export,apple_fresh,0.6978989407883313
 2005-07,export,apple_juice,0.6123468490978959
 2005-07,import,apple_fresh,0.5478879875711539
@@ -51,7 +50,6 @@ month,flow,product,usd_per_kg
 2006-04,export,apple_fresh,0.4095243430297027
 2006-04,export,apple_juice,0.9359097187797958
 2006-04,import,apple_fresh,0.8096377497653766
-2006-04,import,apple_juice,9.516666666666667
 2006-05,export,apple_fresh,0.35117896249276953
 2006-05,export,apple_juice,0.962933219029767
 2006-05,import,apple_fresh,0.7948612604077469
@@ -59,7 +57,6 @@ month,flow,product,usd_per_kg
 2006-06,export,apple_fresh,0.4246087111769412
 2006-06,export,apple_juice,0.866085847381483
 2006-06,import,apple_fresh,0.7076994135513037
-2006-06,import,apple_juice,1.918993710691824
 2006-07,export,apple_fresh,0.3406451612903226
 2006-07,export,apple_juice,0.910265030406834
 2006-07,import,apple_fresh,0.5396231383881854
@@ -94,11 +91,9 @@ month,flow,product,usd_per_kg
 2007-04,export,apple_juice,1.40239366974794
 2007-04,import,apple_fresh,0.8878137706073914
 2007-04,import,apple_juice,0.9207675529283936
-2007-05,export,apple_fresh,1.1006036217303823
 2007-05,export,apple_juice,1.3656295249321488
 2007-05,import,apple_fresh,0.8773186660599269
 2007-05,import,apple_juice,1.1715716440422324
-2007-06,export,apple_fresh,0.9224066390041494
 2007-06,export,apple_juice,1.2697448281058192
 2007-06,import,apple_fresh,0.8916473080948613
 2007-06,import,apple_juice,1.114
@@ -106,7 +101,6 @@ month,flow,product,usd_per_kg
 2007-07,export,apple_juice,1.321306827477754
 2007-07,import,apple_fresh,0.6926937322000811
 2007-07,import,apple_juice,1.1184644336274663
-2007-08,export,apple_fresh,1.5025125628140703
 2007-08,export,apple_juice,1.4719543780954716
 2007-08,import,apple_juice,0.9738371335504886
 2007-09,export,apple_fresh,0.7033410422383165
@@ -127,7 +121,6 @@ month,flow,product,usd_per_kg
 2008-01,import,apple_juice,0.1
 2008-02,export,apple_fresh,0.646659818430845
 2008-02,export,apple_juice,1.9294765499512307
-2008-02,import,apple_juice,3.5238095238095237
 2008-03,export,apple_fresh,0.7130212492894235
 2008-03,export,apple_juice,2.3987734160035648
 2008-03,import,apple_fresh,1.0269412958890205
@@ -149,7 +142,6 @@ month,flow,product,usd_per_kg
 2008-07,import,apple_juice,4.003654094700975
 2008-08,export,apple_fresh,0.8227659865992253
 2008-08,export,apple_juice,1.330335370727213
-2008-08,import,apple_juice,1.2763636363636364
 2008-09,export,apple_fresh,0.742707102080727
 2008-09,export,apple_juice,1.279395432361376
 2008-09,import,apple_juice,3.0964246119733922
@@ -169,7 +161,6 @@ month,flow,product,usd_per_kg
 2009-01,import,apple_juice,1.228624535315985
 2009-02,export,apple_fresh,0.4751077990726743
 2009-02,export,apple_juice,0.9741104335589359
-2009-02,import,apple_juice,2.6782729805013927
 2009-03,export,apple_fresh,0.40633210448526413
 2009-03,export,apple_juice,0.9231581837766664
 2009-03,import,apple_fresh,0.9196784431016166
@@ -185,7 +176,6 @@ month,flow,product,usd_per_kg
 2009-06,export,apple_fresh,0.39908266401012804
 2009-06,export,apple_juice,0.9767510051086726
 2009-06,import,apple_fresh,0.973335846609234
-2009-06,import,apple_juice,2.4215686274509802
 2009-07,export,apple_fresh,1.3045540796963946
 2009-07,export,apple_juice,0.9020330135928699
 2009-07,import,apple_fresh,0.9557282255149981
@@ -239,7 +229,6 @@ month,flow,product,usd_per_kg
 2010-08,import,apple_juice,0.850374852062071
 2010-09,export,apple_fresh,0.4056789398790277
 2010-09,export,apple_juice,1.089906153820478
-2010-09,import,apple_fresh,0.9922051282051282
 2010-09,import,apple_juice,0.1
 2010-10,export,apple_fresh,0.39784604196137746
 2010-10,export,apple_juice,1.4252024499421334
@@ -325,11 +314,9 @@ month,flow,product,usd_per_kg
 2012-07,export,apple_fresh,0.31361320649167895
 2012-07,export,apple_juice,1.540890791320026
 2012-07,import,apple_fresh,0.9542422209864724
-2012-07,import,apple_juice,2.2195369618196588
 2012-08,export,apple_fresh,0.3766004872207093
 2012-08,export,apple_juice,1.4907873214850247
 2012-08,import,apple_fresh,0.9306591074652393
-2012-08,import,apple_juice,3.258417508417508
 2012-09,export,apple_fresh,0.4693866365094093
 2012-09,export,apple_juice,1.636105709442842
 2012-09,import,apple_fresh,0.9101063169652092
@@ -519,7 +506,6 @@ month,flow,product,usd_per_kg
 2016-07,import,apple_juice,1.237465510445408
 2016-08,export,apple_fresh,0.3256484316753575
 2016-08,export,apple_juice,1.3436452346070982
-2016-08,import,apple_fresh,1.290873015873016
 2016-08,import,apple_juice,1.2457135556407308
 2016-09,export,apple_fresh,0.2980694220738851
 2016-09,export,apple_juice,1.440442810030192
@@ -585,7 +571,6 @@ month,flow,product,usd_per_kg
 2017-12,import,apple_juice,0.9339727331973423
 2018-01,export,apple_fresh,0.48782517564438027
 2018-01,export,apple_juice,1.6187375735780822
-2018-01,import,apple_fresh,0.13276771382710387
 2018-01,import,apple_juice,0.9124428172270932
 2018-02,export,apple_fresh,0.48778659541209507
 2018-02,export,apple_juice,1.594092723104897
@@ -837,11 +822,9 @@ month,flow,product,usd_per_kg
 2023-05,import,apple_juice,1.7516253700662041
 2023-06,export,apple_fresh,0.2966949551523084
 2023-06,export,apple_juice,1.9971722383782198
-2023-06,import,apple_fresh,0.6977058029689609
 2023-06,import,apple_juice,1.673181565041161
 2023-07,export,apple_fresh,0.3444838086530031
 2023-07,export,apple_juice,2.0245882854224266
-2023-07,import,apple_fresh,0.5561342592592593
 2023-07,import,apple_juice,1.5822612361699848
 2023-08,export,apple_fresh,0.6146806763697654
 2023-08,export,apple_juice,1.9549708115458224
@@ -867,7 +850,6 @@ month,flow,product,usd_per_kg
 2024-01,import,apple_juice,1.1538014385227908
 2024-02,export,apple_fresh,0.5740872757898711
 2024-02,export,apple_juice,1.9215620238124427
-2024-02,import,apple_fresh,0.5131944444444444
 2024-02,import,apple_juice,1.5401875847585165
 2024-03,export,apple_fresh,0.5412831823662447
 2024-03,export,apple_juice,1.894132581846977
@@ -883,7 +865,6 @@ month,flow,product,usd_per_kg
 2024-05,import,apple_juice,1.1777108281526916
 2024-06,export,apple_fresh,0.6561645225493684
 2024-06,export,apple_juice,1.9775804944287545
-2024-06,import,apple_fresh,0.8035
 2024-06,import,apple_juice,1.4071778260800474
 2024-07,export,apple_fresh,0.818775507209567
 2024-07,export,apple_juice,1.9213108392902074
@@ -896,7 +877,6 @@ month,flow,product,usd_per_kg
 2024-09,import,apple_juice,1.1277433179452268
 2024-10,export,apple_fresh,0.604391908037981
 2024-10,export,apple_juice,2.0465580285485103
-2024-10,import,apple_fresh,0.4140583554376658
 2024-10,import,apple_juice,1.0701502656861324
 2024-11,export,apple_fresh,0.6838544917923933
 2024-11,export,apple_juice,2.0710942571910547
