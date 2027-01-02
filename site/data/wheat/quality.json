@@ -1,16 +1,16 @@
 {
   "bread": {
-    "rows": 99656,
-    "unit_fixed": 320,
+    "rows": 99854,
+    "unit_fixed": 340,
     "dropped": 55,
-    "dropped_kg_share": 0.0006744965983302739,
+    "dropped_kg_share": 0.000674140396172576,
     "months_missing": 0
   },
   "durum": {
-    "rows": 4040,
+    "rows": 4044,
     "unit_fixed": 0,
     "dropped": 1,
-    "dropped_kg_share": 0.00013925297800494022,
+    "dropped_kg_share": 0.00013768168019142316,
     "months_missing": 18
   }
 }

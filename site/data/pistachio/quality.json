@@ -7,17 +7,17 @@
     "months_missing": 200
   },
   "kernel": {
-    "rows": 790,
+    "rows": 805,
     "unit_fixed": 0,
     "dropped": 0,
     "dropped_kg_share": 0.0,
     "months_missing": 188
   },
   "inshell": {
-    "rows": 679,
+    "rows": 696,
     "unit_fixed": 0,
     "dropped": 1,
-    "dropped_kg_share": 9.05769107081851e-05,
+    "dropped_kg_share": 8.709945826898034e-05,
     "months_missing": 201
   },
   "kernel_green": {

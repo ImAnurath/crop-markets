@@ -1,11 +1,11 @@
 {
   "crop": "pistachio",
-  "built_at": "2026-12-28T15:02:05.478310+00:00",
-  "as_of": "2026-11",
+  "built_at": "2027-01-02T15:27:58.785360+00:00",
+  "as_of": "2026-12",
   "outputs": {
     "prices_monthly": {
-      "as_of": "2026-11",
-      "rows": 263,
+      "as_of": "2026-12",
+      "rows": 264,
       "stale": false
     },
     "trade_monthly": {
@@ -44,8 +44,8 @@
       "stale": false
     },
     "ex_gaziantep": {
-      "as_of": "2026-11",
-      "rows": 62,
+      "as_of": "2026-12",
+      "rows": 63,
       "stale": false
     },
     "harvest_years": {
@@ -59,8 +59,8 @@
       "stale": false
     },
     "kernel_values": {
-      "as_of": "2026-11",
-      "rows": 45,
+      "as_of": "2026-12",
+      "rows": 46,
       "stale": false
     },
     "nut_imports": {
@@ -69,8 +69,8 @@
       "stale": false
     },
     "price_moves": {
-      "as_of": "2026-11",
-      "rows": 226,
+      "as_of": "2026-12",
+      "rows": 227,
       "stale": false
     },
     "export_normal": {
@@ -104,7 +104,7 @@
       "stale": false
     },
     "stats": {
-      "as_of": "2026-11",
+      "as_of": "2026-12",
       "rows": 1,
       "stale": false
     }

@@ -1,9 +1,9 @@
 {
   "maize": {
-    "rows": 3876,
-    "unit_fixed": 157,
+    "rows": 3904,
+    "unit_fixed": 178,
     "dropped": 6,
-    "dropped_kg_share": 0.0007356872186086732,
+    "dropped_kg_share": 0.000732669660458348,
     "months_missing": 69
   }
 }

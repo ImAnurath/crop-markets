@@ -1,9 +1,9 @@
 {
   "chickpea": {
-    "rows": 4243,
+    "rows": 4255,
     "unit_fixed": 17,
     "dropped": 18,
-    "dropped_kg_share": 0.0013731780795235404,
+    "dropped_kg_share": 0.0013696744307772003,
     "months_missing": 22
   }
 }

@@ -1,11 +1,11 @@
 {
   "crop": "barley",
-  "built_at": "2026-12-28T15:07:51.136724+00:00",
-  "as_of": "2026-11",
+  "built_at": "2027-01-02T15:39:11.837289+00:00",
+  "as_of": "2026-12",
   "outputs": {
     "prices_monthly": {
-      "as_of": "2026-11",
-      "rows": 263,
+      "as_of": "2026-12",
+      "rows": 264,
       "stale": false
     },
     "world_monthly": {
@@ -14,8 +14,8 @@
       "stale": false
     },
     "premium_monthly": {
-      "as_of": "2026-11",
-      "rows": 133,
+      "as_of": "2026-12",
+      "rows": 134,
       "stale": false
     },
     "trade_monthly": {
@@ -54,28 +54,28 @@
       "stale": false
     },
     "ex_corum": {
-      "as_of": "2026-11",
-      "rows": 263,
+      "as_of": "2026-12",
+      "rows": 264,
       "stale": false
     },
     "ex_eskisehir": {
-      "as_of": "2026-11",
-      "rows": 229,
+      "as_of": "2026-12",
+      "rows": 230,
       "stale": false
     },
     "ex_ilgin": {
-      "as_of": "2026-11",
-      "rows": 104,
+      "as_of": "2026-12",
+      "rows": 105,
       "stale": false
     },
     "ex_sungurlu": {
-      "as_of": "2026-11",
-      "rows": 144,
+      "as_of": "2026-12",
+      "rows": 145,
       "stale": false
     },
     "ex_alaca": {
-      "as_of": "2026-11",
-      "rows": 137,
+      "as_of": "2026-12",
+      "rows": 138,
       "stale": false
     },
     "ex_aksehir": {
@@ -89,8 +89,8 @@
       "stale": false
     },
     "price_moves": {
-      "as_of": "2026-11",
-      "rows": 262,
+      "as_of": "2026-12",
+      "rows": 263,
       "stale": false
     },
     "export_normal": {
@@ -124,7 +124,7 @@
       "stale": false
     },
     "stats": {
-      "as_of": "2026-11",
+      "as_of": "2026-12",
       "rows": 1,
       "stale": false
     }

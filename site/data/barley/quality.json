@@ -1,9 +1,9 @@
 {
   "barley": {
-    "rows": 28880,
-    "unit_fixed": 205,
+    "rows": 28935,
+    "unit_fixed": 218,
     "dropped": 29,
-    "dropped_kg_share": 0.0006607827628194634,
+    "dropped_kg_share": 0.000660547255389957,
     "months_missing": 0
   }
 }

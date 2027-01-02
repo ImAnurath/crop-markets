@@ -1,9 +1,9 @@
 {
   "green_table_olive": {
-    "rows": 857,
+    "rows": 866,
     "unit_fixed": 0,
-    "dropped": 56,
-    "dropped_kg_share": 0.03430024885513671,
+    "dropped": 59,
+    "dropped_kg_share": 0.0343044614922458,
     "months_missing": 103
   }
 }

@@ -1,11 +1,11 @@
 {
   "crop": "sunflower",
-  "built_at": "2026-12-28T15:00:54.255053+00:00",
-  "as_of": "2026-11",
+  "built_at": "2027-01-02T15:25:41.124602+00:00",
+  "as_of": "2026-12",
   "outputs": {
     "prices_monthly": {
-      "as_of": "2026-11",
-      "rows": 263,
+      "as_of": "2026-12",
+      "rows": 264,
       "stale": false
     },
     "world_monthly": {
@@ -49,18 +49,18 @@
       "stale": false
     },
     "ex_uzunkopru": {
-      "as_of": "2026-11",
-      "rows": 208,
+      "as_of": "2026-12",
+      "rows": 209,
       "stale": false
     },
     "ex_edirne": {
-      "as_of": "2026-11",
-      "rows": 199,
+      "as_of": "2026-12",
+      "rows": 200,
       "stale": false
     },
     "ex_bandirma": {
-      "as_of": "2026-11",
-      "rows": 95,
+      "as_of": "2026-12",
+      "rows": 96,
       "stale": false
     },
     "oil_flows": {
@@ -79,8 +79,8 @@
       "stale": false
     },
     "price_moves": {
-      "as_of": "2026-11",
-      "rows": 262,
+      "as_of": "2026-12",
+      "rows": 263,
       "stale": false
     },
     "export_normal": {
@@ -114,7 +114,7 @@
       "stale": false
     },
     "stats": {
-      "as_of": "2026-11",
+      "as_of": "2026-12",
       "rows": 1,
       "stale": false
     }

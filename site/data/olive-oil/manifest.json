@@ -1,11 +1,11 @@
 {
   "crop": "olive-oil",
-  "built_at": "2026-12-28T15:00:40.736666+00:00",
-  "as_of": "2026-11",
+  "built_at": "2027-01-02T15:25:14.991544+00:00",
+  "as_of": "2026-12",
   "outputs": {
     "prices_monthly": {
-      "as_of": "2026-11",
-      "rows": 263,
+      "as_of": "2026-12",
+      "rows": 264,
       "stale": false
     },
     "world_monthly": {
@@ -14,8 +14,8 @@
       "stale": false
     },
     "premium_monthly": {
-      "as_of": "2026-11",
-      "rows": 188,
+      "as_of": "2026-12",
+      "rows": 189,
       "stale": false
     },
     "trade_monthly": {
@@ -49,8 +49,8 @@
       "stale": false
     },
     "ex_edremit": {
-      "as_of": "2026-11",
-      "rows": 245,
+      "as_of": "2026-12",
+      "rows": 246,
       "stale": false
     },
     "ex_aydin": {
@@ -59,13 +59,13 @@
       "stale": false
     },
     "spain_gap": {
-      "as_of": "2026-11",
-      "rows": 263,
+      "as_of": "2026-12",
+      "rows": 264,
       "stale": false
     },
     "bearing": {
-      "as_of": "2024",
-      "rows": 64,
+      "as_of": "2025",
+      "rows": 65,
       "stale": false
     },
     "export_events": {
@@ -74,8 +74,8 @@
       "stale": false
     },
     "price_moves": {
-      "as_of": "2026-11",
-      "rows": 259,
+      "as_of": "2026-12",
+      "rows": 260,
       "stale": false
     },
     "export_normal": {
@@ -94,8 +94,8 @@
       "stale": false
     },
     "harvest_estimate": {
-      "as_of": "2024",
-      "rows": 48,
+      "as_of": "2025",
+      "rows": 49,
       "stale": false
     },
     "event_effects": {
@@ -109,7 +109,7 @@
       "stale": false
     },
     "stats": {
-      "as_of": "2026-11",
+      "as_of": "2026-12",
       "rows": 1,
       "stale": false
     }

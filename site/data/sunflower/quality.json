@@ -1,9 +1,9 @@
 {
   "oilseed": {
-    "rows": 8287,
+    "rows": 8326,
     "unit_fixed": 77,
     "dropped": 21,
-    "dropped_kg_share": 0.000351166263678928,
+    "dropped_kg_share": 0.0003504968536253758,
     "months_missing": 40
   }
 }

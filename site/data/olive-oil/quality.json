@@ -1,23 +1,23 @@
 {
   "edible": {
-    "rows": 1016,
+    "rows": 1020,
     "unit_fixed": 0,
     "dropped": 11,
-    "dropped_kg_share": 0.0017621722393464064,
+    "dropped_kg_share": 0.001757533890051125,
     "months_missing": 13
   },
   "crude": {
-    "rows": 4120,
+    "rows": 4126,
     "unit_fixed": 1,
-    "dropped": 18,
-    "dropped_kg_share": 0.0042099869025793895,
+    "dropped": 19,
+    "dropped_kg_share": 0.0042322213560111385,
     "months_missing": 4
   },
   "extra_virgin": {
-    "rows": 1912,
+    "rows": 1929,
     "unit_fixed": 0,
-    "dropped": 5,
-    "dropped_kg_share": 0.0005980400778526474,
+    "dropped": 6,
+    "dropped_kg_share": 0.000605566803298956,
     "months_missing": 17
   }
 }
