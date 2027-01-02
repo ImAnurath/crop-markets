@@ -327,3 +327,5 @@ date,exchange,price_min,price_max,price_avg,quantity_kg,trades,value_try,product
 2026-12-24,EDREMIT,200.0,200.0,200.0,2500.0,1.0,500000.0,extra_virgin,603,1
 2026-12-24,NAZILLI,130.0,130.0,130.0,653.0,1.0,84.89,extra_virgin,603,1
 2026-12-25,EDREMIT,165.0,175.0,174.83,29609.0,1.0,5176575.0,extra_virgin,603,1
+2026-12-28,EDREMIT,160.0,195.0,168.64,33598.0,2.0,5665869.5,edible,502,1
+2026-12-28,EDREMIT,172.0,330.0,237.27,143405.0,6.0,34026328.5,extra_virgin,603,1
