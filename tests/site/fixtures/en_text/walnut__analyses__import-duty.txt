@@ -1,0 +1,66 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Walnut: The import duty
+What does Turkey charge on imported walnuts?
+[aria-label] Walnut
+WalnutOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Walnut
+Excel
+Crops / Walnut / Analyses / The import duty
+How much does the import duty add?
+Data as of August 2026 · refreshed weekly
+What we found
+Today's rule adds 51% to the value, against 17% under the rule of July 2021. That is for walnuts in shell worth $2.42 per kg, the average of the 12 months to August 2026. If the rate is charged on at least $3.50 per kg, as USDA reported in 2021 and 2022, it is 59% against 18%.
+Import value with and without duty
+Duty = rate × value + levy, without the lowest customs value
+The newest levy is not in the chart yet: goods declared until 10 August 2026 still paid the old one.
+The rules since 2018
+Walnuts in shell. Before 2018 the rate was 43.2%. Share = rate + levy ÷ value.
+[data-scroll-hint] Scroll for more →
+The rules since 2018
+In force
+Rate
+Levy per tonne
+Share of today's value
+11 July 2026
+20%
+$738
+51%
+1 January 2026
+20%
+$451
+39%
+31 October 2023
+15%
+$416
+32%
+7 July 2021
+4%
+$307
+17%
+1 January 2021
+15%
+–
+15%
+20 August 2020
+4%
+€300
+–
+1 January 2018
+15%
+–
+15%
+Official Gazette, except January 2021 (USDA). Kernels have a higher levy, $1,772 now.
+Imports in shell after the rise of October 2023
+In the 12 months from November 2023 the total was 25% below the expected line. But 23% of ordinary periods had a gap at least this large, so the data cannot tell it apart from normal swings.
+The dotted line is what the months before the event pointed to. This is an estimate, not proof: other things changed at the same time.
+What this cannot show: US walnuts paid 10 points more from June 2018 to September 2025, and 20 from August 2018 to May 2019; this is not in the figures. Bosnia, Kosovo, the United Arab Emirates and, says USDA, Chile pay less; walnuts imported to be processed and exported pay nothing. We found no official text for the lowest value of $3.50 and do not know whether it still applies.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

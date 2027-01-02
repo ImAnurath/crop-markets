@@ -1,0 +1,40 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Lemon: the frosts of 2025
+Harvest, exports, export value and the İzmir price of Turkish lemons after the frosts of 2025.
+[aria-label] Lemon
+LemonOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Lemon
+Excel
+Crops / Lemon / Analyses / The frosts of 2025
+What was left of the lemon season after the frosts of 2025?
+Data as of December 2026 · refreshed weekly
+What we found
+The 2025 harvest was 34% smaller than the one before, and exports from September 2025 to August 2026 fell 36%. Yet they earned 16% more dollars: $1.48 per kilo, against $0.81 the season before.
+Harvest and exports by season
+The 2026 harvest is estimated at 1,872,200 t (+65%).
+A season runs from September to August; 2025 is 2025/26.
+İzmir price and export value
+In December 2026 a kilo cost 19.59 TL in İzmir, 76% less than a year before. In lira the price had also risen tenfold in 2022 and fivefold in 2024, before these frosts.
+US dollars per kg, season average. Export value = dollars ÷ kilos; it is not a market price.
+When the harvest shrinks
+Since 2005 the harvest shrank in 7 seasons. In 6 of them exports fell and their value per kilo rose; chance alone would give about 3. The exception: 2014/15, when the harvest changed by −0.1%.
+The lower import duty of 2026
+From 12 March to 31 July 2026 the duty was 10% instead of 54%. From April to July 740 t of lemons came in, against 860 t in the same months of 2025.
+Marked dates:
+22 February 2025 to 25 February 2025: Frost in Çukurova (source)
+9 April 2025: Export stop lifted (source)
+9 August 2025: Record heat in Adana (source)
+11 September 2025: Export registration (source)
+12 March 2026: Import duty now 10% (source)
+1 August 2026: Import duty back 54% (source)
+What this cannot show: Frost came in February and again in April 2025, record heat in August. The figures cannot separate them, and we found no official count of the lemons lost to each. The ministry's frost aid names lemons and covers frosts from 1 February to 13 April. An export stop set for 8 April 2025 was lifted by 9 April; since 11 September 2025 exports must be registered. Prices rose outside Turkey too: the ministry's July 2026 report puts the world export price 19% above the season before.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

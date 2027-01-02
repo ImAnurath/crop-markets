@@ -1,0 +1,34 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Walnut: The 2025 frost
+Did imports rise after the frost cut the harvest?
+[aria-label] Walnut
+WalnutOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Walnut
+Excel
+Crops / Walnut / Analyses / The 2025 frost
+Did imports rise after the 2025 frost?
+Data as of August 2026 · refreshed weekly
+What we found
+They did, but not clearly because of it. The harvest fell 38% to 263,430 t. In 2025/26 imports were 26% higher than the season before, which made up for 19% of the missing walnuts. Earlier poor harvests show no pattern: 2006/07: harvest −14%, imports −9%; 2014/15: harvest −15%, imports +5%. The largest rise came without a poor harvest: +67% in 2015/16.
+Harvest and imports, yearly change
+One dot per season. Marked: every harvest that fell by more than 5%.
+Imports = in shell + 2 × kernels, September to August.
+Imports in shell after the April frost
+In the 12 months from May 2025 the total was 28% above the expected line. But 26% of ordinary periods had a gap at least this large, so the data cannot tell it apart from normal swings.
+The dotted line is what the months before the event pointed to. This is an estimate, not proof: other things changed at the same time.
+Marked dates:
+10 April 2025 to 12 April 2025: April frost (source)
+22 September 2025: US extra duty ends (source)
+1 January 2026: Duty 20% + $451/t (source)
+11 July 2026: Levy $738/t (source)
+What this cannot show: In the same season the extra duty on US walnuts ended, and higher duties were announced twice with a month at the old rate, which can bring purchases forward. The harvest is the official count; USDA's is far lower but also falls in 2025.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

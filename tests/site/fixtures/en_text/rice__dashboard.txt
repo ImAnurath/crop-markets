@@ -1,0 +1,31 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Rice dashboard
+Turkish rice: the import value per kilogram since 2005, trade partners and production.
+[aria-label] Rice
+RiceOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Rice
+Excel
+Crops / Rice / Dashboard
+The import value, and what we can honestly say about it
+Data as of August 2026 · refreshed weekly
+Import value per kilogram
+The import value was $0.556 per kg in August 2026. The highest month was July 2008, at $0.927.
+Solid: the import value, which is dollars divided by kilos. Dashed: TÜİK farm price of paddy (husk still on), until December 2025. A month with less than 5 t of imports, or without a reported weight, is left empty. TL and euro figures are converted from dollars at the month's average rate. The TL view uses a log scale. The import value is for all rice, mostly milled now but mostly paddy in 2010–2012, which pulls it down. The farm price is for paddy, the grain in its husk: compare how they move, not how high they are.
+Where the exports go
+Syria and Libya took 55% of the rice exports in 2025.
+Share of export weight. Source: UN Comtrade.
+Where the imports come from
+India and China supplied 43% of the rice imports in 2025.
+Share of import weight. Source: UN Comtrade.
+Bigger harvest, lower import value?
+How much the harvest changed says little about how the import value changed (correlation −0.16 over 21 yearly changes).
+Each dot is one year: how Turkey's production and the season's average import value in US dollars changed from the year before. Seasons with fewer than 8 monthly figures are left out. The newest years can be estimates. The harvest here is paddy.
+Crop Markets · data refreshed weekly from public sources · Sources and credits

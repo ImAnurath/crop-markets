@@ -1,0 +1,50 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Rice: The import duty
+What did imports do when Turkey cut its rice duty, and when the cut ended?
+[aria-label] Rice
+RiceOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Rice
+Excel
+Crops / Rice / Analyses / The import duty
+Do imports rise when the duty is cut?
+Data as of August 2026 · refreshed weekly
+What we found
+Yes, in all 3 cuts since 2018: imports were higher than in the same months a year before and a year after. They were 12% to 112% above the year before. Jan–Jun 2018 was no record: the same months of 2015 and 2020 saw more, without this cut. The month after each cut ended, they fell 78% to 89%. A fall that deep came in only 10 of 259 months.
+Imports by month
+Shaded: duty cuts. Duty on paddy / husked / milled rice: normally 34% / 36% / 45%. First two cuts: 5% / 10% / 15%. Third cut: 0%.
+Imports in tonnes, and in the same months a year before and after
+[data-scroll-hint] Scroll for more →
+Imports in tonnes, and in the same months a year before and after
+Months
+Before
+Cut
+After
+Jan–Jun 2018
+283,000
+317,000
+268,000
+Jan–Apr 2021
+186,000
+247,000
+95,000
+Jan–Aug 2023
+278,000
+589,000
+237,000
+Marked dates:
+1 January 2018 to 30 June 2018: Duty cut to 5–15% (source)
+16 January 2019: Grain board: 100 kt (source)
+3 April 2020 to 31 May 2020: 100 kt paddy at 0% (source)
+23 December 2020 to 30 April 2021: Duty cut to 5–15% (source)
+13 December 2022 to 31 August 2023: Duty cut to 0% (source)
+What this cannot show: Three cuts are few, and harvests and world prices changed too. Buying early, before a cut ended, would also make the next month low. Not all rice pays these rates: Bosnian rice and up to 100,000 t a year for the state grain board (TMO, since 2019) enter duty-free. An EU quota of 28,000 t a year stood in a 2007 notice; we could not confirm it for today. The US agriculture department estimates that about half of the imports only pass through Turkey. The US rice trade reports an extra 25–50% on US rice from 2018 to September 2025. The normal rates came back on 1 September 2023 and still stood in the trade ministry's list of 27 August 2026. We did not check the steps before 2018. Since 9 October 2026 rice imports must be registered; the duty did not change.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

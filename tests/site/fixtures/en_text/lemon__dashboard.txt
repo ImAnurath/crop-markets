@@ -1,0 +1,28 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Lemon dashboard
+Turkish lemon: the wholesale price in İzmir since 2007, trade partners and production.
+[aria-label] Lemon
+LemonOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Lemon
+Excel
+Crops / Lemon / Dashboard
+The price, and what we can honestly say about it
+Data as of December 2026 · refreshed weekly
+Wholesale price in İzmir
+$0.383 per kg in December 2026. The highest month was October 2025, at $2.92.
+Solid: the average of the lowest and highest price of each market day at the İzmir wholesale market. Dashed: TÜİK farm price, until December 2025. A month with fewer than five market days is left empty. The TL view uses a log scale. The İzmir line joins the market's three names for ordinary lemons; Lamas and Mayer lemons are left out.
+Where the exports go
+Iraq and Russia took 52% of the lemon exports in 2025.
+Share of export weight. Source: UN Comtrade. Turkey imports almost no lemons: 2,131 t in 2025, against 360,657 t exported.
+Bigger harvest, lower price?
+A bigger harvest than the year before has only loosely gone with a lower price (correlation −0.36 over 18 yearly changes).
+Each dot is one year: how Turkey's production and the season's average price in US dollars changed from the year before. Seasons with fewer than 8 monthly prices are left out. The newest years can be estimates.
+Crop Markets · data refreshed weekly from public sources · Sources and credits

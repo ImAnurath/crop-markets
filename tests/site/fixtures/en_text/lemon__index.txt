@@ -1,0 +1,49 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Lemon overview
+Turkish lemon market: wholesale prices in İzmir, trade, production and what drives them, updated every week.
+[aria-label] Lemon
+LemonOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Lemon
+Excel
+Crops / Lemon / İzmir wholesale price
+The price of lemons can rise fivefold within a year. In lira it did so in 2022, 2024 and 2025.
+The İzmir wholesale price beside the farm price, the trade and the harvest.
+Open the dashboard What we found
+Built by Ozan Berk Gultegin Data analysis of Turkish crop markets. · GitHub · LinkedIn
+Sources 6 public datasets İzmir Metropolitan Municipality open data, TÜİK farm prices, UN Comtrade, FAOSTAT, Turkey’s agriculture ministry and TurkStat, European Central Bank
+[alt] A lemon tree with yellow and green fruit in front of a white building
+A lemon tree in Adana, November 2022. Photo: Özgür Esen, CC BY-SA 4.0, via Wikimedia Commons (cropped)
+The market this monthData as of December 2026 · refreshed weekly
+Price, USD
+$0.383 /kg
+−5.9% on November
+Price, TL
+19.59 TL/kg
+−4.3% on November
+From the peak
+−86.9%
+since October 2025 ($2.92)
+Production, 2026 (estimate)
+1,872,230 t
++65.0% on 2025
+This is the price at the city wholesale market in İzmir. It includes transport and traders' margins, so it is not what the farmer gets.
+Explore
+Four ways into the data
+[aria-label] Explore the data
+Dashboard
+The price, trade and production, all on one page.
+Analyses
+The export permit of 2020, the frosts of 2025, the seasons and the trade.
+Data explorer
+Monthly wholesale prices in İzmir. Filter them, then take them with you in Excel.
+Methods
+How each number is made, in plain words, with no jargon left unexplained.
+Crop Markets · data refreshed weekly from public sources · Sources and credits

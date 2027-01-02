@@ -1,0 +1,29 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Rice: Rice in, rice out
+What kind of rice does Turkey import, and how much does it sell on?
+[aria-label] Rice
+RiceOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Rice
+Excel
+Crops / Rice / Analyses / Rice in, rice out
+What comes in, and how much goes out again?
+Data as of August 2025 · refreshed weekly
+What we found
+In 2024/25 Turkey imported 326,000 t of rice and 50,000 t of paddy, and exported 248,000 t of rice. Over 10 seasons, exports were 31% to 90% of rice imports.
+Rice imported and exported
+Without paddy. Seasons run from September to August and are named after their first year.
+In 2025, by weight: milled rice 78%, husked (brown) rice 17%, paddy 6%, broken rice 0.2%.
+Import value with and without paddy
+Dollars divided by kilos, by calendar year.
+Paddy was 3% (2007) to 86% (2012) of the import weight. It was more than half in 2010–2012. That pulls our import value below that of rice alone: by 32% in 2012, the most in any year, and by 1% in 2025. Single months can differ more. From 2006 to 2007 the value jumped from $0.33 to $0.58. Milled rice rose from 42% to 94% of the weight, but was itself worth more too. Egypt, the main seller, recorded much the same value in 2007 ($0.56), so it does not look like an error; we found no explanation.
+What this cannot show: Here “rice” is husked, milled and broken rice together. Trade data does not say where exported rice grew. The US agriculture department says most of it is foreign rice passing through Turkey. It also counts a smaller paddy harvest than TÜİK: 836,000 t against 998,000 t for 2025. Sources: seasons from the agriculture ministry's rice report of 2025 (TEPGE), kinds from UN Comtrade.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

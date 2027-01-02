@@ -1,0 +1,34 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Potato: the 2022 export ban
+Did the export ban of November 2022 make potatoes cheaper in Turkey? Exports and the İzmir price, month by month.
+[aria-label] Potato
+PotatoOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Potato
+Excel
+Crops / Potato / Analyses / The 2022 export ban
+Did the 2022 export ban make potatoes cheaper?
+Data as of December 2026 · refreshed weekly
+What we found
+The data cannot tell. In the twelve months after the ban, the İzmir price was below its November 2022 level in 4 months in lira, and in 7 in dollars. In 2023 exports were 28,400 t, 86% below the average of the five years before. But they had been lower still in 2014 and 2015, before this ban. July 2024 was the first month to reach its five-year average again.
+Exports by month
+Source: UN Comtrade.
+The İzmir price
+İzmir and farm prices are for different potatoes from different places, so the gap is not anyone's profit.
+Marked dates:
+7 January 2020: Export permit needed (source)
+19 July 2020: Permit rule dropped (source)
+21 November 2022: Export ban (source)
+8 March 2023: Ban's rule repealed (source)
+25 March 2023: Export registration (source)
+8 May 2024: Limits reported over (source)
+What this cannot show: Nobody knows the price without the ban. We found no decision text. The start date and the exceptions come from an İzmir Commodity Exchange list of 2 March 2023; Global Trade Alert says 24 November. Northern Cyprus, Palestine, Azerbaijan, parts of Syria, aid and certified organic potatoes were exempt. The rule behind the ban was repealed on 8 March 2023, but exports stayed low, and the exporters' assembly reported the end of the limits only on 8 May 2024. The counts differ widely: from July 2022 to June 2023 the data here show 56,000 t and the ministry's 2025 report 52,000 t, but its 2026 report 311,000 t.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

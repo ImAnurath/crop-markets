@@ -1,0 +1,27 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Potato and onion compared
+Do potato and onion prices move together? Wholesale prices in İzmir since 2005, in dollars, season by season.
+[aria-label] Potato
+PotatoOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Potato
+Excel
+Crops / Potato / Analyses / Potato and onion compared
+Do potato and onion prices move together?
+Data as of December 2026 · refreshed weekly
+What we found
+Only partly. In dollars, both rose or both fell in 12 of 18 seasons; chance alone would give about 9. Onion swings more: its price typically changed by 27% from one season to the next, potato by 21%.
+İzmir prices per kg
+Potatoes cost more than onions in 88% of the months.
+Change from season to season
+Each dot is a season, July to June, named by its first year. Dollars per kg.
+What this cannot show: Only seasons with both prices in all twelve months count, so 2024/25 is left out. Both prices come from the same market and share its costs and the exchange rate. The export permit of 2020 and the ban of 2022 covered both crops.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

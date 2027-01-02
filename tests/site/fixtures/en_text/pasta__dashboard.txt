@@ -1,0 +1,25 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Pasta and semolina dashboard
+Turkish pasta: the export value per kilogram since 2005 and trade partners.
+[aria-label] Pasta + semolina
+Pasta + semolinaOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Pasta + semolina
+Excel
+Crops / Pasta + semolina / Dashboard
+The export value, and what we can honestly say about it
+Data as of August 2026 · refreshed weekly
+Export value per kilogram
+The export value was $0.587 per kg in August 2026. The highest month was May 2008, at $1.10.
+Solid: the export value, which is dollars divided by kilos. Dashed: TÜİK farm price of durum wheat, until December 2025. A month with less than 5 t of exports, or without a reported weight, is left empty. TL and euro figures are converted from dollars at the month's average rate. The TL view uses a log scale. Pasta only, without semolina.
+Where the pasta exports go
+Ghana and Somalia took 24% of the pasta exports in 2025.
+Share of export weight. Source: UN Comtrade. Turkey imports almost no pasta: 8,087 t in 2025, against 1,351,647 t exported.
+Crop Markets · data refreshed weekly from public sources · Sources and credits

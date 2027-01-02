@@ -1,0 +1,28 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Pasta: Twenty years of growth
+How much did pasta exports grow, and where did the pasta go?
+[aria-label] Pasta + semolina
+Pasta + semolinaOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Pasta + semolina
+Excel
+Crops / Pasta + semolina / Analyses / Twenty years of growth
+How much did pasta exports grow?
+Data as of August 2026 · refreshed weekly
+What we found
+Exports grew from 142,628 tonnes in 2005 to 1,351,647 in 2025. The most so far was 1,405,472 tonnes in 2020. In the first 8 months of 2026 they were 11% higher than a year before. At least 53% of the growth went to 7 African countries that were among 2025's ten largest buyers, led by Ghana and Somalia.
+Exports by year
+The two are not added up.
+Source: UN Comtrade.
+Large African buyers
+African countries among each year's ten largest buyers.
+What this cannot show: Only each year's ten largest buyers are known by name, so the share is a minimum. The UN's full lists for 2005 and 2025 give 71% for all of Africa. A country not named in 2005 is counted with the most it can have bought then. With 2022, 2023 or 2024 as the last year, the share is 42% to 45%.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

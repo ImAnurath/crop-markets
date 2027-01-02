@@ -1,0 +1,29 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Lemon analyses
+What the data says about the Turkish lemon market, one question per page.
+[aria-label] Lemon
+LemonOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Lemon
+Excel
+Crops / Lemon / Analyses
+What the data says, and how sure we are
+Data as of December 2026 · refreshed weekly
+Each analysis opens with what we found in plain words, then shows the charts and tables behind it. Every number on these pages is computed from the same data the dashboard uses.
+[aria-label] Analyses
+Seasonality
+Does the price follow the harvest calendar?
+Trade
+Who buys, who sells, and at what value per kilo?
+The 2020 export permit
+What happened to exports under the permit rule of 2020?
+The frosts of 2025
+What was left of the season after the frosts?
+Crop Markets · data refreshed weekly from public sources · Sources and credits

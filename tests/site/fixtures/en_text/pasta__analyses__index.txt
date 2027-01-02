@@ -1,0 +1,31 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Pasta and semolina analyses
+What the data says about the Turkish pasta market, one question per page.
+[aria-label] Pasta + semolina
+Pasta + semolinaOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Pasta + semolina
+Excel
+Crops / Pasta + semolina / Analyses
+What the data says, and how sure we are
+Data as of August 2026 · refreshed weekly
+Each analysis opens with what we found in plain words, then shows the charts and tables behind it. Every number on these pages is computed from the same data the dashboard uses.
+[aria-label] Analyses
+Trade
+Who buys, who sells, and what is a kilogram worth?
+Pasta and durum wheat
+Does pasta follow the price of durum wheat?
+Twenty years of growth
+How much did pasta exports grow, and where did the pasta go?
+Rules for imported wheat
+Did pasta exports change when the rules for imported wheat changed?
+Outlook
+What may come next for exports?
+Crop Markets · data refreshed weekly from public sources · Sources and credits

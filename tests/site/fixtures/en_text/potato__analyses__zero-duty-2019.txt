@@ -1,0 +1,31 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Potato: the imports of 2019
+When does Turkey buy many potatoes abroad? Imports by month, the duty-free quota of 2019 and the İzmir price.
+[aria-label] Potato
+PotatoOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Potato
+Excel
+Crops / Potato / Analyses / The imports of 2019
+When does Turkey buy many potatoes abroad?
+Data as of December 2026 · refreshed weekly
+What we found
+Almost only in 2019: 123,400 t, 2.6 times the next largest year on record, 2015. 69% came in April and May, while a quota of 200,000 t was free of duty.
+Imports by month
+In 2019, 69% came from Egypt and Germany.
+Source: UN Comtrade.
+The İzmir price
+The quota ran from 11 March to 31 May 2019; at first it was to end on 20 April. The price went from 2.70 TL in March to 3.39 TL in April and 2.78 TL in May. In June it was 1.82 TL.
+Marked dates:
+11 March 2019: Zero-duty quota (source)
+31 May 2019: Quota ends (source)
+What this cannot show: One wave shows no rule, and the price also falls in June in other years. The code includes seed potatoes, most of the imports in 2017 and 2018. In 2019, 106,000 t were other potatoes. The weight of 2006 to 2009 and of 2013 is not fully reported. Imports in those years were worth at most 17 million dollars each, against 56 million in 2019.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

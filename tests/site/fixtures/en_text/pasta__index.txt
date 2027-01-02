@@ -1,0 +1,46 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Pasta and semolina overview
+Turkish pasta market: export value, trade and what drives them, updated every week.
+[aria-label] Pasta + semolina
+Pasta + semolinaOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Pasta + semolina
+Excel
+Crops / Pasta + semolina / Export value
+Only Italy exports more pasta than Turkey. Mills make it all year, so there is no harvest here.
+What a kilogram of exported pasta earns, beside the farm price of durum wheat.
+Open the dashboard What we found
+Built by Ozan Berk Gultegin Data analysis of Turkish crop markets. · GitHub · LinkedIn
+Sources 3 public datasets UN Comtrade, TÜİK farm prices, European Central Bank
+[alt] Dry pasta in several shapes on a black background: a nest of thin noodles, a bow tie, a shell and a wheel
+Dry pasta made from durum wheat. Photo: INRA DIST (Jean Weber), CC BY 2.0, via Wikimedia Commons (cropped)
+The market this monthData as of August 2026 · refreshed weekly
+Export value, USD
+$0.587 /kg
+−1.0% on July
+Export value, TL
+28.08 TL/kg
++0.7% on July
+From the peak
+−46.9%
+since May 2008 ($1.10)
+The export value is what Turkey's exports earned in dollars, divided by their weight in kilos. It includes packing and the mix of grades, so it is not a market price. The TL figure is converted from dollars at the month's average rate.
+Explore
+Four ways into the data
+[aria-label] Explore the data
+Dashboard
+The export value and trade, all on one page.
+Analyses
+Pasta and durum wheat, twenty years of growth, wheat import rules, trade and the outlook for exports.
+Data explorer
+Monthly export values. Filter them, then take them with you in Excel.
+Methods
+How each number is made, in plain words, with no jargon left unexplained.
+Crop Markets · data refreshed weekly from public sources · Sources and credits

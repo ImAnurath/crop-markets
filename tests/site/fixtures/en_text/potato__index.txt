@@ -1,0 +1,49 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Potato overview
+Turkish potato market: wholesale prices in İzmir, trade, production and what drives them, updated every week.
+[aria-label] Potato
+PotatoOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Potato
+Excel
+Crops / Potato / İzmir wholesale price
+Potatoes are cheapest in autumn and dearest in spring. Exports were restricted in 2020 and from 2022 to 2024.
+The İzmir wholesale price beside the farm price, the trade and the harvest.
+Open the dashboard What we found
+Built by Ozan Berk Gultegin Data analysis of Turkish crop markets. · GitHub · LinkedIn
+Sources 6 public datasets İzmir Metropolitan Municipality open data, TÜİK farm prices, UN Comtrade, FAOSTAT, Turkey’s agriculture ministry and TurkStat, European Central Bank
+[alt] Yellow-brown potatoes with a little soil on the skin, piled up
+Potatoes on a market stall. Photo: Vikiçizer, CC BY-SA 4.0, via Wikimedia Commons (cropped)
+The market this monthData as of December 2026 · refreshed weekly
+Price, USD
+$0.696 /kg
++6.6% on November
+Price, TL
+35.64 TL/kg
++8.3% on November
+From the peak
+−29.7%
+since May 2011 ($0.990)
+Production, 2026 (estimate)
+6,200,000 t
+−3.1% on 2025
+This is the price at the city wholesale market in İzmir. It includes transport and traders' margins, so it is not what the farmer gets.
+Explore
+Four ways into the data
+[aria-label] Explore the data
+Dashboard
+The price, trade and production, all on one page.
+Analyses
+The export ban of 2022, the imports of 2019, potato against onion, the seasons and the trade.
+Data explorer
+Monthly wholesale prices in İzmir. Filter them, then take them with you in Excel.
+Methods
+How each number is made, in plain words, with no jargon left unexplained.
+Crop Markets · data refreshed weekly from public sources · Sources and credits

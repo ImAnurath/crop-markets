@@ -1,0 +1,35 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Pasta: Rules for imported wheat
+Did pasta exports change when the rules for imported wheat changed?
+[aria-label] Pasta + semolina
+Pasta + semolinaOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Pasta + semolina
+Excel
+Crops / Pasta + semolina / Analyses / Rules for imported wheat
+Did pasta exports change when the rules for imported wheat changed?
+Data as of August 2026 · refreshed weekly
+What we found
+Not visibly: neither of the two changes was followed by an unusual year of exports.
+May 2023: export first, then import
+In the 12 months from June 2023 the total was 9% above the expected line. But 55% of ordinary periods had a gap at least this large, so the data cannot tell it apart from normal swings.
+The dotted line is what the months before the event pointed to. This is an estimate, not proof: other things changed at the same time.
+June 2024: wheat imports halted
+In the 12 months from July 2024 the total was 2% above the expected line. But 92% of ordinary periods had a gap at least this large, so the data cannot tell it apart from normal swings.
+The dotted line is what the months before the event pointed to. This is an estimate, not proof: other things changed at the same time.
+Marked dates:
+9 May 2023: Export, then import (source)
+21 June 2024 to 15 October 2024: Wheat imports halted (source)
+16 October 2024 to 31 December 2024: 15% imports allowed (source)
+1 January 2025 to 17 March 2025: 25% imports allowed (source)
+18 March 2025: Import limit lifted (source)
+What this cannot show: Exporters may import wheat at a low or zero duty to make pasta. Since 9 May 2023 they must export first and import afterwards; before that, imports came first. In June 2024 these imports were halted. From mid-October exporters could import 15% of the wheat they needed, from January 2025 25%, and from 18 March 2025 all of it. The year after the halt includes these steps. The 15% and 25% come from the press; no official text was found for them.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

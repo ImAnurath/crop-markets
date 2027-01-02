@@ -1,0 +1,31 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Walnut: Home-grown or imported?
+How much of Turkey’s walnuts come from abroad?
+[aria-label] Walnut
+WalnutOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Walnut
+Excel
+Crops / Walnut / Analyses / Home-grown or imported?
+How much of Turkey's walnuts are imported?
+Data as of August 2026 · refreshed weekly
+What we found
+It depends on who counts the harvest. In 2025/26 imports were 36% of the supply if Turkey's official harvest (263,430 t) is right, and 76% if the estimate of the US agriculture ministry, USDA (47,000 t), is. The season before, it was 22% and 66%.
+Harvest and imports
+Share = imports ÷ (harvest + imports). Imports = in shell + 2 × kernels.
+Sources: UN Comtrade; harvest from FAOSTAT until 2024, then TÜİK. Seasons run from September to August.
+Two counts of one harvest
+The official figure is 4 to 7 times USDA's.
+Sources: FAOSTAT and TÜİK; USDA, October 2026 (2020: November 2025). Both in shell.
+TÜİK's own balance sheet, which uses the official harvest, says home-grown walnuts covered 80% of use in 2023/24, the newest season published. Since 2011/12 it was between 73% and 93% (ministry report, December 2025).
+Exports (28,362 t in 2025/26, counted in shell) are still in the supply, because customs does not record where they grew. Without them the imported share is 31% to 39% by the official harvest and 72% to 89% by USDA's: the lower figure if all exports were imported walnuts, the higher if none were.
+What this cannot show: We found no source that explains the gap between the two counts. The factor of 2 is FAO's for Turkey; 2.5 would add 1 to 2 points to the shares.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

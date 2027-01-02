@@ -1,0 +1,31 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Walnut dashboard
+Turkish walnut: the import value per kilogram since 2011, trade partners and production.
+[aria-label] Walnut
+WalnutOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Walnut
+Excel
+Crops / Walnut / Dashboard
+The import value, and what we can honestly say about it
+Data as of August 2026 · refreshed weekly
+Import value per kilogram
+The import value was $2.27 per kg in August 2026. The highest month was August 2014, at $4.96.
+Solid: the import value, which is dollars divided by kilos. Dashed: TÜİK farm price, until December 2025. A month with less than 5 t of imports, or without a reported weight, is left empty. TL and euro figures are converted from dollars at the month's average rate. The TL view uses a log scale. The import value is for walnuts in shell and starts in March 2011. Before, most imports stood near one value ($1.84 from 2007 to 2010), which looks like a customs minimum, not a price. Walnuts from Uzbekistan and Bulgaria stayed near it until 2016, so the average may be too high until then.
+Where the in-shell walnut exports go
+Iraq and Syria took 59% of the in-shell walnut exports in 2025.
+Share of export weight. Source: UN Comtrade.
+Where the imports come from
+China and USA supplied 73% of the in-shell walnut imports in 2025.
+Share of import weight. Source: UN Comtrade.
+Bigger harvest, lower import value?
+How much the harvest changed says little about how the import value changed (correlation 0.14 over 14 yearly changes).
+Each dot is one year: how Turkey's production and the season's average import value in US dollars changed from the year before. Seasons with fewer than 8 monthly figures are left out. The newest years can be estimates.
+Crop Markets · data refreshed weekly from public sources · Sources and credits

@@ -1,0 +1,31 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Lemon: the 2020 export permit
+What happened to Turkey’s lemon exports when every sale abroad needed a permit, from April to August 2020?
+[aria-label] Lemon
+LemonOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Lemon
+Excel
+Crops / Lemon / Analyses / The 2020 export permit
+What happened to lemon exports under the permit rule of 2020?
+Data as of August 2026 · refreshed weekly
+What we found
+They almost stopped. From April to July 2020 7,100 t left Turkey: 89% below the average of the five years before, and the least in these months since 2005. In September, the first full month after the rule, exports were 48,900 t; the five Septembers before averaged 40,600 t.
+Exports by month
+Exports from April to July
+Exports were lower before the rule too: from September 2019 to March 2020 they were 14% below the average of the five seasons before.
+And the price in İzmir?
+The market quoted the same range, 0.80 to 2.50 TL per kg, on every market day from 10 February to 22 May 2020. Such a quote cannot show what the rule did to prices.
+Marked dates:
+7 April 2020: Export permit needed (source)
+7 August 2020: Permit rule dropped (source)
+What this cannot show: From 7 April 2020 every export of fresh lemons needed a permit from the agriculture ministry. The rule was to run until 31 August and was dropped on 7 August. We found no count of the permits given. The pandemic began in the same weeks, but other fresh exports went on: from April to July 2020 tomatoes were 6% below 2019 and cherries 9% above.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

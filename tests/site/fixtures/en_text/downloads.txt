@@ -1099,4 +1099,275 @@ European Central Bank
 Daily exchange rates
 Free reuse with credit
 Where the terms say to see the provider's terms, check them before republishing.
+Lemon · Turkey
+Lemon market data workbook
+The site's main tables, formatted, with a README and the source credits; the sheets are listed below.
+Download the workbook (.xlsx, 83 KB)Filter the monthly records Data as of December 2026 · refreshed weekly
+[data-scroll-hint] Scroll for more →
+Sheets in the workbook
+Sheet
+What it holds
+README
+What each sheet holds, the as-of date and any stale sources
+Prices
+Monthly average price at the İzmir wholesale market, traders' margins included
+Trade
+Monthly imports and exports, all countries together
+Trade by country
+Yearly imports and exports with the largest countries
+Top buyers
+Largest export destinations, latest full year
+Top sellers
+Largest import origins, latest full year
+Unit values
+Trade value divided by weight. Not a market price
+Farm price
+Monthly farm price from TÜİK, added about once a year
+Production
+Production in Turkey by year, and the season average price
+Sources
+Data providers, what we use and credit
+Coming later
+Power BI template
+A Power BI template built on the same tables. Not available yet.
+Sources and credits
+The lemon data comes from these public providers. If you reuse it, credit them as listed.
+[data-scroll-hint] Scroll for more →
+Data sources and their terms
+Provider
+What we use
+Credit and terms
+İzmir Metropolitan Municipality open data
+Daily prices of ordinary lemons at the İzmir wholesale market. The yearly files call them Dökme until 2021, Limon in 2022 and 2023, and Diğer since 2024. We join the three: the market's online service lists them as one kind, and the quoted range did not change with the name. Lamas, Mayer, Enter and boxed lemons are listed apart and left out: in 2020 Lamas sold at 2.7 times the ordinary price. Our price starts in September 2007: before that the quote hardly moved and stood at about half the farm price. Later too the market sometimes repeats one range for months
+Source: İzmir Büyükşehir Belediyesi Açık Veri Portalı, CC BY 4.0. The monthly averages are ours
+TÜİK farm prices
+Monthly prices paid to farmers, added about once a year
+Public statistics; source credited
+UN Comtrade
+Monthly imports and exports of lemons and limes, and yearly figures by country. The agriculture ministry's export totals (July 2026 report) are 2% to 5% higher than ours counted from October to September
+Free preview data; source credited
+FAOSTAT
+Yearly production by country
+CC BY 4.0
+Turkey's agriculture ministry and TurkStat
+Production in the newest years
+Public statistics; source credited
+European Central Bank
+Daily exchange rates
+Free reuse with credit
+Where the terms say to see the provider's terms, check them before republishing.
+Rice · Turkey
+Rice market data workbook
+The site's main tables, formatted, with a README and the source credits; the sheets are listed below.
+Download the workbook (.xlsx, 94 KB)Filter the monthly records Data as of August 2026 · refreshed weekly
+[data-scroll-hint] Scroll for more →
+Sheets in the workbook
+Sheet
+What it holds
+README
+What each sheet holds, the as-of date and any stale sources
+Import value
+Import dollars divided by kilos. Not a market price. TL and EUR are converted from USD
+Trade
+Monthly imports and exports, all countries together
+Trade by country
+Yearly imports and exports with the largest countries
+Top buyers
+Largest export destinations, latest full year
+Top sellers
+Largest import origins, latest full year
+Unit values
+Trade value divided by weight. Not a market price
+Farm price
+Monthly farm price from TÜİK, added about once a year
+Production
+Production in Turkey by year, and the season average of the export or import value
+Sources
+Data providers, what we use and credit
+Coming later
+Power BI template
+A Power BI template built on the same tables. Not available yet.
+Sources and credits
+The rice data comes from these public providers. If you reuse it, credit them as listed.
+[data-scroll-hint] Scroll for more →
+Data sources and their terms
+Provider
+What we use
+Credit and terms
+UN Comtrade
+Monthly imports and exports, and yearly figures by country. Code 1006: paddy, husked, milled and broken rice together
+Free preview data; source credited
+TÜİK farm prices
+Monthly prices paid to farmers, added about once a year
+Public statistics; source credited
+World Bank commodity prices
+Monthly world prices
+Source: World Bank, Commodity Price Data (The Pink Sheet), CC BY 4.0
+FAOSTAT
+Yearly production by country
+CC BY 4.0
+Turkey's agriculture ministry and TurkStat
+Paddy harvest from 2025. The US agriculture department counts less: 836,000 t for 2025, against 998,000 t
+Public statistics; source credited
+European Central Bank
+Daily exchange rates
+Free reuse with credit
+Where the terms say to see the provider's terms, check them before republishing.
+Pasta + semolina · Turkey
+Pasta + semolina market data workbook
+The site's main tables, formatted, with a README and the source credits; the sheets are listed below.
+Download the workbook (.xlsx, 124 KB)Filter the monthly records Data as of August 2026 · refreshed weekly
+[data-scroll-hint] Scroll for more →
+Sheets in the workbook
+Sheet
+What it holds
+README
+What each sheet holds, the as-of date and any stale sources
+Export value
+Export dollars divided by kilos. Not a market price. TL and EUR are converted from USD
+Trade
+Monthly imports and exports, all countries together
+Trade by country
+Yearly imports and exports with the largest countries
+Top buyers
+Largest export destinations, latest full year
+Top sellers
+Largest import origins, latest full year
+Unit values
+Trade value divided by weight. Not a market price
+Farm price
+Monthly farm price from TÜİK, added about once a year
+Sources
+Data providers, what we use and credit
+Coming later
+Power BI template
+A Power BI template built on the same tables. Not available yet.
+Sources and credits
+The pasta data comes from these public providers. If you reuse it, credit them as listed.
+[data-scroll-hint] Scroll for more →
+Data sources and their terms
+Provider
+What we use
+Credit and terms
+UN Comtrade
+Turkey's monthly exports and imports, and the ten largest partner countries of each year. Pasta here is dry, uncooked and unfilled (customs codes 190211 and 190219). Semolina (110311) is always shown apart. The exporters' unions count 6% more pasta for 2025 (1,437,940 t), because they add noodles, couscous and filled pasta. In the world ranking, countries that do not report, such as Russia and Iran, are missing
+Free preview data; source credited
+TÜİK farm prices
+What Turkish farmers get for durum wheat, by month, until December 2025. Copied by hand
+Public statistics; source credited
+European Central Bank
+Daily exchange rates
+Free reuse with credit
+Where the terms say to see the provider's terms, check them before republishing.
+Walnut · Turkey
+Walnut market data workbook
+The site's main tables, formatted, with a README and the source credits; the sheets are listed below.
+Download the workbook (.xlsx, 123 KB)Filter the monthly records Data as of August 2026 · refreshed weekly
+[data-scroll-hint] Scroll for more →
+Sheets in the workbook
+Sheet
+What it holds
+README
+What each sheet holds, the as-of date and any stale sources
+Import value
+Import dollars divided by kilos. Not a market price. TL and EUR are converted from USD
+Trade
+Monthly imports and exports, all countries together
+Trade by country
+Yearly imports and exports with the largest countries
+Top buyers
+Largest export destinations, latest full year
+Top sellers
+Largest import origins, latest full year
+Unit values
+Trade value divided by weight. Not a market price
+Farm price
+Monthly farm price from TÜİK, added about once a year
+Production
+Production in Turkey by year, and the season average of the export or import value
+Sources
+Data providers, what we use and credit
+Coming later
+Power BI template
+A Power BI template built on the same tables. Not available yet.
+Sources and credits
+The walnut data comes from these public providers. If you reuse it, credit them as listed.
+[data-scroll-hint] Scroll for more →
+Data sources and their terms
+Provider
+What we use
+Credit and terms
+UN Comtrade
+Monthly imports and exports, and yearly figures by country
+Free preview data; source credited
+TÜİK farm prices
+Monthly prices paid to farmers, added about once a year
+Public statistics; source credited
+FAOSTAT
+Walnut harvest in shell until 2024 and Turkey's world rank
+CC BY 4.0
+Turkey's agriculture ministry and TurkStat
+Walnut harvest in shell, from 2025
+Public statistics; source credited
+European Central Bank
+Daily exchange rates
+Free reuse with credit
+Where the terms say to see the provider's terms, check them before republishing.
+Potato · Turkey
+Potato market data workbook
+The site's main tables, formatted, with a README and the source credits; the sheets are listed below.
+Download the workbook (.xlsx, 86 KB)Filter the monthly records Data as of December 2026 · refreshed weekly
+[data-scroll-hint] Scroll for more →
+Sheets in the workbook
+Sheet
+What it holds
+README
+What each sheet holds, the as-of date and any stale sources
+Prices
+Monthly average price at the İzmir wholesale market, traders' margins included
+Trade
+Monthly imports and exports, all countries together
+Trade by country
+Yearly imports and exports with the largest countries
+Top buyers
+Largest export destinations, latest full year
+Top sellers
+Largest import origins, latest full year
+Unit values
+Trade value divided by weight. Not a market price
+Farm price
+Monthly farm price from TÜİK, added about once a year
+Production
+Production in Turkey by year, and the season average price
+Sources
+Data providers, what we use and credit
+Coming later
+Power BI template
+A Power BI template built on the same tables. Not available yet.
+Sources and credits
+The potato data comes from these public providers. If you reuse it, credit them as listed.
+[data-scroll-hint] Scroll for more →
+Data sources and their terms
+Provider
+What we use
+Credit and terms
+İzmir Metropolitan Municipality open data
+Daily prices at the İzmir wholesale market. We use one line of its list, Patates Çalma, the only one there in every year, and join nothing to it. The market's other potatoes are cheaper and not included
+Source: İzmir Büyükşehir Belediyesi Açık Veri Portalı, CC BY 4.0. The monthly averages are ours
+TÜİK farm prices
+Monthly prices paid to farmers, added about once a year
+Public statistics; source credited
+UN Comtrade
+Monthly imports and exports, and yearly figures by country. Customs code 0701: fresh potatoes, seed potatoes included; frozen and processed ones have other codes. Months under 100 t get no value per kg. In 2017, 2018 and 2024 imports were mostly seed; in 2019, 106,000 of 123,000 t were other potatoes. The agriculture ministry's 2025 report shows similar exports, but its 2026 report far higher ones: 509,000 t from July 2024 to June 2025, against 292,000 t here
+Free preview data; source credited
+FAOSTAT
+Yearly production by country
+CC BY 4.0
+Turkey's agriculture ministry and TurkStat
+Production in the newest years
+Public statistics; source credited
+European Central Bank
+Daily exchange rates
+Free reuse with credit
+Where the terms say to see the provider's terms, check them before republishing.
 Crop Markets · data refreshed weekly from public sources · Sources and credits

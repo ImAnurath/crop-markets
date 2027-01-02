@@ -1,0 +1,28 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Rice: Farm price and world price
+Does the Turkish farm price of paddy move with the world price of rice?
+[aria-label] Rice
+RiceOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Rice
+Excel
+Crops / Rice / Analyses / Farm price and world price
+Does the farm price of paddy follow the world price?
+Data as of December 2025 · refreshed weekly
+What we found
+Not really: the link rests on one year, 2008. Without that year the yearly changes show no link (correlation −0.07, with it 0.48). The two moved the same way in 9 of 20 years (45%).
+Both prices against their own start
+1× is each price's own 2005 mean, in dollars. The lines do not show which one costs more.
+Paddy at Turkish farms, yearly mean per kilo: lowest $0.49 (2021), highest $0.90 (2008), last $0.79 (2025).
+Yearly change of both prices
+In dollars. Each dot is a year.
+What this cannot show: Paddy still has its husk and bran: about 60% of its weight becomes milled rice. So we compare changes, never the prices themselves. Thai rice is long-grain; Turkish households mostly eat medium-grain types.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

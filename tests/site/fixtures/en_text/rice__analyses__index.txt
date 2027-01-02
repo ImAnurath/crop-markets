@@ -1,0 +1,29 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Rice analyses
+What the data says about the Turkish rice market, one question per page.
+[aria-label] Rice
+RiceOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Rice
+Excel
+Crops / Rice / Analyses
+What the data says, and how sure we are
+Data as of August 2026 · refreshed weekly
+Each analysis opens with what we found in plain words, then shows the charts and tables behind it. Every number on these pages is computed from the same data the dashboard uses.
+[aria-label] Analyses
+Trade
+Who buys, who sells, and what is a kilogram worth?
+The import duty
+What did imports do when Turkey cut its rice duty, and when the cut ended?
+Rice in, rice out
+What kind of rice does Turkey import, and how much does it sell on?
+Farm price and world price
+Does the Turkish farm price of paddy move with the world price of rice?
+Crop Markets · data refreshed weekly from public sources · Sources and credits

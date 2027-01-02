@@ -1,0 +1,28 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Pasta: Pasta and durum wheat
+Does pasta follow the price of durum wheat?
+[aria-label] Pasta + semolina
+Pasta + semolinaOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Pasta + semolina
+Excel
+Crops / Pasta + semolina / Analyses / Pasta and durum wheat
+Does pasta follow the price of durum wheat?
+Data as of December 2025 · refreshed weekly
+What we found
+In big swings it has so far: in all 4 years when durum wheat moved by 20% or more (2007, 2008, 2009 and 2022), pasta moved the same way. 2007 to 2009 was one price wave, so there are few separate cases. In the other 16 years they moved the same way only 10 times, which can be chance.
+Change from the year before
+In dollars. The years of big wheat swings are marked.
+Correlation: r = 0.87 over all 20 years, 0.38 without the marked ones.
+Dollars per kilogram
+Export value = dollars ÷ kilograms.
+What this cannot show: The durum price is TÜİK's average of what farmers get. Some pasta is made from imported wheat, and pasta for Africa may contain ordinary wheat. TÜİK's price of other wheat moved almost the same way, so the link may be with wheat in general. Moving together does not prove a cause.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits

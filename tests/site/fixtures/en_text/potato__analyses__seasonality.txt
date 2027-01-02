@@ -1,0 +1,24 @@
+Skip to main content
+[aria-label] Site
+Crop Markets
+[aria-label] Toggle navigation
+Crops
+Methods
+Downloads
+[title] Toggle dark mode
+[aria-label] Toggle dark mode
+Potato seasonality
+Does the Turkish potato price follow the harvest calendar? Average price by month of the season.
+[aria-label] Potato
+PotatoOverviewDashboardAnalysesData explorer
+[aria-label] Download the full Excel workbook: Potato
+Excel
+Crops / Potato / Analyses / Seasonality
+Does the price follow the harvest calendar?
+Data as of December 2026 · refreshed weekly
+What we found
+Yes, there is a clear pattern. Over 20 complete seasons, October was the cheapest month on average (−14.1% from the season's mean) and April the dearest (+19.7%). April was above October in 19 of 20 seasons.
+Average price by month of the season
+In US dollars, as a change from each season's mean. The thin lines cover the middle half of the seasons: where they are long, the month is hard to predict.
+All analyses
+Crop Markets · data refreshed weekly from public sources · Sources and credits
