@@ -21,15 +21,15 @@ Built by Ozan Berk Gultegin Data analysis of Turkish crop markets. · GitHub · 
 Sources 6 public datasets İzmir Metropolitan Municipality open data, TÜİK farm prices, UN Comtrade, FAOSTAT, Turkey’s agriculture ministry and TurkStat, European Central Bank
 [alt] Rows of yellow onions with tall green leaves, half out of the soil
 Onions in the field. Photo: Rainer Haessner, CC BY-SA 3.0, via Wikimedia Commons (resized)
-The market this monthData as of November 2026 · refreshed weekly
+The market this monthData as of December 2026 · refreshed weekly
 Price, USD
-$0.494 /kg
-+9.3% on October
+$0.536 /kg
++8.6% on November
 Price, TL
-24.86 TL/kg
-+11.2% on October
+27.50 TL/kg
++10.6% on November
 From the peak
-−57.1%
+−53.4%
 since April 2010 ($1.15)
 Production, 2026 (estimate)
 2,000,000 t

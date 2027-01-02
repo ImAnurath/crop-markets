@@ -15,7 +15,7 @@ Olive oilOverviewDashboardAnalysesData explorer
 Excel
 Crops / Olive oil / Analyses / Unusual months
 Which months were far from normal?
-Data as of November 2026 · refreshed weekly
+Data as of December 2026 · refreshed weekly
 What we found
 In August 2026, olive oil exports were in their normal range. Since January 2012, 14 of 176 months were unusual.
 Olive oil exports and their normal range

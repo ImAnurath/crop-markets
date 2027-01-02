@@ -15,7 +15,7 @@ Apple + juiceOverviewDashboardAnalysesData explorer
 Excel
 Crops / Apple + juice / Analyses / Unusual months
 Which months were far from normal?
-Data as of November 2026 · refreshed weekly
+Data as of December 2026 · refreshed weekly
 What we found
 In August 2026, apple juice exports were in their normal range. Since January 2012, 2 of 176 months were unusual.
 Apple juice exports and their normal range

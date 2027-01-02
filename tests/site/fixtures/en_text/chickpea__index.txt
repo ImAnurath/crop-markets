@@ -21,15 +21,15 @@ Built by Ozan Berk Gultegin Data analysis of Turkish crop markets. · GitHub · 
 Sources 6 public datasets TOBB exchanges, TÜİK farm prices, UN Comtrade, FAOSTAT, Turkey’s agriculture ministry and TurkStat, European Central Bank
 [alt] A man in rubber boots walks across chickpeas spread out to dry beside a road in Çorum, Turkey
 Chickpeas drying in Çorum, 2004. Photo: Dosseman, CC BY-SA 4.0, via Wikimedia Commons (cropped)
-The market this monthData as of November 2026 · refreshed weekly
+The market this monthData as of December 2026 · refreshed weekly
 Price, USD
-$0.711 /kg
-+8.1% on October
+$0.681 /kg
+−4.2% on November
 Price, TL
-35.81 TL/kg
-+10.0% on October
+34.93 TL/kg
+−2.5% on November
 From the peak
-−61.3%
+−62.9%
 since September 2017 ($1.84)
 Production, 2026 (estimate)
 525,000 t

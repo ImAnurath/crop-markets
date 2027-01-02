@@ -15,7 +15,7 @@ MaizeOverviewDashboardAnalysesData explorer
 Excel
 Crops / Maize / Analyses / Import duty and quotas
 Do imports rise when the duty is cut?
-Data as of November 2026 · refreshed weekly
+Data as of December 2026 · refreshed weekly
 What we found
 Not clear. May–July imports were 1.43 million t in 2024, without a quota, and 2.21 and 2.47 million t in 2025 and 2026, with one. But early 2026 was also high without a quota.
 Imports by month

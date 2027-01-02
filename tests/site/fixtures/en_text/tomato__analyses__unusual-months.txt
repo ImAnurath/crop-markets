@@ -15,7 +15,7 @@ Tomato + pasteOverviewDashboardAnalysesData explorer
 Excel
 Crops / Tomato + paste / Analyses / Unusual months
 Which months were far from normal?
-Data as of November 2026 · refreshed weekly
+Data as of December 2026 · refreshed weekly
 What we found
 In August 2026, tomato paste exports were in their normal range. Since January 2012, 6 of 176 months were unusual.
 Tomato paste exports and their normal range

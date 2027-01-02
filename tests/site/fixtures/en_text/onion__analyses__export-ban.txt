@@ -15,7 +15,7 @@ OnionOverviewDashboardAnalysesData explorer
 Excel
 Crops / Onion / Analyses / The 2022 export ban
 Did the 2022 export ban make onions cheaper?
-Data as of November 2026 · refreshed weekly
+Data as of December 2026 · refreshed weekly
 What we found
 Not visibly. From December 2022 to September 2023 the İzmir price stayed above its November 2022 level in every month, in lira and in dollars. It came closest in January 2023: 1.9% above, in dollars. Exports in those months fell to 44,700 t: 66% below the average of the five years before, and less than in any of them. The largest month was January 2023, with 24,700 t.
 Exports by month
@@ -25,9 +25,9 @@ Solid: İzmir wholesale price. Dashed: farm price. They are different onions fro
 Marked dates:
 7 January 2020: Export permit needed (source)
 19 July 2020: Permit rule dropped (source)
-24 November 2022: Export ban (source)
+21 November 2022: Export ban (source)
 25 March 2023: Export registration (source)
 23 October 2023: Reopening reported (source)
-What this cannot show: Nobody knows the price without the ban. The ban had an exception: purple and silver onions could leave under a quota until 23 February 2023. Exports rose again in September 2023; traders reported the reopening in October, and we found no official notice. Some sources date the ban to 21 November. The agriculture ministry's 2026 report shows more exports (91,000 t from September 2022 to August 2023, against 75,000 t here), but a sharp fall too.
+What this cannot show: Nobody knows the price without the ban. The ban had an exception: purple and silver onions could leave under a quota until 23 February 2023. Exports rose again in September 2023; traders reported the reopening in October, and we found no official notice. The start date comes from an İzmir Commodity Exchange list; Global Trade Alert says 24 November. The agriculture ministry's 2026 report shows more exports (91,000 t from September 2022 to August 2023, against 75,000 t here), but a sharp fall too.
 All analyses
 Crop Markets · data refreshed weekly from public sources · Sources and credits

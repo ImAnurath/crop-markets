@@ -15,9 +15,9 @@ OnionOverviewDashboardAnalysesData explorer
 Excel
 Crops / Onion / Dashboard
 The price, and what we can honestly say about it
-Data as of November 2026 · refreshed weekly
+Data as of December 2026 · refreshed weekly
 Wholesale price in İzmir
-$0.494 per kg in November 2026. The highest month was April 2010, at $1.15.
+$0.536 per kg in December 2026. The highest month was April 2010, at $1.15.
 Solid: the average of the lowest and highest price of each market day at the İzmir wholesale market. Dashed: TÜİK farm price, until December 2025. A month with fewer than five market days is left empty. The TL view uses a log scale.
 Where the exports go
 Russia and Georgia took 25% of the onion exports in 2025.

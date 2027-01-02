@@ -15,12 +15,12 @@ BarleyOverviewDashboardAnalysesData explorer
 Excel
 Crops / Barley / Dashboard
 The price, and what we can honestly say about it
-Data as of November 2026 · refreshed weekly
+Data as of December 2026 · refreshed weekly
 Price at the Turkish exchanges
-$0.295 per kg in November 2026. The highest month was January 2008, at $0.428.
+$0.295 per kg in December 2026. The highest month was January 2008, at $0.428.
 Solid: the median of the Turkish exchanges. Dotted: Barley in Rouen, France. Dashed: TÜİK farm price, until December 2025. A month without trades is left empty. The TL view uses a log scale.
 The Turkish price against the French price
-In November 2026 the Turkish price was 21% above the price in Rouen, France. Since November 2015 the median month was 1.10 times that price.
+In December 2026 the Turkish price was 24% above the price in Rouen, France. Since November 2015 the median month was 1.10 times that price.
 1× means the same price in US dollars.
 Where the exports go
 Iraq and Saudi Arabia took 70% of the barley exports in 2025.

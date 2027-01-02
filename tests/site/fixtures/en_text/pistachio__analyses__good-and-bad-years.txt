@@ -15,7 +15,7 @@ PistachioOverviewDashboardAnalysesData explorer
 Excel
 Crops / Pistachio / Analyses / Good and bad years
 Does a poor harvest follow a good one?
-Data as of November 2026 · refreshed weekly
+Data as of December 2026 · refreshed weekly
 What we found
 Usually: since 2005, 9 of 11 larger harvests were followed by a smaller one (82%). Exports usually grow more after a good harvest (correlation 0.69 over 13 seasons). The farm price loosely moves the other way (−0.39, 19 seasons).
 Harvest and exports

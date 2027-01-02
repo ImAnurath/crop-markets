@@ -15,9 +15,9 @@ Olive oilOverviewDashboardAnalysesData explorer
 Excel
 Crops / Olive oil / Analyses / The two-year cycle
 Does a bad olive year follow a good one?
-Data as of November 2026 · refreshed weekly
+Data as of December 2026 · refreshed weekly
 What we found
-Yes: a rise in the harvest is usually followed by a fall, and a fall by a rise (correlation −0.79 between one year's change and the next). The price loosely moves the other way (correlation −0.38 over 20 seasons).
+Yes: a rise in the harvest is usually followed by a fall, and a fall by a rise (correlation −0.79 between one year's change and the next). The price loosely moves the other way (correlation −0.36 over 21 seasons).
 Turkey's olive harvest
 All olives, for oil and for the table, in tonnes.
 Harvest change against price change

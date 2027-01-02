@@ -15,7 +15,7 @@ ChickpeasOverviewDashboardAnalysesData explorer
 Excel
 Crops / Chickpeas / Analyses / Farm, exchange, export
 What is a kilogram worth on its way out?
-Data as of November 2026 · refreshed weekly
+Data as of December 2026 · refreshed weekly
 What we found
 Typically since 2005 (median month), the exchange price was 88% of the farm price and the export value 95%. In 2025: 93% and 86%.
 The three side by side

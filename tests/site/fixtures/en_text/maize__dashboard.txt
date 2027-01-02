@@ -15,9 +15,9 @@ MaizeOverviewDashboardAnalysesData explorer
 Excel
 Crops / Maize / Dashboard
 The price, and what we can honestly say about it
-Data as of November 2026 · refreshed weekly
+Data as of December 2026 · refreshed weekly
 Price at the Turkish exchanges
-$0.266 per kg in November 2026. The highest month was July 2008, at $0.425.
+$0.245 per kg in December 2026. The highest month was July 2008, at $0.425.
 Solid: the median of the Turkish exchanges. Dotted: US maize (export price). Dashed: TÜİK farm price, until December 2025. A month without trades is left empty. The TL view uses a log scale.
 The Turkish price against the US price
 In November 2026 the Turkish price was 26% above the US export price, before freight and duty. Since January 2005 the median month was 1.41 times that price.

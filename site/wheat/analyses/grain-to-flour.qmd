@@ -31,7 +31,7 @@ cp.panel(w("flow_title"), w("flow_sub"), None if milling is None else charts.yea
 ::: {#panel-values .panel .span-12}
 ```{python}
 cp.panel(w("value_title"), w("value_sub"), None if milling is None else charts.yearly_lines(
-    milling, {"flour_usd_kg": w("flour_value"), "wheat_usd_kg": w("wheat_value")}, usd=True), t("core.trade.unit_foot"))
+    milling, {"flour_usd_kg": w("flour_value"), "wheat_usd_kg": w("wheat_value")}, usd=True), w("value_foot"))
 ```
 :::
 

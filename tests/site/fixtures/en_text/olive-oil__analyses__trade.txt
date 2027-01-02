@@ -15,7 +15,7 @@ Olive oilOverviewDashboardAnalysesData explorer
 Excel
 Crops / Olive oil / Analyses / Trade
 Who buys from Turkey, and who sells to it?
-Data as of November 2026 · refreshed weekly
+Data as of December 2026 · refreshed weekly
 What we found
 USA bought 28% of the olive oil exports and Tunisia supplied 59% of the olive oil imports in the 12 months to August 2026.
 Biggest buyers of Turkish olive oil
@@ -26,6 +26,6 @@ Share of each complete year's weight, for the five largest partners of the lates
 Source: UN Comtrade.
 What a kilogram is worth at the border
 Trade value divided by weight, in US dollars per kg.
-This is a unit value, not a market price: it mixes qualities and contracts. A month without a reported weight is left empty.
+This is a unit value, not a market price: it mixes qualities and contracts. A month with less than 5 t, or without a reported weight, is left empty.
 All analyses
 Crop Markets · data refreshed weekly from public sources · Sources and credits

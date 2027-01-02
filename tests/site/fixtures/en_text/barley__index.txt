@@ -21,13 +21,13 @@ Built by Ozan Berk Gultegin Data analysis of Turkish crop markets. · GitHub · 
 Sources 7 public datasets TOBB exchanges, TÜİK farm prices, European Commission cereal prices, UN Comtrade, FAOSTAT, Turkey’s agriculture ministry and TurkStat, European Central Bank
 [alt] A combine harvester at the edge of a golden barley field under a cloudy evening sky in Gaziantep, Turkey
 Barley harvest, Türkyurdu, Gaziantep, 2008. Photo: Ali Riza, CC BY 2.0, via Wikimedia Commons (resized)
-The market this monthData as of November 2026 · refreshed weekly
+The market this monthData as of December 2026 · refreshed weekly
 Price, USD
 $0.295 /kg
-+2.2% on October
++0.1% on November
 Price, TL
-14.84 TL/kg
-+4.1% on October
+15.11 TL/kg
++1.9% on November
 From the peak
 −31.1%
 since January 2008 ($0.428)

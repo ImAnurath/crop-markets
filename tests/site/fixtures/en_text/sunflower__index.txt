@@ -21,15 +21,15 @@ Built by Ozan Berk Gultegin Data analysis of Turkish crop markets. · GitHub · 
 Sources 6 public datasets TOBB exchanges, UN Comtrade, FAO food price monitor (FPMA), FAOSTAT, Turkey’s agriculture ministry and TurkStat, European Central Bank
 [alt] Sunflower field in bloom under a blue sky in Bafra, Turkey, with bees on the nearest flower
 Sunflower field, Bafra, Samsun. Photo: sami yılmaz, CC BY 3.0, via Wikimedia Commons (cropped)
-The market this monthData as of November 2026 · refreshed weekly
+The market this monthData as of December 2026 · refreshed weekly
 Price, USD
-$0.675 /kg
-+0.3% on October
+$0.625 /kg
+−7.4% on November
 Price, TL
-34.01 TL/kg
-+2.1% on October
+32.05 TL/kg
+−5.8% on November
 From the peak
-−32.1%
+−37.2%
 since March 2022 ($0.995)
 Production, 2026 (estimate)
 2,358,000 t

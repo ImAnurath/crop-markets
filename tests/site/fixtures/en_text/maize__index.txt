@@ -21,15 +21,15 @@ Built by Ozan Berk Gultegin Data analysis of Turkish crop markets. · GitHub · 
 Sources 7 public datasets TOBB exchanges, TÜİK farm prices, UN Comtrade, World Bank commodity prices, FAOSTAT, Turkey’s agriculture ministry and TurkStat, European Central Bank
 [alt] Rows of young maize plants in stony red soil in Balcalı, Adana, Turkey
 Young maize in Balcalı, Adana, 2016. Photo: Zeynel Cebeci, CC BY-SA 4.0, via Wikimedia Commons (cropped)
-The market this monthData as of November 2026 · refreshed weekly
+The market this monthData as of December 2026 · refreshed weekly
 Price, USD
-$0.266 /kg
-−11.5% on October
+$0.245 /kg
+−7.9% on November
 Price, TL
-13.42 TL/kg
-−9.9% on October
+12.59 TL/kg
+−6.2% on November
 From the peak
-−37.3%
+−42.2%
 since July 2008 ($0.425)
 Production, 2026 (estimate)
 8,100,000 t

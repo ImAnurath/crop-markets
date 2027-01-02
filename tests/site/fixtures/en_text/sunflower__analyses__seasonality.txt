@@ -15,7 +15,7 @@ SunflowerOverviewDashboardAnalysesData explorer
 Excel
 Crops / Sunflower / Analyses / Seasonality
 Does the price follow the harvest calendar?
-Data as of November 2026 · refreshed weekly
+Data as of December 2026 · refreshed weekly
 What we found
 Only weakly. Over 21 complete seasons, October was the cheapest month on average (−3.9% from the season's mean) and April the dearest (+3.7%). But April was above October in only 14 of 19 seasons.
 Average price by month of the season

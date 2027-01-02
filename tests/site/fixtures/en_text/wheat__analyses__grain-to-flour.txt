@@ -15,7 +15,7 @@ Wheat + flourOverviewDashboardAnalysesData explorer
 Excel
 Crops / Wheat + flour / Analyses / Imported wheat, exported flour
 How much of the imported wheat leaves again as flour?
-Data as of November 2026 · refreshed weekly
+Data as of December 2026 · refreshed weekly
 What we found
 In 2025 Turkey imported 4,568,545 t of wheat and exported flour that takes about 3,128,143 t of wheat to make: 68% of the imported weight.
 Wheat in, flour out

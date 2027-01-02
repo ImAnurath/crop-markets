@@ -15,7 +15,7 @@ Tomato + pasteOverviewDashboardAnalysesData explorer
 Excel
 Crops / Tomato + paste / Analyses / Farm and market prices
 How far is the farm price from the market price?
-Data as of November 2026 · refreshed weekly
+Data as of December 2026 · refreshed weekly
 What we found
 The farm price was 69% of the İzmir price of vine tomatoes in 2024 and 75% in 2011. The lowest was 52%, in 2021. Against the export value it was 71% and 109%.
 The farm price as a share of the other two

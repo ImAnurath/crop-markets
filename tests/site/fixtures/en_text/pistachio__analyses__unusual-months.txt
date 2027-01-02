@@ -15,7 +15,7 @@ PistachioOverviewDashboardAnalysesData explorer
 Excel
 Crops / Pistachio / Analyses / Unusual months
 Which months were far from normal?
-Data as of November 2026 · refreshed weekly
+Data as of December 2026 · refreshed weekly
 What we found
 In August 2026, pistachio kernel exports were in their normal range. Since January 2019, 2 of 92 months were unusual.
 Pistachio kernel exports and their normal range

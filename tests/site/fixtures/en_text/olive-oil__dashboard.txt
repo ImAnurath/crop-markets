@@ -15,12 +15,12 @@ Olive oilOverviewDashboardAnalysesData explorer
 Excel
 Crops / Olive oil / Dashboard
 The price, and what we can honestly say about it
-Data as of November 2026 · refreshed weekly
+Data as of December 2026 · refreshed weekly
 Price at the Turkish exchanges
-$4.20 per kg in November 2026. The highest month was February 2024, at $8.89.
+$3.58 per kg in December 2026. The highest month was February 2024, at $8.89.
 Solid: the median of the Turkish exchanges. Dotted: Spanish extra virgin (Jaén). A month without trades is left empty. The TL view uses a log scale.
 Turkish price against the world price
-In November 2026 the Turkish price was 24% above the Spanish price (Jaén). Since June 2010 the median month was 1.15 times that price.
+In December 2026 the Turkish price was 13% above the Spanish price (Jaén). Since June 2010 the median month was 1.15 times that price.
 1× means the same price in US dollars.
 Where the exports go
 USA and Jordan took 45% of the olive oil exports in the 12 months to August 2026.
@@ -29,6 +29,6 @@ Where the imports come from
 Tunisia and Syria supplied 89% of the olive oil imports in the 12 months to August 2026.
 Share of import weight. Source: UN Comtrade.
 Bigger harvest, lower price?
-How much the harvest changed says little about how the price changed (correlation 0.09 over 19 yearly changes).
-Each dot is one year: how Turkey's production and the season's average price in US dollars changed from the year before. Seasons with fewer than 8 monthly prices are left out. The newest years can be estimates. Figures from 2024 on come from the International Olive Council, which counts higher than FAOSTAT, the source for earlier years (for 2022: 451,000 t against 302,400 t). They cannot be compared directly with earlier years.
+How much the harvest changed says little about how the price changed (correlation −0.04 over 18 yearly changes). 2024 is left out: with that one extreme year it would be −0.35.
+Each dot is one year: how Turkey's production and the season's average price in US dollars changed from the year before. Seasons with fewer than 8 monthly prices are left out. The newest years can be estimates. Figures from 2025 on come from the International Olive Council, which counts higher than FAOSTAT, the source for earlier years (for 2022: 451,000 t against 302,400 t). They cannot be compared directly with earlier years.
 Crop Markets · data refreshed weekly from public sources · Sources and credits

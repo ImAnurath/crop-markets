@@ -21,15 +21,15 @@ Built by Ozan Berk Gultegin Data analysis of Turkish crop markets. · GitHub · 
 Sources 6 public datasets İzmir Metropolitan Municipality open data, TÜİK farm prices, UN Comtrade, FAOSTAT, Turkey’s agriculture ministry and TurkStat, European Central Bank
 [alt] An apple tree with reddening fruit in a grassy orchard under a blue sky
 Apple trees in Niğde, August 2017. Photo: Zeynel Cebeci, CC BY-SA 4.0, via Wikimedia Commons (cropped)
-The market this monthData as of November 2026 · refreshed weekly
+The market this monthData as of December 2026 · refreshed weekly
 Price, USD
-$0.735 /kg
-−14.1% on October
+$0.643 /kg
+−12.5% on November
 Price, TL
-37.00 TL/kg
-−12.5% on October
+32.96 TL/kg
+−10.9% on November
 From the peak
-−51.5%
+−57.5%
 since June 2007 ($1.51)
 Production, 2026 (estimate)
 4,514,730 t

@@ -17,7 +17,7 @@ Crops / Potato / Dashboard
 The price, and what we can honestly say about it
 Data as of December 2026 · refreshed weekly
 Wholesale price in İzmir
-$0.696 per kg in December 2026. The highest month was May 2011, at $0.990.
+$0.711 per kg in December 2026. The highest month was May 2011, at $0.990.
 Solid: the average of the lowest and highest price of each market day at the İzmir wholesale market. Dashed: TÜİK farm price, until December 2025. A month with fewer than five market days is left empty. The TL view uses a log scale. This is one line of the market's list, Patates Çalma. It had no quote from March to June 2025; the gap is left open.
 Where the exports go
 Azerbaijan and Syria took 51% of the potato exports in 2025.

@@ -15,7 +15,7 @@ BarleyOverviewDashboardAnalysesData explorer
 Excel
 Crops / Barley / Analyses / Seasonality
 Does the price follow the harvest calendar?
-Data as of November 2026 · refreshed weekly
+Data as of December 2026 · refreshed weekly
 What we found
 Only weakly. Over 21 complete seasons, August was the cheapest month on average (−4.7% from the season's mean) and May the dearest (+5.4%). But May was above August in only 16 of 21 seasons.
 Average price by month of the season

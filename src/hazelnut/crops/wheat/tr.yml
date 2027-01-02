@@ -76,6 +76,7 @@ wheat:
       flour_name: "İhraç edilen un (buğday karşılığı)"
       value_title: "Bir kilogramın değeri"
       value_sub: "Yıllık dış ticaret değerinin ağırlığa bölümü, ABD doları."
+      value_foot: "Bu bir birim değerdir, piyasa fiyatı değildir: farklı kaliteleri ve sözleşmeleri karıştırır. Ağırlığı bildirilmeyen aylar boş bırakılır."
       wheat_value: "Buğday, ithalat"
       flour_value: "Un, ihracat"
       limits: "Un yerli buğdaydan da yapılabilir; ticaret verisi hangi buğdayın kullanıldığını söyleyemez. İthalat ağırlığının bir kısmı bildirilmeyen yıllar boş bırakılır."

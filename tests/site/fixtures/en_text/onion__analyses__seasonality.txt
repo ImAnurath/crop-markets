@@ -15,7 +15,7 @@ OnionOverviewDashboardAnalysesData explorer
 Excel
 Crops / Onion / Analyses / Seasonality
 Does the price follow the harvest calendar?
-Data as of November 2026 · refreshed weekly
+Data as of December 2026 · refreshed weekly
 What we found
 Only weakly. Over 21 complete seasons, September was the cheapest month on average (−18.0% from the season's mean) and April the dearest (+29.9%). But April was above September in only 15 of 21 seasons.
 Average price by month of the season

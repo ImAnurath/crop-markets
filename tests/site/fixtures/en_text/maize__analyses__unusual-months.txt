@@ -15,7 +15,7 @@ MaizeOverviewDashboardAnalysesData explorer
 Excel
 Crops / Maize / Analyses / Unusual months
 Which months were far from normal?
-Data as of November 2026 · refreshed weekly
+Data as of December 2026 · refreshed weekly
 What we found
 In August 2026, maize exports were in their normal range. Since January 2012, 3 of 175 months were unusual.
 Maize exports and their normal range

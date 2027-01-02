@@ -15,7 +15,7 @@ BarleyOverviewDashboardAnalysesData explorer
 Excel
 Crops / Barley / Analyses / The import duty
 What changed when the import duty went from 0% to 130%?
-Data as of November 2026 · refreshed weekly
+Data as of December 2026 · refreshed weekly
 What we found
 In the 12 months before the duty of May 2023 Turkey bought 1,729,723 t of barley abroad. Another 430,358 t arrived that May, then 142,281 t in the next 12 months. In the 12 months before the duty, barley in Turkey typically (median month) cost 104% of the price in Rouen, France. In the first, second and third year of the duty it was 106%, 109% and 130%.
 Barley bought abroad, by month

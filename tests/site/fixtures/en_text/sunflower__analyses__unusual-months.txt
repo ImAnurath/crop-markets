@@ -15,7 +15,7 @@ SunflowerOverviewDashboardAnalysesData explorer
 Excel
 Crops / Sunflower / Analyses / Unusual months
 Which months were far from normal?
-Data as of November 2026 · refreshed weekly
+Data as of December 2026 · refreshed weekly
 What we found
 In August 2026, sunflower oil exports were in their normal range. Since January 2012, 5 of 176 months were unusual.
 Sunflower oil exports and their normal range

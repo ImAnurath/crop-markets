@@ -33,47 +33,47 @@ Germany (26%)
 704,946 t (2026, estimate)
 November 2026
 Wheat + flourCereals
-17.11 TL
-+24.9%
+16.95 TL
++23.0%
 1st flour exporter, 2024
 Syria (29%)
 24,750,000 t (2026, estimate)
-November 2026
+December 2026
 Olive oilOils & oilseeds
-211.48 TL
-−20.0%
+183.84 TL
+−29.9%
 3rd producer, 2023
 USA (28%)
 310,000 t (2025, estimate)
-November 2026
+December 2026
 SunflowerOils & oilseeds
-34.01 TL
-+10.6%
+32.05 TL
++7.2%
 2nd sunflower oil importer, 2024
 Iraq (23%)
 2,358,000 t (2026, estimate)
-November 2026
+December 2026
 PistachioNuts
-621.91 TL
-−2.7%
+622.22 TL
+−2.3%
 2nd producer, 2024
 Italy (31%)
 210,000 t (2026, estimate)
-November 2026
+December 2026
 Tomato + pasteVegetables
-63.30 TLİzmir wholesale price
-+75.8%
+70.56 TLİzmir wholesale price
++78.2%
 3rd producer, 2024
 Ukraine (18%)
 13,506,830 t (2026, estimate)
-November 2026
+December 2026
 ChickpeasPulses
-35.81 TL
-−7.1%
+34.93 TL
+−15.3%
 3rd producer, 2024
 Iraq (38%)
 525,000 t (2026, estimate)
-November 2026
+December 2026
 Dried apricotsFruit
 343.81 TLexport value
 +21.3%
@@ -103,19 +103,19 @@ Iraq (23%)
 650,000 t (2025)
 August 2026
 Apple + juiceFruit
-37.00 TLİzmir wholesale price
-−18.7%
+32.96 TLİzmir wholesale price
+−41.3%
 3rd producer, 2024
 USA (68%)
 4,514,730 t (2026, estimate)
-November 2026
+December 2026
 MaizeCereals
-13.42 TL
-+24.5%
+12.59 TL
++19.2%
 19th producer, 2024
 Iraq (41%)
 8,100,000 t (2026, estimate)
-November 2026
+December 2026
 RaisinsFruit
 135.52 TLexport value
 −2.8%
@@ -124,19 +124,19 @@ United Kingdom (27%)
 N/A
 August 2026
 BarleyCereals
-14.84 TL
-+19.4%
+15.11 TL
++22.6%
 6th producer, 2024
 Iraq (44%)
 10,000,000 t (2026, estimate)
-November 2026
+December 2026
 OnionVegetables
-24.86 TLİzmir wholesale price
-+210.8%
+27.50 TLİzmir wholesale price
++243.8%
 6th producer, 2024
 Russia (15%)
 2,000,000 t (2026, estimate)
-November 2026
+December 2026
 LentilsPulses
 34.79 TLexport value
 −3.9%
@@ -152,8 +152,8 @@ Germany (46%)
 831,150 t (2026, estimate)
 August 2026
 LemonFruit
-19.59 TLİzmir wholesale price
-−75.7%
+19.67 TLİzmir wholesale price
+−75.6%
 5th producer of lemons and limes, 2024
 Iraq (29%)
 1,872,230 t (2026, estimate)
@@ -180,8 +180,8 @@ Iraq (32%)
 492,030 t (2026, estimate)
 August 2026
 PotatoVegetables
-35.64 TLİzmir wholesale price
-+174.1%
+36.44 TLİzmir wholesale price
++180.3%
 11th producer, 2024
 Azerbaijan (32%)
 6,200,000 t (2026, estimate)

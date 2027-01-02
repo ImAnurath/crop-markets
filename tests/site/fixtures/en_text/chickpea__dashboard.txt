@@ -15,9 +15,9 @@ ChickpeasOverviewDashboardAnalysesData explorer
 Excel
 Crops / Chickpeas / Dashboard
 The price, and what we can honestly say about it
-Data as of November 2026 · refreshed weekly
+Data as of December 2026 · refreshed weekly
 Price at the Turkish exchanges
-$0.711 per kg in November 2026. The highest month was September 2017, at $1.84.
+$0.681 per kg in December 2026. The highest month was September 2017, at $1.84.
 Solid: the median of the Turkish exchanges. Dashed: TÜİK farm price, until December 2025. A month without trades is left empty. The TL view uses a log scale.
 Where the exports go
 Iraq and Algeria took 50% of the chickpea exports in 2025.

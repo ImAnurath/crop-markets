@@ -15,7 +15,7 @@ SunflowerOverviewDashboardAnalysesData explorer
 Excel
 Crops / Sunflower / Data explorer
 Every record, ready to filter and take
-Data as of November 2026 · refreshed weekly
+Data as of December 2026 · refreshed weekly
 Monthly exchange prices. Whatever you filter is what you download. The full workbook, with trade, production and world prices, is on the Downloads page.
 Filters
 Crop Markets · data refreshed weekly from public sources · Sources and credits

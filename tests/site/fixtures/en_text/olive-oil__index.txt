@@ -21,19 +21,19 @@ Built by Ozan Berk Gultegin Data analysis of Turkish crop markets. · GitHub · 
 Sources 7 public datasets TOBB exchanges, UN Comtrade, European Commission olive oil prices, IMF commodity prices, FAOSTAT, International Olive Council, European Central Bank
 [alt] Olive trees on a green hillside above the sea on Cunda Island, Ayvalık, Turkey
 Olive trees, Cunda, Ayvalık. Photo: Ahmet Ali Arslan, CC BY-SA 4.0, via Wikimedia Commons (cropped)
-The market this monthData as of November 2026 · refreshed weekly
+The market this monthData as of December 2026 · refreshed weekly
 Price, USD
-$4.20 /kg
-−17.0% on October
+$3.58 /kg
+−14.6% on November
 Price, TL
-211.48 TL/kg
-−15.5% on October
+183.84 TL/kg
+−13.1% on November
 From the peak
-−52.8%
+−59.7%
 since February 2024 ($8.89)
 Production, 2025 (estimate)
 310,000 t
-−38.6% on 2024
+not comparable with 2024
 Explore
 Four ways into the data
 [aria-label] Explore the data

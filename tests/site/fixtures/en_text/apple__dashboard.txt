@@ -15,9 +15,9 @@ Apple + juiceOverviewDashboardAnalysesData explorer
 Excel
 Crops / Apple + juice / Dashboard
 The price, and what we can honestly say about it
-Data as of November 2026 · refreshed weekly
+Data as of December 2026 · refreshed weekly
 Wholesale price in İzmir
-$0.735 per kg in November 2026. The highest month was June 2007, at $1.51.
+$0.643 per kg in December 2026. The highest month was June 2007, at $1.51.
 Solid: the average of the lowest and highest price of each market day at the İzmir wholesale market. Dashed: TÜİK farm price (Golden), until December 2025. A month with fewer than five market days is left empty. The TL view uses a log scale.
 Where the apple juice exports go
 USA and Netherlands took 73% of the apple juice exports in 2025.

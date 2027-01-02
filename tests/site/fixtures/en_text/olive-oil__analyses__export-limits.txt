@@ -15,7 +15,7 @@ Olive oilOverviewDashboardAnalysesData explorer
 Excel
 Crops / Olive oil / Analyses / The export limits
 What happened when bulk exports were stopped?
-Data as of November 2026 · refreshed weekly
+Data as of December 2026 · refreshed weekly
 What we found
 In the 12 months from August 2023 Turkey exported 93,572 t of olive oil, against 176,906 t in the 12 months before (−47%). The average gap to Spain's price went from −19% to −8%.
 Olive oil exports by month

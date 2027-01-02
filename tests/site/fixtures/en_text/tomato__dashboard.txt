@@ -15,9 +15,9 @@ Tomato + pasteOverviewDashboardAnalysesData explorer
 Excel
 Crops / Tomato + paste / Dashboard
 The price, and what we can honestly say about it
-Data as of November 2026 · refreshed weekly
+Data as of December 2026 · refreshed weekly
 Wholesale price in İzmir
-$1.26 per kg in November 2026. The highest month was October 2010, at $2.05.
+$1.38 per kg in December 2026. The highest month was October 2010, at $2.05.
 Solid: the average of the lowest and highest price of each market day at the İzmir wholesale market. Dashed: TÜİK farm price (table tomatoes), until December 2025. A month with fewer than five market days is left empty. The TL view uses a log scale.
 Where the fresh tomato exports go
 Ukraine and Romania took 33% of the fresh tomato exports in 2025.

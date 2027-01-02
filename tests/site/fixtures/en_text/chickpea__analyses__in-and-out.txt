@@ -15,7 +15,7 @@ ChickpeasOverviewDashboardAnalysesData explorer
 Excel
 Crops / Chickpeas / Analyses / Imports against exports
 Does Turkey sell more chickpeas than it buys?
-Data as of November 2026 · refreshed weekly
+Data as of December 2026 · refreshed weekly
 What we found
 In 2025 Turkey bought 330,737 t and sold 313,160 t: imports were 106% of exports. Imports were larger in 7 of the 14 years since 2012, and in none before.
 Bought and sold by year

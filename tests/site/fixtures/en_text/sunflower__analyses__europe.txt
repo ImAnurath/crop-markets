@@ -15,7 +15,7 @@ SunflowerOverviewDashboardAnalysesData explorer
 Excel
 Crops / Sunflower / Analyses / Turkey vs Europe
 Does the Turkish price follow Europe's?
-Data as of November 2026 · refreshed weekly
+Data as of December 2026 · refreshed weekly
 What we found
 Loosely: the levels stay close, but from month to month the two prices only partly move together (correlation 0.46 over 192 months). The middle month's Turkish price was 1.12 times Europe's.
 The two prices

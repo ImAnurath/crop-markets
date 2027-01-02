@@ -15,7 +15,7 @@ PistachioOverviewDashboardAnalysesData explorer
 Excel
 Crops / Pistachio / Analyses / Imported nuts in the exports
 How much of the export could be imported nuts?
-Data as of November 2026 · refreshed weekly
+Data as of December 2026 · refreshed weekly
 What we found
 Nobody knows: customs does not record where exported nuts were grown. In 2025 Turkey imported 63,189 t and exported 61,468 t (in-shell weight), so imports were large enough to cover all of it. That does not mean they did.
 Imports and exports by year

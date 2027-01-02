@@ -76,6 +76,7 @@ wheat:
       flour_name: "Flour exported, as wheat"
       value_title: "What a kilogram is worth"
       value_sub: "Yearly trade value divided by weight, in US dollars."
+      value_foot: "This is a unit value, not a market price: it mixes qualities and contracts. A month without a reported weight is left empty."
       wheat_value: "Wheat, import"
       flour_value: "Flour, export"
       limits: "Flour can also be made from Turkish wheat; trade data cannot tell which wheat went into it. Years in which part of the import weight was not reported are left empty."

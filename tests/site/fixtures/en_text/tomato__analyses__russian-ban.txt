@@ -15,7 +15,7 @@ Tomato + pasteOverviewDashboardAnalysesData explorer
 Excel
 Crops / Tomato + paste / Analyses / The Russian ban
 Where did the tomatoes go when Russia closed its door?
-Data as of November 2026 · refreshed weekly
+Data as of December 2026 · refreshed weekly
 What we found
 Russia bought 62% of the fresh tomato exports in 2015 and dropped out of the ten largest buyers in 2016. Other countries took most of that. Belarus, Iraq and Georgia took the largest part of it. The total fell 10% in weight, but 34% in dollars. In 2025 Russia's share was 15%.
 Fresh tomato exports by buyer

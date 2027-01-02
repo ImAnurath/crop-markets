@@ -23,13 +23,13 @@ Sources 6 public datasets İzmir Metropolitan Municipality open data, TÜİK far
 Potatoes on a market stall. Photo: Vikiçizer, CC BY-SA 4.0, via Wikimedia Commons (cropped)
 The market this monthData as of December 2026 · refreshed weekly
 Price, USD
-$0.696 /kg
-+6.6% on November
+$0.711 /kg
++8.8% on November
 Price, TL
-35.64 TL/kg
-+8.3% on November
+36.44 TL/kg
++10.8% on November
 From the peak
-−29.7%
+−28.2%
 since May 2011 ($0.990)
 Production, 2026 (estimate)
 6,200,000 t

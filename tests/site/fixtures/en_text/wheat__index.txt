@@ -21,15 +21,15 @@ Built by Ozan Berk Gultegin Data analysis of Turkish crop markets. · GitHub · 
 Sources 7 public datasets TOBB exchanges, UN Comtrade, FAO food price monitor (FPMA), FAOSTAT, Turkey’s agriculture ministry and TurkStat, Open-Meteo, European Central Bank
 [alt] Ripe golden wheat field under a cloudy blue sky in Suşehri, Sivas Province, Turkey
 Wheat field, Suşehri, Sivas. Photo: Maurice Flesier, CC BY-SA 4.0, via Wikimedia Commons (resized)
-The market this monthData as of November 2026 · refreshed weekly
+The market this monthData as of December 2026 · refreshed weekly
 Price, USD
-$0.340 /kg
-+0.4% on October
+$0.331 /kg
+−2.7% on November
 Price, TL
-17.11 TL/kg
-+2.2% on October
+16.95 TL/kg
+−0.9% on November
 From the peak
-−30.2%
+−32.1%
 since March 2008 ($0.486)
 Production, 2026 (estimate)
 24,750,000 t

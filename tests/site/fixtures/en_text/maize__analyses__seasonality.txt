@@ -15,7 +15,7 @@ MaizeOverviewDashboardAnalysesData explorer
 Excel
 Crops / Maize / Analyses / Seasonality
 Does the price follow the harvest calendar?
-Data as of November 2026 · refreshed weekly
+Data as of December 2026 · refreshed weekly
 What we found
 Yes, there is a clear pattern. Over 11 complete seasons, December was the cheapest month on average (−10.9% from the season's mean) and May the dearest (+8.3%). May was above December in 9 of 9 seasons.
 Average price by month of the season

@@ -15,7 +15,7 @@ ChickpeasOverviewDashboardAnalysesData explorer
 Excel
 Crops / Chickpeas / Analyses / Seasonality
 Does the price follow the harvest calendar?
-Data as of November 2026 · refreshed weekly
+Data as of December 2026 · refreshed weekly
 What we found
 Only weakly. Over 18 complete seasons, July was the cheapest month on average (−10.6% from the season's mean) and December the dearest (+5.6%). But December was above July in only 14 of 17 seasons.
 Average price by month of the season

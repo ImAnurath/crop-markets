@@ -15,7 +15,7 @@ Apple + juiceOverviewDashboardAnalysesData explorer
 Excel
 Crops / Apple + juice / Analyses / Where the harvest goes
 How much of the harvest leaves the country?
-Data as of November 2026 · refreshed weekly
+Data as of December 2026 · refreshed weekly
 What we found
 Of the 2025 harvest, 3% was exported fresh and about 21% as juice, after taking off imported juice. The rest was 76%. Turkey also bought juice: 58% of the weight it sold.
 Parts of each harvest

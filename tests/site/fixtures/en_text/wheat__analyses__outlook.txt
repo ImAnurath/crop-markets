@@ -15,7 +15,7 @@ Wheat + flourOverviewDashboardAnalysesData explorer
 Excel
 Crops / Wheat + flour / Analyses / Outlook
 What may come next?
-Data as of November 2026 · refreshed weekly
+Data as of December 2026 · refreshed weekly
 What we found
 Flour exports from September 2026 to February 2027 are expected to total about 1,010,000 t, 15% less than a year earlier.
 Flour exports: the next 12 months

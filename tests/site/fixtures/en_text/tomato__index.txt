@@ -21,15 +21,15 @@ Built by Ozan Berk Gultegin Data analysis of Turkish crop markets. · GitHub · 
 Sources 6 public datasets İzmir Metropolitan Municipality open data, TÜİK farm prices, UN Comtrade, FAOSTAT, Turkey’s agriculture ministry and TurkStat, European Central Bank
 [alt] Tomatoes ripening on the vine, orange and still green, among large leaves
 Tomatoes on the vine. Photo: Vikiçizer, CC BY-SA 4.0, via Wikimedia Commons (cropped)
-The market this monthData as of November 2026 · refreshed weekly
+The market this monthData as of December 2026 · refreshed weekly
 Price, USD
-$1.26 /kg
-+16.6% on October
+$1.38 /kg
++9.5% on November
 Price, TL
-63.30 TL/kg
-+18.7% on October
+70.56 TL/kg
++11.5% on November
 From the peak
-−38.8%
+−33.0%
 since October 2010 ($2.05)
 Production, 2026 (estimate)
 13,506,830 t

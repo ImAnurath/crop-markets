@@ -15,7 +15,7 @@ MaizeOverviewDashboardAnalysesData explorer
 Excel
 Crops / Maize / Analyses / Trade
 Who buys from Turkey, and who sells to it?
-Data as of November 2026 · refreshed weekly
+Data as of December 2026 · refreshed weekly
 What we found
 Iraq bought 41% of the maize exports and Ukraine supplied 74% of the maize imports in 2025.
 Biggest buyers of Turkish maize
@@ -26,6 +26,6 @@ Share of each complete year's weight, for the five largest partners of the lates
 Source: UN Comtrade. Only each year's ten largest countries are kept, so a line has a gap in a year when its country was not among them.
 What a kilogram is worth at the border
 Trade value divided by weight, in US dollars per kg.
-This is a unit value, not a market price: it mixes qualities and contracts. A month without a reported weight is left empty.
+This is a unit value, not a market price: it mixes qualities and contracts. A month with less than 5 t, or without a reported weight, is left empty.
 All analyses
 Crop Markets · data refreshed weekly from public sources · Sources and credits

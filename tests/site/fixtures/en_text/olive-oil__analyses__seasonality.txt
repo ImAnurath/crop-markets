@@ -15,7 +15,7 @@ Olive oilOverviewDashboardAnalysesData explorer
 Excel
 Crops / Olive oil / Analyses / Seasonality
 Does the price follow the harvest calendar?
-Data as of November 2026 · refreshed weekly
+Data as of December 2026 · refreshed weekly
 What we found
 Only weakly. Over 15 complete seasons, June was the cheapest month on average (−2.9% from the season's mean) and October the dearest (+5.9%). But October was above June in only 9 of 15 seasons.
 Average price by month of the season

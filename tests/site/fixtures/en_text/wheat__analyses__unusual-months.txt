@@ -15,7 +15,7 @@ Wheat + flourOverviewDashboardAnalysesData explorer
 Excel
 Crops / Wheat + flour / Analyses / Unusual months
 Which months were far from normal?
-Data as of November 2026 · refreshed weekly
+Data as of December 2026 · refreshed weekly
 What we found
 In August 2026, flour exports were unusually low: 46% below what the months before pointed to. Since January 2012, 17 of 176 months were unusual.
 Flour exports and their normal range

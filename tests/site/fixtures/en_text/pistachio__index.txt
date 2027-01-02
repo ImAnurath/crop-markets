@@ -21,15 +21,15 @@ Built by Ozan Berk Gultegin Data analysis of Turkish crop markets. · GitHub · 
 Sources 6 public datasets TOBB exchanges, TÜİK farm prices, UN Comtrade, FAOSTAT, Turkey’s agriculture ministry and TurkStat, European Central Bank
 [alt] Red pistachios spread out to dry in front of an orchard in Gölbaşı, Turkey
 Pistachios drying, Gölbaşı, Adıyaman. Photo: Uslmz, CC BY-SA 3.0, via Wikimedia Commons (cropped)
-The market this monthData as of November 2026 · refreshed weekly
+The market this monthData as of December 2026 · refreshed weekly
 Price, USD
-$12.35 /kg
-−3.8% on October
+$12.13 /kg
+−1.7% on November
 Price, TL
-621.91 TL/kg
-−2.0% on October
+622.22 TL/kg
++0.1% on November
 From the peak
-−19.5%
+−20.9%
 since February 2026 ($15.33)
 Production, 2026 (estimate)
 210,000 t

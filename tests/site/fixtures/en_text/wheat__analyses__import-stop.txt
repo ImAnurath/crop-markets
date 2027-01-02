@@ -15,7 +15,7 @@ Wheat + flourOverviewDashboardAnalysesData explorer
 Excel
 Crops / Wheat + flour / Analyses / The import stop
 What did the 2024 import stop change?
-Data as of November 2026 · refreshed weekly
+Data as of December 2026 · refreshed weekly
 What we found
 Over the 12 months from July 2024, compared with the expected line: wheat imports −69%, flour exports −30%. Normal swings are an unlikely explanation.
 Wheat imports without the event
