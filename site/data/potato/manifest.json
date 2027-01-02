@@ -1,11 +1,11 @@
 {
   "crop": "potato",
-  "built_at": "2026-12-27T03:43:22.536590+00:00",
-  "as_of": "2026-11",
+  "built_at": "2027-01-02T14:00:37.384613+00:00",
+  "as_of": "2026-12",
   "outputs": {
     "prices_monthly": {
-      "as_of": "2026-11",
-      "rows": 263,
+      "as_of": "2026-12",
+      "rows": 264,
       "stale": false
     },
     "trade_monthly": {
@@ -49,13 +49,13 @@
       "stale": false
     },
     "with_onion": {
-      "as_of": "2026-11",
-      "rows": 263,
+      "as_of": "2026-12",
+      "rows": 264,
       "stale": false
     },
     "price_moves": {
-      "as_of": "2026-11",
-      "rows": 262,
+      "as_of": "2026-12",
+      "rows": 263,
       "stale": false
     },
     "export_normal": {
@@ -79,7 +79,7 @@
       "stale": false
     },
     "stats": {
-      "as_of": "2026-11",
+      "as_of": "2026-12",
       "rows": 1,
       "stale": false
     }
