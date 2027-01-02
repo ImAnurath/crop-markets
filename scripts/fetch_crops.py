@@ -95,8 +95,10 @@ def fetch_comtrade(crop: CropSpec, since: dt.date | None) -> None:
 def fetch_trade_totals(crops: list[CropSpec], since: dt.date | None) -> list[str]:
     """The world's months of every "totals" crop, all codes in one request a month, and each
     crop's years by country not stored yet. Returns what failed, as "comtrade/<crop>"."""
-    todo = {crop.slug: comtrade.months_to_fetch(store.read("comtrade", crop.slug),
-                                                since.strftime("%Y-%m") if since else crop.trade_start, dt.date.today())
+    today = dt.date.today()
+    stored = {crop.slug: store.read("comtrade", crop.slug) for crop in crops}
+    todo = {crop.slug: comtrade.months_to_fetch(stored[crop.slug], since.strftime("%Y-%m") if since else crop.trade_start,
+                                                today, comtrade.empty_months(crop.slug, store.STORE))
             for crop in crops}
     results = {crop.slug: store.UpsertResult() for crop in crops}
     failed: dict[str, None] = {}
@@ -110,6 +112,9 @@ def fetch_trade_totals(crops: list[CropSpec], since: dt.date | None) -> list[str
 
     def save_month(crop: CropSpec, month: str, reply: pd.DataFrame) -> None:
         own = reply[reply["hs_code"].isin(crop.comtrade) & reply["flow"].isin(crop.flows.split(","))]
+        # not on the first load: one empty reply could be a slip, so it takes a second one
+        if own.empty and len(stored[crop.slug]) and month < comtrade.first_refetched(today):
+            comtrade.save_empty_months(crop.slug, {month}, store.STORE)
         got = store.upsert("comtrade", crop.slug, comtrade.fill_world_weights(own, SESSION), comtrade.KEYS,
                            by=["flow", "hs_code"], asked=(month, month))
         for name in ("added", "replaced", "kept"):
@@ -118,12 +123,14 @@ def fetch_trade_totals(crops: list[CropSpec], since: dt.date | None) -> list[str
     def save_years(crop: CropSpec) -> None:
         have = set(store.read("trade_yearly", crop.slug).get("date", []))
         first = since.year if since else int(crop.trade_start[:4])
-        for year in map(str, range(first, dt.date.today().year)):
+        for year in map(str, range(first, today.year)):
+            if year == str(today.year - 1) and not december_out:
+                continue  # the UN has no full year yet
             if since or year not in have:
                 store.upsert("trade_yearly", crop.slug, comtrade.fetch_yearly(crop.comtrade, crop.flows, year, SESSION),
                              comtrade.KEYS, by=["flow", "hs_code"], asked=(year, year))
 
-    for month in sorted(set().union(*todo.values())):
+    for month in sorted(set().union(*todo.values()), reverse=True):
         due = [crop for crop in crops if month in todo[crop.slug]]
         codes = tuple(sorted({code for crop in due for code in crop.comtrade}))
         try:
@@ -134,6 +141,8 @@ def fetch_trade_totals(crops: list[CropSpec], since: dt.date | None) -> list[str
             break
         for crop in due:
             attempt(crop, lambda: save_month(crop, month, reply))
+    december_out = any((store.read("comtrade", crop.slug).get("date", pd.Series(dtype=str)) >= f"{today.year - 1}-12").any()
+                       for crop in crops)
     for crop in crops:
         report("comtrade", crop.slug, results[crop.slug])
         if f"comtrade/{crop.slug}" not in failed:

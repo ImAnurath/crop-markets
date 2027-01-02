@@ -69,6 +69,9 @@ def test_corrections_reach_the_grouped_rows():
                        comtrade.trim(comtrade.corrected(rows, fixes), KEEP))
 
 
+MONTHS_TO_FETCH = comtrade.months_to_fetch  # the real one; the fixture replaces it
+
+
 # --- the weekly refetch -----------------------------------------------------------------------
 
 @pytest.fixture
@@ -203,7 +206,7 @@ def two_crops():
 
 
 def yearly(code, **kwargs):
-    return pd.concat([month(date=str(y), code=code, **kwargs) for y in (2005, dt.date.today().year - 1)])
+    return pd.concat([month(date=str(y), code=code, **kwargs) for y in (2005, dt.date.today().year - 2)])
 
 
 def test_one_reply_is_split_by_crop_and_one_failure_does_not_lose_the_other(script, two_crops, monkeypatch, capsys):
@@ -231,6 +234,53 @@ def test_a_refusal_stops_the_totals_and_names_every_crop(script, two_crops, monk
     monkeypatch.setattr(script, "SESSION", session)
     assert script.fetch_trade_totals(two_crops, None) == ["comtrade/cumin", "comtrade/fig"]
     assert len(session.calls) == 1
+
+
+def months_asked(session):
+    return [c["period"] for c in session.calls if len(c["period"]) == 6]
+
+
+def test_new_months_are_asked_before_old_holes(script, two_crops, monkeypatch):
+    monkeypatch.setattr(comtrade, "months_to_fetch", lambda *a, **k: ["2025-02", "2025-01", "2006-03"])
+    session = Session(pd.concat([month(date=d, code=c) for d in ("2025-01", "2025-02", "2006-03") for c in ("1101", "1001")]))
+    monkeypatch.setattr(script, "SESSION", session)
+    script.fetch_trade_totals(two_crops, None)
+    assert months_asked(session) == ["202502", "202501", "200603"]
+
+
+def test_an_old_month_without_trade_is_asked_twice_and_then_left_alone(script, two_crops, monkeypatch):
+    monkeypatch.setattr(comtrade, "months_to_fetch", MONTHS_TO_FETCH)
+    last = str(pd.Period(dt.date.today(), "M"))
+    crops = [replace(c, trade_start="2024-01") for c in two_crops]
+    dates = [str(m) for m in pd.period_range("2024-01", last, freq="M") if str(m) not in ("2024-02", last)]
+    rows = pd.concat([month(date=d, code=c) for d in dates for c in ("1101", "1001")]
+                     + [month(date="2024-02", code="1001")])  # no cumin in that month
+    session = Session(rows)
+    monkeypatch.setattr(script, "SESSION", session)
+    script.fetch_trade_totals(crops, None)
+    assert comtrade.empty_months("cumin", store.STORE) == set()  # one empty reply could be a slip
+    session.calls.clear()
+    script.fetch_trade_totals(crops, None)
+    assert "202402" in months_asked(session)
+    assert comtrade.empty_months("cumin", store.STORE) == {"2024-02"}  # not the newest month: it may still come
+    assert comtrade.empty_months("fig", store.STORE) == set()
+    session.calls.clear()
+    script.fetch_trade_totals(crops, None)
+    assert "202402" not in months_asked(session)
+    assert last.replace("-", "") in months_asked(session)
+
+
+def test_last_year_is_asked_only_after_its_december_is_out(script, two_crops, monkeypatch):
+    year = str(dt.date.today().year - 1)
+    monkeypatch.setattr(comtrade, "months_to_fetch", lambda *a, **k: [f"{year}-11"])
+    rows = pd.concat([month(date=d, code=c) for d in (f"{year}-11", f"{year}-12", year) for c in ("1101", "1001")])
+    session = Session(rows)
+    monkeypatch.setattr(script, "SESSION", session)
+    script.fetch_trade_totals(two_crops, None)
+    assert year not in [c["period"] for c in session.calls]
+    monkeypatch.setattr(comtrade, "months_to_fetch", lambda *a, **k: [f"{year}-12"])
+    script.fetch_trade_totals(two_crops, None)
+    assert [c["cmdCode"] for c in session.calls if c["period"] == year] == ["1101", "1001"]
 
 
 # --- the committed store -------------------------------------------------------------------------

@@ -25,6 +25,7 @@ OTHER_WEIGHED, OTHER_UNWEIGHED = 9001, 9002  # our codes: the countries not kept
 OTHER_NAMES = {OTHER_WEIGHED: "Other", OTHER_UNWEIGHED: "Other"}
 KEPT = 25       # countries stored by month for each flow and code
 KEPT_YEARLY = 10
+REFETCH = 18    # the last months, asked for every time
 COVERED = 0.99  # share of the value the countries must cover to stand for the world
 FIT = 0.02  # how far from half a month the surplus may be, as a share of that month
 
@@ -155,11 +156,35 @@ def kept_partners(slug: str, root: Path = store.STORE) -> pd.DataFrame:
     return kept[kept["crop"] == slug]
 
 
-def months_to_fetch(stored: pd.DataFrame, start: str, today: dt.date, refetch: int = 18) -> list[str]:
-    """The last `refetch` months, because figures get revised, plus any month never stored."""
-    months = list(pd.period_range(start, today.strftime("%Y-%m"), freq="M").astype(str))
-    have = set(stored["date"]) if len(stored) else set()
-    return [m for i, m in enumerate(months) if m not in have or i >= len(months) - refetch]
+def first_refetched(today: dt.date) -> str:
+    """The oldest month (YYYY-MM) that is asked for every time."""
+    return str(pd.Period(today, "M") - (REFETCH - 1))
+
+
+def months_to_fetch(stored: pd.DataFrame, start: str, today: dt.date, empty: set[str] = frozenset()) -> list[str]:
+    """The last months, because figures get revised, plus any older month neither stored nor known
+    to be ``empty``. Newest first: the UN's quota can run out on the way."""
+    months = pd.period_range(start, today.strftime("%Y-%m"), freq="M").astype(str)[::-1]
+    done = (set(stored["date"]) if len(stored) else set()) | set(empty)
+    recent = first_refetched(today)
+    return [m for m in months if m >= recent or m not in done]
+
+
+def empty_months(slug: str, root: Path = store.STORE) -> set[str]:
+    """The months in which one crop had no trade at all, so there is nothing to ask for again."""
+    path = root / "comtrade" / "empty_months.csv"
+    if not path.exists():
+        return set()
+    known = pd.read_csv(path, dtype=str)
+    return set(known.loc[known["crop"] == slug, "date"])
+
+
+def save_empty_months(slug: str, months: set[str], root: Path = store.STORE) -> None:
+    path = root / "comtrade" / "empty_months.csv"
+    known = pd.read_csv(path, dtype=str) if path.exists() else pd.DataFrame(columns=["crop", "date"])
+    fresh = pd.DataFrame({"crop": slug, "date": sorted(months)})
+    path.parent.mkdir(parents=True, exist_ok=True)
+    pd.concat([known, fresh]).drop_duplicates().sort_values(["crop", "date"]).to_csv(path, index=False, lineterminator="\n")
 
 
 def import_raw(folder: Path) -> pd.DataFrame:

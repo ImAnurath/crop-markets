@@ -40,11 +40,31 @@ def many(n, **kwargs):
     return [row(partner=i + 1, **kwargs) for i in range(n)]
 
 
-def test_months_to_fetch_is_the_last_18_plus_any_hole():
+def test_months_to_fetch_is_the_last_18_newest_first_then_any_hole():
     months = pd.period_range("2020-01", "2024-12", freq="M").astype(str)
     stored = pd.DataFrame({"date": [m for m in months if m != "2021-03"]})
     got = comtrade.months_to_fetch(stored, "2020-01", dt.date(2024, 12, 24))
-    assert got == ["2021-03", *pd.period_range("2023-07", "2024-12", freq="M").astype(str)]
+    assert got == [*pd.period_range("2023-07", "2024-12", freq="M").astype(str)[::-1], "2021-03"]
+
+
+def test_a_month_known_to_be_empty_is_asked_again_only_while_it_is_recent():
+    months = pd.period_range("2020-01", "2024-12", freq="M").astype(str)
+    stored = pd.DataFrame({"date": [m for m in months if m not in ("2021-03", "2022-07", "2024-10")]})
+    got = comtrade.months_to_fetch(stored, "2020-01", dt.date(2024, 12, 24), empty={"2021-03", "2024-10"})
+    assert "2021-03" not in got
+    assert got[-1] == "2022-07"  # a hole nobody has checked
+    assert "2024-10" in got  # it may still be published
+
+
+def test_empty_months_are_kept_per_crop_and_listed_once(tmp_path):
+    assert comtrade.empty_months("cherry", tmp_path) == set()
+    comtrade.save_empty_months("cherry", {"2005-03", "2005-02"}, tmp_path)
+    comtrade.save_empty_months("barley", {"2006-01"}, tmp_path)
+    comtrade.save_empty_months("cherry", {"2005-03", "2005-04"}, tmp_path)
+    assert comtrade.empty_months("cherry", tmp_path) == {"2005-02", "2005-03", "2005-04"}
+    assert comtrade.empty_months("barley", tmp_path) == {"2006-01"}
+    assert (tmp_path / "comtrade" / "empty_months.csv").read_text().splitlines() == [
+        "crop,date", "barley,2006-01", "cherry,2005-02", "cherry,2005-03", "cherry,2005-04"]
 
 
 def test_nothing_stored_means_every_month():
